@@ -158,7 +158,7 @@ const $=id=>document.getElementById(id);
 const BROKERS = (function(){ try{ const o=localStorage.getItem('sm-brokers'); if(o) return JSON.parse(o); }catch(e){}
   return ['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081/mqtt']; })();
 const TOPIC_PREFIX='sonyamath-lesson/v1/';
-const CHUNK=12000;                 /* байт урока в одном сообщении */
+const CHUNK=2500;                  /* байт урока в одном сообщении */
 const ME=rnd(8);                   /* id этой вкладки */
 let seq=0;
 
@@ -314,7 +314,7 @@ let logT=null; function saveLogSoon(){ if(ROLE!=='host') return; clearTimeout(lo
 function bytesOfHtml(){ return enc.encode(L.html); }
 async function sendLesson(only){ if(!L.html) return; const b=bytesOfHtml(); const n=Math.ceil(b.length/CHUNK);
   await send({t:'meta',lid:L.lid,name:L.name,mode:L.mode,seed:L.seed,n,size:b.length});
-  for(let i=0;i<n;i++){ if(only&&!only.includes(i)) continue; await send({t:'chunk',lid:L.lid,i,d:b64u(b.slice(i*CHUNK,(i+1)*CHUNK))}); await new Promise(r=>setTimeout(r,40)); }
+  for(let i=0;i<n;i++){ if(only&&!only.includes(i)) continue; await send({t:'chunk',lid:L.lid,i,d:b64u(b.slice(i*CHUNK,(i+1)*CHUNK))}); await new Promise(r=>setTimeout(r,120)); }
   if(L.mode==='wb') await send({t:'state',lid:L.lid,s:L.state,full:1});
   else { for(let i=0;i<L.log.length;i+=300) await send({t:'log',lid:L.lid,from:i,total:L.log.length,e:L.log.slice(i,i+300)}); if(!L.log.length) await send({t:'log',lid:L.lid,from:0,total:0,e:[]}); } }
 
@@ -328,8 +328,8 @@ function handle(m){
     if(m.t==='meta'){ if(m.lid===L.lid&&L.html) return; if(incoming&&incoming.lid===m.lid) return;
       incoming={lid:m.lid,name:m.name,mode:m.mode,seed:m.seed,n:m.n,parts:new Array(m.n),got:0,state:null,log:null,logTotal:null};
       $('waitTitle').textContent='Загружаю урок…'; $('waitTxt').textContent=m.name; showWait();
-      clearTimeout(needTimer); needTimer=setTimeout(askMissing,6000); return; }
-    if(m.t==='chunk'&&incoming&&m.lid===incoming.lid){ if(!incoming.parts[m.i]){ incoming.parts[m.i]=unb64u(m.d); incoming.got++; } $('waitTxt').textContent=incoming.name+' · '+Math.round(incoming.got/incoming.n*100)+'%'; tryFinish(); return; }
+      lastChunkAt=Date.now(); clearTimeout(needTimer); needTimer=setTimeout(askMissing,6000); return; }
+    if(m.t==='chunk'&&incoming&&m.lid===incoming.lid){ lastChunkAt=Date.now(); if(!incoming.parts[m.i]){ incoming.parts[m.i]=unb64u(m.d); incoming.got++; } $('waitTxt').textContent=incoming.name+' · '+Math.round(incoming.got/incoming.n*100)+'%'; tryFinish(); return; }
     if(m.t==='log'&&incoming&&m.lid===incoming.lid){ if(!incoming.log) incoming.log=[]; m.e.forEach((x,j)=>incoming.log[m.from+j]=x); incoming.logTotal=m.total; tryFinish(); return; }
     if(m.t==='state'&&incoming&&m.lid===incoming.lid&&!L.html){ incoming.state=m.s; tryFinish(); return; }
   }
@@ -338,7 +338,9 @@ function handle(m){
   else if(m.t==='ev'&&L.mode==='replay'){ L.log.push(m.e); saveLogSoon(); if(fw) play(m.e); }
   else if(m.t==='type'&&L.mode==='wb'){ const el=elOf(m.p); if(el&&TEXTY(el)&&el.ownerDocument.activeElement!==el) el.value=m.v; else if(el&&TEXTY(el)) { el.value=m.v; } }
 }
-function askMissing(){ if(!incoming) return; const miss=[]; for(let i=0;i<incoming.n;i++) if(!incoming.parts[i]) miss.push(i);
+let lastChunkAt=0;
+function reconnectAll(){ brokers.forEach(b=>{ b.delay=200; b.ok=false; try{ b.ws&&b.ws.close(); }catch(e){} }); netStatus(); }
+function askMissing(){ if(!incoming) return; if(Date.now()-lastChunkAt>5000) reconnectAll(); const miss=[]; for(let i=0;i<incoming.n;i++) if(!incoming.parts[i]) miss.push(i);
   if(miss.length||(incoming.mode==='replay'&&incoming.log===null)) send({t:'need',lid:incoming.lid,miss}); needTimer=setTimeout(askMissing,6000); }
 function tryFinish(){ const I=incoming; if(!I||I.got<I.n) return; if(I.mode==='replay'&&(I.log===null||I.log.filter(Boolean).length<I.logTotal)) return;
   clearTimeout(needTimer); let len=0; I.parts.forEach(p=>len+=p.length); const all=new Uint8Array(len); let o=0; I.parts.forEach(p=>{ all.set(p,o); o+=p.length; });
