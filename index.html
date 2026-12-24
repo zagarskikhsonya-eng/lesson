@@ -186,12 +186,12 @@ function packet(type, parts){ let len=0; parts.forEach(p=>len+=p.length); const 
   const o=new Uint8Array(1+L.length+len); o[0]=type; o.set(L,1); let off=1+L.length; parts.forEach(p=>{ o.set(p,off); off+=p.length; }); return o; }
 class Broker{
   constructor(url, onMsg, onStatus){ this.url=url; this.onMsg=onMsg; this.onStatus=onStatus; this.ok=false; this.buf=new Uint8Array(0); this.delay=1500; this.connect(); }
-  connect(){ let ws; try{ ws=new WebSocket(this.url,['mqtt']); }catch(e){ return this.retry(); }
+  connect(){ this.rotating=false; this.bytes=0; let ws; try{ ws=new WebSocket(this.url,['mqtt']); }catch(e){ return this.retry(); }
     this.ws=ws; ws.binaryType='arraybuffer';
     ws.onopen=()=>{ const cid=strBytes('sm'+rnd(12));
       ws.send(packet(0x10,[strBytes('MQTT'),new Uint8Array([4,2,0,30]),cid])); };
-    ws.onmessage=e=>{ const d=new Uint8Array(e.data); const n=new Uint8Array(this.buf.length+d.length); n.set(this.buf); n.set(d,this.buf.length); this.buf=n; this.parse(); };
-    ws.onclose=()=>{ this.setOk(false); clearInterval(this.ping); this.retry(); };
+    ws.onmessage=e=>{ if(this.ws!==ws) return; const d=new Uint8Array(e.data); this.bytes+=d.length; this.maybeRotate(); const n=new Uint8Array(this.buf.length+d.length); n.set(this.buf); n.set(d,this.buf.length); this.buf=n; this.parse(); };
+    ws.onclose=()=>{ if(this.ws!==ws) return; this.setOk(false); clearInterval(this.ping); this.retry(); };
     ws.onerror=()=>{};
   }
   retry(){ clearTimeout(this.rt); this.rt=setTimeout(()=>this.connect(),this.delay); this.delay=Math.min(this.delay*1.6,15000); }
@@ -204,7 +204,10 @@ class Broker{
         else { try{ this.ws.close(); }catch(e){} } }
       else if(type===3){ const tl=(body[0]<<8)|body[1]; this.onMsg(body.slice(2+tl)); }
     } }
-  publish(payload){ if(!this.ok) return false; try{ this.ws.send(packet(0x30,[strBytes(TOPIC_PREFIX+room.id),payload])); return true; }catch(e){ return false; } }
+  publish(payload){ if(!this.ok) return false; try{ this.ws.send(packet(0x30,[strBytes(TOPIC_PREFIX+room.id),payload])); this.bytes+=payload.length+40; this.maybeRotate(); return true; }catch(e){ return false; } }
+  /* у ученика в России провайдер замораживает соединение примерно после 16 КБ, поэтому меняем соединение заранее, по одному серверу за раз */
+  maybeRotate(){ if(ROLE!=='student'||this.rotating||!this.ok) return; const busy=brokers.some(b=>b!==this&&b.rotating);
+    if(this.bytes<9000||(busy&&this.bytes<14000)) return; this.rotating=true; const old=this.ws; this.ws=null; clearInterval(this.ping); this.setOk(false); try{ old.close(); }catch(e){} this.delay=150; this.retry(); }
 }
 let brokers=[];
 function netStatus(){ const n=brokers.filter(b=>b.ok).length; $('netDot').className='dot '+(n>=2?'on':n===1?'mid':'off');
@@ -258,7 +261,9 @@ window.addEventListener('message',e=>{ if(!frame.contentWindow||e.source!==frame
 function strokeKey(x){ return JSON.stringify(x); }
 function onLocalState(s){
   if(deferred){ s=mergeStrokes(s,deferred,base); const r=deferred; deferred=null; toFrame(s); }
-  L.state=s; base=s; synced=true; saveLocal(); send({t:'state',lid:L.lid,s}); }
+  L.state=s; base=s; synced=true; saveLocal();
+  if(ROLE==='student'){ pendState=s; if(!stTimer) stTimer=setTimeout(()=>{ stTimer=null; send({t:'state',lid:L.lid,s:pendState}); },450); } else send({t:'state',lid:L.lid,s}); }
+let pendState=null, stTimer=null;
 function mergeStrokes(mine, theirs, b){ try{
     if(!Array.isArray(mine.d)||!Array.isArray(theirs.d)) return mine;
     const bk=new Set((b&&Array.isArray(b.d)?b.d:[]).map(strokeKey)), tk=new Set(theirs.d.map(strokeKey));
