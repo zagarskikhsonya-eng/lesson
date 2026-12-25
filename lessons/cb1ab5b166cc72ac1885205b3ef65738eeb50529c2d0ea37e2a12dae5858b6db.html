@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Тренажёр сечений · SonyaMath</title>
+<style>
+:root{ --pink:#FF3EA5; --pink-deep:#E01E85; --yellow:#FFE24B; --yellow-deep:#FFC629; --yelL:#FFF6C2; --pinkL:#FFE3F2; --cream:#FFF3F8; --ink:#241B3A; --ink-soft:#7A6E8C; --good:#2FAE64; --good-bg:#E4F8EB; --bad:#FF5D5D; --bad-bg:#FFEAEA; --teal:#22B8A8; --purple:#8C6BFF; }
+*{ box-sizing:border-box; }
+html,body{ margin:0; height:100%; }
+body{ font-family:'Space Grotesk',system-ui,sans-serif; color:var(--ink); overflow:hidden;
+  background: radial-gradient(circle at 8% 4%, rgba(255,226,75,.55) 0, transparent 40%), radial-gradient(circle at 96% 8%, rgba(140,107,255,.28) 0, transparent 40%), radial-gradient(circle at 88% 96%, rgba(34,184,168,.25) 0, transparent 42%), linear-gradient(135deg,#FFE3F2 0%,#FFF3F8 100%); }
+.shell{ height:100vh; max-width:1700px; margin:0 auto; padding:8px 10px; display:flex; flex-direction:column; gap:8px; }
+header{ display:flex; align-items:center; gap:10px; flex:none; }
+.avatar{ width:42px; height:42px; border-radius:50%; border:3px solid var(--pink-deep); object-fit:cover; flex:none; }
+header h1{ font-size:18px; margin:0 0 2px; font-weight:800; line-height:1.1; }
+.handle{ display:inline-block; font-size:12px; font-weight:700; color:#fff; background:var(--pink); padding:1px 9px; border-radius:20px; border:1.5px solid var(--ink); }
+.pill{ font-size:12.5px; font-weight:800; background:var(--yellow); padding:4px 11px; border-radius:20px; border:2px solid var(--ink); white-space:nowrap; }
+.pill.live{ background:#fff; }
+.pill.live::before{ content:''; display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--good); margin-right:6px; vertical-align:1px; }
+.seg{ display:flex; border:2px solid var(--ink); border-radius:20px; overflow:hidden; }
+.seg button{ font:inherit; font-weight:800; font-size:12.5px; border:0; background:#fff; padding:4px 10px; cursor:pointer; color:var(--ink); }
+.seg button.on{ background:var(--pink); color:#fff; }
+.hdrR{ margin-left:auto; display:flex; gap:8px; align-items:center; }
+.btn{ font:inherit; font-weight:800; font-size:13.5px; border:2.5px solid var(--ink); background:#fff; border-radius:13px; padding:6px 11px; cursor:pointer; box-shadow:3px 3px 0 rgba(36,27,58,.2); color:var(--ink); white-space:nowrap; }
+.btn:active{ transform:translate(2px,2px); box-shadow:1px 1px 0 rgba(36,27,58,.2); }
+.btn.primary{ background:var(--pink); color:#fff; } .btn.yel{ background:var(--yellow); }
+.btn.sm{ font-size:12.5px; padding:4px 9px; border-width:2px; border-radius:11px; box-shadow:2px 2px 0 rgba(36,27,58,.2); }
+.hide{ display:none!important; }
+.main{ flex:1; min-height:0; display:flex; gap:10px; }
+.side{ width:300px; flex:none; display:flex; flex-direction:column; gap:8px; min-height:0; overflow-y:auto; padding-right:2px; }
+.card{ background:#fff; border:3px solid var(--ink); border-radius:20px; box-shadow:5px 5px 0 rgba(36,27,58,.15); padding:10px 12px; }
+.task .tq{ font-weight:700; font-size:15px; line-height:1.35; }
+.task .tfig{ font-size:13px; color:var(--ink-soft); margin-top:4px; }
+.tpl{ margin:6px 0 0; padding-left:18px; font-size:14px; line-height:1.4; }
+.tools{ display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+.tools .btn{ font-size:13px; padding:6px 6px; text-align:left; }
+.tools .btn.on{ background:var(--yellow); box-shadow:inset 0 0 0 2px var(--pink); }
+.tools .wide{ grid-column:span 2; }
+.help{ font-size:12.5px; color:var(--ink-soft); line-height:1.35; min-height:34px; }
+.res{ font-size:14px; font-weight:700; border-radius:14px; padding:0; line-height:1.35; }
+.res.ok{ background:var(--good-bg); border:2px solid var(--good); padding:7px 10px; color:#1d7a45; }
+.res.bad{ background:var(--bad-bg); border:2px solid var(--bad); padding:7px 10px; color:#b32a2a; }
+.feedBox{ font-size:13px; flex:1; min-height:70px; }
+.feedBox b{ font-size:13px; }
+#feed div{ padding:2px 0; border-bottom:1px dashed #eadff0; }
+.mute{ color:var(--ink-soft); font-size:12.5px; }
+.stage{ flex:1; min-width:0; position:relative; background:rgba(255,255,255,.72); border:3px solid var(--ink); border-radius:22px; box-shadow:5px 5px 0 rgba(36,27,58,.15); overflow:hidden; }
+#cv{ position:absolute; inset:0; touch-action:none; cursor:grab; }
+.vctl{ position:absolute; right:10px; bottom:10px; display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end; z-index:3; }
+.hint3d{ position:absolute; left:12px; bottom:10px; font-size:12px; color:var(--ink-soft); z-index:2; pointer-events:none; }
+#setup{ position:absolute; left:8px; top:8px; bottom:8px; width:330px; z-index:6; background:#fff; border:3px solid var(--ink); border-radius:18px; box-shadow:6px 6px 0 rgba(36,27,58,.2); display:none; flex-direction:column; }
+#setup.show{ display:flex; }
+.setHead{ display:flex; align-items:center; gap:8px; padding:8px 10px; border-bottom:2px dashed #eadff0; font-weight:800; }
+.setHead .x{ margin-left:auto; }
+#setupBody{ overflow-y:auto; padding:8px 10px 10px; display:flex; flex-direction:column; gap:8px; font-size:13.5px; }
+#setupBody h4{ margin:2px 0 0; font-size:13px; text-transform:uppercase; letter-spacing:.04em; color:var(--pink-deep); }
+select{ font:inherit; font-size:13.5px; border:2px solid var(--ink); border-radius:10px; padding:4px 6px; background:#fff; max-width:100%; }
+.row{ display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
+#condRefs{ display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+#condRefs label{ display:flex; flex-direction:column; font-size:12px; color:var(--ink-soft); gap:2px; }
+.tpr{ display:flex; align-items:center; gap:6px; font-size:13px; }
+.tpr input{ width:42px; font:inherit; font-weight:800; border:2px solid var(--ink); border-radius:8px; padding:2px 4px; text-align:center; background:var(--yelL); }
+.tpr span{ flex:1; }
+button.x{ border:2px solid var(--ink); background:#fff; border-radius:50%; width:26px; height:26px; cursor:pointer; font-weight:800; padding:0; flex:none; }
+.ansSt{ font-weight:800; padding:6px 9px; border-radius:12px; background:var(--yelL); border:2px solid var(--yellow-deep); }
+.ansSt.ok{ background:var(--good-bg); border-color:var(--good); color:#1d7a45; } .ansSt.bad{ background:var(--bad-bg); border-color:var(--bad); color:#b32a2a; }
+.cb{ display:flex; gap:7px; align-items:flex-start; font-size:13px; cursor:pointer; } .cb input{ margin-top:2px; accent-color:var(--pink); }
+.ttools{ display:flex; gap:5px; flex-wrap:wrap; } .ttools .btn.on{ background:var(--yellow); box-shadow:inset 0 0 0 2px var(--pink); }
+body.student .tonly{ display:none!important; }
+#draft{ position:absolute; inset:8px; z-index:7; display:none; flex-direction:column; background:#fff; border:3px solid var(--ink); border-radius:18px; overflow:hidden; }
+#draft.show{ display:flex; }
+.padbar{ display:flex; gap:6px; align-items:center; padding:6px 8px; border-bottom:2px solid var(--ink); background:var(--yelL); font-weight:800; font-size:13px; }
+.padbar .sw{ width:26px; height:26px; border-radius:50%; border:2px solid var(--ink); cursor:pointer; }
+.padbar .sw.on, .padbar .btn.on{ box-shadow:0 0 0 3px var(--pink); }
+#pad{ flex:1; width:100%; touch-action:none; cursor:crosshair;
+  background-color:#fff; background-image:linear-gradient(rgba(100,140,220,.28) 1px,transparent 1px),linear-gradient(90deg,rgba(100,140,220,.28) 1px,transparent 1px); background-size:22px 22px; }
+#toast{ position:fixed; left:50%; bottom:22px; transform:translateX(-50%) translateY(30px); opacity:0; transition:.25s; background:var(--ink); color:#fff; font-weight:700; padding:9px 16px; border-radius:14px; z-index:50; pointer-events:none; font-size:14px; max-width:80vw; text-align:center; }
+#toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
+@media (max-height:600px){ header h1{ font-size:16px; } .avatar{ width:34px; height:34px; } .task .tq{ font-size:14px; } .tpl{ font-size:13px; } .help{ min-height:0; } }
+@media (max-width:900px){ .side{ width:250px; } }
+</style>
+</head>
+<body class="teacher">
+<div class="shell">
+<header>
+  <img class="avatar" src="data:image/jpeg;base64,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" alt="">
+  <div><h1>Тренажёр сечений</h1><span class="handle">@SonyaMath</span></div>
+  <span class="pill" id="rolePill">👩‍🏫 учитель</span>
+  <div class="seg" id="roleSw"><button data-role="teacher" class="on">👩‍🏫 Я учитель</button><button data-role="student">🧑‍🎓 Я ученик</button></div>
+  <span class="pill live hide" id="live">вживую на доске</span>
+  <div class="hdrR">
+    <button class="btn yel tonly" id="setBtn">⚙ Задача</button>
+    <button class="btn" id="padBtn">✏️ Черновик</button>
+  </div>
+</header>
+<div class="main">
+  <aside class="side">
+    <div class="card task" id="task"></div>
+    <div class="card">
+      <div class="tools">
+        <button class="btn" data-tool="line">📏 Прямая</button>
+        <button class="btn" data-tool="par">∥ Параллельная</button>
+        <button class="btn" data-tool="ext">↔ Продлить</button>
+        <button class="btn" data-tool="poly">⬠ Сечение</button>
+        <button class="btn" data-tool="erase">🧽 Ластик</button>
+        <button class="btn" id="undoBtn">↶ Отменить</button>
+        <button class="btn wide" id="clrBtn">🗑 Стереть всё построение</button>
+      </div>
+      <div class="help" id="help" style="margin-top:7px"></div>
+    </div>
+    <div class="res" id="res"></div>
+    <div class="row"><button class="btn sm" id="polyReset">⬠ Отметить сечение заново</button></div>
+    <div class="card feedBox"><b>Ход построения</b><div id="feed"></div></div>
+  </aside>
+  <section class="stage" id="stage">
+    <canvas id="cv"></canvas>
+    <div class="hint3d">Тяни мышкой, чтобы вращать фигуру. Колёсико — масштаб.</div>
+    <div class="vctl">
+      <button class="btn sm" id="vFront">спереди</button><button class="btn sm" id="vTop">сверху</button><button class="btn sm" id="vReset">как в учебнике</button>
+      <button class="btn sm" id="zOut">−</button><button class="btn sm" id="zIn">+</button><button class="btn sm" id="shBtn">🔗 вид общий</button>
+    </div>
+    <div id="setup" class="tonly">
+      <div class="setHead">⚙ Задача <span class="mute">(видит только учитель)</span><button class="x" id="setClose">✕</button></div>
+      <div id="setupBody">
+        <h4>Фигура</h4>
+        <select id="figSel"></select>
+        <h4>Готовая задача</h4>
+        <div class="row"><select id="preSel" style="flex:1"></select><button class="btn sm" id="nextPre">➜ Следующая</button></div>
+        <h4>Точки задачи</h4>
+        <div class="ttools"><button class="btn sm" data-tool="tEdge">＋ на ребре</button><button class="btn sm" data-tool="tFace">＋ на грани</button><button class="btn sm" data-tool="tDel">✕ убрать</button></div>
+        <div id="tpList"></div>
+        <h4>Секущая плоскость</h4>
+        <select id="condType">
+          <option value="3">через три точки</option>
+          <option value="pP">через точку ∥ плоскости</option>
+          <option value="lL">через прямую ∥ прямой</option>
+          <option value="pLL">через точку ∥ двум прямым</option>
+        </select>
+        <div id="condRefs"></div>
+        <div class="ansSt" id="ansSt">Плоскость не задана</div>
+        <label class="cb"><input type="checkbox" id="cbMine"> 👁 Вижу ответ (только я)</label>
+        <label class="cb"><input type="checkbox" id="cbAns"> Показать ответ ученику</label>
+        <label class="cb"><input type="checkbox" id="cbHint"> Подсказка: точки в плоскости сечения зелёные</label>
+        <button class="btn sm" id="saveTask">⭐ Сохранить задачу в «Мои задачи»</button>
+      </div>
+    </div>
+    <div id="draft">
+      <div class="padbar">✏️ Черновик
+        <span class="sw on" data-pc="0" style="background:#241B3A"></span><span class="sw" data-pc="1" style="background:#FF3EA5"></span><span class="sw" data-pc="2" style="background:#22B8A8"></span>
+        <button class="btn sm" id="padEr">🧽 ластик</button><button class="btn sm" id="padClr">очистить</button>
+        <button class="x" id="padClose" style="margin-left:auto">✕</button></div>
+      <canvas id="pad"></canvas>
+    </div>
+  </section>
+</div>
+</div>
+<div id="toast"></div>
+<script>
+/* ============ геометрия: векторы, фигуры, плоскость, сечение ============ */
+const V={
+  add:(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]],
+  sub:(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],
+  mul:(a,k)=>[a[0]*k,a[1]*k,a[2]*k],
+  dot:(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],
+  cross:(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],
+  len:a=>Math.hypot(a[0],a[1],a[2]),
+  lerp:(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t],
+  dist:(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]),
+};
+V.norm=a=>{ const l=V.len(a)||1; return [a[0]/l,a[1]/l,a[2]/l]; };
+const SUBD='₀₁₂₃₄₅₆₇₈₉';
+const nice=s=>String(s).replace(/\d/g,d=>SUBD[+d]);   /* A1 → A₁ */
+
+/* ---- фигуры. y — вверх, z — на нас. ---- */
+function regPoly(n,r,y,start){ const a=[]; for(let i=0;i<n;i++){ const t=start+i*2*Math.PI/n; a.push([r*Math.cos(t),y,r*Math.sin(t)]); } return a; }
+function prismFig(base,h,shift,names){ const n=base.length, V0=base.map(p=>[p[0],p[1],p[2]]), V1=base.map(p=>[p[0]+shift[0],p[1]+h,p[2]+shift[2]]);
+  const faces=[[...Array(n).keys()],[...Array(n).keys()].map(i=>i+n)]; for(let i=0;i<n;i++){ const j=(i+1)%n; faces.push([i,j,j+n,i+n]); }
+  return {v:V0.concat(V1),names:names.concat(names.map(s=>s+'1')),faces}; }
+function pyrFig(base,apex,names,top){ const n=base.length; const faces=[[...Array(n).keys()]]; for(let i=0;i<n;i++) faces.push([i,(i+1)%n,n]);
+  return {v:base.concat([apex]),names:names.concat([top]),faces}; }
+/* основание: A — слева спереди, B — слева сзади, C — справа сзади, D — справа спереди (как в учебнике) */
+const SQ=(w,dp,y)=>[[-w,y,dp],[-w,y,-dp],[w,y,-dp],[w,y,dp]];
+const TRI=y=>[[-1.25,y,0.75],[0.15,y,-1.05],[1.25,y,0.75]];
+const HEX=(r,y)=>regPoly(6,r,y,Math.PI*0.5+Math.PI/6).map(p=>[p[0],p[1],p[2]]);
+const FIGS={
+  cube:{ t:'куб', g:'куба', make:()=>prismFig(SQ(1,1,-1),2,[0,0,0],['A','B','C','D']) },
+  box:{ t:'прямоугольный параллелепипед', g:'прямоугольного параллелепипеда', make:()=>prismFig(SQ(1.35,0.8,-0.9),1.8,[0,0,0],['A','B','C','D']) },
+  ppd:{ t:'параллелепипед (наклонный)', g:'параллелепипеда', make:()=>prismFig(SQ(1.15,0.85,-0.9),1.8,[0.55,0,-0.35],['A','B','C','D']) },
+  tetra:{ t:'тетраэдр DABC', g:'тетраэдра', make:()=>{ const b=TRI(-0.9); const c=V.mul(V.add(V.add(b[0],b[1]),b[2]),1/3); return pyrFig(b,[c[0],1.35,c[2]],['A','B','C'],'D'); } },
+  pyr3:{ t:'треугольная пирамида SABC', g:'пирамиды', make:()=>{ const b=TRI(-0.9); const c=V.mul(V.add(V.add(b[0],b[1]),b[2]),1/3); return pyrFig(b,[c[0],1.35,c[2]],['A','B','C'],'S'); } },
+  pyr4:{ t:'четырёхугольная пирамида SABCD', g:'пирамиды', make:()=>pyrFig(SQ(1.1,1.1,-0.9),[0,1.4,0],['A','B','C','D'],'S') },
+  pyr4a:{ t:'пирамида SABCD, SA ⟂ (ABC)', g:'пирамиды', make:()=>pyrFig(SQ(1.1,1.1,-0.9),[-1.1,1.4,1.1],['A','B','C','D'],'S') },
+  prism3:{ t:'треугольная призма ABCA₁B₁C₁', g:'призмы', make:()=>prismFig(TRI(-1),2,[0,0,0],['A','B','C']) },
+  prism6:{ t:'правильная шестиугольная призма', g:'призмы', make:()=>prismFig(HEX(1.25,-1),2,[0,0,0],['A','B','C','D','E','F']) },
+  pyr6:{ t:'правильная шестиугольная пирамида SABCDEF', g:'пирамиды', make:()=>pyrFig(HEX(1.25,-0.9),[0,1.4,0],['A','B','C','D','E','F'],'S') },
+};
+const FIG_ORDER=['cube','box','ppd','tetra','pyr3','pyr4','pyr4a','prism3','prism6','pyr6'];
+function figTitle(k){ const f=FIGS[k]; if(k==='cube'||k==='box'||k==='ppd') return f.t+' ABCDA₁B₁C₁D₁'; if(k==='prism6') return f.t+' ABCDEFA₁B₁C₁D₁E₁F₁'; return f.t; }
+function figGen(k){ const f=FIGS[k]; if(k==='cube') return 'куба ABCDA₁B₁C₁D₁'; if(k==='box') return 'прямоугольного параллелепипеда ABCDA₁B₁C₁D₁'; if(k==='ppd') return 'параллелепипеда ABCDA₁B₁C₁D₁';
+  if(k==='tetra') return 'тетраэдра DABC'; if(k==='prism3') return 'призмы ABCA₁B₁C₁'; if(k==='prism6') return 'шестиугольной призмы ABCDEFA₁B₁C₁D₁E₁F₁';
+  if(k==='pyr3') return 'пирамиды SABC'; if(k==='pyr6') return 'пирамиды SABCDEF'; return 'пирамиды SABCD'; }
+
+/* собрать фигуру: центр в нуле, грани наружу, рёбра с соседними гранями, плоскости граней */
+function buildFig(k){ const r=FIGS[k].make(); let v=r.v; const c=V.mul(v.reduce((s,p)=>V.add(s,p),[0,0,0]),1/v.length);
+  /* центр по габаритам, чтобы фигура стояла посередине */
+  const mn=[0,1,2].map(i=>Math.min(...v.map(p=>p[i]))), mx=[0,1,2].map(i=>Math.max(...v.map(p=>p[i]))); const mid=[(mn[0]+mx[0])/2,(mn[1]+mx[1])/2,(mn[2]+mx[2])/2];
+  v=v.map(p=>V.sub(p,mid)); const cen=V.sub(c,mid);
+  const faces=r.faces.map(f=>{ let n=[0,0,0]; for(let i=0;i<f.length;i++){ const a=v[f[i]], b=v[f[(i+1)%f.length]]; n[0]+=(a[1]-b[1])*(a[2]+b[2]); n[1]+=(a[2]-b[2])*(a[0]+b[0]); n[2]+=(a[0]-b[0])*(a[1]+b[1]); }
+    n=V.norm(n); const fc=V.mul(f.reduce((s,i)=>V.add(s,v[i]),[0,0,0]),1/f.length); let ff=f.slice(); if(V.dot(n,V.sub(fc,cen))<0){ ff.reverse(); n=V.mul(n,-1); }
+    return {i:ff,n,d:V.dot(n,v[ff[0]])}; });
+  const edges=[], emap={};
+  faces.forEach((f,fi)=>{ for(let j=0;j<f.i.length;j++){ const a=f.i[j], b=f.i[(j+1)%f.i.length]; const key=Math.min(a,b)+'-'+Math.max(a,b);
+    if(emap[key]===undefined){ emap[key]=edges.length; edges.push({a:Math.min(a,b),b:Math.max(a,b),f:[fi]}); } else edges[emap[key]].f.push(fi); } });
+  /* у пирамид вершина идёт первой: SA, DA — как в учебнике */
+  if(/^(tetra|pyr)/.test(k)){ const ap=v.length-1; edges.forEach(e=>{ if(e.b===ap){ e.b=e.a; e.a=ap; } }); }
+  const R=Math.max(...v.map(p=>V.len(p)));
+  return {k,v,names:r.names.map(nice),raw:r.names,faces,edges,R}; }
+
+function faceName(F,fi){ return F.faces[fi].i.map(i=>F.names[i]).join(''); }
+function edgeIdx(F,na,nb){ const a=F.raw.indexOf(na), b=F.raw.indexOf(nb); return F.edges.findIndex(e=>(e.a===a&&e.b===b)||(e.a===b&&e.b===a)); }
+
+/* плоскость: n·x = d, n единичный */
+function planeFrom3(a,b,c){ const n=V.cross(V.sub(b,a),V.sub(c,a)); const l=V.len(n); if(l<1e-6) return null; const u=V.mul(n,1/l); return {n:u,d:V.dot(u,a)}; }
+function planeND(n,p){ const l=V.len(n); if(l<1e-6) return null; const u=V.mul(n,1/l); return {n:u,d:V.dot(u,p)}; }
+
+/* сечение выпуклого многогранника плоскостью */
+function sectionOf(F,pl){ const E=1e-6; const s=F.v.map(p=>V.dot(pl.n,p)-pl.d);
+  for(let fi=0;fi<F.faces.length;fi++) if(F.faces[fi].i.every(i=>Math.abs(s[i])<E)) return {err:'face',fi};
+  const pts=[]; const add=p=>{ if(!pts.some(q=>V.dist(p,q)<1e-6)) pts.push(p); };
+  F.v.forEach((p,i)=>{ if(Math.abs(s[i])<E) add(p); });
+  F.edges.forEach(e=>{ const a=s[e.a], b=s[e.b]; if(Math.abs(a)>=E&&Math.abs(b)>=E&&a*b<0){ add(V.lerp(F.v[e.a],F.v[e.b],a/(a-b))); } });
+  if(pts.length<3) return {err:pts.length?'touch':'miss'};
+  const u=V.norm(Math.abs(pl.n[0])<0.9?V.cross(pl.n,[1,0,0]):V.cross(pl.n,[0,1,0])), w=V.cross(pl.n,u);
+  const c=V.mul(pts.reduce((a,p)=>V.add(a,p),[0,0,0]),1/pts.length);
+  pts.sort((p,q)=>Math.atan2(V.dot(V.sub(p,c),w),V.dot(V.sub(p,c),u))-Math.atan2(V.dot(V.sub(q,c),w),V.dot(V.sub(q,c),u)));
+  return {pts}; }
+
+/* вид многоугольника */
+function polyKind(P){ const n=P.length, side=i=>V.sub(P[(i+1)%n],P[i]), L=i=>V.len(side(i));
+  const par=(i,j)=>V.len(V.cross(V.norm(side(i)),V.norm(side(j))))<1e-4, eq=(a,b)=>Math.abs(a-b)<1e-4*Math.max(a,b,1);
+  const right=i=>Math.abs(V.dot(V.norm(side(i)),V.norm(side((i+1)%n))))<1e-4;
+  if(n===3){ const a=L(0),b=L(1),c=L(2); if(eq(a,b)&&eq(b,c)) return 'равносторонний треугольник';
+    const r=[0,1,2].some(right); if(eq(a,b)||eq(b,c)||eq(a,c)) return r?'равнобедренный прямоугольный треугольник':'равнобедренный треугольник'; return r?'прямоугольный треугольник':'треугольник'; }
+  if(n===4){ const p1=par(0,2), p2=par(1,3);
+    if(p1&&p2){ const rh=eq(L(0),L(1)), re=right(0); return rh&&re?'квадрат':re?'прямоугольник':rh?'ромб':'параллелограмм'; }
+    if(p1||p2){ const legs=p1?[L(1),L(3)]:[L(0),L(2)]; return eq(legs[0],legs[1])?'равнобедренная трапеция':'трапеция'; } return 'четырёхугольник'; }
+  return ({5:'пятиугольник',6:'шестиугольник',7:'семиугольник',8:'восьмиугольник'})[n]||(n+'-угольник'); }
+
+/* прямые: точка a, направление d, отрезок [t0,t1] по умолчанию */
+function closest(l1,l2){ const r=V.sub(l1.a,l2.a), A=V.dot(l1.d,l1.d), B=V.dot(l1.d,l2.d), C=V.dot(l2.d,l2.d), D=V.dot(l1.d,r), Ee=V.dot(l2.d,r);
+  const den=A*C-B*B; if(den<1e-10*A*C) return null; const t=(B*Ee-C*D)/den, s=(A*Ee-B*D)/den;
+  const p=V.add(l1.a,V.mul(l1.d,t)), q=V.add(l2.a,V.mul(l2.d,s)); return {t,s,p,q,gap:V.dist(p,q)}; }
+/* часть прямой внутри выпуклой фигуры */
+function clipToFig(F,a,d){ let lo=-1e9, hi=1e9; for(const f of F.faces){ const nd=V.dot(f.n,d), na=f.d-V.dot(f.n,a);
+    if(Math.abs(nd)<1e-12){ if(na<-1e-9) return null; continue; } const t=na/nd; if(nd>0) hi=Math.min(hi,t); else lo=Math.max(lo,t); }
+  return lo<=hi+1e-9?[lo,hi]:null; }
+/* t, при которых |a+td| ≤ R */
+function ballRange(a,d,R){ const A=V.dot(d,d), B=2*V.dot(a,d), C=V.dot(a,a)-R*R, D=B*B-4*A*C; if(D<0) return [-0.5,0.5]; const q=Math.sqrt(D); return [(-B-q)/(2*A),(-B+q)/(2*A)]; }
+/* точка спрятана фигурой, если луч к зрителю проходит внутри неё */
+function hiddenAt(F,p,toEye){ let lo=1e-4, hi=1e9; for(const f of F.faces){ const nd=V.dot(f.n,toEye), na=f.d-V.dot(f.n,p);
+    if(Math.abs(nd)<1e-12){ if(na<-1e-7) return false; continue; } const t=na/nd; if(nd>0) hi=Math.min(hi,t); else lo=Math.max(lo,t); if(lo>=hi-1e-5) return false; }
+  return hi-lo>1e-5; }
+/* точка лежит на поверхности фигуры (на грани) */
+function onSurface(F,p){ let inside=true, onF=false; for(const f of F.faces){ const s=V.dot(f.n,p)-f.d; if(s>1e-5) inside=false; if(Math.abs(s)<=1e-5) onF=true; } return inside&&onF; }
+
+/* дробь для точки на ребре */
+function fracOf(t){ for(const q of [2,3,4,5,6,7,8]) for(let p=1;p<q;p++) if(Math.abs(t-p/q)<1e-6){ const g=(x,y)=>y?g(y,x%y):x; const k=g(p,q); return [p/k,q/k]; } return null; }
+function snapT(t){ let best=null, bd=0.03; for(const q of [2,3,4,5,6]) for(let p=1;p<q;p++){ const f=p/q, d=Math.abs(t-f); if(d<bd){ bd=d; best=f; } } return best!==null?best:Math.round(t*100)/100; }
+
+if(typeof module!=='undefined') module.exports={V,nice,FIGS,FIG_ORDER,buildFig,planeFrom3,planeND,sectionOf,polyKind,closest,clipToFig,ballRange,hiddenAt,onSurface,fracOf,snapT,faceName,edgeIdx,figTitle,figGen};
+
+/* ============ тренажёр сечений · SonyaMath ============ */
+const $=id=>document.getElementById(id);
+const ME=Math.random().toString(36).slice(2,10);
+const cv=$('cv'), ctx=cv.getContext('2d');
+let W=800, H=500, DPR=1;
+
+/* ---------- роль ---------- */
+const inBoard=window.parent!==window;
+let ROLE='teacher', roleFixed=false;
+if(inBoard){ try{ const h=window.parent.location.hash; ROLE=/^#[a-z0-9]{10,40}\.[A-Za-z0-9_-]{20,}$/.test(h)?'student':'teacher'; roleFixed=true; }catch(e){ ROLE='teacher'; roleFixed=false; } }
+const isT=()=>ROLE==='teacher';
+
+/* ---------- общее состояние (уходит на доску) ---------- */
+const POOL_T=['M','N','K','P','L','Q','R','T','H','G'];
+const POOL_S=['X','Y','Z','U','V','W','O','I','J','E'];
+function freshState(f){ return {g:'sech1', tv:[0,''], sv:[0,''], vv:[0,''],
+  f:f||'cube', tp:[], tn:1, c:null, hint:0, ans:0,     /* задача (учитель) */
+  o:[], on:1, lg:[],                                     /* построение */
+  vw:[-0.62,0.36,1], sh:1 }; }                           /* вид */
+let S=freshState('cube');
+let F=buildFig(S.f);
+
+/* ---------- производные объекты ---------- */
+let D={pts:{},lines:{},poly:[],closed:false,cands:[],plane:null,sec:null,secErr:null};
+function vtxPt(i){ return {p:F.v[i],name:F.names[i],kind:'v'}; }
+function getPt(ref){ if(!ref) return null; if(ref[0]==='v'){ const i=+ref.slice(1); return F.v[i]?vtxPt(i):null; } return D.pts[ref]||null; }
+function getLine(ref){ return D.lines[ref]||null; }
+function bigRange(a,d){ return ballRange(a,d,F.R*2); }
+function rebuild(){ D={pts:{},lines:{},poly:[],closed:false,cands:[],plane:null,sec:null,secErr:null};
+  S.tp.forEach(t=>{ D.pts['t'+t.i]={p:t.p,name:t.n,kind:'t',d:t.d}; });
+  F.edges.forEach((e,k)=>{ const a=F.v[e.a], d=V.sub(F.v[e.b],a); D.lines['e'+k]={a,d,t0:0,t1:1,ext:false,kind:'e',name:F.names[e.a]+F.names[e.b]}; });
+  const used=new Set(F.names.concat(S.tp.map(t=>t.n))); const sPool=[]; POOL_S.forEach(n=>{ if(!used.has(n)) sPool.push(n); });
+  let sk=0; const nextName=()=>{ const i=sk++; return i<sPool.length?sPool[i]:sPool[i%sPool.length]+nice(Math.floor(i/sPool.length)); };
+  for(const op of S.o){ const [id,ty]=op, R='o'+id;
+    if(ty==='L'){ const A=getPt(op[2]), B=getPt(op[3]); if(!A||!B||V.dist(A.p,B.p)<1e-6) continue; D.lines[R]={a:A.p,d:V.sub(B.p,A.p),t0:0,t1:1,ext:false,kind:'s',name:A.name+B.name,refs:[op[2],op[3]]}; }
+    else if(ty==='P'){ const A=getPt(op[2]), l=getLine(op[3]); if(!A||!l) continue; const d=V.norm(l.d); const r=clipToFig(F,A.p,d); let t0=-0.7,t1=0.7; if(r&&r[1]-r[0]>1e-4){ t0=Math.min(r[0],0); t1=Math.max(r[1],0); }
+      D.lines[R]={a:A.p,d,t0,t1,ext:false,kind:'s',name:'∥'+l.name+' через '+A.name,refs:[op[2],op[3]]}; }
+    else if(ty==='X'){ const l1=getLine(op[2]), l2=getLine(op[3]); if(!l1||!l2) continue; const c=closest(l1,l2); if(!c||c.gap>1e-5) continue;
+      D.pts[R]={p:c.p,name:nextName(),kind:'s',from:l1.name+' ∩ '+l2.name,refs:[op[2],op[3]]}; }
+    else if(ty==='E'){ const l=getLine(op[2]); if(l) l.ext=!l.ext; }
+    else if(ty==='Q'){ if(D.closed) continue; const P=getPt(op[2]); if(P&&!D.poly.includes(op[2])) D.poly.push(op[2]); }
+    else if(ty==='C'){ if(D.poly.length>=3) D.closed=true; }
+  }
+  for(const k in D.lines){ const l=D.lines[k]; if(l.ext){ const r=bigRange(l.a,l.d); l.r0=Math.min(r[0],l.t0); l.r1=Math.max(r[1],l.t1); } else { l.r0=l.t0; l.r1=l.t1; } }
+  /* плоскость задачи и правильное сечение */
+  const pl=planeOfCond(S.c); if(pl&&pl.err){ D.secErr=pl.err; } else if(pl){ D.plane=pl; const s=sectionOf(F,pl); if(s.err) D.secErr=({face:'Плоскость совпадает с гранью '+faceName(F,s.fi),touch:'Плоскость только касается фигуры',miss:'Плоскость не пересекает фигуру'})[s.err]; else D.sec=s.pts; }
+  /* точки пересечения, которые «появляются» */
+  const L=Object.entries(D.lines), allP=[...F.v.map((p,i)=>p),...Object.values(D.pts).map(x=>x.p)];
+  for(let i=0;i<L.length;i++) for(let j=i+1;j<L.length;j++){ const [ka,la]=L[i], [kb,lb]=L[j]; if(la.kind==='e'&&lb.kind==='e'&&!la.ext&&!lb.ext) continue;
+    const c=closest(la,lb); if(!c||c.gap>1e-5) continue; const ea=1e-3/Math.max(V.len(la.d),1e-9), eb=1e-3/Math.max(V.len(lb.d),1e-9);
+    if(c.t<la.r0-ea||c.t>la.r1+ea||c.s<lb.r0-eb||c.s>lb.r1+eb) continue;
+    if(allP.some(p=>V.dist(p,c.p)<1e-4)) continue; if(D.cands.some(x=>V.dist(x.p,c.p)<1e-4)) continue;
+    D.cands.push({p:c.p,a:ka,b:kb,name:la.name+' ∩ '+lb.name}); }
+}
+function refPos(r){ if(r[0]==='v') return F.v[+r.slice(1)]; const t=S.tp.find(x=>'t'+x.i===r); return t?t.p:null; }
+function refName(r){ if(r[0]==='v') return F.names[+r.slice(1)]; const t=S.tp.find(x=>'t'+x.i===r); return t?t.n:'?'; }
+function planeOfCond(c){ if(!c) return null; const P=c.slice(1).map(refPos); if(P.some(p=>!p)) return {err:'Не все точки условия заданы'};
+  if(c[0]==='3'){ const pl=planeFrom3(P[0],P[1],P[2]); return pl||{err:'Эти три точки лежат на одной прямой: плоскость не определена'}; }
+  if(c[0]==='pP'){ const n=V.cross(V.sub(P[2],P[1]),V.sub(P[3],P[1])); const pl=planeND(n,P[0]); if(!pl) return {err:'Точки плоскости лежат на одной прямой'}; if(Math.abs(V.dot(pl.n,P[1])-pl.d)<1e-6) return {err:'Точка лежит в этой плоскости: плоскость совпадает с данной'}; return pl; }
+  if(c[0]==='lL'){ const d1=V.sub(P[1],P[0]), d2=V.sub(P[3],P[2]); if(V.len(d1)<1e-6||V.len(d2)<1e-6) return {err:'Прямая задана одной точкой'}; const pl=planeND(V.cross(d1,d2),P[0]); return pl||{err:'Прямые параллельны: таких плоскостей много'}; }
+  if(c[0]==='pLL'){ const d1=V.sub(P[2],P[1]), d2=V.sub(P[4],P[3]); const pl=planeND(V.cross(d1,d2),P[0]); return pl||{err:'Прямые параллельны: плоскость не определена'}; }
+  return null; }
+function condText(c){ if(!c) return ''; const n=c.slice(1).map(refName);
+  if(c[0]==='3') return 'проходящей через точки '+n[0]+', '+n[1]+' и '+n[2];
+  if(c[0]==='pP') return 'проходящей через точку '+n[0]+' параллельно плоскости '+n[1]+n[2]+n[3];
+  if(c[0]==='lL') return 'проходящей через прямую '+n[0]+n[1]+' параллельно прямой '+n[2]+n[3];
+  if(c[0]==='pLL') return 'проходящей через точку '+n[0]+' параллельно прямым '+n[1]+n[2]+' и '+n[3]+n[4];
+  return ''; }
+
+/* ---------- проверка многоугольника ученика ---------- */
+function checkPoly(){ if(!D.closed) return null; if(!D.plane) return {ok:false,m:'Учитель ещё не задал плоскость сечения'}; if(!D.sec) return {ok:false,m:D.secErr||'Сечение не определено'};
+  const pl=D.plane, P=D.poly.map(r=>getPt(r)); const T=D.sec;
+  for(const x of P){ if(Math.abs(V.dot(pl.n,x.p)-pl.d)>1e-4) return {ok:false,m:'Точка '+x.name+' не лежит в плоскости сечения'}; }
+  const idx=P.map(x=>T.findIndex(t=>V.dist(t,x.p)<1e-4));
+  for(let i=0;i<P.length;i++){ if(idx[i]<0) return {ok:false,m:'Точка '+P[i].name+' лежит в плоскости, но это не вершина сечения: вершины сечения лежат на рёбрах фигуры'}; }
+  if(P.length<T.length) return {ok:false,m:'Не хватает вершин: секущая плоскость пересекает ещё не все грани'};
+  const n=T.length; for(let i=0;i<P.length;i++){ const a=idx[i], b=idx[(i+1)%P.length]; if(!((a+1)%n===b||(b+1)%n===a)) return {ok:false,m:'Отрезок '+P[i].name+P[(i+1)%P.length].name+' идёт не по грани: соединяй вершины по порядку'}; }
+  return {ok:true,m:'Верно! Сечение: '+polyKind(T)+' '+P.map(x=>x.name).join('')}; }
+
+/* ---------- камера ---------- */
+function rot(p){ const [yaw,pit]=S.vw; const cy=Math.cos(yaw), sy=Math.sin(yaw), cp=Math.cos(pit), sp=Math.sin(pit);
+  const x1=cy*p[0]+sy*p[2], z1=-sy*p[0]+cy*p[2]; return [x1,cp*p[1]-sp*z1,sp*p[1]+cp*z1]; }
+function unrot(q){ const [yaw,pit]=S.vw; const cy=Math.cos(yaw), sy=Math.sin(yaw), cp=Math.cos(pit), sp=Math.sin(pit);
+  const y=cp*q[1]+sp*q[2], z1=-sp*q[1]+cp*q[2]; return [cy*q[0]-sy*z1,y,sy*q[0]+cy*z1]; }
+const toEye=()=>unrot([0,0,1]);
+function scale(){ return Math.min(W*0.62,H)*0.37*S.vw[2]/Math.max(F.R,1.5); }
+function proj(p){ const q=rot(p), k=scale(); return [W/2+q[0]*k, H/2-q[1]*k+H*0.02]; }
+function unproj(x,y){ const k=scale(); return [(x-W/2)/k, -(y-H/2-H*0.02)/k]; }
+
+/* ---------- рисование ---------- */
+const COL={ink:'#241B3A',soft:'#8A7FA0',pink:'#FF3EA5',pinkD:'#E01E85',yel:'#FFE24B',teal:'#22B8A8',good:'#2FAE64',purple:'#8C6BFF'};
+let hover=null, localAns=false, tool='line', pend=null;
+function seg(a,b,dash,w,c){ ctx.beginPath(); ctx.setLineDash(dash?[7,6]:[]); ctx.lineWidth=w; ctx.strokeStyle=c; ctx.moveTo(a[0],a[1]); ctx.lineTo(b[0],b[1]); ctx.stroke(); }
+function drawLine3(l,w,c,wExt){ const eye=toEye(), N=60; const t0=l.r0, t1=l.r1; let run=null;
+  const flush=()=>{ if(run) seg(proj(V.add(l.a,V.mul(l.d,run.a))),proj(V.add(l.a,V.mul(l.d,run.b))),run.h,run.i?w:wExt,c); run=null; };
+  const ts=[]; for(let i=0;i<=N;i++) ts.push(t0+(t1-t0)*i/N); [l.t0,l.t1].forEach(t=>{ if(t>t0&&t<t1) ts.push(t); }); ts.sort((x,y)=>x-y);
+  for(let i=0;i+1<ts.length;i++){ const ta=ts[i], tb=ts[i+1]; if(tb-ta<1e-9) continue; const tm=(ta+tb)/2; const pm=V.add(l.a,V.mul(l.d,tm));
+    const inner=tm>=l.t0-1e-9&&tm<=l.t1+1e-9; const hid=hiddenAt(F,pm,eye);
+    if(run&&run.h===hid&&run.i===inner) run.b=tb; else { flush(); run={a:ta,b:tb,h:hid,i:inner}; } }
+  flush(); }
+function polyPath(P){ ctx.beginPath(); P.forEach((p,i)=>{ const s=proj(p); i?ctx.lineTo(s[0],s[1]):ctx.moveTo(s[0],s[1]); }); ctx.closePath(); }
+function dot(p,r,fill,stroke,lw){ const s=proj(p); ctx.setLineDash([]); ctx.beginPath(); ctx.arc(s[0],s[1],r,0,7); if(fill){ ctx.fillStyle=fill; ctx.fill(); } if(stroke){ ctx.lineWidth=lw||2; ctx.strokeStyle=stroke; ctx.stroke(); } }
+function label(p,txt,col,size){ const s=proj(p), c=proj([0,0,0]); let dx=s[0]-c[0], dy=s[1]-c[1]; const l=Math.hypot(dx,dy)||1; dx/=l; dy/=l;
+  const x=s[0]+dx*14, y=s[1]+dy*14; ctx.font='800 '+(size||16)+'px "Space Grotesk",system-ui,sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.lineWidth=4; ctx.strokeStyle='rgba(255,255,255,.9)'; ctx.strokeText(txt,x,y); ctx.fillStyle=col; ctx.fillText(txt,x,y); }
+function draw(){ ctx.setTransform(DPR,0,0,DPR,0,0); ctx.clearRect(0,0,W,H);
+  const eye=toEye(); const front=F.faces.map(f=>V.dot(f.n,eye)>1e-9);
+  F.faces.forEach((f,i)=>{ if(!front[i]) return; polyPath(f.i.map(j=>F.v[j])); ctx.fillStyle='rgba(140,107,255,.07)'; ctx.fill(); });
+  const showAns=(S.ans||(isT()&&localAns))&&D.sec;
+  if(showAns){ polyPath(D.sec); ctx.fillStyle='rgba(47,174,100,.22)'; ctx.fill(); }
+  if(D.closed){ polyPath(D.poly.map(r=>getPt(r).p)); const ok=checkPoly(); ctx.fillStyle=ok&&ok.ok?'rgba(255,62,165,.32)':'rgba(255,198,41,.35)'; ctx.fill(); }
+  else if(D.poly.length>1){ ctx.beginPath(); D.poly.forEach((r,i)=>{ const s=proj(getPt(r).p); i?ctx.lineTo(s[0],s[1]):ctx.moveTo(s[0],s[1]); }); ctx.setLineDash([3,4]); ctx.lineWidth=3; ctx.strokeStyle=COL.pink; ctx.stroke(); }
+  /* рёбра */
+  F.edges.forEach((e,k)=>{ const l=D.lines['e'+k]; const hid=!e.f.some(fi=>front[fi]); const hl=hover&&hover.t==='l'&&hover.r==='e'+k;
+    if(l.ext) drawLine3({a:l.a,d:l.d,t0:2,t1:-2,r0:l.r0,r1:l.r1},1.4,hl?COL.pinkD:COL.soft,1.4);
+    seg(proj(F.v[e.a]),proj(F.v[e.b]),hid,hl?3.6:(hid?1.6:2.4),hl?COL.pinkD:(hid?COL.soft:COL.ink)); });
+  if(showAns){ D.sec.forEach((p,i)=>{ const q=D.sec[(i+1)%D.sec.length]; drawLine3({a:p,d:V.sub(q,p),t0:0,t1:1,r0:0,r1:1},2.6,COL.good,2.6); }); }
+  if(D.closed){ const P=D.poly.map(r=>getPt(r).p); P.forEach((p,i)=>{ const q=P[(i+1)%P.length]; drawLine3({a:p,d:V.sub(q,p),t0:0,t1:1,r0:0,r1:1},3.4,COL.pinkD,3.4); }); }
+  /* прямые построения */
+  for(const k in D.lines){ const l=D.lines[k]; if(l.kind!=='s') continue; const hl=(hover&&hover.t==='l'&&hover.r===k)||(pend&&pend.r===k); drawLine3(l,hl?3.8:2.4,hl?COL.purple:COL.pinkD,hl?2.4:1.4); }
+  /* появившиеся пересечения */
+  D.cands.forEach((c,i)=>{ const hl=hover&&hover.t==='c'&&hover.i===i; dot(c.p,hl?8:6,'rgba(255,255,255,.85)',COL.teal,hl?3:2.2); });
+  /* вершины и точки */
+  const inPl=p=>D.plane&&Math.abs(V.dot(D.plane.n,p)-D.plane.d)<1e-4;
+  const condRefs=S.c?S.c.slice(1):[];
+  F.v.forEach((p,i)=>{ const r='v'+i, hl=(hover&&hover.t==='p'&&hover.r===r)||(pend&&pend.r===r)||D.poly.includes(r); if(condRefs.includes(r)) dot(p,9,'rgba(255,226,75,.75)',null);
+    dot(p,hl?6:3.4,hl?COL.pink:COL.ink,hl?COL.ink:null,1.5); label(p,F.names[i],COL.ink,16); });
+  for(const r in D.pts){ const x=D.pts[r]; const hl=(hover&&hover.t==='p'&&hover.r===r)||(pend&&pend.r===r)||D.poly.includes(r);
+    if(x.kind==='t'){ if(condRefs.includes(r)) dot(x.p,10,'rgba(255,226,75,.7)',null); dot(x.p,hl?7.5:6,COL.yel,COL.ink,2.2); label(x.p,x.name,COL.ink,17); }
+    else { let fill=COL.pink; if(S.hint) fill=inPl(x.p)?COL.good:'#9AA3B5'; dot(x.p,hl?7:5.2,fill,COL.ink,1.6); label(x.p,x.name,S.hint?(inPl(x.p)?'#1d7a45':'#6b7385'):COL.pinkD,16); } }
+}
+
+/* ---------- выбор объекта под курсором ---------- */
+function pick(x,y,opt){ opt=opt||{}; let best=null, bd=14;
+  const tryP=(p,o)=>{ const s=proj(p); const d=Math.hypot(s[0]-x,s[1]-y); if(d<bd){ bd=d; best=o; } };
+  if(opt.points!==false){ F.v.forEach((p,i)=>tryP(p,{t:'p',r:'v'+i})); for(const r in D.pts) tryP(D.pts[r].p,{t:'p',r});
+    if(opt.cands!==false){ bd=Math.min(bd,13); D.cands.forEach((c,i)=>tryP(c.p,{t:'c',i})); } }
+  if(best) return best;
+  if(opt.lines!==false){ let bl=9; for(const k in D.lines){ const l=D.lines[k]; const a=proj(V.add(l.a,V.mul(l.d,l.r0))), b=proj(V.add(l.a,V.mul(l.d,l.r1)));
+      const dx=b[0]-a[0], dy=b[1]-a[1], L2=dx*dx+dy*dy||1; let u=((x-a[0])*dx+(y-a[1])*dy)/L2; u=Math.max(0,Math.min(1,u)); const d=Math.hypot(a[0]+u*dx-x,a[1]+u*dy-y);
+      if(d<bl){ bl=d; best={t:'l',r:k,u:l.r0+u*(l.r1-l.r0)}; } } }
+  return best; }
+
+/* ---------- изменения состояния ---------- */
+const bump=k=>{ S[k]=[S[k][0]+1,ME]; };
+function logA(txt){ S.lg.push((isT()?'👩‍🏫 ':'🧑‍🎓 ')+txt); if(S.lg.length>8) S.lg.shift(); }
+function addOp(op,txt){ op.unshift(S.on++); S.o.push(op); if(txt) logA(txt); bump('sv'); changed(); }
+function promote(i){ const c=D.cands[i]; addOp(['X',c.a,c.b],null); rebuild(); const r='o'+S.o[S.o.length-1][0]; const P=D.pts[r]; if(P) logA('точка '+P.name+' = '+c.name); return P?r:null; }
+function removeOps(ids){ const dead=new Set(ids.map(i=>'o'+i)); let grew=true;
+  while(grew){ grew=false; for(const op of S.o){ const R='o'+op[0]; if(dead.has(R)) continue; if(op.slice(2).some(a=>typeof a==='string'&&dead.has(a))){ dead.add(R); grew=true; } } }
+  S.o=S.o.filter(op=>!dead.has('o'+op[0])); }
+function undo(){ if(!S.o.length) return; const last=S.o[S.o.length-1]; removeOps([last[0]]); logA('отменил шаг'); bump('sv'); pend=null; changed(); }
+function clearBuild(){ if(!S.o.length) return; S.o=[]; logA('стёр построение'); bump('sv'); pend=null; changed(); }
+function resetPoly(){ const ids=S.o.filter(op=>op[1]==='Q'||op[1]==='C').map(op=>op[0]); if(!ids.length) return; removeOps(ids); bump('sv'); changed(); }
+
+function onClick(x,y){ const h=pick(x,y,{lines:true});
+  if(tool==='tEdge'||tool==='tFace'||tool==='tDel') return teacherClick(x,y);
+  if(tool==='erase'){ if(!h) return; let ref=null;
+    if(h.t==='p'&&h.r[0]==='o') ref=h.r; else if(h.t==='l'&&h.r[0]==='o') ref=h.r;
+    else if(h.t==='l'&&h.r[0]==='e'){ const ext=S.o.filter(op=>op[1]==='E'&&op[2]===h.r); if(ext.length){ removeOps(ext.map(o=>o[0])); logA('убрал продолжение '+D.lines[h.r].name); bump('sv'); changed(); } return; }
+    if(!ref) return; const nm=(D.pts[ref]||D.lines[ref]).name; removeOps([+ref.slice(1)]); logA('стёр '+nm); bump('sv'); changed(); return; }
+  let pt=null; if(h&&h.t==='c'){ pt=promote(h.i); if(!pt) return; } else if(h&&h.t==='p') pt=h.r;
+  if(tool==='ext'){ if(h&&h.t==='l'){ const l=D.lines[h.r]; addOp(['E',h.r],(l.ext?'убрал продолжение ':'продлил ')+l.name); } else if(pt) changed(); return; }
+  if(tool==='line'){ if(!pt){ if(!h) { pend=null; changed(false); } return; }
+    if(!pend||pend.t!=='p'){ pend={t:'p',r:pt}; changed(false); return; }
+    if(pend.r===pt){ pend=null; changed(false); return; }
+    const A=getPt(pend.r), B=getPt(pt); const dup=Object.values(D.lines).some(l=>{ const c=V.len(V.cross(V.norm(l.d),V.norm(V.sub(B.p,A.p)))); const off=V.len(V.cross(V.sub(A.p,l.a),V.norm(l.d))); return c<1e-6&&off<1e-6; });
+    if(dup){ toast('Такая прямая уже есть: продли её'); pend=null; changed(false); return; }
+    const a=pend.r; pend=null; addOp(['L',a,pt],'прямая '+A.name+B.name); return; }
+  if(tool==='par'){ const ln=h&&h.t==='l'?h.r:null;
+    if(pt&&(!pend||pend.t==='p')){ pend={t:'p',r:pt}; changed(false); return; }
+    if(ln&&pend&&pend.t==='p'){ const P=getPt(pend.r), l=D.lines[ln]; if(Math.abs(V.len(V.cross(V.sub(P.p,l.a),V.norm(l.d))))<1e-6){ toast('Точка лежит на этой прямой'); return; } const a=pend.r; pend=null; addOp(['P',a,ln],'через '+P.name+' прямая ∥ '+l.name); return; }
+    if(ln){ pend={t:'l',r:ln}; changed(false); return; } return; }
+  if(tool==='poly'){ if(!pt) return; if(D.closed){ toast('Сечение уже отмечено. Сбрось его, чтобы отметить заново'); return; }
+    if(D.poly.length>=3&&pt===D.poly[0]){ addOp(['C'],null); rebuild(); const r=checkPoly(); logA('сечение '+D.poly.map(q=>getPt(q).name).join('')+(r&&r.ok?': верно ✅':': неверно')); changed(); return; }
+    if(D.poly.includes(pt)) return; addOp(['Q',pt],null); return; }
+}
+/* «∥»: сначала прямая, потом точка */
+const _onClick=onClick; onClick=function(x,y){ if(tool==='par'&&pend&&pend.t==='l'){ const h=pick(x,y,{lines:false}); let pt=null; if(h&&h.t==='c') pt=promote(h.i); else if(h&&h.t==='p') pt=h.r;
+    if(pt){ const l=D.lines[pend.r], P=getPt(pt); if(V.len(V.cross(V.sub(P.p,l.a),V.norm(l.d)))<1e-6){ toast('Точка лежит на этой прямой'); return; } const ln=pend.r; pend=null; addOp(['P',pt,ln],'через '+P.name+' прямая ∥ '+l.name); return; } }
+  return _onClick(x,y); };
+
+/* ---------- учитель: точки задачи ---------- */
+function nextTName(){ const used=new Set(F.names.concat(S.tp.map(t=>t.n))); for(const n of POOL_T) if(!used.has(n)) return n; return 'M'+nice(S.tn); }
+function edgeDescr(n,k,t){ const e=F.edges[k], a=F.names[e.a], b=F.names[e.b];
+  if(t<0) return n+' лежит на продолжении '+a+b+' за точку '+a; if(t>1) return n+' лежит на продолжении '+a+b+' за точку '+b;
+  if(Math.abs(t-0.5)<1e-9) return n+' — середина '+a+b; const fr=fracOf(t); if(fr) return n+' ∈ '+a+b+', '+a+n+' : '+n+b+' = '+fr[0]+' : '+(fr[1]-fr[0]); return n+' лежит на ребре '+a+b; }
+function teacherClick(x,y){ if(!isT()) return;
+  if(tool==='tDel'){ const h=pick(x,y,{lines:false,cands:false}); if(h&&h.t==='p'&&h.r[0]==='t'){ delTPoint(+h.r.slice(1)); } return; }
+  if(tool==='tEdge'){ const h=pick(x,y,{points:false}); if(!h||h.t!=='l'||h.r[0]!=='e'){ toast('Нажми на ребро'); return; } const k=+h.r.slice(1), l=D.lines[h.r];
+    let t=h.u; if(!l.ext) t=Math.max(0,Math.min(1,t)); t=snapT(t); if(Math.abs(t)<0.02||Math.abs(t-1)<0.02){ toast('Это вершина, её можно брать в условие как есть'); return; }
+    const n=nextTName(); const p=V.add(l.a,V.mul(l.d,t)).map(v=>+v.toFixed(5)); S.tp.push({i:S.tn++,n,p,e:[k,t],d:edgeDescr(n,k,t)}); bump('tv'); changed(); renderSetup(); return; }
+  if(tool==='tFace'){ const [X,Y]=unproj(x,y); const eye=toEye(); let best=null;
+    F.faces.forEach((f,fi)=>{ if(V.dot(f.n,eye)<=1e-6) return; /* луч: p(z)=unrot([X,Y,z]) */ const p0=unrot([X,Y,0]); const t=(f.d-V.dot(f.n,p0))/V.dot(f.n,eye); const p=V.add(p0,V.mul(eye,t));
+      if(F.faces.every(g=>V.dot(g.n,p)-g.d<=1e-6)){ if(!best||t>best.t) best={t,p,fi}; } });
+    if(!best){ toast('Нажми на видимую грань'); return; } const n=nextTName(); const p=best.p.map(v=>+v.toFixed(5));
+    S.tp.push({i:S.tn++,n,p,fc:best.fi,d:n+' лежит в грани '+faceName(F,best.fi)}); bump('tv'); changed(); renderSetup(); return; } }
+function delTPoint(i){ const r='t'+i; S.tp=S.tp.filter(t=>t.i!==i); if(S.c&&S.c.includes(r)) S.c=null; const ids=S.o.filter(op=>op.slice(2).includes(r)).map(op=>op[0]); if(ids.length){ removeOps(ids); bump('sv'); } bump('tv'); changed(); renderSetup(); }
+function setFigure(k){ if(!FIGS[k]) return; S.f=k; S.tp=[]; S.c=null; S.ans=0; S.o=[]; S.lg=[]; F=buildFig(k); pend=null; bump('tv'); bump('sv'); changed(); renderSetup(); }
+
+/* ---------- готовые задачи ---------- */
+const PRESETS=[
+ {t:'Куб: через середины AB, AD и CC₁',f:'cube',p:[['M','A','B',1/2],['N','A','D',1/2],['K','C','C1',1/2]],c:['3','M','N','K']},
+ {t:'Куб: через три точки на рёбрах AA₁, C₁D₁, BC',f:'cube',p:[['M','A','A1',1/2],['N','D1','C1',1/3],['K','B','C',1/2]],c:['3','M','N','K']},
+ {t:'Куб: через AC параллельно BD₁',f:'cube',p:[],c:['lL','A','C','B','D1']},
+ {t:'Куб: через середину AA₁ ∥ (BDC₁)',f:'cube',p:[['M','A','A1',1/2]],c:['pP','M','B','D','C1']},
+ {t:'Тетраэдр: через три точки на DA, DB, BC',f:'tetra',p:[['M','D','A',1/2],['N','D','B',1/3],['K','B','C',1/2]],c:['3','M','N','K']},
+ {t:'Тетраэдр: через B и середину DC ∥ AD',f:'tetra',p:[['M','D','C',1/2]],c:['lL','B','M','A','D']},
+ {t:'Тетраэдр: через точку на DA ∥ (ABC)',f:'tetra',p:[['M','D','A',1/3]],c:['pP','M','A','B','C']},
+ {t:'Пирамида: через B и середины SA, SC',f:'pyr4',p:[['M','S','A',1/2],['N','S','C',1/2]],c:['3','B','M','N']},
+ {t:'Пирамида: через точки на SA, SB и CD',f:'pyr4',p:[['M','S','A',1/3],['N','S','B',1/2],['K','C','D',1/2]],c:['3','M','N','K']},
+ {t:'Призма: через середину AA₁, B и C₁',f:'prism3',p:[['M','A','A1',1/2]],c:['3','M','B','C1']},
+ {t:'Параллелепипед: три точки на AA₁, BC, C₁D₁',f:'ppd',p:[['M','A','A1',2/3],['N','B','C',1/2],['K','D1','C1',1/2]],c:['3','M','N','K']},
+ {t:'Шестиугольная призма: через A, C и D₁',f:'prism6',p:[],c:['3','A','C','D1']},
+];
+function loadPreset(P){ S.f=P.f; F=buildFig(P.f); S.tp=[]; S.o=[]; S.lg=[]; S.ans=0; S.c=null;
+  P.p.forEach(([n,a,b,t])=>{ let k=edgeIdx(F,a,b); const e=F.edges[k]; if(F.raw[e.a]!==a) t=1-t; const p=V.lerp(F.v[e.a],F.v[e.b],t).map(v=>+v.toFixed(5)); S.tp.push({i:S.tn++,n,p,e:[k,t],d:edgeDescr(n,k,t)}); });
+  const ref=nm=>{ const t=S.tp.find(x=>x.n===nm); if(t) return 't'+t.i; const i=F.raw.indexOf(nm); return 'v'+i; };
+  S.c=[P.c[0],...P.c.slice(1).map(ref)]; pend=null; bump('tv'); bump('sv'); changed(); renderSetup(); }
+function myTasks(){ try{ return JSON.parse(localStorage.getItem('sech-my-tasks')||'[]'); }catch(e){ return []; } }
+function saveTask(){ if(!S.c){ toast('Сначала задай плоскость'); return; } const L=myTasks(); const name=figTitle(S.f).split(' ')[0]+': '+condText(S.c).replace('проходящей ','');
+  L.push({t:name,f:S.f,tp:S.tp,c:S.c}); try{ localStorage.setItem('sech-my-tasks',JSON.stringify(L.slice(-40))); toast('Задача сохранена в «Мои задачи»'); }catch(e){ toast('Не получилось сохранить'); } renderSetup(); }
+function loadMine(T){ S.f=T.f; F=buildFig(T.f); S.tp=JSON.parse(JSON.stringify(T.tp)); S.tn=Math.max(S.tn,...S.tp.map(t=>t.i+1),1); S.c=T.c.slice(); S.o=[]; S.lg=[]; S.ans=0; pend=null; bump('tv'); bump('sv'); changed(); renderSetup(); }
+
+/* ---------- синхронизация с доской ---------- */
+let board=false, lastPost=0, postT=null;
+function cmpV(a,b){ if(a[0]!==b[0]) return a[0]-b[0]; return a[1]===b[1]?0:(a[1]>b[1]?1:-1); }
+function post(){ if(!board) return; S.vw=S.vw.map(x=>Math.round(x*1000)/1000); try{ window.parent.postMessage({type:'wb:state',state:JSON.parse(JSON.stringify(S))},'*'); }catch(e){} lastPost=Date.now(); }
+function postSoon(){ const dt=Date.now()-lastPost; clearTimeout(postT); if(dt>220) post(); else postT=setTimeout(post,230-dt); }
+function applyRemote(s,init){ if(!s||s.g!=='sech1') return; let tchg=false, schg=false;
+  if(init||cmpV(s.tv,S.tv)>0){ const figCh=s.f!==S.f; S.f=s.f; S.tp=s.tp; S.tn=s.tn; S.c=s.c; S.hint=s.hint; S.ans=s.ans; S.tv=s.tv; if(figCh||!F||F.k!==S.f) F=buildFig(S.f); tchg=true; }
+  if(init||cmpV(s.sv,S.sv)>0){ S.o=s.o; S.on=Math.max(s.on,S.on); S.lg=s.lg; S.sv=s.sv; schg=true; }
+  if(s.sh!==undefined&&(init||cmpV(s.vv,S.vv)>0)){ S.sh=s.sh; if(s.sh||init) S.vw=s.vw.slice(); S.vv=s.vv; }
+  S.on=Math.max(S.on,s.on||1); S.tn=Math.max(S.tn,s.tn||1);
+  if(tchg||schg){ pend=null; } rebuild(); ui(); if(tchg&&!(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#setup'))) renderSetup(); else if(tchg) renderSetupSoft(); }
+window.addEventListener('message',e=>{ if(e.source!==window.parent||window.parent===window) return; const d=e.data; if(!d||typeof d!=='object') return;
+  if(d.type==='wb:init'){ board=true; ui(); if(d.state&&d.state.g==='sech1') applyRemote(d.state,true); else if(isT()) post(); }
+  else if(d.type==='wb:state'&&d.state){ board=true; applyRemote(d.state,false); } });
+function changed(sync){ rebuild(); ui(); if(sync!==false) postSoon(); }
+
+/* ---------- интерфейс ---------- */
+function toast(t){ const el=$('toast'); el.textContent=t; el.classList.add('show'); clearTimeout(toast.t); toast.t=setTimeout(()=>el.classList.remove('show'),2300); }
+const TOOLHELP={line:'Прямая: нажми на две точки. Бирюзовые кружки — точки пересечения, их тоже можно брать.',par:'Параллельная: нажми на точку, потом на прямую или ребро, которому нужна параллельная.',ext:'Продлить: нажми на ребро или прямую, она продлится в обе стороны. Нажми ещё раз, чтобы убрать продолжение.',poly:'Сечение: нажимай вершины сечения по порядку, а в конце снова на первую.',erase:'Ластик: нажми на свою точку, прямую или продолжение ребра.',tEdge:'Учитель: нажми на ребро, там появится точка. Она прилипает к середине, третям и четвертям.',tFace:'Учитель: нажми на видимую грань, там появится точка.',tDel:'Учитель: нажми на точку задачи, чтобы её убрать.'};
+function setTool(t){ tool=t; pend=null; document.querySelectorAll('[data-tool]').forEach(b=>b.classList.toggle('on',b.dataset.tool===t)); $('help').textContent=TOOLHELP[t]||''; draw(); }
+function taskHTML(){ if(!S.c) return '<div class="tq">'+(isT()?'Открой «⚙ Задача» и задай точки и плоскость.':'Соня сейчас задаёт задачу…')+'</div><div class="tfig">Фигура: '+figTitle(S.f)+'</div>';
+  const pts=S.tp.filter(t=>S.c.includes('t'+t.i)||true).map(t=>'<li>'+t.d+'</li>').join('');
+  return '<div class="tq">Постройте сечение '+figGen(S.f)+' плоскостью, '+condText(S.c)+'.</div>'+(pts?'<ul class="tpl">'+pts+'</ul>':''); }
+function ui(){ $('task').innerHTML=taskHTML();
+  const r=checkPoly(); const res=$('res'); if(r){ res.className='res '+(r.ok?'ok':'bad'); res.textContent=r.m; } else { res.className='res'; res.textContent=D.poly.length?'Отмечено вершин: '+D.poly.length+'. Замкни на первую точку.':''; }
+  $('feed').innerHTML=S.lg.slice().reverse().map(x=>'<div>'+x.replace(/</g,'&lt;')+'</div>').join('')||'<div class="mute">Здесь будут шаги построения</div>';
+  document.body.classList.toggle('teacher',isT()); document.body.classList.toggle('student',!isT());
+  $('rolePill').textContent=isT()?'👩‍🏫 учитель':'🧑‍🎓 ученик'; $('rolePill').classList.toggle('hide',!roleFixed&&!inBoard?false:false);
+  $('roleSw').classList.toggle('hide',roleFixed);
+  $('live').classList.toggle('hide',!board); $('shBtn').textContent=S.sh?'🔗 вид общий':'🔓 вид свой';
+  /* статус ответа для учителя */
+  const st=$('ansSt'); if(st){ if(!S.c) st.textContent='Плоскость не задана'; else if(D.secErr){ st.textContent='⚠ '+D.secErr; st.className='ansSt bad'; } else if(D.sec){ st.textContent='Ответ: '+polyKind(D.sec)+' ('+D.sec.length+' верш.)'; st.className='ansSt ok'; } }
+  if($('cbHint')) $('cbHint').checked=!!S.hint; if($('cbAns')) $('cbAns').checked=!!S.ans; if($('cbMine')) $('cbMine').checked=localAns;
+  draw(); }
+function opt(v,t,sel){ return '<option value="'+v+'"'+(sel?' selected':'')+'>'+t+'</option>'; }
+function refOptions(sel){ return F.names.map((n,i)=>opt('v'+i,n,sel==='v'+i)).join('')+S.tp.map(t=>opt('t'+t.i,t.n,sel==='t'+t.i)).join(''); }
+const CONDN={'3':3,'pP':4,'lL':4,'pLL':5};
+let condDraft=null;
+function renderSetup(){ const el=$('setupBody'); if(!el) return;
+  $('figSel').innerHTML=FIG_ORDER.map(k=>opt(k,figTitle(k),k===S.f)).join('');
+  $('preSel').innerHTML=opt('','— выбрать —',true)+PRESETS.map((p,i)=>opt('p'+i,p.t)).join('')+myTasks().map((p,i)=>opt('m'+i,'⭐ '+p.t)).join('');
+  $('tpList').innerHTML=S.tp.length?S.tp.map(t=>'<div class="tpr"><input data-ti="'+t.i+'" value="'+t.n+'" maxlength="3"><span>'+t.d.replace(/^\S+/,'')+'</span><button class="x" data-del="'+t.i+'">✕</button></div>').join(''):'<div class="mute">Точек пока нет. Вершины фигуры можно брать сразу.</div>';
+  const c=S.c||condDraft||['3']; $('condType').value=c[0]; const n=CONDN[c[0]];
+  const lbls={'3':['Точка 1','Точка 2','Точка 3'],'pP':['Через точку','∥ плоскости: точка','точка','точка'],'lL':['Прямая: точка','точка','∥ прямой: точка','точка'],'pLL':['Через точку','∥ прямой 1: точка','точка','∥ прямой 2: точка','точка']}[c[0]];
+  let h=''; for(let i=0;i<n;i++) h+='<label>'+lbls[i]+'<select data-ci="'+i+'">'+opt('','—',!c[i+1])+refOptions(c[i+1])+'</select></label>'; $('condRefs').innerHTML=h;
+  ui(); }
+function renderSetupSoft(){ S.tp.forEach(t=>{ const inp=document.querySelector('[data-ti="'+t.i+'"]'); if(inp&&document.activeElement!==inp) inp.value=t.n; }); }
+function readCond(){ const ty=$('condType').value, n=CONDN[ty]; const refs=[...document.querySelectorAll('#condRefs select')].map(s=>s.value);
+  condDraft=[ty,...refs]; if(refs.length===n&&refs.every(Boolean)){ S.c=[ty,...refs]; } else S.c=null; bump('tv'); changed(); }
+
+/* ---------- события ---------- */
+function resize(){ const r=$('stage').getBoundingClientRect(); W=Math.max(200,r.width); H=Math.max(200,r.height); DPR=window.devicePixelRatio||1; cv.width=W*DPR; cv.height=H*DPR; cv.style.width=W+'px'; cv.style.height=H+'px'; draw(); }
+let drag=null;
+cv.addEventListener('pointerdown',e=>{ const r=cv.getBoundingClientRect(); drag={x:e.clientX,y:e.clientY,x0:e.clientX-r.left,y0:e.clientY-r.top,moved:false,yaw:S.vw[0],pit:S.vw[1]}; try{ cv.setPointerCapture(e.pointerId); }catch(_){} });
+cv.addEventListener('pointermove',e=>{ const r=cv.getBoundingClientRect(), x=e.clientX-r.left, y=e.clientY-r.top;
+  if(drag){ const dx=e.clientX-drag.x, dy=e.clientY-drag.y; if(!drag.moved&&Math.hypot(dx,dy)>5) drag.moved=true;
+    if(drag.moved){ S.vw[0]=drag.yaw+dx*0.011; S.vw[1]=Math.max(-1.45,Math.min(1.45,drag.pit+dy*0.011)); viewChanged(); return; } }
+  const h=pick(x,y,{}); const k=JSON.stringify(h); if(k!==JSON.stringify(hover)){ hover=h; cv.style.cursor=h?'pointer':'grab'; draw(); } });
+cv.addEventListener('pointerup',e=>{ if(!drag) return; const d=drag; drag=null; if(d.moved){ viewChanged(true); return; } onClick(d.x0,d.y0); });
+cv.addEventListener('pointerleave',()=>{ if(!drag){ hover=null; draw(); } });
+cv.addEventListener('wheel',e=>{ e.preventDefault(); zoomBy(e.deltaY<0?1.08:1/1.08); },{passive:false});
+function zoomBy(k){ S.vw[2]=Math.max(0.5,Math.min(2.4,S.vw[2]*k)); viewChanged(true); }
+function viewChanged(fin){ if(S.sh){ bump('vv'); if(fin) postSoon(); else { if(Date.now()-lastPost>420) post(); } } draw(); }
+document.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>setTool(b.dataset.tool));
+$('undoBtn').onclick=undo; $('clrBtn').onclick=()=>{ if(S.o.length&&confirmInline('clrBtn')) clearBuild(); }; $('polyReset').onclick=resetPoly;
+$('zIn').onclick=()=>zoomBy(1.15); $('zOut').onclick=()=>zoomBy(1/1.15); $('vReset').onclick=()=>{ S.vw=[-0.62,0.36,1]; viewChanged(true); };
+$('vTop').onclick=()=>{ S.vw=[S.vw[0],1.45,S.vw[2]]; viewChanged(true); }; $('vFront').onclick=()=>{ S.vw=[0,0.02,S.vw[2]]; viewChanged(true); };
+$('shBtn').onclick=()=>{ S.sh=S.sh?0:1; bump('vv'); post(); ui(); };
+function confirmInline(id){ const b=$(id); if(b.dataset.sure==='1'){ b.dataset.sure=''; b.textContent=b.dataset.txt; return true; } b.dataset.txt=b.textContent; b.dataset.sure='1'; b.textContent='Точно стереть?'; setTimeout(()=>{ if(b.dataset.sure==='1'){ b.dataset.sure=''; b.textContent=b.dataset.txt; } },2500); return false; }
+$('setBtn').onclick=()=>{ $('setup').classList.toggle('show'); renderSetup(); };
+$('setClose').onclick=()=>{ $('setup').classList.remove('show'); if(['tEdge','tFace','tDel'].includes(tool)) setTool('line'); };
+$('figSel').onchange=e=>setFigure(e.target.value);
+$('preSel').onchange=e=>{ const v=e.target.value; if(!v) return; if(v[0]==='p') loadPreset(PRESETS[+v.slice(1)]); else loadMine(myTasks()[+v.slice(1)]); };
+$('nextPre').onclick=()=>{ const cur=PRESETS.findIndex(p=>p.f===S.f&&JSON.stringify(p.c.slice(1))===JSON.stringify((S.c||[]).slice(1).map(refName))); loadPreset(PRESETS[(cur+1)%PRESETS.length]); };
+$('condType').onchange=()=>{ condDraft=[$('condType').value]; S.c=null; bump('tv'); renderSetup(); changed(); };
+$('condRefs').addEventListener('change',readCond);
+$('tpList').addEventListener('input',e=>{ const i=e.target.dataset.ti; if(i===undefined) return; const t=S.tp.find(x=>x.i==i); const v=e.target.value.trim().replace(/[^A-Za-zА-Яа-я0-9₀-₉']/g,'').slice(0,3); if(!t||!v) return;
+  const old=t.n; t.n=nice(v.charAt(0).toUpperCase()+v.slice(1)); t.d=t.d.split(old).join(t.n); bump('tv'); changed(); });
+$('tpList').addEventListener('click',e=>{ const d=e.target.dataset.del; if(d!==undefined) delTPoint(+d); });
+$('cbHint').onchange=e=>{ S.hint=e.target.checked?1:0; bump('tv'); changed(); };
+$('cbAns').onchange=e=>{ S.ans=e.target.checked?1:0; bump('tv'); if(S.ans) logA('показала ответ'); bump('sv'); changed(); };
+$('cbMine').onchange=e=>{ localAns=e.target.checked; draw(); };
+$('saveTask').onclick=saveTask;
+document.querySelectorAll('[data-role]').forEach(b=>b.onclick=()=>{ ROLE=b.dataset.role; document.querySelectorAll('[data-role]').forEach(x=>x.classList.toggle('on',x===b)); if(!isT()){ $('setup').classList.remove('show'); localAns=false; if(['tEdge','tFace','tDel'].includes(tool)) setTool('line'); } ui(); });
+window.addEventListener('resize',resize);
+window.addEventListener('keydown',e=>{ if(e.target.tagName==='INPUT'||e.target.tagName==='SELECT') return; if((e.ctrlKey||e.metaKey)&&e.key==='z'){ e.preventDefault(); undo(); } if(e.key==='Escape'){ pend=null; draw(); } });
+
+/* ---------- черновик на клетчатой бумаге (только у себя) ---------- */
+(function(){ const pad=$('pad'), pc=pad.getContext('2d'); const PC=['#241B3A','#FF3EA5','#22B8A8']; let col=0, er=false, strokes=[], cur=null;
+  function size(){ const r=pad.getBoundingClientRect(); pad.width=r.width*DPR; pad.height=r.height*DPR; redraw(); }
+  function redraw(){ const w=pad.width, h=pad.height; pc.setTransform(1,0,0,1,0,0); pc.clearRect(0,0,w,h); const s=w/1000;
+    strokes.forEach(st=>{ pc.beginPath(); pc.lineCap='round'; pc.lineJoin='round'; pc.globalCompositeOperation=st.c<0?'destination-out':'source-over'; pc.lineWidth=(st.c<0?26:3.2)*s; pc.strokeStyle=st.c<0?'#000':PC[st.c];
+      for(let i=0;i<st.p.length;i+=2){ const x=st.p[i]*s, y=st.p[i+1]*s; i?pc.lineTo(x,y):pc.moveTo(x,y); } pc.stroke(); }); pc.globalCompositeOperation='source-over'; }
+  const pos=e=>{ const r=pad.getBoundingClientRect(); const k=1000/r.width; return [(e.clientX-r.left)*k,(e.clientY-r.top)*k]; };
+  pad.addEventListener('pointerdown',e=>{ cur={c:er?-1:col,p:pos(e)}; strokes.push(cur); try{ pad.setPointerCapture(e.pointerId); }catch(_){} redraw(); });
+  pad.addEventListener('pointermove',e=>{ if(!cur) return; cur.p.push(...pos(e)); redraw(); });
+  pad.addEventListener('pointerup',()=>{ cur=null; });
+  document.querySelectorAll('[data-pc]').forEach(b=>b.onclick=()=>{ col=+b.dataset.pc; er=false; document.querySelectorAll('[data-pc],#padEr').forEach(x=>x.classList.toggle('on',x===b)); });
+  $('padEr').onclick=()=>{ er=true; document.querySelectorAll('[data-pc],#padEr').forEach(x=>x.classList.toggle('on',x.id==='padEr')); };
+  $('padClr').onclick=()=>{ strokes=[]; redraw(); };
+  $('padBtn').onclick=()=>{ $('draft').classList.toggle('show'); setTimeout(size,0); };
+  $('padClose').onclick=()=>$('draft').classList.remove('show');
+  window.addEventListener('resize',()=>{ if($('draft').classList.contains('show')) size(); });
+})();
+
+/* ---------- старт ---------- */
+rebuild(); resize(); setTool('line'); renderSetup(); ui();
+try{ if(inBoard) window.parent.postMessage({type:'wb:ready'},'*'); }catch(e){}
+window.__T={S:()=>S,D:()=>D,F:()=>F,onClick:(x,y)=>onClick(x,y),proj,setTool,loadPreset,PRESETS,checkPoly,rebuild,setRole:r=>{ROLE=r;ui();},promote,pick,undo,addOp,applyRemote,setFigure,teacherClick};
+
+</script>
+</body>
+</html>
