@@ -107,7 +107,7 @@ h1{font-family:var(--fh);font-weight:900;font-size:clamp(36px,8vw,58px);line-hei
   <h1>ЛОЛА ИЩЕТ КЛАД</h1>
   <div class="sub">Нахождение части от целого</div>
   <div class="ex" id="menuEx"></div>
-  <div class="how">Лола высадилась на острове, а сундук с кладом далеко. На каждой из 10 точек карты задача: выбери верную тропинку или впиши ответ. Ошибёшься, и Лола свернёт не туда, а потом разберём ошибку по шагам. Код замка на сундуке — ответ последней задачи.</div>
+  <div class="how">Лола высадилась на острове, а сундук с кладом далеко. На каждой из 10 точек карты задача: выбери верную тропинку или впиши ответ. Ошибёшься, и Лола свернёт не туда, а потом разберём ошибку по шагам. Пропущенные задания ждут перед сундуком: без них замок не открыть. Код замка — ответ последней задачи.</div>
   <button class="btn pink" id="bPlay">В путь!</button>
   <div class="best" id="menuBest"></div>
   <div class="tog"><button class="ib sndB" title="Звук" aria-label="Звук"><svg viewBox="0 0 24 24" fill="none" stroke="#241B3A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#FFC629"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="x hide" d="M17 9l5 6M22 9l-5 6"/></svg></button><span>звук</span>
@@ -389,20 +389,20 @@ let islPath=null;
 const ME=Math.random().toString(36).slice(2,9);
 let role='solo';           /* solo — без доски; player — играю на доске; watch — смотрю; idle — на доске, ещё не играю */
 let board=false, lastRx=0;
-const G={ph:'menu',st:1,tk:null,gid:0,inp:[],act:0,sel:-1,si:0,ep:'tap',et:-1,mv:null,ex:null,tip:null,bo:0,ok:0,bd:0,sk:0,ft:true,tm:0,mist:[],ss:[],ev:[],seq:0,pid:'',best:0,rec:false,res:null,win:0,cdT:0};
+const G={ph:'menu',st:1,tk:null,gid:0,inp:[],act:0,sel:-1,si:0,ep:'tap',et:-1,mv:null,ex:null,tip:null,bo:0,ok:0,bd:0,sk:0,ft:true,tm:0,mist:[],ss:[],ev:[],seq:0,pid:'',best:0,rec:false,res:null,win:0,cdT:0,rt:0,back:[]};
 try{ G.best=+localStorage.getItem('lola-best')||0; }catch(e){}
 let idN=1, tGame=0, P=[], FT=[], shake=0, cardPop=1, hot=[], cardCache=null, caretT=0, lolaDir=1, lolaWalk=0, bark=null;
 
 function boxesFor(tk){ if(!tk) return []; if(tk.k==='ch') return []; if(tk.k==='err'&&G.ep==='tap') return [];
   const inp=tk.k==='steps'?'n':tk.inp||'n'; return inp==='n'?['']:inp==='f'?['','']:['','','']; }
 function setTask(tk){ G.tk=tk; G.gid=idN++; G.sel=-1; G.si=0; G.ep='tap'; G.et=-1; G.inp=boxesFor(tk); G.act=0; G.tip=null; G.res=null; cardPop=0; cardCache=null; }
-function newTask(){ setTask(M.make(M.ROUTE[G.st-1])); }
+function newTask(){ setTask(M.make(M.ROUTE[(G.rt||G.st)-1])); }
 function ev(k,a){ G.seq++; G.ev.push([G.seq,k,a||0]); if(G.ev.length>6) G.ev.shift(); playEv(k,a); }
 function playEv(k,a){ ({key:SFX.key,woof:SFX.woof,ok:SFX.ok,bad:SFX.bad,tip:SFX.tip,skip:SFX.skip,win:SFX.win,start:SFX.start,click:SFX.click,
    swamp:SFX.splash,crab:SFX.pinch,hole:SFX.fall,bees:SFX.buzz}[k]||(()=>{}))();
   if(k==='ok'||k==='win') burst(k==='win'?60:26); if(k==='bad') shake=.4; if(k==='woof') bark={t:0,txt:a===1?'Ура!':'Гав!'}; }
 
-function newGame(){ Object.assign(G,{ph:'cd',st:1,tk:null,mv:{k:'path',i:0,t:0,d:2.2},ex:null,tip:null,bo:0,ok:0,bd:0,sk:0,ft:true,tm:0,mist:[],ss:[],rec:false,res:null,win:0,cdT:0});
+function newGame(){ Object.assign(G,{ph:'cd',st:1,tk:null,mv:{k:'path',i:0,t:0,d:2.2},ex:null,tip:null,bo:0,ok:0,bd:0,sk:0,ft:true,tm:0,mist:[],ss:[],rec:false,res:null,win:0,cdT:0,rt:0,back:[]});
   if(board){ role='player'; G.pid=ME; } setTask(M.make(M.ROUTE[0])); ev('start'); ui(); push(true); }
 function curStep(){ const tk=G.tk; return tk&&tk.k==='steps'?tk.steps[G.si]:null; }
 function curAns(){ const tk=G.tk; if(!tk) return null; if(tk.k==='steps') return tk.steps[G.si].ans; return tk.ans; }
@@ -421,14 +421,15 @@ function check(){ if(!canAct()) return; const tk=G.tk; if(tk.k==='ch'||(tk.k==='
   if(r==='reduce'||r==='whole'){ G.tip={k:r,t:3}; ev('tip'); push(true); return; }
   if(r==='ok'){ if(tk.k==='steps'&&G.si<tk.steps.length-1){ G.si++; G.inp=['']; G.act=0; G.tip={k:'step',t:1.4}; ev('ok'); cardCache=null; push(true); return; } good(); }
   else wrong(M.inpTok(inpKind(),inpVal())); }
-function good(){ const gain=G.ft?3:1; G.bo+=gain; if(G.ft) G.ok++; G.ss[G.st]=G.ft?1:2; G.res={ok:1,gain}; ev('ok'); ev('woof',1);
-  if(G.st>=NST){ G.ph='win'; G.win=0; ev('win'); }
+function good(){ const ret=G.rt>0; const gain=ret?1:G.ft?3:1; G.bo+=gain; if(G.ft&&!ret) G.ok++; G.ss[ret?G.rt:G.st]=ret?2:G.ft?1:2; G.res={ok:1,gain}; ev('ok'); ev('woof',1);
+  if(ret){ G.ph='walk'; G.mv={k:'stay',t:0,d:1.6}; }
+  else if(G.st>=NST){ G.ph='win'; G.win=0; ev('win'); }
   else { G.ph='walk'; G.mv={k:'path',i:G.st,t:0,d:2}; }
   push(true); }
 function wrong(got,o){ const tk=G.tk; G.bd++; G.ft=false; G.res={ok:0};
   const st=curStep(); const q=st?st.pre.concat(['?']):tk.t==='popug'?(G.ep==='tap'?['Где ошибка: ',...tk.q.slice(1,3)]:['Исправить: ',tk.q[1],tk.q[2].replace('. Нажми на строчку с ошибкой.','')]):tk.q;
   const a=o&&o.bad?['строчка '+(tk.bad+1)]:M.ansTok(curAns());
-  G.mist.push({q:shortQ(q),a,g:got,s:M.PLACE[G.st-1]}); if(G.mist.length>12) G.mist.shift();
+  G.mist.push({q:shortQ(q),a,g:got,s:M.PLACE[(G.rt||G.st)-1]}); if(G.mist.length>12) G.mist.shift();
   const dec=DECOY[G.st]; const j=G.sel>=0?G.sel%2:(G.bd%2); const d=dec[j];
   const exp=st?st.exp:tk.exp;
   G.ex={got,a,exp,t:0,dt:d.t,j,step:!!st,keep:!!st||(tk.t==='popug'&&G.ep==='fix')};
@@ -438,10 +439,11 @@ function retry(){ if(role==='watch'||G.ph!=='exp') return; const ex=G.ex; G.ph='
   if(ex&&ex.keep){ G.inp=boxesFor(G.tk); if(G.tk.k==='err') G.inp=['']; G.act=0; cardPop=0; cardCache=null; }
   else newTask();
   push(true); }
-function skip(){ if(!canAct()) return; const tk=G.tk; G.sk++; G.ss[G.st]=3; const st=curStep();
+function canSkip(){ return !G.rt&&G.st<NST; }
+function skip(){ if(!canAct()||!canSkip()) return; const tk=G.tk; G.sk++; G.ss[G.st]=3; G.back.push(G.st); const st=curStep();
   G.mist.push({q:shortQ(st?st.pre.concat(['?']):tk.q),a:M.ansTok(curAns()),g:null,s:M.PLACE[G.st-1]}); if(G.mist.length>12) G.mist.shift();
   G.res={ok:0,skip:1}; ev('skip');
-  if(G.st>=NST){ G.ph='win'; G.win=0; ev('win'); } else { G.ph='walk'; G.mv={k:'path',i:G.st,t:0,d:2.4,sk:1}; }
+  G.ph='walk'; G.mv={k:'path',i:G.st,t:0,d:2.4,sk:1};
   push(true); }
 function typeKey(k){ if(!canAct()) return; const tk=G.tk; if(tk.k==='ch'||(tk.k==='err'&&G.ep==='tap')) return;
   const b=G.inp; if(!b.length) return; const max=tk.lock?3:4;
@@ -463,7 +465,7 @@ function update(dt){ tGame+=dt; caretT+=dt; cardPop=Math.min(1,cardPop+dt*3.2); 
     if(Math.floor(lolaWalk/3.2)!==Math.floor((lolaWalk-dt*11)/3.2)&&Math.random()<.5) SFX.step();
     if(!watch&&mv.t>=mv.d){
       if(G.ph==='cd'){ G.ph='task'; G.mv=null; ev('woof'); }
-      else if(G.ph==='walk'){ G.st++; G.ft=true; G.ph='task'; G.mv=null; newTask(); }
+      else if(G.ph==='walk'){ if(mv.k==='stay'){ G.rt=G.back.length?G.back.shift():0; } else { G.st++; if(G.st>=NST&&G.back.length) G.rt=G.back.shift(); } G.ft=true; G.ph='task'; G.mv=null; newTask(); }
       else if(G.ph==='wrong'){ G.ph='exp'; G.mv=null; G.ex.t=0; }
       push(true); } }
   if(G.ph==='wrong'&&mv&&!G.ex.sd&&mv.t>mv.d*.38){ G.ex.sd=1; playEv(G.ex.dt); }
@@ -585,12 +587,12 @@ function drawMap(){ ctx.save(); if(shake>0&&!RM) ctx.translate(Math.sin(tGame*80
     else ctx.fillText(String(i),X,Y+1); }
   chest(G.ph==='win'?easeBack(clamp(G.win/1.2,0,1)):G.ph==='over'?1:0);
   /* Лола */
-  const [lx,ly]=lolaXY(); const walking=G.mv&&(G.ph==='cd'||G.ph==='walk'||G.ph==='wrong')&&!(G.mv.k==='dec'&&G.mv.t>G.mv.d*.35&&G.mv.t<G.mv.d*.7);
+  const [lx,ly]=lolaXY(); const walking=G.mv&&G.mv.k!=='stay'&&(G.ph==='cd'||G.ph==='walk'||G.ph==='wrong')&&!(G.mv.k==='dec'&&G.mv.t>G.mv.d*.35&&G.mv.t<G.mv.d*.7);
   let mood=G.ph==='win'||G.res&&G.res.ok?'happy':G.ph==='wrong'||G.ph==='exp'?'sad':'';
   const k=Math.max(.5,MS*1.05); let ly2=ly;
   if(G.ph==='wrong'&&G.mv){ const f=G.mv.t/G.mv.d; if(f>.35&&f<.7){ const q=(f-.35)/.35; if(G.ex&&G.ex.dt==='hole') ly2=ly+Math.sin(q*Math.PI)*24; if(G.ex&&G.ex.dt==='crab') ly2=ly-Math.abs(Math.sin(q*Math.PI*3))*26; if(G.ex&&G.ex.dt==='swamp') ly2=ly+Math.sin(q*Math.PI)*12; } }
   if(G.ph==='win') ly2=ly-Math.abs(Math.sin(G.win*7))*18;
-  const atChest=G.st===NST&&(G.ph==='task'||G.ph==='win'||G.ph==='exp'||G.ph==='over');
+  const atChest=G.st===NST&&(G.ph==='task'||G.ph==='win'||G.ph==='exp'||G.ph==='over'||G.ph==='walk'&&G.mv&&G.mv.k==='stay');
   const ox=atChest?-54:-26*lolaOf, oy=atChest?0:10*lolaOf; drawLola(lx+ox,ly2-2+oy,k,atChest?1:lolaDir,walking,mood);
   if(G.ph==='wrong'&&G.mv&&G.ex){ const f=G.mv.t/G.mv.d; if(f>.35&&f<.75&&(G.ex.dt==='swamp')){ ctx.fillStyle='#6BAA3A'; for(let i=0;i<6;i++){ const a=i/6*Math.PI*2+tGame*2; ctx.beginPath(); ctx.arc(mx(lx)+Math.cos(a)*30*k,my(ly2)-20*k+Math.sin(a)*14*k-((f-.35)*120*k)%30,4*k,0,7); ctx.fill(); } } }
   /* реплика */
@@ -620,7 +622,7 @@ function btn(x,y,w,h,label,o){ o=o||{}; const s=o.s||16; const pr=o.down?3:0;
   if(label){ if(typeof label==='string'){ ctx.fillStyle=o.col||C.ink; let fs=s; ctx.font=fnt(fs); const tw=ctx.measureText(label).width; if(tw>w-14) fs*=(w-14)/tw; ctx.font=fnt(fs); ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(label,x+w/2,y+h/2+pr+1); }
     else drawLine(label,x+w/2,y+h/2+pr,s,o.col||C.ink); }
   if(o.a) hot.push({x,y,w,h:h+6,a:o.a,i:o.i}); }
-function title(tk){ return 'Точка '+G.st+' из '+NST+' · '+M.PLACE[G.st-1]; }
+function title(tk){ return G.rt?'Перед сундуком · '+M.PLACE[G.rt-1]:'Точка '+G.st+' из '+NST+' · '+M.PLACE[G.st-1]; }
 /* раскладка: меряем при размере s; если не влезает — уменьшаем */
 function cardLayout(){ const key=[G.gid,G.ph,G.si,G.ep,W,H,G.ph==='exp'?1:0].join('|'); if(cardCache&&cardCache.key===key) return cardCache;
   let s=clamp(Math.min(CARD.w/19,H/25),13,30); let L=null;
@@ -656,15 +658,16 @@ function drawCard(s,meas){ const x0=CARD.x+s*1.0, w=CARD.w-s*2.0; let y=CARD.y+s
   const bh=s*2.3, by=CARD.y+CARD.h-bh-s*.9-6; const needChk=!(tk.k==='ch'||(tk.k==='err'&&G.ep==='tap'));
   y+=s*.6; const yEnd=y+bh+s*.9;
   if(D&&role!=='watch'||D&&role==='watch'){ const wa=role!=='watch'; const sw=needChk?Math.min(w*.44,s*11):Math.min(w,s*13);
-    btn(x0,by,sw,bh,'Пропустить задание',{s:s*.78,a:wa?'skip':null});
+    if(canSkip()) btn(x0,by,sw,bh,'Пропустить задание',{s:s*.78,a:wa?'skip':null});
+    else { ctx.font=fnt(s*.72); const t1=G.rt?'Без этой задачи сундук не открыть':'Замок не пропустить'; const ts=Math.min(s*.72,s*.72*sw/Math.max(1,ctx.measureText(t1).width)); ctx.font=fnt(ts); ctx.fillStyle='#8a7aa6'; ctx.textAlign='left'; ctx.textBaseline='middle'; ctx.fillText(t1,x0,by+bh/2); }
     if(needChk) btn(x0+w-Math.min(w*.52,s*12),by,Math.min(w*.52,s*12),bh,tk.lock?'Открыть замок':'Проверить',{s:s*.95,bg:C.pink,col:'#fff',a:wa?'check':null}); }
   return {h:yEnd-CARD.y+s*.6}; }
 function msgCard(s,x0,w,y,D){ const cy=CARD.y+CARD.h*.5;
   if(D){ let t1,t2,col=C.ink;
     if(G.ph==='cd'){ t1='Вперёд за кладом!'; t2='Лола бежит к первой точке'; }
     else if(G.ph==='win'){ t1='Замок открыт!'; t2='Сундук с кладом найден'; col=C.pink2; }
-    else if(G.res&&G.res.skip){ t1='Пропускаем'; t2='Лола обходит эту точку'; }
-    else { t1='Верно!'; t2=G.res?'+'+G.res.gain+' '+(G.res.gain===1?'косточка':'косточки')+' · бежим дальше':''; col=C.teal; }
+    else if(G.res&&G.res.skip){ t1='Пропускаем'; t2='Задание будет ждать перед сундуком'; }
+    else { t1='Верно!'; t2=G.res?'+'+G.res.gain+' '+(G.res.gain===1?'косточка':'косточки')+(G.mv&&G.mv.k==='stay'?(G.back.length?' · ещё пропущенное':' · теперь замок'):' · бежим дальше'):''; col=C.teal; }
     const k=easeBack(clamp(cardPop,0,1)); ctx.save(); ctx.translate(x0+w/2,cy-s*2); ctx.scale(k,k); ctx.font=fnt(s*2.2); ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.lineWidth=6; ctx.strokeStyle=C.yel; ctx.strokeText(t1,0,0); ctx.fillStyle=col; ctx.fillText(t1,0,0); ctx.restore();
     ctx.font=fnt(s*1.05); ctx.fillStyle='#4a3d63'; ctx.textAlign='center'; ctx.fillText(t2,x0+w/2,cy+s*.9);
     if(G.res&&G.res.ok&&G.ph==='walk'){ for(let i=0;i<G.res.gain;i++) bone(x0+w/2+(i-(G.res.gain-1)/2)*s*2.4,cy+s*3.2-Math.abs(Math.sin(tGame*6+i))*s*.6,s*1.2); } }
@@ -823,7 +826,7 @@ $('bAgain').onclick=()=>{ ac(); newGame(); };
 /* ================== синхронизация с доской (wb:ready / wb:init / wb:state) ================== */
 const n3=v=>Math.round(v*1000);
 let overAt=0, lastPush=0, lastSeq=0, pushN=0, rxN=0, rxPid='';
-function snap(){ const s={g:'lola1',pid:G.pid,n:++pushN,ph:G.ph,st:G.st,gi:G.gid,tk:G.tk,in:G.inp,ac:G.act,se:G.sel,si:G.si,ep:G.ep,et:G.et,
+function snap(){ const s={g:'lola1',pid:G.pid,n:++pushN,ph:G.ph,st:G.st,rt:G.rt,bk:G.back,gi:G.gid,tk:G.tk,in:G.inp,ac:G.act,se:G.sel,si:G.si,ep:G.ep,et:G.et,
   mv:G.mv?{k:G.mv.k,i:G.mv.i,j:G.mv.j,t:n3(G.mv.t),d:G.mv.d,sk:G.mv.sk||0}:null,
   ex:G.ex?{got:G.ex.got,a:G.ex.a,exp:G.ex.exp,t:+G.ex.t.toFixed(2),dt:G.ex.dt,keep:G.ex.keep?1:0,j:G.mv?G.mv.j:G.ex.j}:null,
   tp:G.tip?[G.tip.k,+G.tip.t.toFixed(1)]:null,rs:G.res,bo:G.bo,ok:G.ok,bd:G.bd,sk:G.sk,ft:G.ft?1:0,tm:+G.tm.toFixed(1),ss:G.ss,mi:G.mist.slice(-6),ev:G.ev,be:G.best,rc:G.rec?1:0,wn:+G.win.toFixed(2)};
@@ -840,7 +843,7 @@ function apply(s,init){ if(!s||s.g!=='lola1') return; lastRx=performance.now();
   const phChanged=G.ph!==s.ph;
   if(G.gid!==s.gi){ cardPop=0; cardCache=null; }
   if(G.si!==s.si||G.ep!==s.ep) cardCache=null;
-  Object.assign(G,{ph:s.ph,st:s.st,gid:s.gi,tk:s.tk,inp:s.in||[],act:s.ac,sel:s.se,si:s.si,ep:s.ep,et:s.et,res:s.rs,bo:s.bo,ok:s.ok,bd:s.bd,sk:s.sk,ft:!!s.ft,ss:s.ss||[],mist:s.mi||[],rec:!!s.rc});
+  Object.assign(G,{ph:s.ph,st:s.st,rt:s.rt||0,back:s.bk||[],gid:s.gi,tk:s.tk,inp:s.in||[],act:s.ac,sel:s.se,si:s.si,ep:s.ep,et:s.et,res:s.rs,bo:s.bo,ok:s.ok,bd:s.bd,sk:s.sk,ft:!!s.ft,ss:s.ss||[],mist:s.mi||[],rec:!!s.rc});
   if(Math.abs(G.tm-s.tm)>1.5) G.tm=s.tm;
   if(Math.abs(G.win-s.wn)>.4) G.win=s.wn;
   G.tip=s.tp?{k:s.tp[0],t:s.tp[1]}:null;
