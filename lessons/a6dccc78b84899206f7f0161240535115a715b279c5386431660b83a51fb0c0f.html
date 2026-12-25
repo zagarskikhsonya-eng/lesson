@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Лола ищет клад: часть от целого</title>
-<meta name="claude:search" content="Мини-игра-квест для 5 класса по теме «Нахождение части от целого» (Виленкин, п. 38): собака Лола идёт по карте острова к сундуку с кладом, на каждой из 10 точек задача на часть от числа: шаги, косточки торговцу, часть сломанного моста, доли часа, суток, кг и метра, часть от части, задача пирата в 4 шага, найди ошибку попугая, лишний камень, ответ смешанным числом, код замка. Выбор ответа и ввод с клавиатуры, разбор ошибки по шагам, черновик в клетку, синхронизация с доской.">
+<meta name="claude:search" content="Мини-игра-квест для 5 класса по теме «Нахождение части от целого» (Виленкин, п. 38): собака Лола стоит на распутье на карте острова в клетку, записка пирата говорит, куда и сколько шагов идти, а число шагов надо найти как часть от числа (доли года, суток, дециметра, часть от части). Выбираешь направление по компасу и вписываешь шаги, через 5 шагов Лола копает и видно, нашёлся ли сундук и где была ошибка. Похоже на поиск клада по пиратской карте, с разбором ошибок, черновиком в клетку и синхронизацией с доской.">
 <style>
 :root{--pink:#FF3EA5;--pink2:#E01E85;--yel:#FFC629;--yel2:#FFE24B;--ink:#241B3A;--teal:#22B8A8;--vio:#8C6BFF;--cream:#FFF6E0;
   --fn:'Nunito','Arial Rounded MT Bold','Trebuchet MS',system-ui,sans-serif;--fh:'Unbounded','Nunito','Arial Black',system-ui,sans-serif;color-scheme:light}
@@ -107,7 +107,7 @@ h1{font-family:var(--fh);font-weight:900;font-size:clamp(36px,8vw,58px);line-hei
   <h1>ЛОЛА ИЩЕТ КЛАД</h1>
   <div class="sub">Нахождение части от целого</div>
   <div class="ex" id="menuEx"></div>
-  <div class="how">Лола высадилась на острове, а сундук с кладом далеко. На каждой из 10 точек карты задача: выбери верную тропинку или впиши ответ. Ошибёшься, и Лола свернёт не туда, а потом разберём ошибку по шагам. Пропущенные задания ждут перед сундуком: без них замок не открыть. Код замка — ответ последней задачи.</div>
+  <div class="how">Лола стоит на распутье, а в записке пирата написано, куда и сколько шагов идти. Выбери направление и посчитай шаги. Через 5 шагов Лола начнёт копать: там ли сундук? Ошибки разберём в конце.</div>
   <button class="btn pink" id="bPlay">В путь!</button>
   <div class="best" id="menuBest"></div>
   <div class="tog"><button class="ib sndB" title="Звук" aria-label="Звук"><svg viewBox="0 0 24 24" fill="none" stroke="#241B3A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#FFC629"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="x hide" d="M17 9l5 6M22 9l-5 6"/></svg></button><span>звук</span>
@@ -115,161 +115,34 @@ h1{font-family:var(--fh);font-weight:900;font-size:clamp(36px,8vw,58px);line-hei
   <div class="how hide" id="menuWait">Можно ждать, пока второй участник нажмёт «В путь!», и смотреть его квест.</div>
 </div></div>
 
-<div class="ov hide" id="ovOver"><div class="panel">
-  <div class="me"><img class="ph" alt="София"><div><b>София</b><span>@SonyaMath</span></div></div>
-  <h1 style="font-size:clamp(26px,5.5vw,40px)">КЛАД НАЙДЕН!</h1>
-  <div class="stars" id="overStars"></div>
-  <div id="overRec"></div>
-  <div class="stats" id="overStats"></div>
-  <ul class="mist" id="overMist"></ul>
-  <button class="btn pink" id="bAgain">Новый остров</button>
-</div></div>
-
 <script>
-/* ===== математика квеста: часть от целого (Виленкин 5, п. 38) ===== */
+/* ===== шаги для записки пирата: часть от целого (Виленкин 5, п. 38) ===== */
 const M=(()=>{
 const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b];}return a;};
-const R=(a,b)=>Math.floor(a+Math.random()*(b-a+1));
 const pick=a=>a[Math.floor(Math.random()*a.length)];
-const red=(a,b)=>{const g=gcd(a,b)||1;return [a/g,b/g];};
 const F=(a,b)=>({f:[String(a),String(b)]});
-const FR=(a,b)=>{const r=red(a,b);return r[1]===1?String(r[0]):F(r[0],r[1]);};
-const MX=(w,a,b)=>({m:[String(w),String(a),String(b)]});
-const PL=(n,a,b,c)=>{const m=n%100,d=n%10;return n+' '+(m>10&&m<20?c:d===1?a:d>=2&&d<=4?b:c);};
 const coprime=q=>{const o=[];for(let p=1;p<q;p++) if(gcd(p,q)===1) o.push(p);return o;};
-function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
-let lastCi=-1;
-/* варианты: верный ставим не всегда первым и не туда же, где был прошлый раз */
-function place(correct,wrong){ const n=wrong.length+1; let ci; do{ ci=Math.floor(Math.random()*n); }while(ci===lastCi&&n>1); lastCi=ci;
-  const w=shuffle(wrong.slice()); const opts=[]; let k=0; for(let i=0;i<n;i++) opts.push(i===ci?correct:w[k++]); return {opts,ci}; }
-const valKey=v=>v.n!==undefined?'n'+v.n:v.f?'f'+(v.f[0]/v.f[1]):'?';
-
-const NAMES={shagi:'Часть от числа',torg:'Сколько отдать',most:'Какая часть',edin:'Часы, сутки, кг, м',roshcha:'Часть от части',pirat:'Задача в 4 шага',popug:'Найди ошибку',kamni:'Лишний камень',reka:'Ответ дробью',zamok:'Код замка'};
-const ROUTE=['shagi','torg','most','edin','roshcha','pirat','popug','kamni','reka','zamok'];
-const PLACE=['Пальма','Торговец','Мост','Пещера','Роща','Пират','Попугай','Камни','Река','Сундук'];
-
-/* разбор «p/q от N» двумя действиями */
-function expPart(N,p,q,unit){ const k=N/q, a=k*p;
-  const L=[[N+' : '+q+' = '+k,' — это ',F(1,q)]];
-  if(p>1) L.push([k+' · '+p+' = '+a,' — это ',F(p,q)]);
-  L.push(['Одним действием: '+N+' · ',F(p,q),' = '+(unit?PL(a,unit[0],unit[1],unit[2]):a)]); return L; }
-function partNQ(qs,lo,hi,needP2){ for(let t=0;t<400;t++){ const q=pick(qs); const ps=coprime(q).filter(p=>!needP2||p>1); const p=pick(ps); const kmin=Math.ceil(lo/q),kmax=Math.floor(hi/q); if(kmax<kmin) continue; const k=R(kmin,kmax); if(k<2) continue; return {N:q*k,p,q,k,a:k*p}; } return {N:40,p:3,q:8,k:5,a:15}; }
-
-const MAKE={
-shagi(){ const {N,p,q,a}=partNQ([3,4,5,6,8,10],20,90,true);
-  const c=pick([
-    ['До пальмы '+PL(N,'шаг','шага','шагов')+'. Лола прошла ',F(p,q),' пути. Сколько шагов она прошла?',['шаг','шага','шагов']],
-    ['На пляже '+PL(N,'ракушка','ракушки','ракушек')+'. Лола собрала ',F(p,q),' из них. Сколько ракушек у Лолы?',['ракушка','ракушки','ракушек']],
-    ['Лола выкопала '+PL(N,'ямку','ямки','ямок')+'. В ',F(p,q),' ямок нашлись косточки. Сколько ямок с косточками?',['ямка','ямки','ямок']]]);
-  return {t:'shagi',k:'in',inp:'n',q:[c[0],c[1],c[2]],unit:c[3][2],ans:{n:a},exp:expPart(N,p,q,c[3])}; },
-
-torg(){ const {N,p,q,k,a}=partNQ([4,5,6,8,10,12],24,96,true);
-  const cand=[k,N-a,(N%p===0?N/p*q:null),a+k,a-k,a+q,p*q,a*2].filter(v=>v!==null&&v>0&&v!==a);
-  const w=[...new Set(cand)].slice(0,3);
-  const pl=place({n:a},w.map(v=>({n:v})));
-  return {t:'torg',k:'ch',q:['У Лолы '+PL(N,'косточка','косточки','косточек')+'. Торговец просит ',F(p,q),' из них за карту острова. Сколько косточек отдать?'],...pl,ans:{n:a},
-    exp:[[N+' : '+q+' = '+k,' — это одна часть, ',F(1,q)],[k+' · '+p+' = '+a,' — это ',F(p,q)],['Отдать нужно '+PL(a,'косточку','косточки','косточек')]]}; },
-
-most(){ for(let t=0;t<500;t++){ const n=pick([8,10,12,15,16,18,20]); const k=R(2,Math.floor((n-1)/2)); if(gcd(k,n)===1&&Math.random()<.75) continue;
-    const c=red(k,n), d1=red(n-k,n), d2=red(k,n-k), d3=red(1,k), d4=red(k+1,n);
-    const vals=[c,d1,d2,d3,d4]; const seen=new Set([c[0]/c[1]]); const w=[];
-    for(const v of vals.slice(1)){ const x=v[0]/v[1]; if(!seen.has(x)&&w.length<3){ seen.add(x); w.push(v); } }
-    if(w.length<3) continue;
-    const br=shuffle([...Array(n).keys()]).slice(0,k).sort((a,b)=>a-b);
-    const tf=v=>v[1]===1?{n:v[0]}:{f:v};
-    const pl=place(tf(c),w.map(tf)); const g=gcd(k,n);
-    const exp=[['Всего '+PL(n,'доска','доски','досок')+', сломаны '+k+'. Это ',F(k,n),' моста']];
-    if(g>1) exp.push(['Сократим на '+g+': ',F(k,n),' = ',F(c[0],c[1])]);
-    return {t:'most',k:'ch',q:['Мост через ручей из '+n+' '+(n%10===1&&n!==11?'доски':'досок')+'. Розовые доски сломаны. Какую часть моста составляют сломанные доски?'],pic:{t:'most',n,br},...pl,ans:tf(c),exp}; }
-  return MAKE.shagi(); },
-
-edin(){ const U=pick([
-    {w:'часа',big:60,u:'минут',qs:[2,3,4,5,6,10,12,15,20],s:'Лола спала ',e:'Сколько это минут?',one:'1 час = 60 минут'},
-    {w:'суток',big:24,u:'часов',qs:[2,3,4,6,8,12],s:'Плавание на плоту длилось ',e:'Сколько это часов?',one:'1 сутки = 24 часа'},
-    {w:'кг',big:1000,u:'граммов',qs:[2,4,5,8,10,20,25],s:'В мешке ',e:'кг сухарей. Сколько это граммов?',one:'1 кг = 1000 г'},
-    {w:'м',big:100,u:'сантиметров',qs:[2,4,5,10,20,25],s:'Длина верёвки ',e:'м. Сколько это сантиметров?',one:'1 м = 100 см'}]);
-  const q=pick(U.qs), p=pick(coprime(q).filter(x=>x>1).concat(q>2?[]:[1])), a=U.big/q*p;
-  const s=U.s;
-  const qt=U.w==='кг'||U.w==='м'?[s,F(p,q),' '+U.e]:[s,F(p,q),' '+U.w+'. '+U.e];
-  const L=[[U.one],[U.big+' : '+q+' = '+(U.big/q),' — это ',F(1,q)]]; if(p>1) L.push([(U.big/q)+' · '+p+' = '+a,' — это ',F(p,q)]);
-  return {t:'edin',k:'in',inp:'n',q:qt,unit:U.u,ans:{n:a},exp:L}; },
-
-roshcha(){ for(let t=0;t<500;t++){ const b=pick([2,3,4,5,6,8]), d=pick([2,3,4,5,6]); const a=pick(coprime(b)), c=pick(coprime(d)); if(a*c===1&&Math.random()<.6) continue;
-    const C=red(a*c,b*d); const cand=[red(a+c,b+d),red(a*d+c*b,b*d),red(a*c,b+d),red(c,b),red(a,d),red(a*d,b*c)];
-    const seen=new Set([C[0]/C[1]]); const w=[]; for(const v of cand){ const x=v[0]/v[1]; if(!seen.has(x)&&v[1]>1&&w.length<3){ seen.add(x); w.push(v); } }
-    if(w.length<3) continue;
-    const pl=place({f:C},w.map(v=>({f:v})));
-    const exp=[['Пальмы — это ',F(c,d),' от ',F(a,b),', а «от» значит умножить'],[F(a,b),' · ',F(c,d),' = ',F(a*c,b*d)]];
-    if(gcd(a*c,b*d)>1) exp[1].push(' = ',F(C[0],C[1]));
-    exp.push(['Остров — это '+PL(b*d,'клеточка','клеточки','клеточек')+', пальмы — '+a*c+' из них']);
-    return {t:'roshcha',k:'ch',q:['Лес занимает ',F(a,b),' острова. Пальмы растут на ',F(c,d),' леса. Какую часть всего острова занимают пальмы?'],...pl,ans:{f:C},exp}; }
-  return MAKE.torg(); },
-
-pirat(){ for(let t=0;t<2000;t++){ const q1=pick([3,4,5,6]), p1=pick(coprime(q1)), q2=pick([2,3,4,5]), p2=pick(coprime(q2));
-    const N=q1*R(3,24); if(N<24||N>120) continue; const A=N*p1/q1, Rm=N-A; if(Rm%q2) continue; const B=Rm*p2/q2, Fn=Rm-B; if(Fn<=0) continue;
-    const steps=[
-      {pre:['За лодку: '+N+' · ',F(p1,q1),' = '],ans:{n:A},exp:[[N+' : '+q1+' = '+(N/q1)].concat(p1>1?[', '+(N/q1)+' · '+p1+' = '+A]:[]),['За лодку отдал '+PL(A,'монету','монеты','монет')]]},
-      {pre:['Осталось: '+N+' − '+A+' = '],ans:{n:Rm},exp:[[N+' − '+A+' = '+Rm],['Из всех монет вычитаем отданные']]},
-      {pre:['За компас: '+Rm+' · ',F(p2,q2),' = '],ans:{n:B},exp:[['Берём ',F(p2,q2),' от остатка '+Rm+', а не от '+N],[Rm+' : '+q2+' = '+(Rm/q2)].concat(p2>1?[', '+(Rm/q2)+' · '+p2+' = '+B]:[])]},
-      {pre:['Осталось у пирата: '+Rm+' − '+B+' = '],ans:{n:Fn},exp:[[Rm+' − '+B+' = '+Fn]]}];
-    return {t:'pirat',k:'steps',inp:'n',q:['У пирата '+PL(N,'монета','монеты','монет')+'. ',F(p1,q1),' из них он отдал за лодку, а ',F(p2,q2),' остатка — за компас. Сколько монет осталось?'],steps,unit:'монет',ans:{n:Fn},exp:[]}; }
-  return MAKE.shagi(); },
-
-popug(){ for(let t=0;t<500;t++){ const v=pick(['A','B','C']); const {N,p,q,k,a}=partNQ([3,4,5,6,8],18,72,true);
-    const head=['Попугай Кеша искал ',F(p,q),' от '+N+'. Нажми на строчку с ошибкой.'];
-    if(v==='A'){ if(N%p||p===q) continue; const X=N/p,Y=X*q; if(Y===a) continue;
-      return {t:'popug',k:'err',q:head,lines:[[N+' : '+p+' = '+X],[X+' · '+q+' = '+Y],['Ответ: '+Y]],bad:0,ans:{n:a},
-        why:['Делят на знаменатель '+q+', а умножают на числитель '+p],exp:[['Ошибка в первой строчке: делить надо на '+q+', а не на '+p],[N+' : '+q+' = '+k+', '+k+' · '+p+' = '+a]]}; }
-    if(v==='B'){ const W=k*p+pick([k,1,-1,p]); if(W===a||W<=0) continue;
-      return {t:'popug',k:'err',q:head,lines:[[N+' : '+q+' = '+k],[k+' · '+p+' = '+W],['Ответ: '+W]],bad:1,ans:{n:a},
-        why:['Ошиблся в умножении'],exp:[['Ошибка во второй строчке: '+k+' · '+p+' = '+a+', а не '+W],['Ответ: '+a]]}; }
-    return {t:'popug',k:'err',q:head,lines:[[N+' : '+q+' = '+k],['Ответ: '+k]],bad:1,ans:{n:a},
-      why:['Забыл умножить на числитель'],exp:[[k+' — это только ',F(1,q),', а нужно ',F(p,q)],['Ещё умножаем на '+p+': '+k+' · '+p+' = '+a]]}; }
-  return MAKE.shagi(); },
-
-kamni(){ for(let t=0;t<800;t++){ const v=pick([12,15,18,20,24,30,36]);
-    const ways=[]; for(const q of [2,3,4,5,6,7,8,9,10]) for(const p of coprime(q)){ if(p===q) continue; if((v*q)%p) continue; const N=v*q/p; if(N>150||N<=v) continue; ways.push([p,q,N]); }
-    if(ways.length<4) continue; const three=shuffle(ways).slice(0,3);
-    const dv=pick([-3,-2,2,3,4,-4,5,6].filter(x=>v+x>4)); const v2=v+dv; const w2=[];
-    for(const q of [2,3,4,5,6,7,8,9,10]) for(const p of coprime(q)){ if((v2*q)%p) continue; const N=v2*q/p; if(N>150||N<=v2) continue; if(three.some(x=>x[2]===N)) continue; w2.push([p,q,N]); }
-    if(!w2.length) continue; const odd=pick(w2);
-    const st=three.map(x=>({e:x,v})); const o={e:odd,v:v2};
-    const pl=place(o,st); const opts=pl.opts.map(s=>({L:[F(s.e[0],s.e[1]),' от '+s.e[2]],v:s.v}));
-    return {t:'kamni',k:'ch',odd:1,q:['Три камня открывают тайник, а один лишний. Нажми на камень, у которого получается другое число.'],opts,ci:pl.ci,ans:{L:opts[pl.ci].L},
-      exp:opts.map((s,i)=>[s.L[0],s.L[1]+' = '+s.v+(i===pl.ci?'  ← лишний':'')])}; }
-  return MAKE.torg(); },
-
-reka(){ if(Math.random()<.5){ for(let t=0;t<300;t++){ const q=pick([3,4,5,6,8]); const p=pick(coprime(q)); const N=R(2,13); if((N*p)%q===0) continue; if(N*p<q) continue;
-      const num=N*p, w=Math.floor(num/q), r=num%q; const rr=red(r,q);
-      const c=pick([['Ширина реки '+N+' м. Лола проплыла ',F(p,q),' ширины. Сколько метров она проплыла?','м'],['В бочке '+N+' л воды. Лола выпила ',F(p,q),' воды. Сколько литров она выпила?','л'],['Тропинка длиной '+N+' км. Лола пробежала ',F(p,q),' тропинки. Сколько километров она пробежала?','км']]);
-      const exp=[[N+' · ',F(p,q),' = ',F(num,q)],['Выделяем целую часть: '+num+' : '+q+' = '+w+' (ост. '+r+')'],[F(num,q),' = ',MX(w,r,q)]];
-      if(rr[1]!==q) exp.push(['Сокращаем: ',MX(w,r,q),' = ',MX(w,rr[0],rr[1])]);
-      return {t:'reka',k:'in',inp:'m',q:[c[0],c[1],c[2],' Запиши смешанным числом.'],unit:c[3],ans:{m:[w,rr[0],rr[1]]},exp}; } }
-  for(let t=0;t<300;t++){ const b=pick([2,3,4,5,6,8]), d=pick([2,3,4,5]); const a=pick(coprime(b)), c=pick(coprime(d)); if(a*c===1&&b*d<10) continue; const C=red(a*c,b*d); if(C[1]===1) continue;
-    const exp=[['Ищем ',F(c,d),' от ',F(a,b),' — умножаем:'],[F(a,b),' · ',F(c,d),' = ',F(a*c,b*d)]]; if(gcd(a*c,b*d)>1) exp[1].push(' = ',F(C[0],C[1]));
-    return {t:'reka',k:'in',inp:'f',q:['У Лолы ',F(a,b),' кг корма. Она съела ',F(c,d),' корма. Сколько килограммов корма она съела?'],unit:'кг',ans:{f:C},exp}; }
-  return MAKE.shagi(); },
-
-zamok(){ for(let t=0;t<800;t++){ const q=pick([3,4,5,6,8,9,12]); const p=pick(coprime(q).filter(x=>x>1)); const k=R(Math.ceil(100/p),Math.floor(999/p)); const N=q*k; if(N>1500) continue; const a=k*p; if(a<100||a>999) continue;
-    return {t:'zamok',k:'in',inp:'n',lock:1,q:['На сундуке замок с тремя колёсиками. Код — это ',F(p,q),' от '+N+'.'],unit:'',ans:{n:a},exp:expPart(N,p,q,'')}; }
-  return {t:'zamok',k:'in',inp:'n',lock:1,q:['На сундуке замок. Код — это ',F(3,4),' от 480.'],unit:'',ans:{n:360},exp:expPart(480,3,4,'')}; }
-};
-
-function make(t){ return MAKE[t](); }
-/* проверка введённого: v = {n:'12'} | {a:'3',b:'8'} | {w:'2',a:'1',b:'3'} */
-function check(ans,v){
-  const num=s=>s===''||s===undefined?null:+s;
-  if(ans.n!==undefined){ const x=num(v.n); if(x===null) return 'empty'; return x===ans.n?'ok':'bad'; }
-  if(ans.f){ const a=num(v.a),b=num(v.b); if(a===null||b===null) return 'empty'; if(b===0) return 'bad';
-    if(a*ans.f[1]!==b*ans.f[0]) return 'bad'; return gcd(a,b)>1?'reduce':'ok'; }
-  if(ans.m){ const w=num(v.w)||0,a=num(v.a),b=num(v.b); if(a===null||b===null){ if(num(v.w)!==null&&a===null&&b===null) return w*ans.m[2]===ans.m[0]*ans.m[2]+ans.m[1]?'ok':'bad'; return 'empty'; } if(b===0) return 'bad';
-    const L=(w*b+a)*ans.m[2], Rv=(ans.m[0]*ans.m[2]+ans.m[1])*b; if(L!==Rv) return 'bad';
-    if(a>=b) return 'whole'; if(gcd(a,b)>1) return 'reduce'; if(w===0&&ans.m[0]>0) return 'whole'; return 'ok'; }
-  return 'bad'; }
-function ansTok(ans){ if(ans.n!==undefined) return [String(ans.n)]; if(ans.f) return [ans.f[1]===1?String(ans.f[0]):F(ans.f[0],ans.f[1])]; if(ans.m) return [MX(ans.m[0],ans.m[1],ans.m[2])]; if(ans.L) return ans.L; return ['?']; }
-function optTok(o){ return o.L?o.L:ansTok(o); }
-function inpTok(inp,v){ if(inp==='n') return [v.n||'?']; if(inp==='f') return [F(v.a||'?',v.b||'?')]; return [MX(v.w||'',v.a||'?',v.b||'?')]; }
-return {make,check,ansTok,optTok,inpTok,gcd,red,NAMES,ROUTE,PLACE,F,MX,valKey,shuffle,_lastCi:()=>lastCi};
+const DIRS={N:{w:'на север',dx:0,dy:-1,s:'С'},S:{w:'на юг',dx:0,dy:1,s:'Ю'},W:{w:'на запад',dx:-1,dy:0,s:'З'},E:{w:'на восток',dx:1,dy:0,s:'В'}};
+const PL=(n,a,b,c)=>{const m=n%100,d=n%10;return n+' '+(m>10&&m<20?c:d===1?a:d>=2&&d<=4?b:c);};
+/* все способы получить L шагов; каждый даёт условие и разбор */
+function ways(L){ const out=[];
+  /* p/q от N */
+  for(const q of [2,3,4,5,6,7,8,9,10]) for(const p of coprime(q)){ if(L%p) continue; const k=L/p, N=k*q; if(N>60||N<6) continue;
+    out.push({t:'part',q:(d)=>['Пройди '+DIRS[d].w+' ',F(p,q),' от '+N+' шагов.'],exp:[[N+' : '+q+' = '+k,' — это ',F(1,q)]].concat(p>1?[[k+' · '+p+' = '+L,' — это ',F(p,q)]]:[])}); }
+  /* месяцы в p/q года */
+  for(const q of [2,3,4,6,12]) for(const p of coprime(q)) if(12/q*p===L) out.push({t:'year',q:(d)=>['Пройди '+DIRS[d].w+' столько шагов, сколько месяцев в ',F(p,q),' года.'],exp:[['В году 12 месяцев'],['12 : '+q+' = '+(12/q),' — это ',F(1,q)]].concat(p>1?[[(12/q)+' · '+p+' = '+L,' — это ',F(p,q)]]:[])});
+  /* часы в p/q суток */
+  for(const q of [2,3,4,6,8,12]) for(const p of coprime(q)) if(24/q*p===L) out.push({t:'day',q:(d)=>['Пройди '+DIRS[d].w+' столько шагов, сколько часов в ',F(p,q),' суток.'],exp:[['В сутках 24 часа'],['24 : '+q+' = '+(24/q),' — это ',F(1,q)]].concat(p>1?[[(24/q)+' · '+p+' = '+L,' — это ',F(p,q)]]:[])});
+  /* сантиметры в p/q дм */
+  for(const q of [2,5,10]) for(const p of coprime(q)) if(10/q*p===L) out.push({t:'dm',q:(d)=>['Пройди '+DIRS[d].w+' столько шагов, сколько сантиметров в ',F(p,q),' дм.'],exp:[['1 дм = 10 см'],['10 : '+q+' = '+(10/q),' — это ',F(1,q)]].concat(p>1?[[(10/q)+' · '+p+' = '+L,' — это ',F(p,q)]]:[])});
+  /* часть от части числа: c/d от a/b от N */
+  for(const b of [2,3,4,5]) for(const a of coprime(b)) for(const d of [2,3,4]) for(const c of coprime(d)){ const num=L*b*d, den=a*c; if(num%den) continue; const N=num/den; if(N>48||N<8) continue; const A=N*a/b; if(!Number.isInteger(A)) continue; if(A*c/d!==L) continue;
+    out.push({t:'pp',q:(dd)=>['Пройди '+DIRS[dd].w+' ',F(c,d),' от ',F(a,b),' от '+N+' шагов.'],exp:[['Сначала ',F(a,b),' от '+N+': '+N+' : '+b+(a>1?' · '+a:'')+' = '+A],['Потом ',F(c,d),' от '+A+': '+A+' : '+d+(c>1?' · '+c:'')+' = '+L]]}); }
+  return out; }
+function step(L,d,avoid){ let w=ways(L); const pref=w.filter(x=>x.t!==avoid); if(pref.length) w=pref;
+  const WT={part:4,year:2,day:2,dm:2,pp:2}; const types=[...new Set(w.map(x=>x.t))]; let tot=types.reduce((a,t)=>a+WT[t],0), r=Math.random()*tot, t=types[0]; for(const y of types){ r-=WT[y]; if(r<0){ t=y; break; } } const x=pick(w.filter(y=>y.t===t));
+  return {L,d,t:x.t,q:x.q(d),exp:x.exp}; }
+return {step,ways,DIRS,PL,F,gcd};
 })();
 
 </script>
@@ -363,128 +236,70 @@ const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[
 function hFr(a,b){ return '<span class="fr"><i>'+esc(a)+'</i><i>'+esc(b)+'</i></span>'; }
 function hTok(L){ return '<span class="mx">'+L.map(t=>typeof t==='string'?esc(t):t.m?'<span class="mxn">'+esc(t.m[0])+hFr(t.m[1],t.m[2])+'</span>':hFr(t.f[0],t.f[1])).join('')+'</span>'; }
 
-/* ================== карта острова ================== */
+
+/* ================== остров и сетка шагов ================== */
 const ISL=[[70,600],[55,470],[105,330],[115,190],[220,85],[380,62],[520,112],[650,92],[790,140],[910,190],[955,330],[905,470],[940,600],[850,695],[660,705],[520,688],[380,718],[220,705],[100,690]];
-const WP=[[130,648],[250,566],[410,622],[560,560],[470,438],[300,430],[190,305],[330,175],[515,235],[690,340],[830,230]];
-const NST=10;
-function catmull(P,steps){ const out=[]; for(let i=0;i<P.length-1;i++){ const seg=[]; const p0=P[Math.max(0,i-1)],p1=P[i],p2=P[i+1],p3=P[Math.min(P.length-1,i+2)];
-    for(let k=0;k<=steps;k++){ const t=k/steps,t2=t*t,t3=t2*t;
-      seg.push([.5*((2*p1[0])+(-p0[0]+p2[0])*t+(2*p0[0]-5*p1[0]+4*p2[0]-p3[0])*t2+(-p0[0]+3*p1[0]-3*p2[0]+p3[0])*t3),
-                .5*((2*p1[1])+(-p0[1]+p2[1])*t+(2*p0[1]-5*p1[1]+4*p2[1]-p3[1])*t2+(-p0[1]+3*p1[1]-3*p2[1]+p3[1])*t3)]); }
-    const len=[0]; for(let k=1;k<seg.length;k++) len.push(len[k-1]+Math.hypot(seg[k][0]-seg[k-1][0],seg[k][1]-seg[k-1][1]));
-    out.push({p:seg,len,L:len[len.length-1]}); } return out; }
-const SEG=catmull(WP,40);
-function segAt(i,u){ const s=SEG[clamp(i,0,SEG.length-1)]; const d=clamp(u,0,1)*s.L; let k=1; while(k<s.len.length-1&&s.len[k]<d) k++;
-  const a=s.p[k-1],b=s.p[k],f=(d-s.len[k-1])/Math.max(1e-6,s.len[k]-s.len[k-1]); return [a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,b[0]-a[0]]; }
-/* ловушки рядом с каждой точкой */
-const DEC_T=['swamp','crab','hole','bees'];
-const DECOY=WP.map((p,i)=>{ if(i===0) return []; const a=WP[i-1], b=WP[Math.min(WP.length-1,i+1)]; let tx=b[0]-a[0],ty=b[1]-a[1]; const l=Math.hypot(tx,ty)||1; tx/=l; ty/=l;
-  const r=[]; for(const sd of [1,-1]){ let x=p[0]-ty*sd*84+tx*14, y=p[1]+tx*sd*84+ty*14; x=clamp(x,110,900); y=clamp(y,120,670); r.push({x,y,t:DEC_T[(i*2+(sd>0?0:1))%4]}); } return r; });
 const PALMS=[[160,450],[95,420],[640,180],[720,215],[600,640],[880,420],[380,330],[250,180],[870,560],[480,665]];
 const ROCKS=[[700,600],[310,640],[770,470],[160,250]];
 const FLOW=[]; { let s=7; const r=()=>{ s=(s*9301+49297)%233280; return s/233280; }; for(let i=0;i<46;i++){ FLOW.push([120+r()*770,130+r()*540,r()]); } }
-let islPath=null;
+const GX0=40, GY0=40, CELL=34, NX=28, NY=20, NMOVES=5;
+const nx=i=>GX0+i*CELL, ny=j=>GY0+j*CELL;
+function inPoly(x,y,P){ let c=false; for(let i=0,j=P.length-1;i<P.length;j=i++){ const a=P[i],b=P[j]; if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0]) c=!c; } return c; }
+function dSeg(x,y,a,b){ const dx=b[0]-a[0],dy=b[1]-a[1]; const t=clamp(((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy),0,1); return Math.hypot(x-a[0]-t*dx,y-a[1]-t*dy); }
+function landXY(x,y){ if(!inPoly(x,y,ISL)) return false; for(let i=0;i<ISL.length;i++) if(dSeg(x,y,ISL[i],ISL[(i+1)%ISL.length])<44) return false;
+  const lx=(x-640)/95, ly=(y-500)/62; if(lx*lx+ly*ly<1) return false; if(x>690&&x<890&&y>530&&y<670) return false; return true; }
+const LG=[]; for(let i=0;i<NX;i++){ LG.push([]); for(let j=0;j<NY;j++) LG[i].push(landXY(nx(i),ny(j))); }
+const land=(i,j)=>i>=0&&j>=0&&i<NX&&j<NY&&LG[i][j];
+function makeRoute(){ for(let tries=0;tries<4000;tries++){ let i,j; do{ i=Math.floor(Math.random()*NX); j=Math.floor(Math.random()*NY); }while(!land(i,j));
+    const s=[i,j], mv=[], seen=new Set([i+','+j]); let ax=Math.random()<.5?0:1, ok=true, prevT='';
+    for(let k=0;k<NMOVES;k++){ let done=false;
+      for(let t=0;t<40&&!done;t++){ const d=ax===0?(Math.random()<.5?'W':'E'):(Math.random()<.5?'N':'S'); const L=3+Math.floor(Math.random()*7); const D=M.DIRS[d];
+        let good=true; const cells=[]; for(let n=1;n<=L;n++){ const a=i+D.dx*n,b=j+D.dy*n; if(!land(a,b)||seen.has(a+','+b)){ good=false; break; } cells.push(a+','+b); }
+        if(!good) continue; cells.forEach(c=>seen.add(c)); i+=D.dx*L; j+=D.dy*L; const st=M.step(L,d,prevT); prevT=st.t; mv.push(st); done=true; }
+      if(!done){ ok=false; break; } ax=1-ax; }
+    if(!ok) continue; if(Math.abs(i-s[0])+Math.abs(j-s[1])<6) continue;
+    return {s,mv,ch:[i,j]}; }
+  return null; }
 
 /* ================== состояние игры ================== */
 const ME=Math.random().toString(36).slice(2,9);
-let role='solo';           /* solo — без доски; player — играю на доске; watch — смотрю; idle — на доске, ещё не играю */
-let board=false, lastRx=0;
-const G={ph:'menu',st:1,tk:null,gid:0,inp:[],act:0,sel:-1,si:0,ep:'tap',et:-1,mv:null,ex:null,tip:null,bo:0,ok:0,bd:0,sk:0,ft:true,tm:0,mist:[],ss:[],ev:[],seq:0,pid:'',best:0,rec:false,res:null,win:0,cdT:0,rt:0,back:[]};
-try{ G.best=+localStorage.getItem('lola-best')||0; }catch(e){}
-let idN=1, tGame=0, P=[], FT=[], shake=0, cardPop=1, hot=[], cardCache=null, caretT=0, lolaDir=1, lolaWalk=0, bark=null;
-
-function boxesFor(tk){ if(!tk) return []; if(tk.k==='ch') return []; if(tk.k==='err'&&G.ep==='tap') return [];
-  const inp=tk.k==='steps'?'n':tk.inp||'n'; return inp==='n'?['']:inp==='f'?['','']:['','','']; }
-function setTask(tk){ G.tk=tk; G.gid=idN++; G.sel=-1; G.si=0; G.ep='tap'; G.et=-1; G.inp=boxesFor(tk); G.act=0; G.tip=null; G.res=null; cardPop=0; cardCache=null; }
-function newTask(){ setTask(M.make(M.ROUTE[(G.rt||G.st)-1])); }
+let role='solo', board=false, lastRx=0;
+const G={ph:'menu',rt:null,k:0,dir:null,inp:'',ans:[],path:[],pos:[0,0],wk:null,bo:0,tm:0,et:0,fd:false,tip:null,ev:[],seq:0,pid:'',best:0,dig:0,round:0};
+try{ G.best=+localStorage.getItem('lola2-found')||0; }catch(e){}
+let tGame=0, P=[], shake=0, cardPop=1, hot=[], cardCache=null, caretT=0, lolaDir=1, lolaWalk=0, bark=null, lastStepN=-1;
 function ev(k,a){ G.seq++; G.ev.push([G.seq,k,a||0]); if(G.ev.length>6) G.ev.shift(); playEv(k,a); }
-function playEv(k,a){ ({key:SFX.key,woof:SFX.woof,ok:SFX.ok,bad:SFX.bad,tip:SFX.tip,skip:SFX.skip,win:SFX.win,start:SFX.start,click:SFX.click,
-   swamp:SFX.splash,crab:SFX.pinch,hole:SFX.fall,bees:SFX.buzz}[k]||(()=>{}))();
-  if(k==='ok'||k==='win') burst(k==='win'?60:26); if(k==='bad') shake=.4; if(k==='woof') bark={t:0,txt:a===1?'Ура!':'Гав!'}; }
-
-function newGame(){ Object.assign(G,{ph:'cd',st:1,tk:null,mv:{k:'path',i:0,t:0,d:2.2},ex:null,tip:null,bo:0,ok:0,bd:0,sk:0,ft:true,tm:0,mist:[],ss:[],rec:false,res:null,win:0,cdT:0,rt:0,back:[]});
-  if(board){ role='player'; G.pid=ME; } setTask(M.make(M.ROUTE[0])); ev('start'); ui(); push(true); }
-function curStep(){ const tk=G.tk; return tk&&tk.k==='steps'?tk.steps[G.si]:null; }
-function curAns(){ const tk=G.tk; if(!tk) return null; if(tk.k==='steps') return tk.steps[G.si].ans; return tk.ans; }
-function inpVal(){ const tk=G.tk, b=G.inp; const inp=tk.k==='steps'?'n':tk.inp||'n'; return inp==='n'?{n:b[0]}:inp==='f'?{a:b[0],b:b[1]}:{w:b[0],a:b[1],b:b[2]}; }
-function inpKind(){ const tk=G.tk; return tk.k==='steps'||tk.k==='err'?'n':tk.inp||'n'; }
-
-/* ---------- ответы ---------- */
-function canAct(){ return role!=='watch'&&G.ph==='task'&&!G.res; }
-function chooseOpt(i){ if(!canAct()) return; const tk=G.tk; if(tk.k!=='ch') return; G.sel=i; if(i===tk.ci) good(); else wrong(M.optTok(tk.opts[i])); }
-function tapLine(i){ if(!canAct()) return; const tk=G.tk; if(tk.k!=='err'||G.ep!=='tap') return; G.et=i;
-  if(i===tk.bad){ G.ep='fix'; G.inp=['']; G.act=0; ev('tip'); cardCache=null; push(true); }
-  else wrong(['строчка '+(i+1)],{bad:1}); }
-function check(){ if(!canAct()) return; const tk=G.tk; if(tk.k==='ch'||(tk.k==='err'&&G.ep==='tap')) return;
-  const r=M.check(curAns(),inpVal());
-  if(r==='empty'){ G.tip={k:'empty',t:2.2}; ev('tip'); push(true); return; }
-  if(r==='reduce'||r==='whole'){ G.tip={k:r,t:3}; ev('tip'); push(true); return; }
-  if(r==='ok'){ if(tk.k==='steps'&&G.si<tk.steps.length-1){ G.si++; G.inp=['']; G.act=0; G.tip={k:'step',t:1.4}; ev('ok'); cardCache=null; push(true); return; } good(); }
-  else wrong(M.inpTok(inpKind(),inpVal())); }
-function good(){ const ret=G.rt>0; const gain=ret?1:G.ft?3:1; G.bo+=gain; if(G.ft&&!ret) G.ok++; G.ss[ret?G.rt:G.st]=ret?2:G.ft?1:2; G.res={ok:1,gain}; ev('ok'); ev('woof',1);
-  if(ret){ G.ph='walk'; G.mv={k:'stay',t:0,d:1.6}; }
-  else if(G.st>=NST){ G.ph='win'; G.win=0; ev('win'); }
-  else { G.ph='walk'; G.mv={k:'path',i:G.st,t:0,d:2}; }
+function playEv(k,a){ ({key:SFX.key,woof:SFX.woof,ok:SFX.ok,bad:SFX.bad,tip:SFX.tip,skip:SFX.skip,win:SFX.win,start:SFX.start,dig:SFX.fall,empty:SFX.bad}[k]||(()=>{}))();
+  if(k==='win') burst(70); if(k==='woof') bark={t:0,txt:a===1?'Ура!':a===2?'Хм…':'Гав!'}; if(k==='empty') shake=.4; }
+function startRound(same){ const rt=same&&G.rt?G.rt:makeRoute(); Object.assign(G,{ph:'task',rt,k:0,dir:null,inp:'',ans:[],path:[rt.s.slice()],pos:rt.s.slice(),wk:null,tm:same?G.tm:0,et:0,fd:false,tip:null,dig:0});
+  if(!same) G.bo=G.round?G.bo:0; G.round++; if(board){ role='player'; G.pid=ME; } cardPop=0; cardCache=null; ev('start'); ev('woof'); ui(); push(true); }
+function canAct(){ return role!=='watch'&&G.ph==='task'; }
+function setDir(d){ if(!canAct()) return; G.dir=d; if(G.tip&&G.tip.k==='dir') G.tip=null; ev('key'); push(true); }
+function typeKey(k){ if(!canAct()) return; if(k==='⌫') G.inp=G.inp.slice(0,-1); else if(/^\d$/.test(k)&&G.inp.length<2) G.inp=G.inp==='0'?k:G.inp+k; if(G.tip&&G.tip.k==='num') G.tip=null; caretT=0; ev('key'); push(true); }
+function go(){ if(!canAct()) return; if(!G.dir){ G.tip={k:'dir',t:2.4}; ev('tip'); push(true); return; } if(G.inp===''){ G.tip={k:'num',t:2.4}; ev('tip'); push(true); return; }
+  move(G.dir,+G.inp); }
+function skipStep(){ if(!canAct()) return; G.ans.push({d:null,n:0}); G.wk={f:G.pos.slice(),to:G.pos.slice(),d:null,n:0,t:0,dur:1.1}; G.ph='walk'; ev('woof',2); push(true); }
+function move(d,n){ const D=M.DIRS[d]; const f=G.pos.slice(); let to=[clamp(f[0]+D.dx*n,0,NX-1),clamp(f[1]+D.dy*n,0,NY-1)]; const real=Math.abs(to[0]-f[0])+Math.abs(to[1]-f[1]);
+  G.ans.push({d,n}); G.wk={f,to,d,n,real,t:0,dur:clamp(real*.22,.6,3.2)}; G.ph='walk'; lastStepN=-1; push(true); }
+function endWalk(){ const w=G.wk; G.pos=w.to.slice(); G.path.push(w.to.slice()); G.wk=null; G.k++; G.dir=null; G.inp=''; cardPop=0; cardCache=null;
+  if(G.k>=NMOVES){ G.ph='dig'; G.dig=0; ev('dig'); } else { G.ph='task'; ev('woof'); } push(true); }
+function reveal(){ const ch=G.rt.ch; G.fd=G.pos[0]===ch[0]&&G.pos[1]===ch[1]; G.ph='end'; G.et=0; cardPop=0; cardCache=null;
+  let nok=0; G.rt.mv.forEach((m,i)=>{ const a=G.ans[i]; if(a&&a.d===m.d&&a.n===m.L) nok++; }); G.bo+=nok*2+(G.fd?6:0); G.nok=nok;
+  if(G.fd){ G.found=(G.found||0)+1; if(G.found>G.best){ G.best=G.found; try{ localStorage.setItem('lola2-found',G.best); }catch(e){} } ev('win'); ev('woof',1); } else ev('empty');
   push(true); }
-function wrong(got,o){ const tk=G.tk; G.bd++; G.ft=false; G.res={ok:0};
-  const st=curStep(); const q=st?st.pre.concat(['?']):tk.t==='popug'?(G.ep==='tap'?['Где ошибка: ',...tk.q.slice(1,3)]:['Исправить: ',tk.q[1],tk.q[2].replace('. Нажми на строчку с ошибкой.','')]):tk.q;
-  const a=o&&o.bad?['строчка '+(tk.bad+1)]:M.ansTok(curAns());
-  G.mist.push({q:shortQ(q),a,g:got,s:M.PLACE[(G.rt||G.st)-1]}); if(G.mist.length>12) G.mist.shift();
-  const dec=DECOY[G.st]; const j=G.sel>=0?G.sel%2:(G.bd%2); const d=dec[j];
-  const exp=st?st.exp:tk.exp;
-  G.ex={got,a,exp,t:0,dt:d.t,j,step:!!st,keep:!!st||(tk.t==='popug'&&G.ep==='fix')};
-  G.ph='wrong'; G.mv={k:'dec',j,t:0,d:2.6}; ev('bad'); push(true); }
-function shortQ(L){ const out=[]; let n=0; for(const t of L){ if(typeof t==='string'){ const s=t.length+n>90?t.slice(0,Math.max(0,90-n))+'…':t; out.push(s); n+=s.length; if(n>=90) break; } else { out.push(t); n+=3; } } return out; }
-function retry(){ if(role==='watch'||G.ph!=='exp') return; const ex=G.ex; G.ph='task'; G.res=null; G.ex=null; G.sel=-1;
-  if(ex&&ex.keep){ G.inp=boxesFor(G.tk); if(G.tk.k==='err') G.inp=['']; G.act=0; cardPop=0; cardCache=null; }
-  else newTask();
-  push(true); }
-function canSkip(){ return !G.rt&&G.st<NST; }
-function skip(){ if(!canAct()||!canSkip()) return; const tk=G.tk; G.sk++; G.ss[G.st]=3; G.back.push(G.st); const st=curStep();
-  G.mist.push({q:shortQ(st?st.pre.concat(['?']):tk.q),a:M.ansTok(curAns()),g:null,s:M.PLACE[G.st-1]}); if(G.mist.length>12) G.mist.shift();
-  G.res={ok:0,skip:1}; ev('skip');
-  G.ph='walk'; G.mv={k:'path',i:G.st,t:0,d:2.4,sk:1};
-  push(true); }
-function typeKey(k){ if(!canAct()) return; const tk=G.tk; if(tk.k==='ch'||(tk.k==='err'&&G.ep==='tap')) return;
-  const b=G.inp; if(!b.length) return; const max=tk.lock?3:4;
-  if(k==='⌫'){ if(b[G.act]==='') G.act=Math.max(0,G.act-1); else b[G.act]=b[G.act].slice(0,-1); }
-  else if(k==='→'){ G.act=(G.act+1)%b.length; }
-  else if(k==='←'){ G.act=(G.act-1+b.length)%b.length; }
-  else if(/^\d$/.test(k)){ if(b[G.act].length<max){ if(b[G.act]==='0') b[G.act]=k; else b[G.act]+=k; } }
-  if(G.tip&&G.tip.k!=='step') G.tip=null; caretT=0; ev('key'); push(true); }
-function finish(){ G.ph='over'; overAt=performance.now(); G.rec=G.bo>G.best; if(G.rec){ G.best=G.bo; try{ localStorage.setItem('lola-best',G.best); }catch(e){} } ui(); push(true); }
-function stars(){ return G.bd+G.sk<=1?3:G.bd+G.sk<=4?2:1; }
 
 /* ================== обновление ================== */
 function update(dt){ tGame+=dt; caretT+=dt; cardPop=Math.min(1,cardPop+dt*3.2); if(shake>0) shake=Math.max(0,shake-dt); if(bark){ bark.t+=dt; if(bark.t>1.3) bark=null; }
   if(G.tip&&G.tip.t>0){ G.tip.t-=dt; if(G.tip.t<=0) G.tip=null; }
-  if(G.ph!=='menu'&&G.ph!=='over') G.tm+=dt;
-  const mv=G.mv; const watch=role==='watch';
-  if(mv&&(G.ph==='cd'||G.ph==='walk'||G.ph==='wrong')){ mv.t+=dt;
-    lolaWalk+=dt*(mv.sk?16:11);
-    if(Math.floor(lolaWalk/3.2)!==Math.floor((lolaWalk-dt*11)/3.2)&&Math.random()<.5) SFX.step();
-    if(!watch&&mv.t>=mv.d){
-      if(G.ph==='cd'){ G.ph='task'; G.mv=null; ev('woof'); }
-      else if(G.ph==='walk'){ if(mv.k==='stay'){ G.rt=G.back.length?G.back.shift():0; } else { G.st++; if(G.st>=NST&&G.back.length) G.rt=G.back.shift(); } G.ft=true; G.ph='task'; G.mv=null; newTask(); }
-      else if(G.ph==='wrong'){ G.ph='exp'; G.mv=null; G.ex.t=0; }
-      push(true); } }
-  if(G.ph==='wrong'&&mv&&!G.ex.sd&&mv.t>mv.d*.38){ G.ex.sd=1; playEv(G.ex.dt); }
-  if(G.ph==='exp'&&G.ex) G.ex.t+=dt;
-  if(G.ph==='win'){ G.win+=dt; if(!watch&&G.win>3.6) finish(); }
-  for(const p of P){ p.x+=p.vx*dt; p.y+=p.vy*dt; p.vy+=900*dt; p.r+=p.vr*dt; p.l-=dt; } P=P.filter(p=>p.l>0);
-}
-function burst(n){ if(RM) n=Math.min(n,10); const [x,y]=lolaXY(); for(let i=0;i<n;i++){ const a=rnd(-Math.PI,0), v=rnd(220,520); P.push({x:mx(x),y:my(y)-20,vx:Math.cos(a)*v,vy:Math.sin(a)*v,r:rnd(0,6),vr:rnd(-8,8),l:rnd(.8,1.5),c:[C.pink,C.yel,C.teal,'#fff',C.vio][i%5],s:rnd(5,10)}); } }
+  if(G.ph!=='menu'&&G.ph!=='end') G.tm+=dt;
+  const watch=role==='watch';
+  if(G.ph==='walk'&&G.wk){ G.wk.t+=dt; if(G.wk.real){ lolaWalk+=dt*12; const sn=Math.floor(clamp(G.wk.t/G.wk.dur,0,1)*G.wk.real); if(sn!==lastStepN){ lastStepN=sn; SFX.step(); } } if(!watch&&G.wk.t>=G.wk.dur) endWalk(); }
+  if(G.ph==='dig'){ G.dig+=dt; if(Math.random()<.5){ const p=lolaPx(); P.push({x:p[0]+rnd(-8,8),y:p[1],vx:rnd(-160,160),vy:rnd(-320,-140),r:0,vr:rnd(-6,6),l:rnd(.4,.8),c:C.sand2,s:rnd(4,8)}); } if(!watch&&G.dig>1.8) reveal(); }
+  if(G.ph==='end') G.et+=dt;
+  for(const p of P){ p.x+=p.vx*dt; p.y+=p.vy*dt; p.vy+=900*dt; p.r+=p.vr*dt; p.l-=dt; } P=P.filter(p=>p.l>0); }
+function burst(n){ if(RM) n=Math.min(n,10); const p=lolaPx(); for(let i=0;i<n;i++){ const a=rnd(-Math.PI,0), v=rnd(220,520); P.push({x:p[0],y:p[1]-20,vx:Math.cos(a)*v,vy:Math.sin(a)*v,r:rnd(0,6),vr:rnd(-8,8),l:rnd(.8,1.5),c:[C.pink,C.yel,C.teal,'#fff',C.vio][i%5],s:rnd(5,10)}); } }
+function lolaG(){ if(G.ph==='walk'&&G.wk&&G.wk.real){ const u=clamp(G.wk.t/G.wk.dur,0,1); const f=G.wk.f,t=G.wk.to; if(t[0]!==f[0]) lolaDir=t[0]>f[0]?1:-1; return [f[0]+(t[0]-f[0])*u,f[1]+(t[1]-f[1])*u]; } return G.pos; }
+function lolaPx(){ const g=lolaG(); return [mx(nx(g[0])),my(ny(g[1]))]; }
 
-/* позиция Лолы в координатах карты */
-let lolaOf=1;
-function lolaXY(){ const mv=G.mv; lolaOf=1;
-  if(G.ph==='menu') return WP[0];
-  if(mv&&mv.k==='path'){ const u=easeIO(clamp(mv.t/mv.d,0,1)); lolaOf=1-Math.sin(Math.PI*Math.min(1,u*1.6))*(u<.6?1:0)-(u>=.6?Math.sin(Math.PI*u):0); lolaOf=clamp(lolaOf,0,1); const p=segAt(mv.i,u); if(Math.abs(p[2])>.2) lolaDir=p[2]>0?1:-1; return p; }
-  if(mv&&mv.k==='dec'){ const s=WP[G.st], d=DECOY[G.st][mv.j]; const f=mv.t/mv.d; let u=f<.35?easeIO(f/.35):f<.7?1:1-easeIO((f-.7)/.3);
-    lolaOf=1-u; const p=[s[0]+(d.x-s[0])*u*.86,s[1]+(d.y-s[1])*u*.86]; const dx=d.x-s[0]; lolaDir=(f<.7?dx:-dx)>0?1:-1; return p; }
-  return WP[Math.min(G.st,WP.length-1)]; }
-
-/* ================== рисование карты ================== */
 function seaBg(){ const g=ctx.createLinearGradient(0,0,0,H); g.addColorStop(0,'#55D6E6'); g.addColorStop(1,'#26A3C4'); ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
   ctx.strokeStyle='rgba(255,255,255,.35)'; ctx.lineWidth=3; ctx.lineCap='round';
   for(let i=0;i<26;i++){ const x=((i*173)%Math.max(1,W))+Math.sin(tGame*.6+i)*14, y=((i*97)%Math.max(1,H)); ctx.beginPath(); ctx.arc(x,y,12,Math.PI*1.1,Math.PI*1.9); ctx.stroke(); ctx.beginPath(); ctx.arc(x+22,y,12,Math.PI*1.1,Math.PI*1.9); ctx.stroke(); } }
@@ -522,7 +337,7 @@ function decoy(d,on,act){ const X=mx(d.x),Y=my(d.y),k=MS*(on?1.05:.85); ctx.save
   else { ctx.fillStyle='#C98A4B'; ctx.beginPath(); ctx.moveTo(0,-26*k); ctx.lineTo(0,14*k); ctx.stroke(); ctx.fillStyle=C.yel2; ctx.beginPath(); ctx.ellipse(0,-30*k,13*k,16*k,0,0,7); ctx.fill(); ctx.stroke(); ctx.strokeStyle='#C99700'; for(let i=-1;i<=1;i++){ ctx.beginPath(); ctx.moveTo(-12*k,(-30+i*7)*k); ctx.lineTo(12*k,(-30+i*7)*k); ctx.stroke(); }
     ctx.strokeStyle=C.ink; const n=act?7:3; for(let i=0;i<n;i++){ const a=tGame*(act?7:3)+i*2.1, r=(act?30:22)*k; const bx=Math.cos(a)*r, by=-30*k+Math.sin(a*1.3)*r*.6; ctx.fillStyle=C.yel; ctx.beginPath(); ctx.arc(bx,by,3.5*k,0,7); ctx.fill(); ctx.stroke(); ctx.fillStyle='rgba(255,255,255,.8)'; ctx.beginPath(); ctx.ellipse(bx,by-4*k,3*k,2*k,0,0,7); ctx.fill(); } }
   ctx.restore(); }
-function chest(open){ const X=mx(WP[NST][0]),Y=my(WP[NST][1])-6*MS,k=MS*1.15; ctx.save(); ctx.translate(X,Y); ctx.strokeStyle=C.ink; ctx.lineWidth=Math.max(2,3.5*k);
+function chest(open,cx,cy){ const X=mx(cx),Y=my(cy)-6*MS,k=MS*1.15; ctx.save(); ctx.translate(X,Y); ctx.strokeStyle=C.ink; ctx.lineWidth=Math.max(2,3.5*k);
   ctx.strokeStyle=C.red; ctx.lineWidth=Math.max(3,7*k); ctx.lineCap='round'; ctx.beginPath(); ctx.moveTo(-26*k,16*k); ctx.lineTo(26*k,40*k); ctx.moveTo(26*k,16*k); ctx.lineTo(-26*k,40*k); ctx.stroke();
   ctx.strokeStyle=C.ink; ctx.lineWidth=Math.max(2,3.5*k);
   if(open>0){ const g=ctx.createRadialGradient(0,-14*k,2,0,-14*k,70*k*open); g.addColorStop(0,'rgba(255,236,120,.95)'); g.addColorStop(1,'rgba(255,236,120,0)'); ctx.fillStyle=g; ctx.beginPath(); ctx.arc(0,-14*k,70*k*open,0,7); ctx.fill(); }
@@ -551,59 +366,7 @@ function drawLola(x,y,k,dir,walk,mood){ const X=mx(x),Y=my(y); ctx.save(); ctx.t
   ctx.fillStyle=C.brown; ctx.save(); ctx.translate(-8,-6); ctx.rotate((walk?Math.sin(lolaWalk)*.25:0)+(mood==='happy'?-.3:.1)); ctx.beginPath(); ctx.ellipse(-2,8,6,12,.25,0,7); ctx.fill(); ctx.stroke(); ctx.restore();
   ctx.restore();
   ctx.restore(); }
-function drawMap(){ ctx.save(); if(shake>0&&!RM) ctx.translate(Math.sin(tGame*80)*shake*10,0);
-  ctx.save(); ctx.beginPath(); ctx.rect(MAP.x,MAP.y,MAP.w,MAP.h); ctx.clip();
-  /* остров */ ctx.fillStyle='rgba(255,255,255,.55)'; islandShape(0); ctx.save(); ctx.lineWidth=Math.max(6,22*MS); ctx.strokeStyle='rgba(255,255,255,.5)'; ctx.stroke(); ctx.restore();
-  islandShape(5*MS); ctx.fillStyle='rgba(36,27,58,.25)'; ctx.fill();
-  islandShape(0); ctx.fillStyle=C.sand; ctx.fill(); ctx.lineWidth=Math.max(2.5,4*MS); ctx.strokeStyle=C.ink; ctx.stroke();
-  ctx.save(); islandShape(0); ctx.clip(); ctx.fillStyle=C.grass; ctx.beginPath(); ctx.ellipse(mx(450),my(380),370*MS,250*MS,-.1,0,7); ctx.fill();
-  ctx.fillStyle='#A5E68A'; ctx.beginPath(); ctx.ellipse(mx(420),my(360),300*MS,190*MS,-.1,0,7); ctx.fill();
-  ctx.fillStyle='#7FDFF0'; ctx.strokeStyle=C.ink; ctx.lineWidth=Math.max(2,3*MS); ctx.beginPath(); ctx.ellipse(mx(640),my(500),62*MS,34*MS,.3,0,7); ctx.fill(); ctx.stroke(); ctx.restore();
-  for(const f of FLOW){ ctx.fillStyle=f[2]<.5?C.pink:'#fff'; ctx.beginPath(); ctx.arc(mx(f[0]),my(f[1]),Math.max(1.5,3.2*MS),0,7); ctx.fill(); }
-  volcano(); ship();
-  for(const r of ROCKS) rock(r[0],r[1],1);
-  /* тропа: пройденная часть розовая, впереди пунктир */
-  const reach=G.ph==='menu'?0:G.st-1+(G.mv&&G.mv.k==='path'?easeIO(clamp(G.mv.t/G.mv.d,0,1)):1)-(G.mv&&G.mv.k==='path'?1:0);
-  ctx.lineCap='round'; ctx.lineJoin='round';
-  for(let i=0;i<SEG.length;i++){ const s=SEG[i]; ctx.beginPath(); s.p.forEach((p,k)=>k?ctx.lineTo(mx(p[0]),my(p[1])):ctx.moveTo(mx(p[0]),my(p[1])));
-    ctx.setLineDash([Math.max(4,10*MS),Math.max(5,12*MS)]); ctx.lineWidth=Math.max(2,5*MS); ctx.strokeStyle='rgba(122,75,34,.75)'; ctx.stroke(); ctx.setLineDash([]); }
-  const full=Math.floor(Math.max(0,reach)), part=Math.max(0,reach)-full;
-  ctx.lineWidth=Math.max(3,7*MS); ctx.strokeStyle=C.pink;
-  for(let i=0;i<Math.min(SEG.length,full+1);i++){ const s=SEG[i], lim=i<full?1:part; if(lim<=0) continue; ctx.beginPath(); const n=Math.round(lim*(s.p.length-1));
-    for(let k=0;k<=n;k++){ const p=s.p[k]; k?ctx.lineTo(mx(p[0]),my(p[1])):ctx.moveTo(mx(p[0]),my(p[1])); } ctx.stroke(); }
-  /* ловушки у текущей точки */
-  const act=G.ph==='task'||G.ph==='wrong'||G.ph==='exp';
-  if(act&&G.st<WP.length){ const s=WP[G.st]; DECOY[G.st].forEach((d,j)=>{ ctx.setLineDash([Math.max(3,7*MS),Math.max(4,9*MS)]); ctx.lineWidth=Math.max(1.5,3.5*MS); ctx.strokeStyle='rgba(36,27,58,.45)'; ctx.beginPath(); ctx.moveTo(mx(s[0]),my(s[1])); ctx.lineTo(mx(d.x),my(d.y)); ctx.stroke(); ctx.setLineDash([]);
-      decoy(d,G.ph!=='task'&&G.mv&&G.mv.j===j||G.ph==='exp'&&G.ex&&G.ex.j===j, G.ph==='wrong'&&G.mv&&G.mv.j===j&&G.mv.t>G.mv.d*.35); }); }
-  /* пальмы */
-  for(const p of PALMS) palm(p[0],p[1],1,Math.sin(p[0])*.6);
-  /* точки маршрута */
-  for(let i=1;i<=NST;i++){ const p=WP[i]; if(i===NST){ continue; } const X=mx(p[0]),Y=my(p[1]),r=Math.max(9,17*MS); const s=G.ss[i], cur=i===G.st&&G.ph!=='menu'&&G.ph!=='over';
-    if(cur){ const pr=r*(1.45+Math.sin(tGame*5)*.15); ctx.fillStyle='rgba(255,62,165,.28)'; ctx.beginPath(); ctx.arc(X,Y,pr,0,7); ctx.fill(); }
-    ctx.fillStyle=s===1?C.yel:s===2?'#FFD9A0':s===3?'#D7CCE8':cur?C.pink:'#fff'; ctx.strokeStyle=C.ink; ctx.lineWidth=Math.max(2,3.5*MS); ctx.beginPath(); ctx.arc(X,Y,r,0,7); ctx.fill(); ctx.stroke();
-    ctx.fillStyle=cur?'#fff':C.ink; ctx.font=fnt(Math.max(10,r*1.1)); ctx.textAlign='center'; ctx.textBaseline='middle';
-    if(s===1||s===2){ ctx.strokeStyle=C.ink; ctx.lineWidth=Math.max(2,r*.28); ctx.lineCap='round'; ctx.beginPath(); ctx.moveTo(X-r*.45,Y); ctx.lineTo(X-r*.1,Y+r*.38); ctx.lineTo(X+r*.5,Y-r*.4); ctx.stroke(); }
-    else if(s===3){ ctx.strokeStyle=C.ink; ctx.lineWidth=Math.max(2,r*.24); ctx.lineCap='round'; ctx.beginPath(); ctx.moveTo(X-r*.15,Y-r*.4); ctx.lineTo(X+r*.25,Y); ctx.lineTo(X-r*.15,Y+r*.4); ctx.stroke(); }
-    else ctx.fillText(String(i),X,Y+1); }
-  chest(G.ph==='win'?easeBack(clamp(G.win/1.2,0,1)):G.ph==='over'?1:0);
-  /* Лола */
-  const [lx,ly]=lolaXY(); const walking=G.mv&&G.mv.k!=='stay'&&(G.ph==='cd'||G.ph==='walk'||G.ph==='wrong')&&!(G.mv.k==='dec'&&G.mv.t>G.mv.d*.35&&G.mv.t<G.mv.d*.7);
-  let mood=G.ph==='win'||G.res&&G.res.ok?'happy':G.ph==='wrong'||G.ph==='exp'?'sad':'';
-  const k=Math.max(.5,MS*1.05); let ly2=ly;
-  if(G.ph==='wrong'&&G.mv){ const f=G.mv.t/G.mv.d; if(f>.35&&f<.7){ const q=(f-.35)/.35; if(G.ex&&G.ex.dt==='hole') ly2=ly+Math.sin(q*Math.PI)*24; if(G.ex&&G.ex.dt==='crab') ly2=ly-Math.abs(Math.sin(q*Math.PI*3))*26; if(G.ex&&G.ex.dt==='swamp') ly2=ly+Math.sin(q*Math.PI)*12; } }
-  if(G.ph==='win') ly2=ly-Math.abs(Math.sin(G.win*7))*18;
-  const atChest=G.st===NST&&(G.ph==='task'||G.ph==='win'||G.ph==='exp'||G.ph==='over'||G.ph==='walk'&&G.mv&&G.mv.k==='stay');
-  const ox=atChest?-54:-26*lolaOf, oy=atChest?0:10*lolaOf; drawLola(lx+ox,ly2-2+oy,k,atChest?1:lolaDir,walking,mood);
-  if(G.ph==='wrong'&&G.mv&&G.ex){ const f=G.mv.t/G.mv.d; if(f>.35&&f<.75&&(G.ex.dt==='swamp')){ ctx.fillStyle='#6BAA3A'; for(let i=0;i<6;i++){ const a=i/6*Math.PI*2+tGame*2; ctx.beginPath(); ctx.arc(mx(lx)+Math.cos(a)*30*k,my(ly2)-20*k+Math.sin(a)*14*k-((f-.35)*120*k)%30,4*k,0,7); ctx.fill(); } } }
-  /* реплика */
-  const say=bark?bark.txt:G.ph==='wrong'&&G.mv&&G.mv.t>G.mv.d*.4?'Ой!':null;
-  if(say){ const X=mx(lx+ox)+22*k, Y=my(ly2+oy)-74*k; ctx.font=fnt(Math.max(13,18*k)); const w=ctx.measureText(say).width+20; ctx.fillStyle='#fff'; ctx.strokeStyle=C.ink; ctx.lineWidth=3; rr(X-w/2,Y-17,w,34,14); ctx.fill(); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(X-8,Y+16); ctx.lineTo(X-16,Y+28); ctx.lineTo(X+2,Y+16); ctx.fill(); ctx.fillStyle=C.ink; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(say,X,Y+1); }
-  ctx.restore();
-  /* счётчик на карте */
-  if(G.ph!=='menu'&&G.ph!=='over'){ const s=clamp(Math.min(MAP.w,MAP.h*1.3)*.03,12,19); ctx.font=fnt(s); const t2=fmtT(G.tm), w2=measTok(t2,s)+s*2.8; const x0=MAP.x+MAP.w-w2-12, y0=MAP.y+10;
-    ctx.fillStyle='#fff'; ctx.strokeStyle=C.ink; ctx.lineWidth=3; rr(x0,y0,w2,s*2.4,s*1.2); ctx.fill(); ctx.stroke(); icoClock(x0+s*1.2,y0+s*1.2,s*.62); ctx.fillStyle=C.ink; ctx.textAlign='left'; ctx.textBaseline='middle'; ctx.fillText(t2,x0+s*2.1,y0+s*1.25); }
-  ctx.restore(); }
+
 function icoBack(x,y,s){ ctx.save(); ctx.translate(x,y); ctx.strokeStyle=C.ink; ctx.fillStyle='#fff'; ctx.lineWidth=Math.max(2,s*.14); ctx.lineJoin='round'; ctx.beginPath(); ctx.moveTo(-s*.9,0); ctx.lineTo(-s*.4,-s*.5); ctx.lineTo(s*.8,-s*.5); ctx.lineTo(s*.8,s*.5); ctx.lineTo(-s*.4,s*.5); ctx.closePath(); ctx.fill(); ctx.stroke();
   ctx.lineCap='round'; ctx.beginPath(); ctx.moveTo(-s*.05,-s*.2); ctx.lineTo(s*.4,s*.2); ctx.moveTo(s*.4,-s*.2); ctx.lineTo(-s*.05,s*.2); ctx.stroke(); ctx.restore(); }
 function icoNext(x,y,s){ ctx.save(); ctx.translate(x,y); ctx.strokeStyle=C.ink; ctx.lineWidth=Math.max(2,s*.16); ctx.lineCap='round'; ctx.lineJoin='round';
@@ -615,173 +378,134 @@ function bone(x,y,s){ ctx.save(); ctx.translate(x,y); ctx.rotate(-.5); ctx.fillS
   ctx.beginPath(); ctx.rect(-s*.55,-s*.18,s*1.1,s*.36); ctx.fill(); ctx.stroke(); for(const a of [-1,1]) for(const b of [-1,1]){ ctx.beginPath(); ctx.arc(a*s*.62,b*s*.2,s*.24,0,7); ctx.fill(); ctx.stroke(); }
   ctx.fillRect(-s*.55,-s*.16,s*1.1,s*.32); ctx.restore(); }
 
-/* ================== карточка задания ================== */
+
+function drawMap(){ ctx.save(); if(shake>0&&!RM) ctx.translate(Math.sin(tGame*80)*shake*10,0);
+  ctx.save(); ctx.beginPath(); ctx.rect(MAP.x,MAP.y,MAP.w,MAP.h); ctx.clip();
+  islandShape(0); ctx.save(); ctx.lineWidth=Math.max(6,22*MS); ctx.strokeStyle='rgba(255,255,255,.5)'; ctx.stroke(); ctx.restore();
+  islandShape(5*MS); ctx.fillStyle='rgba(36,27,58,.25)'; ctx.fill();
+  islandShape(0); ctx.fillStyle=C.sand; ctx.fill(); ctx.lineWidth=Math.max(2.5,4*MS); ctx.strokeStyle=C.ink; ctx.stroke();
+  ctx.save(); islandShape(0); ctx.clip(); ctx.fillStyle=C.grass; ctx.beginPath(); ctx.ellipse(mx(450),my(380),370*MS,250*MS,-.1,0,7); ctx.fill();
+  ctx.fillStyle='#A5E68A'; ctx.beginPath(); ctx.ellipse(mx(420),my(360),300*MS,190*MS,-.1,0,7); ctx.fill();
+  ctx.fillStyle='#7FDFF0'; ctx.strokeStyle=C.ink; ctx.lineWidth=Math.max(2,3*MS); ctx.beginPath(); ctx.ellipse(mx(640),my(500),62*MS,34*MS,.3,0,7); ctx.fill(); ctx.stroke();
+  /* сетка шагов */
+  ctx.strokeStyle='rgba(36,27,58,.13)'; ctx.lineWidth=1; for(let i=0;i<NX;i++){ ctx.beginPath(); ctx.moveTo(mx(nx(i)),my(ny(0))); ctx.lineTo(mx(nx(i)),my(ny(NY-1))); ctx.stroke(); } for(let j=0;j<NY;j++){ ctx.beginPath(); ctx.moveTo(mx(nx(0)),my(ny(j))); ctx.lineTo(mx(nx(NX-1)),my(ny(j))); ctx.stroke(); }
+  ctx.restore();
+  for(const f of FLOW){ ctx.fillStyle=f[2]<.5?C.pink:'#fff'; ctx.beginPath(); ctx.arc(mx(f[0]),my(f[1]),Math.max(1.5,3*MS),0,7); ctx.fill(); }
+  volcano(); ship(); for(const r of ROCKS) rock(r[0],r[1],1); for(const p of PALMS) palm(p[0],p[1],.85,Math.sin(p[0])*.6);
+  compass();
+  if(G.rt&&G.ph!=='menu'){ const s=G.rt.s;
+    /* верный путь — после раскопок */
+    if(G.ph==='end'){ const pts=[s]; let c=s.slice(); for(const m of G.rt.mv){ const D=M.DIRS[m.d]; c=[c[0]+D.dx*m.L,c[1]+D.dy*m.L]; pts.push(c); }
+      const u=clamp(G.et/2.2,0,1)*(pts.length-1); ctx.setLineDash([Math.max(5,12*MS),Math.max(4,8*MS)]); ctx.lineWidth=Math.max(3,7*MS); ctx.strokeStyle='#E0A800'; ctx.lineCap='round'; ctx.beginPath();
+      for(let i=0;i<pts.length;i++){ if(i>u+1) break; let p=pts[i]; if(i>u){ const q=pts[i-1],f=u-(i-1); p=[q[0]+(p[0]-q[0])*f,q[1]+(p[1]-q[1])*f]; } i?ctx.lineTo(mx(nx(p[0])),my(ny(p[1]))):ctx.moveTo(mx(nx(p[0])),my(ny(p[1]))); } ctx.stroke(); ctx.setLineDash([]); }
+    /* путь Лолы */
+    const pts=G.path.slice(); if(G.ph==='walk'&&G.wk) pts.push(lolaG());
+    ctx.lineWidth=Math.max(3,6*MS); ctx.strokeStyle=C.pink; ctx.lineCap='round'; ctx.lineJoin='round'; ctx.beginPath(); pts.forEach((p,i)=>i?ctx.lineTo(mx(nx(p[0])),my(ny(p[1]))):ctx.moveTo(mx(nx(p[0])),my(ny(p[1])))); ctx.stroke();
+    /* следы-шаги */
+    ctx.fillStyle='rgba(36,27,58,.55)'; for(let i=1;i<pts.length;i++){ const a=pts[i-1],b=pts[i]; const n=Math.round(Math.abs(b[0]-a[0])+Math.abs(b[1]-a[1])); for(let k=1;k<=n;k++){ const x=a[0]+(b[0]-a[0])*k/n, y=a[1]+(b[1]-a[1])*k/n; ctx.beginPath(); ctx.arc(mx(nx(x)),my(ny(y)),Math.max(2,3.4*MS),0,7); ctx.fill(); } }
+    /* развилки */
+    G.path.forEach((p,i)=>{ const X=mx(nx(p[0])),Y=my(ny(p[1])),r=Math.max(7,12*MS); ctx.fillStyle=i===0?C.teal:'#fff'; ctx.strokeStyle=C.ink; ctx.lineWidth=Math.max(2,3*MS); ctx.beginPath(); ctx.arc(X,Y,r,0,7); ctx.fill(); ctx.stroke();
+      if(i===0){ ctx.fillStyle='#fff'; ctx.beginPath(); for(let q=0;q<10;q++){ const a=-Math.PI/2+q*Math.PI/5, rr2=q%2?r*.32:r*.72; q?ctx.lineTo(X+Math.cos(a)*rr2,Y+Math.sin(a)*rr2):ctx.moveTo(X+Math.cos(a)*rr2,Y+Math.sin(a)*rr2); } ctx.closePath(); ctx.fill(); }
+      else { ctx.fillStyle=C.ink; ctx.font=fnt(Math.max(9,r*1.05)); ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(String(i),X,Y+1); } });
+    if(G.ph==='end'){ const ch=G.rt.ch; const a=clamp((G.et-1.6)/.6,0,1); if(a>0){ ctx.save(); ctx.globalAlpha=a; chest(G.fd?easeBack(clamp((G.et-1.8)/1,0,1)):0,nx(ch[0]),ny(ch[1])); ctx.restore(); }
+      if(!G.fd){ const X=mx(nx(G.pos[0])),Y=my(ny(G.pos[1])); ctx.fillStyle='#4A2E1A'; ctx.strokeStyle=C.ink; ctx.lineWidth=2; ctx.beginPath(); ctx.ellipse(X+22*MS,Y+6*MS,18*MS,8*MS,0,0,7); ctx.fill(); ctx.stroke(); } }
+    if(G.ph==='dig'){ const X=mx(nx(G.pos[0])),Y=my(ny(G.pos[1])); ctx.fillStyle='#4A2E1A'; ctx.beginPath(); ctx.ellipse(X+20*MS,Y+6*MS,clamp(G.dig*12,2,18)*MS,clamp(G.dig*5,1,8)*MS,0,0,7); ctx.fill(); }
+    /* Лола */
+    const g=lolaG(); const walking=G.ph==='walk'&&G.wk&&G.wk.real>0; const k=Math.max(.5,MS*.95);
+    let mood=G.ph==='end'?(G.fd?'happy':'sad'):''; let yo=0; if(G.ph==='dig') yo=-Math.abs(Math.sin(G.dig*14))*6; if(G.ph==='end'&&G.fd) yo=-Math.abs(Math.sin(G.et*7))*16;
+    const atC=G.ph==='end'&&G.fd; drawLola(nx(g[0])-(atC?44:0),ny(g[1])+4+yo/MS,k,G.ph==='dig'?1:lolaDir,walking,mood);
+    const say=bark?bark.txt:G.ph==='walk'&&G.wk&&G.wk.real?String(Math.min(G.wk.real,Math.floor(clamp(G.wk.t/G.wk.dur,0,1)*G.wk.real))):G.ph==='end'&&!G.fd?'Пусто!':null;
+    if(say){ const p=lolaPx(); const X=p[0]+18*k-(atC?44*MS:0), Y=p[1]-70*k; ctx.font=fnt(Math.max(13,18*k)); const w=ctx.measureText(say).width+20; ctx.fillStyle='#fff'; ctx.strokeStyle=C.ink; ctx.lineWidth=3; rr(X-w/2,Y-17,w,34,14); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(X-8,Y+16); ctx.lineTo(X-16,Y+28); ctx.lineTo(X+2,Y+16); ctx.fill(); ctx.fillStyle=C.ink; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(say,X,Y+1); } }
+  ctx.restore();
+  if(G.ph!=='menu'){ const s=clamp(Math.min(MAP.w,MAP.h*1.3)*.03,12,19); ctx.font=fnt(s); const t2=fmtT(G.tm), w2=measTok(t2,s)+s*2.8; const x0=MAP.x+MAP.w-w2-12, y0=MAP.y+MAP.h-s*2.4-12;
+    ctx.fillStyle='#fff'; ctx.strokeStyle=C.ink; ctx.lineWidth=3; rr(x0,y0,w2,s*2.4,s*1.2); ctx.fill(); ctx.stroke(); icoClock(x0+s*1.2,y0+s*1.2,s*.62); ctx.fillStyle=C.ink; ctx.textAlign='left'; ctx.textBaseline='middle'; ctx.fillText(t2,x0+s*2.1,y0+s*1.25); }
+  ctx.restore(); }
+function compass(){ const X=mx(905),Y=my(95),r=Math.max(22,46*MS); ctx.save(); ctx.translate(X,Y); ctx.fillStyle='#fff'; ctx.strokeStyle=C.ink; ctx.lineWidth=3; ctx.beginPath(); ctx.arc(0,0,r*.78,0,7); ctx.fill(); ctx.stroke();
+  for(const [a,col] of [[0,C.pink],[Math.PI/2,C.yel],[Math.PI,C.yel],[Math.PI*1.5,C.yel]]){ ctx.save(); ctx.rotate(a); ctx.fillStyle=col; ctx.beginPath(); ctx.moveTo(0,-r*.7); ctx.lineTo(r*.16,0); ctx.lineTo(-r*.16,0); ctx.closePath(); ctx.fill(); ctx.lineWidth=2; ctx.stroke(); ctx.restore(); }
+  ctx.fillStyle=C.ink; ctx.font=fnt(Math.max(10,r*.36)); ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText('С',0,-r*1.02); ctx.fillText('Ю',0,r*1.04); ctx.fillText('З',-r*1.04,0); ctx.fillText('В',r*1.04,0); ctx.restore(); }
+
+/* ================== карточка ================== */
 function btn(x,y,w,h,label,o){ o=o||{}; const s=o.s||16; const pr=o.down?3:0;
   ctx.fillStyle=C.ink; rr(x,y+(o.flat?3:6),w,h,o.r||14); ctx.fill();
   ctx.fillStyle=o.bg||'#fff'; rr(x,y+pr,w,h,o.r||14); ctx.fill(); ctx.lineWidth=3; ctx.strokeStyle=C.ink; ctx.stroke();
   if(label){ if(typeof label==='string'){ ctx.fillStyle=o.col||C.ink; let fs=s; ctx.font=fnt(fs); const tw=ctx.measureText(label).width; if(tw>w-14) fs*=(w-14)/tw; ctx.font=fnt(fs); ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(label,x+w/2,y+h/2+pr+1); }
     else drawLine(label,x+w/2,y+h/2+pr,s,o.col||C.ink); }
   if(o.a) hot.push({x,y,w,h:h+6,a:o.a,i:o.i}); }
-function title(tk){ return G.rt?'Перед сундуком · '+M.PLACE[G.rt-1]:'Точка '+G.st+' из '+NST+' · '+M.PLACE[G.st-1]; }
-/* раскладка: меряем при размере s; если не влезает — уменьшаем */
-function cardLayout(){ const key=[G.gid,G.ph,G.si,G.ep,W,H,G.ph==='exp'?1:0].join('|'); if(cardCache&&cardCache.key===key) return cardCache;
-  let s=clamp(Math.min(CARD.w/19,H/25),13,30); let L=null;
-  for(let it=0;it<14;it++){ L=drawCard(s,true); if(L.h<=CARD.h-8) break; s*=.93; }
-  cardCache={key,s}; return cardCache; }
+
+function arrow(x,y,s,d,col){ ctx.save(); ctx.translate(x,y); ctx.rotate({N:-Math.PI/2,S:Math.PI/2,W:Math.PI,E:0}[d]); ctx.strokeStyle=col; ctx.lineWidth=Math.max(3,s*.2); ctx.lineCap='round'; ctx.lineJoin='round';
+  ctx.beginPath(); ctx.moveTo(-s*.6,0); ctx.lineTo(s*.6,0); ctx.moveTo(s*.15,-s*.45); ctx.lineTo(s*.6,0); ctx.lineTo(s*.15,s*.45); ctx.stroke(); ctx.restore(); }
+function cardLayout(){ const key=[G.ph,G.k,G.round,W,H].join('|'); if(cardCache&&cardCache.key===key) return cardCache;
+  let s=clamp(Math.min(CARD.w/19,H/25),12,30); for(let it=0;it<16;it++){ const L=drawCard(s,true); if(L.h<=CARD.h-8) break; s*=.93; } cardCache={key,s}; return cardCache; }
 function drawCardBox(){ const x=CARD.x,y=CARD.y,w=CARD.w,h=CARD.h, sc=.92+.08*easeBack(cardPop);
   ctx.save(); ctx.translate(x+w/2,y+h/2); ctx.scale(sc,sc); ctx.translate(-(x+w/2),-(y+h/2));
   ctx.fillStyle=C.ink; rr(x+6,y+7,w,h,26); ctx.fill(); ctx.fillStyle='#fff'; rr(x,y,w,h,26); ctx.fill(); ctx.lineWidth=4; ctx.strokeStyle=C.ink; ctx.stroke();
-  if(G.ph!=='menu'){ const L=cardLayout(); drawCard(L.s,false); }
-  ctx.restore(); }
-function drawCard(s,meas){ const x0=CARD.x+s*1.0, w=CARD.w-s*2.0; let y=CARD.y+s*.9; const tk=G.tk; if(!tk) return {h:0};
-  const D=!meas;
-  /* шапка */
-  const hh=s*1.9; if(D){ const t=title(tk); ctx.font=fnt(s*.82); const tw=Math.min(w-s*5,ctx.measureText(t).width+s*1.6); ctx.fillStyle=C.pink; rr(x0,y,tw,hh,hh/2); ctx.fill(); ctx.lineWidth=3; ctx.strokeStyle=C.ink; ctx.stroke();
-    ctx.fillStyle='#fff'; ctx.textAlign='left'; ctx.textBaseline='middle'; ctx.save(); ctx.beginPath(); ctx.rect(x0,y,tw-s*.5,hh); ctx.clip(); ctx.fillText(t,x0+s*.8,y+hh/2+1); ctx.restore();
-    const bt=G.bo+''; ctx.font=fnt(s); const bw=ctx.measureText(bt).width+s*2.6; ctx.fillStyle=C.yel2; rr(x0+w-bw,y,bw,hh,hh/2); ctx.fill(); ctx.stroke(); bone(x0+w-bw+s*1.05,y+hh/2,s*.8); ctx.fillStyle=C.ink; ctx.textAlign='right'; ctx.fillText(bt,x0+w-s*.6,y+hh/2+1); }
+  const L=cardLayout(); drawCard(L.s,false); ctx.restore(); }
+function pill(x,y,t,s,bg,col,D){ ctx.font=fnt(s*.82); const w=ctx.measureText(t).width+s*1.6, h=s*1.9; if(D){ ctx.fillStyle=bg; rr(x,y,w,h,h/2); ctx.fill(); ctx.lineWidth=3; ctx.strokeStyle=C.ink; ctx.stroke(); ctx.fillStyle=col; ctx.textAlign='left'; ctx.textBaseline='middle'; ctx.fillText(t,x+s*.8,y+h/2+1); } return w; }
+function drawCard(s,meas){ const D=!meas, x0=CARD.x+s, w=CARD.w-s*2; let y=CARD.y+s*.9; if(!G.rt) return {h:0};
+  const hh=s*1.9, t=G.ph==='end'?'Раскопки':'Записка пирата · шаг '+Math.min(G.k+1,NMOVES)+' из '+NMOVES;
+  if(D){ pill(x0,y,t,s,C.pink,'#fff',true); const bt=G.bo+''; ctx.font=fnt(s); const bw=ctx.measureText(bt).width+s*2.6; ctx.fillStyle=C.yel2; rr(x0+w-bw,y,bw,hh,hh/2); ctx.fill(); ctx.lineWidth=3; ctx.strokeStyle=C.ink; ctx.stroke(); bone(x0+w-bw+s*1.05,y+hh/2,s*.8); ctx.fillStyle=C.ink; ctx.textAlign='right'; ctx.textBaseline='middle'; ctx.fillText(bt,x0+w-s*.6,y+hh/2+1); }
   y+=hh+s*.7;
-  if(G.ph==='exp'||G.ph==='wrong') return expCard(s,x0,w,y,D);
-  if(G.ph==='walk'||G.ph==='win'||G.ph==='cd'){ return msgCard(s,x0,w,y,D); }
-  /* условие */
-  const qs=s*1.0; for(const l of wrapToks(tk.q,w,qs)){ const lh=lineH(l,qs); if(D) drawLine(l,x0,y+lh/2,qs,C.ink,'left'); y+=lh; }
-  y+=s*.4;
-  if(tk.pic&&tk.pic.t==='most') y=planks(tk.pic,x0,w,y,s,D);
-  if(tk.k==='ch') y=tk.odd?stones(tk,x0,w,y,s,D):signs(tk,x0,w,y,s,D);
-  else if(tk.k==='steps') y=steps(tk,x0,w,y,s,D);
-  else if(tk.k==='err') y=errCard(tk,x0,w,y,s,D);
-  else y=inputArea(tk,x0,w,y,s,D,tk.lock?'lock':null);
-  /* подсказка */
-  if(G.tip&&D){ const tx={empty:'Сначала впиши ответ в окошко',reduce:'Верно! Только дробь можно сократить',whole:'Верно! Только выдели целую часть',step:'Верно! Следующая строчка'}[G.tip.k];
-    const ts=s*.85; ctx.font=fnt(ts); const tw=Math.min(w,ctx.measureText(tx).width+s*2); const tyy=CARD.y+s*3.1; ctx.globalAlpha=clamp(G.tip.t*3,0,1); ctx.fillStyle=G.tip.k==='step'?C.teal:C.yel2; rr(x0+(w-tw)/2,tyy,tw,s*2,s); ctx.fill(); ctx.lineWidth=3; ctx.strokeStyle=C.ink; ctx.stroke();
-    ctx.fillStyle=G.tip.k==='step'?'#fff':C.ink; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(tx,x0+w/2,tyy+s+1); ctx.globalAlpha=1; }
-  /* низ: пропустить (+ проверить) */
-  const bh=s*2.3, by=CARD.y+CARD.h-bh-s*.9-6; const needChk=!(tk.k==='ch'||(tk.k==='err'&&G.ep==='tap'));
-  y+=s*.6; const yEnd=y+bh+s*.9;
-  if(D&&role!=='watch'||D&&role==='watch'){ const wa=role!=='watch'; const sw=needChk?Math.min(w*.44,s*11):Math.min(w,s*13);
-    if(canSkip()) btn(x0,by,sw,bh,'Пропустить задание',{s:s*.78,a:wa?'skip':null});
-    else { ctx.font=fnt(s*.72); const t1=G.rt?'Без этой задачи сундук не открыть':'Замок не пропустить'; const ts=Math.min(s*.72,s*.72*sw/Math.max(1,ctx.measureText(t1).width)); ctx.font=fnt(ts); ctx.fillStyle='#8a7aa6'; ctx.textAlign='left'; ctx.textBaseline='middle'; ctx.fillText(t1,x0,by+bh/2); }
-    if(needChk) btn(x0+w-Math.min(w*.52,s*12),by,Math.min(w*.52,s*12),bh,tk.lock?'Открыть замок':'Проверить',{s:s*.95,bg:C.pink,col:'#fff',a:wa?'check':null}); }
-  return {h:yEnd-CARD.y+s*.6}; }
-function msgCard(s,x0,w,y,D){ const cy=CARD.y+CARD.h*.5;
-  if(D){ let t1,t2,col=C.ink;
-    if(G.ph==='cd'){ t1='Вперёд за кладом!'; t2='Лола бежит к первой точке'; }
-    else if(G.ph==='win'){ t1='Замок открыт!'; t2='Сундук с кладом найден'; col=C.pink2; }
-    else if(G.res&&G.res.skip){ t1='Пропускаем'; t2='Задание будет ждать перед сундуком'; }
-    else { t1='Верно!'; t2=G.res?'+'+G.res.gain+' '+(G.res.gain===1?'косточка':'косточки')+(G.mv&&G.mv.k==='stay'?(G.back.length?' · ещё пропущенное':' · теперь замок'):' · бежим дальше'):''; col=C.teal; }
-    const k=easeBack(clamp(cardPop,0,1)); ctx.save(); ctx.translate(x0+w/2,cy-s*2); ctx.scale(k,k); ctx.font=fnt(s*2.2); ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.lineWidth=6; ctx.strokeStyle=C.yel; ctx.strokeText(t1,0,0); ctx.fillStyle=col; ctx.fillText(t1,0,0); ctx.restore();
-    ctx.font=fnt(s*1.05); ctx.fillStyle='#4a3d63'; ctx.textAlign='center'; ctx.fillText(t2,x0+w/2,cy+s*.9);
-    if(G.res&&G.res.ok&&G.ph==='walk'){ for(let i=0;i<G.res.gain;i++) bone(x0+w/2+(i-(G.res.gain-1)/2)*s*2.4,cy+s*3.2-Math.abs(Math.sin(tGame*6+i))*s*.6,s*1.2); } }
-  return {h:CARD.h*.6}; }
-function expCard(s,x0,w,y,D){ const ex=G.ex; if(!ex) return {h:y-CARD.y};
-  const showN=G.ph==='exp'?Math.floor(ex.t/.55)+1:0;
-  if(D){ const tt='Ой! Лола свернула не туда'; let ts=s*1.35; ctx.font=fnt(ts); const tw=ctx.measureText(tt).width; if(tw>w) ts*=w/tw; ctx.font=fnt(ts); ctx.fillStyle=C.pink2; ctx.textAlign='left'; ctx.textBaseline='middle'; ctx.fillText(tt,x0,y+s*.8); }
+  if(G.ph==='end') return endCard(s,x0,w,y,D);
+  if(G.ph==='walk'||G.ph==='dig'){ const cy=CARD.y+CARD.h*.5; if(D){ const a=G.ans[G.ans.length-1]; let t1,t2;
+      if(G.ph==='dig'){ t1='Копаем!'; t2='Лола роет ямку… Есть там сундук?'; } else if(a&&a.d){ t1='Идём'; t2=M.PL(a.n,'шаг','шага','шагов')+' '+M.DIRS[a.d].w; } else { t1='Пропускаем шаг'; t2='Лола стоит на месте'; }
+      ctx.font=fnt(s*2.1); ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.lineWidth=6; ctx.strokeStyle=C.yel; ctx.strokeText(t1,x0+w/2,cy-s*1.5); ctx.fillStyle=C.pink2; ctx.fillText(t1,x0+w/2,cy-s*1.5);
+      ctx.font=fnt(s*1.05); ctx.fillStyle='#4a3d63'; ctx.fillText(t2,x0+w/2,cy+s); } return {h:CARD.h*.6}; }
+  /* записка */
+  const m=G.rt.mv[G.k], qs=s*1.05; const lines=wrapToks(m.q,w-s*1.6,qs); let qh=s*1.2; for(const l of lines) qh+=lineH(l,qs);
+  if(D){ ctx.fillStyle='#FFF1C7'; rr(x0,y,w,qh,12); ctx.fill(); ctx.lineWidth=3; ctx.strokeStyle='#C9932E'; ctx.stroke(); let yy=y+s*.6; for(const l of lines){ const lh=lineH(l,qs); drawLine(l,x0+s*.8,yy+lh/2,qs,C.ink,'left'); yy+=lh; } }
+  y+=qh+s*.7;
+  /* направление */
+  if(D){ ctx.font=fnt(s*.9); ctx.fillStyle='#8a7aa6'; ctx.textAlign='left'; ctx.textBaseline='middle'; ctx.fillText('Куда идти?',x0,y+s*.55); } y+=s*1.4;
+  const ds=['N','S','W','E'], gap=s*.5, two=w<s*21, bw=two?(w-gap)/2:(w-gap*3)/4, bh=s*2.4;
+  ds.forEach((d,i)=>{ const c=two?i%2:i, r=two?Math.floor(i/2):0, x=x0+c*(bw+gap), yy=y+r*(bh+gap); if(!D) return; const sel=G.dir===d;
+    btn(x,yy,bw,bh,'',{bg:sel?C.pink:'#fff',a:role!=='watch'?'dir':null,i:d,r:12,flat:1}); arrow(x+s*1.3,yy+bh/2,s*.9,d,sel?'#fff':C.ink);
+    const lbl=M.DIRS[d].w.replace('на ',''); let fs=s*.95; ctx.font=fnt(fs); const lw2=ctx.measureText(lbl).width, room=bw-s*2.6; if(lw2>room) fs*=room/lw2; ctx.font=fnt(fs); ctx.fillStyle=sel?'#fff':C.ink; ctx.textAlign='left'; ctx.textBaseline='middle'; ctx.fillText(lbl,x+s*2.3,yy+bh/2+1); });
+  y+=(two?2:1)*(bh+gap)+s*.4;
+  /* шаги */
+  const lab='Сколько шагов? ', lw=measTok(lab,s*1.05), bxw=Math.max(s*3.4,(G.inp.length+1)*s*.9+s*.6), bxh=s*2.1, tot=lw+bxw;
+  if(D){ let x=x0+(w-tot)/2; drawLine([lab],x,y+bxh/2,s*1.05,C.ink,'left'); x+=lw; const a=G.ph==='task'; ctx.fillStyle='#FFF0F8'; rr(x,y,bxw,bxh,10); ctx.fill(); ctx.lineWidth=4; ctx.strokeStyle=C.pink; ctx.stroke();
+    ctx.font=fnt(s*1.25); ctx.fillStyle=C.ink; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(G.inp,x+bxw/2,y+bxh/2+1);
+    if(a&&role!=='watch'&&Math.floor(caretT*2)%2===0){ const tw=ctx.measureText(G.inp).width; ctx.fillStyle=C.pink; ctx.fillRect(x+bxw/2+tw/2+2,y+bxh*.22,3,bxh*.56); } }
+  y+=bxh+s*.6;
+  const keys=['1','2','3','4','5','6','7','8','9','0','⌫']; const kg=s*.45, kw=Math.min((w-kg*5)/6,s*3.4), kh=s*2.1, ktw=kw*6+kg*5, kl=x0+(w-ktw)/2;
+  if(D) keys.forEach((k,i)=>{ const r=Math.floor(i/6), c=i%6; const bx=kl+c*(kw+kg), by=y+r*(kh+kg); btn(bx,by,kw,kh,k==='⌫'?'':k,{s:s*1.1,bg:k==='⌫'?C.cream:'#fff',a:role!=='watch'?'key':null,i:k,r:10,flat:1}); if(k==='⌫') icoBack(bx+kw/2,by+kh/2,s); });
+  y+=2*kh+kg+s*.5;
+  if(G.tip&&D){ const tx={dir:'Сначала выбери, куда идти',num:'Впиши, сколько шагов'}[G.tip.k]; const ts=s*.85; ctx.font=fnt(ts); const tw=Math.min(w,ctx.measureText(tx).width+s*2); const tyy=CARD.y+s*3.1; ctx.globalAlpha=clamp(G.tip.t*3,0,1); ctx.fillStyle=C.yel2; rr(x0+(w-tw)/2,tyy,tw,s*2,s); ctx.fill(); ctx.lineWidth=3; ctx.strokeStyle=C.ink; ctx.stroke(); ctx.fillStyle=C.ink; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(tx,x0+w/2,tyy+s+1); ctx.globalAlpha=1; }
+  const bh2=s*2.3, by2=CARD.y+CARD.h-bh2-s*.9-6; y+=s*.4+bh2+s*.9;
+  if(D){ const wa=role!=='watch'; const sw=Math.min(w*.44,s*10); btn(x0,by2,sw,bh2,'Пропустить шаг',{s:s*.8,a:wa?'skip':null}); const gw=Math.min(w*.52,s*11); btn(x0+w-gw,by2,gw,bh2,'Идём!',{s:s*1.05,bg:C.pink,col:'#fff',a:wa?'go':null}); }
+  return {h:y-CARD.y+s*.4}; }
+function endCard(s,x0,w,y,D){ const fd=G.fd;
+  if(D){ const t1=fd?'Клад найден!':'Здесь пусто!'; let ts=s*1.7; ctx.font=fnt(ts); const tw=ctx.measureText(t1).width; if(tw>w) ts*=w/tw; ctx.font=fnt(ts); ctx.textAlign='left'; ctx.textBaseline='middle'; ctx.fillStyle=fd?C.teal:C.pink2; ctx.fillText(t1,x0,y+s*.9); }
   y+=s*2;
-  if(ex.got){ const L=['Твой ответ: ',...ex.got]; const lh=lineH(L,s); if(D){ const ww=drawLine(L,x0,y+lh/2,s,C.red,'left'); ctx.fillStyle=C.red; ctx.fillRect(x0+measTok('Твой ответ: ',s),y+lh/2,ww-measTok('Твой ответ: ',s),Math.max(2,s*.12)); } y+=lh; }
-  if(G.ph==='wrong'){ if(D){ ctx.font=fnt(s); ctx.fillStyle='#8a7aa6'; ctx.textAlign='left'; ctx.fillText('Смотрим, куда она попала…',x0,y+s); } return {h:y+s*2-CARD.y}; }
-  y+=s*.3; if(D){ ctx.font=fnt(s*1.05); ctx.fillStyle=C.ink; ctx.textAlign='left'; ctx.fillText('Разбираем по шагам:',x0,y+s*.7); } y+=s*1.6;
-  const es=s*.98; let n=0;
-  for(const L of ex.exp){ for(const l of wrapToks(L,w-s*1.6,es)){ const lh=lineH(l,es);
-      if(D&&n<showN){ const a=clamp((ex.t-n*.55)/.3,0,1); ctx.globalAlpha=a; ctx.fillStyle=C.cream; rr(x0,y+2,w,lh-4,10); ctx.fill(); ctx.fillStyle=C.yel; ctx.fillRect(x0,y+4,s*.35,lh-8); drawLine(l,x0+s*.9,y+lh/2,es,C.ink,'left'); ctx.globalAlpha=1; }
-      y+=lh+2; } n++; }
-  y+=s*.4;
-  const L=['Верный ответ: ',...ex.a]; const lh=lineH(L,s*1.1); if(D&&showN>ex.exp.length){ drawLine(L,x0,y+lh/2,s*1.1,C.teal,'left'); } y+=lh+s*.4;
-  const bh=s*2.4, by=CARD.y+CARD.h-bh-s*.9-6; y+=bh+s;
-  if(D){ const ok=showN>ex.exp.length; ctx.globalAlpha=ok?1:.45; btn(x0+(w-Math.min(w,s*14))/2,by,Math.min(w,s*14),bh,ex.keep?'Исправить':'Попробовать ещё',{s:s*1.05,bg:C.yel,a:ok&&role!=='watch'?'retry':null}); ctx.globalAlpha=1; }
-  return {h:y-CARD.y}; }
-function planks(pic,x0,w,y,s,D){ const n=pic.n, gap=Math.max(2,s*.15), pw=Math.min((w-gap*(n-1))/n,s*1.6), ph=s*2.4, tw=pw*n+gap*(n-1), l=x0+(w-tw)/2;
-  if(D){ ctx.fillStyle='#7FDFF0'; rr(l-s*.4,y+ph*.55,tw+s*.8,ph*.65,8); ctx.fill(); ctx.lineWidth=2; ctx.strokeStyle=C.ink; ctx.stroke();
-    for(let i=0;i<n;i++){ const br=pic.br.includes(i); const px=l+i*(pw+gap), py=y+(br?Math.sin(tGame*3+i)*1.5:0); ctx.fillStyle=br?C.pink:'#D49A5C'; rr(px,py,pw,ph,4); ctx.fill(); ctx.lineWidth=2.5; ctx.stroke();
-      if(br){ ctx.strokeStyle='#fff'; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(px+pw*.2,py+ph*.3); ctx.lineTo(px+pw*.7,py+ph*.5); ctx.lineTo(px+pw*.3,py+ph*.75); ctx.stroke(); ctx.strokeStyle=C.ink; } } }
-  return y+ph*1.25+s*.4; }
-function signs(tk,x0,w,y,s,D){ if(D){ ctx.font=fnt(s*.9); ctx.fillStyle='#8a7aa6'; ctx.textAlign='left'; ctx.textBaseline='middle'; ctx.fillText('Выбери тропинку с верным ответом:',x0,y+s*.6); } y+=s*1.5;
-  const gap=s*.8, bw=(w-gap)/2, bh=s*3.3; for(let i=0;i<tk.opts.length;i++){ const r=Math.floor(i/2), c=i%2, x=x0+c*(bw+gap), yy=y+r*(bh+gap);
-    if(D){ const L=M.optTok(tk.opts[i]); const sel=G.sel===i; const left=c===0; const tip=s*1.1;
-      ctx.fillStyle=C.ink; signPath(x,yy+5,bw,bh,tip,left); ctx.fill();
-      ctx.fillStyle=sel?(i===tk.ci?C.teal:C.red):i%2?C.yel2:C.yel; signPath(x,yy,bw,bh,tip,left); ctx.fill(); ctx.lineWidth=3; ctx.strokeStyle=C.ink; ctx.stroke();
-      ctx.strokeStyle='rgba(160,97,46,.35)'; ctx.lineWidth=2; for(let k=1;k<3;k++){ ctx.beginPath(); ctx.moveTo(x+(left?tip:6),yy+bh*k/3); ctx.lineTo(x+bw-(left?6:tip),yy+bh*k/3); ctx.stroke(); }
-      const ls=Math.min(s*1.35,(bw-tip-s)/Math.max(1,measLine(L,s*1.35))*s*1.35); drawLine(L,x+bw/2+(left?tip/3:-tip/3),yy+bh/2,ls,C.ink);
-      ctx.font=fnt(s*.6); ctx.fillStyle='rgba(36,27,58,.45)'; ctx.textAlign='center'; ctx.fillText(String(i+1),left?x+bw-s*.6:x+s*.6,yy+s*.6);
-      if(role!=='watch') hot.push({x,y:yy,w:bw,h:bh,a:'opt',i}); } }
-  return y+2*bh+gap+s*.5; }
-function signPath(x,y,w,h,t,left){ ctx.beginPath(); if(left){ ctx.moveTo(x,y+h/2); ctx.lineTo(x+t,y); ctx.lineTo(x+w-8,y); ctx.quadraticCurveTo(x+w,y,x+w,y+8); ctx.lineTo(x+w,y+h-8); ctx.quadraticCurveTo(x+w,y+h,x+w-8,y+h); ctx.lineTo(x+t,y+h); }
-  else { ctx.moveTo(x+w,y+h/2); ctx.lineTo(x+w-t,y); ctx.lineTo(x+8,y); ctx.quadraticCurveTo(x,y,x,y+8); ctx.lineTo(x,y+h-8); ctx.quadraticCurveTo(x,y+h,x+8,y+h); ctx.lineTo(x+w-t,y+h); } ctx.closePath(); }
-function stones(tk,x0,w,y,s,D){ const gap=s*.8, bw=(w-gap)/2, bh=s*3.4; for(let i=0;i<tk.opts.length;i++){ const r=Math.floor(i/2), c=i%2, x=x0+c*(bw+gap), yy=y+r*(bh+gap);
-    if(D){ const sel=G.sel===i; ctx.fillStyle=C.ink; stonePath(x,yy+5,bw,bh,i); ctx.fill(); ctx.fillStyle=sel?(i===tk.ci?C.teal:C.red):['#C9B8F0','#B9A6D9','#D4C6F5','#C2B0EA'][i]; stonePath(x,yy,bw,bh,i); ctx.fill(); ctx.lineWidth=3; ctx.strokeStyle=C.ink; ctx.stroke();
-      ctx.fillStyle='rgba(255,255,255,.5)'; ctx.beginPath(); ctx.ellipse(x+bw*.28,yy+bh*.28,bw*.1,bh*.08,-.4,0,7); ctx.fill();
-      const L=tk.opts[i].L; const ls=Math.min(s*1.25,(bw-s*1.4)/Math.max(1,measLine(L,s*1.25))*s*1.25); drawLine(L,x+bw/2,yy+bh/2+2,ls,C.ink);
-      if(role!=='watch') hot.push({x,y:yy,w:bw,h:bh,a:'opt',i}); } }
-  return y+2*bh+gap+s*.5; }
-function stonePath(x,y,w,h,i){ const j=[[.06,.1],[.02,.14],[.08,.04],[.04,.08]][i]; ctx.beginPath(); ctx.moveTo(x+w*.15,y+h*j[0]); ctx.lineTo(x+w*.85,y+h*j[1]); ctx.quadraticCurveTo(x+w,y+h*.2,x+w*.98,y+h*.6); ctx.quadraticCurveTo(x+w*.96,y+h,x+w*.7,y+h*.98);
-  ctx.lineTo(x+w*.2,y+h); ctx.quadraticCurveTo(x,y+h*.95,x+w*.02,y+h*.55); ctx.quadraticCurveTo(x+w*.03,y+h*.08,x+w*.15,y+h*j[0]); ctx.closePath(); }
-/* окошки ввода */
-function boxW(s,txt){ return Math.max(s*2.6,(String(txt).length+1)*s*.82+s*.6); }
-function inputBoxes(kind,x,cy,s,D,big){ const b=G.inp, bh=s*1.9*(big?1.15:1); let w=0; const watch=role==='watch';
-  const one=(i,bx,by,bw,h)=>{ if(D){ const a=G.act===i&&G.ph==='task'; ctx.fillStyle=a?'#FFF0F8':'#fff'; rr(bx,by,bw,h,10); ctx.fill(); ctx.lineWidth=a?4:3; ctx.strokeStyle=a?C.pink:C.ink; ctx.stroke();
-      ctx.font=fnt(s*1.15*(big?1.15:1)); ctx.fillStyle=C.ink; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(b[i]||'',bx+bw/2,by+h/2+1);
-      if(a&&Math.floor(caretT*2)%2===0&&!watch){ ctx.font=fnt(s*1.15*(big?1.15:1)); const tw=ctx.measureText(b[i]||'').width; ctx.fillStyle=C.pink; ctx.fillRect(bx+bw/2+tw/2+2,by+h*.22,3,h*.56); }
-      if(!watch) hot.push({x:bx,y:by,w:bw,h,a:'box',i}); } };
-  if(kind==='n'){ const bw=boxW(s,b[0]); if(x!==null) one(0,x,cy-bh/2,bw,bh); return bw; }
-  if(kind==='lock'){ const dw=s*2.6, dh=s*3.4, g=s*.5; const tw=dw*3+g*2; if(x!==null&&D){ ctx.fillStyle='#A0612E'; rr(x-s*.6,cy-dh/2-s*.6,tw+s*1.2,dh+s*1.2,14); ctx.fill(); ctx.lineWidth=3; ctx.strokeStyle=C.ink; ctx.stroke();
-      const v=(b[0]||''); for(let i=0;i<3;i++){ const ch=v[i]||''; const bx=x+i*(dw+g); const gr=ctx.createLinearGradient(0,cy-dh/2,0,cy+dh/2); gr.addColorStop(0,'#E9E2F7'); gr.addColorStop(.5,'#fff'); gr.addColorStop(1,'#E9E2F7'); ctx.fillStyle=gr; rr(bx,cy-dh/2,dw,dh,8); ctx.fill(); ctx.lineWidth=i===v.length&&G.ph==='task'?4:3; ctx.strokeStyle=i===v.length&&G.ph==='task'?C.pink:C.ink; ctx.stroke();
-        ctx.font=fnt(s*1.9); ctx.fillStyle=C.ink; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(ch||'·',bx+dw/2,cy+2); ctx.fillStyle='rgba(36,27,58,.18)'; ctx.font=fnt(s*.8); ctx.fillText(ch?String((+ch+9)%10):'',bx+dw/2,cy-dh*.36); ctx.fillText(ch?String((+ch+1)%10):'',bx+dw/2,cy+dh*.38); }
-      if(!watch) hot.push({x,y:cy-dh/2,w:tw,h:dh,a:'box',i:0}); }
-    return tw; }
-  const fw=Math.max(s*2.5,boxW(s*.9,b[kind==='f'?0:1]),boxW(s*.9,b[kind==='f'?1:2])), fh=s*1.6;
-  let lx=x;
-  if(kind==='m'){ const ww=boxW(s,b[0]); if(x!==null) one(0,lx,cy-bh/2,ww,bh); lx=x===null?0:lx+ww+s*.4; w+=ww+s*.4; }
-  if(x!==null){ const i0=kind==='f'?0:1; one(i0,lx,cy-fh-s*.2,fw,fh); one(i0+1,lx,cy+s*.2,fw,fh); if(D){ ctx.fillStyle=C.ink; ctx.fillRect(lx-s*.1,cy-s*.06,fw+s*.2,Math.max(3,s*.14)); } }
-  return w+fw; }
-function keypad(x0,w,y,s,D,kind){ const keys=['1','2','3','4','5','6','7','8','9','0','⌫',kind==='n'||kind==='lock'?'':'→']; const gap=s*.45, kw=Math.min((w-gap*5)/6,s*3.4), kh=s*2.1, tw=kw*6+gap*5, l=x0+(w-tw)/2;
-  if(D) keys.forEach((k,i)=>{ if(!k) return; const r=Math.floor(i/6), c=i%6; { const bx=l+c*(kw+gap), by=y+r*(kh+gap); btn(bx,by,kw,kh,k==='⌫'||k==='→'?'':k,{s:s*1.1,bg:k==='⌫'||k==='→'?C.cream:'#fff',a:role!=='watch'?'key':null,i:k,r:10,flat:1}); if(k==='⌫') icoBack(bx+kw/2,by+kh/2,s); if(k==='→') icoNext(bx+kw/2,by+kh/2,s); } });
-  return y+2*kh+gap+s*.5; }
-function inputArea(tk,x0,w,y,s,D,lock){ const kind=lock?'lock':tk.inp||'n'; const bw=inputBoxes(kind,null,0,s,false); const unit=tk.unit||''; ctx.font=fnt(s*1.05); const uw=unit?ctx.measureText(unit).width+s*.6:0;
-  const lab=lock?'':'Ответ: '; const lw=lab?measTok(lab,s*1.05):0; const tot=lw+bw+uw; const h=lock?s*4.6:kind==='n'?s*2.6:s*4.2; const cy=y+h/2; let x=x0+(w-tot)/2;
-  if(D&&lab){ drawLine([lab],x,cy,s*1.05,C.ink,'left'); } x+=lw; inputBoxes(kind,x,cy,s,D); x+=bw; if(D&&unit) drawLine([' '+unit],x,cy,s*1.05,'#4a3d63','left');
-  y+=h+s*.5; return keypad(x0,w,y,s,D,kind); }
-function steps(tk,x0,w,y,s,D){ const ls=s*.98;
-  for(let i=0;i<=G.si;i++){ const st=tk.steps[i]; const cur=i===G.si; const L=st.pre; const lh=Math.max(lineH(L,ls),s*2.3);
-    if(D){ ctx.fillStyle=cur?'#FFF0F8':C.cream; rr(x0,y+1,w,lh-2,10); ctx.fill(); const lw=drawLine(L,x0+s*.6,y+lh/2,ls,C.ink,'left');
-      if(cur){ inputBoxes('n',x0+s*.6+lw+s*.2,y+lh/2,s*.92,true); }
-      else { ctx.font=fnt(ls); ctx.fillStyle=C.teal; ctx.textAlign='left'; ctx.textBaseline='middle'; const at=String(st.ans.n); ctx.fillText(at,x0+s*.6+lw,y+lh/2+1); ctx.fillRect(x0+s*.6+lw,y+lh/2+ls*.62,ctx.measureText(at).width,2); } }
-    y+=lh+s*.3; }
-  for(let i=G.si+1;i<tk.steps.length;i++){ if(D){ ctx.strokeStyle='rgba(36,27,58,.25)'; ctx.lineWidth=2; ctx.setLineDash([6,6]); ctx.beginPath(); ctx.moveTo(x0+s*.6,y+s*.9); ctx.lineTo(x0+w*.75,y+s*.9); ctx.stroke(); ctx.setLineDash([]); } y+=s*1.3; }
-  y+=s*.3; return keypad(x0,w,y,s,D,'n'); }
-function errCard(tk,x0,w,y,s,D){ const ls=s*1.05;
-  const fixP=G.ep==='fix';
-  tk.lines.forEach((L,i)=>{ const lh=fixP?s*1.75:s*2.3; const bad=fixP&&i===tk.bad;
-    if(D){ ctx.fillStyle=bad?'#FFE3EC':C.cream; rr(x0,y+1,w,lh-2,10); ctx.fill(); ctx.lineWidth=bad?3:2; ctx.strokeStyle=bad?C.red:'rgba(36,27,58,.3)'; ctx.stroke();
-      ctx.font=fnt(s*.7); ctx.fillStyle='#8a7aa6'; ctx.textAlign='left'; ctx.textBaseline='middle'; ctx.fillText((i+1)+')',x0+s*.5,y+lh/2+1); drawLine(L,x0+s*1.9,y+lh/2,ls,bad?C.red:C.ink,'left');
-      if(bad){ ctx.strokeStyle=C.red; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(x0+s*1.8,y+lh/2); ctx.lineTo(x0+s*1.9+measLine(L,ls),y+lh/2); ctx.stroke(); }
-      if(G.ep==='tap'&&role!=='watch') hot.push({x:x0,y,w,h:lh,a:'line',i}); }
-    y+=lh+(fixP?s*.2:s*.35); });
-  if(G.ep==='tap'){ if(D){ ctx.font=fnt(s*.85); ctx.fillStyle='#8a7aa6'; ctx.textAlign='left'; ctx.fillText('Нажми на строчку, где Кеша ошибся',x0,y+s*.6); } return y+s*1.6; }
-  const why=['Верно! ',...tk.why,'.']; for(const l of wrapToks(why,w,s*.9)){ const lh=lineH(l,s*.9); if(D) drawLine(l,x0,y+lh/2,s*.9,C.pink2,'left'); y+=lh; }
-  const fq=['Сколько будет ',tk.q[1],' от '+tk.q[2].replace(/\D+/g,' ').trim().split(' ')[0]+'?']; for(const l of wrapToks(fq,w,s)){ const lh=lineH(l,s); if(D) drawLine(l,x0,y+lh/2,s,C.ink,'left'); y+=lh; }
-  const bw=inputBoxes('n',null,0,s,false); const h=s*2.5; if(D) inputBoxes('n',x0+(w-bw)/2,y+h/2,s,true); y+=h+s*.4;
-  return keypad(x0,w,y,s,D,'n'); }
+  const sub=fd?'Все шаги посчитаны верно, сундук на месте.':'Сундук был в другом месте, туда ведёт золотая тропинка. Смотрим, где Лола свернула:';
+  for(const l of wrapToks([sub],w,s*.9)){ const lh=lineH(l,s*.9); if(D) drawLine(l,x0,y+lh/2,s*.9,'#4a3d63','left'); y+=lh; } y+=s*.3;
+  const rs=s*.9;
+  G.rt.mv.forEach((m,i)=>{ const a=G.ans[i]||{d:null,n:0}; const ok=a.d===m.d&&a.n===m.L;
+    const need=M.PL(m.L,'шаг','шага','шагов')+' '+M.DIRS[m.d].w; const got=a.d?M.PL(a.n,'шаг','шага','шагов')+' '+M.DIRS[a.d].w:'пропущен';
+    const L=ok?[(i+1)+') '+need+' — верно']:[(i+1)+') надо '+need+', у тебя '+got]; const wl=wrapToks(L,w-s*1.2,rs);
+    let hh=s*.4; wl.forEach(l=>hh+=lineH(l,rs)); const el=ok?[]:m.exp.map(e=>wrapToks(e,w-s*2,rs*.9)).flat(); el.forEach(l=>hh+=lineH(l,rs*.9));
+    if(D){ ctx.fillStyle=ok?'#E3F7F3':'#FFE3EC'; rr(x0,y,w,hh,10); ctx.fill(); ctx.fillStyle=ok?C.teal:C.red; ctx.fillRect(x0,y+3,s*.32,hh-6);
+      let yy=y+s*.2; wl.forEach(l=>{ const lh=lineH(l,rs); drawLine(l,x0+s*.7,yy+lh/2,rs,ok?'#0f8f82':'#c0103a','left'); yy+=lh; }); el.forEach(l=>{ const lh=lineH(l,rs*.9); drawLine(l,x0+s*1.3,yy+lh/2,rs*.9,C.ink,'left'); yy+=lh; }); }
+    y+=hh+s*.3; });
+  y+=s*.2; const bh=s*2.3, by=CARD.y+CARD.h-bh-s*.9-6; y+=bh+s*.9;
+  if(D){ const wa=role!=='watch'&&G.et>1.5; const bw=(w-s*.6)/2; btn(x0,by,bw,bh,'Эта карта ещё раз',{s:s*.85,a:wa?'same':null}); btn(x0+bw+s*.6,by,bw,bh,'Новая карта',{s:s*.95,bg:C.pink,col:'#fff',a:wa?'new':null}); }
+  return {h:y-CARD.y+s*.4}; }
 
 /* ================== общий рисунок ================== */
-function draw(){ hot=[]; ctx.setTransform(DPR,0,0,DPR,0,0); seaBg(); drawMap();
-  if(G.ph!=='menu'&&G.ph!=='over') drawCardBox();
-  for(const p of P){ ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.r); ctx.globalAlpha=clamp(p.l,0,1); ctx.fillStyle=p.c; ctx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2); ctx.restore(); } ctx.globalAlpha=1;
-  if(G.ph==='win'){ const a=clamp(G.win/.6,0,1); ctx.save(); ctx.globalAlpha=a*(G.win>3?Math.max(0,1-(G.win-3)/.6):1); const s=clamp(MAP.w*.07,24,60); ctx.font=fnt(s); ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.lineWidth=8; ctx.strokeStyle=C.ink;
-    const X=MAP.x+MAP.w/2, Y=MAP.y+MAP.h*.14; ctx.strokeText('КЛАД!',X,Y); ctx.fillStyle=C.yel; ctx.fillText('КЛАД!',X,Y); ctx.restore(); } }
+function draw(){ hot=[]; ctx.setTransform(DPR,0,0,DPR,0,0); seaBg(); drawMap(); if(G.ph!=='menu') drawCardBox();
+  for(const p of P){ ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.r); ctx.globalAlpha=clamp(p.l,0,1); ctx.fillStyle=p.c; ctx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2); ctx.restore(); } ctx.globalAlpha=1; }
 
 /* ================== ввод ================== */
 function hit(x,y){ for(let i=hot.length-1;i>=0;i--){ const h=hot[i]; if(x>=h.x&&x<=h.x+h.w&&y>=h.y&&y<=h.y+h.h) return h; } return null; }
-function doHot(h){ if(!h||role==='watch') return; if(h.a==='opt') chooseOpt(h.i); else if(h.a==='line') tapLine(h.i); else if(h.a==='key') typeKey(h.i); else if(h.a==='box'){ if(canAct()){ G.act=h.i; caretT=0; push(true); } }
-  else if(h.a==='check') check(); else if(h.a==='skip') skip(); else if(h.a==='retry') retry(); }
+function doHot(h){ if(!h||role==='watch') return; if(h.a==='dir') setDir(h.i); else if(h.a==='key') typeKey(h.i); else if(h.a==='go') go(); else if(h.a==='skip') skipStep(); else if(h.a==='same') startRound(true); else if(h.a==='new') startRound(false); }
 cv.addEventListener('pointerdown',e=>{ ac(); if(role==='watch') return; const r=cv.getBoundingClientRect(); doHot(hit(e.clientX-r.left,e.clientY-r.top)); });
 addEventListener('keydown',e=>{ if(role==='watch') return; if(!$('draft').classList.contains('hide')&&e.key==='Escape'){ toggleDraft(false); return; } const k=e.key;
-  if((G.ph==='menu'||G.ph==='over')&&(k==='Enter'||k===' ')){ e.preventDefault(); ac(); newGame(); return; }
-  if(G.ph==='exp'&&(k==='Enter'||k===' ')){ e.preventDefault(); if(G.ex&&Math.floor(G.ex.t/.55)+1>G.ex.exp.length) retry(); else if(G.ex) G.ex.t=99; return; }
-  if(G.ph!=='task'||!G.tk) return; const tk=G.tk;
-  if(tk.k==='ch'){ if(k>='1'&&k<='4'){ chooseOpt(+k-1); } return; }
-  if(tk.k==='err'&&G.ep==='tap'){ if(k>='1'&&k<=String(tk.lines.length)) tapLine(+k-1); return; }
-  if(/^\d$/.test(k)) typeKey(k); else if(k==='Backspace'){ e.preventDefault(); typeKey('⌫'); }
-  else if(k==='Tab'||k==='/'||k==='ArrowDown'||k==='ArrowRight'){ e.preventDefault(); typeKey(e.shiftKey&&k==='Tab'?'←':'→'); }
-  else if(k==='ArrowUp'||k==='ArrowLeft'){ e.preventDefault(); typeKey('←'); }
-  else if(k==='Enter'){ e.preventDefault(); check(); } });
+  if(G.ph==='menu'&&(k==='Enter'||k===' ')){ e.preventDefault(); ac(); startRound(false); return; }
+  if(G.ph==='end'&&k==='Enter'&&G.et>1.5){ e.preventDefault(); startRound(false); return; }
+  if(G.ph!=='task') return;
+  const AR={ArrowUp:'N',ArrowDown:'S',ArrowLeft:'W',ArrowRight:'E'}; if(AR[k]){ e.preventDefault(); setDir(AR[k]); return; }
+  if(/^\d$/.test(k)) typeKey(k); else if(k==='Backspace'){ e.preventDefault(); typeKey('⌫'); } else if(k==='Enter'){ e.preventDefault(); go(); } });
 
 /* ================== черновик в клетку ================== */
 const dcv=$('dcv'), dctx=dcv.getContext('2d'); let dCol='#241B3A', dDown=false, dLast=null;
@@ -798,76 +522,49 @@ $('dClear').onclick=()=>{ dctx.clearRect(0,0,dcv.width,dcv.height); };
 $('dClose').onclick=()=>toggleDraft(false);
 $('bDraft').onclick=()=>toggleDraft();
 
-/* ================== меню и итоги ================== */
-function mistLi(m){ return '<li><small>'+esc(m.s)+'</small>'+hTok(m.q)+'<br><span class="ans">верно: '+hTok(m.a)+'</span> '+(m.g?'<span class="got">'+hTok(m.g)+'</span>':'<span class="got" style="text-decoration:none">пропущено</span>')+'</li>'; }
+
+/* ================== меню ================== */
 function ui(){ const ph=G.ph, watch=role==='watch';
-  $('ovMenu').classList.toggle('hide',ph!=='menu');
-  $('ovOver').classList.toggle('hide',ph!=='over');
-  $('hud').classList.toggle('hide',ph==='menu'||ph==='over');
-  $('bDraft').classList.toggle('hide',watch);
-  if(ph==='menu'||ph==='over') toggleDraft(false);
-  $('menuBest').textContent=G.best?'Рекорд: '+G.best+' косточек':'';
-  $('menuWait').classList.toggle('hide',!board||role==='player');
-  if(ph==='over'){ const st=stars();
-    $('overStars').innerHTML=[0,1,2].map(i=>'<span class="'+(i<st?'':'off')+'">⭐</span>').join('');
-    $('overRec').innerHTML=G.rec?'<span class="rec">Новый рекорд!</span>':(G.best?'<div class="best">Рекорд: '+G.best+'</div>':'');
-    $('overStats').innerHTML='<div class="st"><b>'+G.bo+'</b><span>косточек из 30</span></div><div class="st"><b>'+G.ok+' из 10</b><span>с первого раза</span></div><div class="st"><b>'+G.bd+'</b><span>ошибок</span></div><div class="st"><b>'+G.sk+'</b><span>пропущено</span></div><div class="st t"><b>'+fmtT(G.tm)+'</b><span>время</span></div>';
-    $('overMist').innerHTML=G.mist.length?G.mist.slice(-4).map(mistLi).join(''):'<li style="justify-content:center;color:#0f8f82">Ни одной ошибки, Лола довольна!</li>'; }
-  $('live').classList.toggle('hide',!board||role==='player'||role==='solo'); layoutLive(); }
-function layoutLive(){ const l=$('live'); l.style.top='10px'; l.style.left=(MAP.x+MAP.w/2)+'px'; }
-function menuEx(){ $('menuEx').innerHTML=hTok([M.F(2,5),' от 50 = 50 · ',M.F(2,5),' = 20']); }
+  $('ovMenu').classList.toggle('hide',ph!=='menu'); $('hud').classList.toggle('hide',ph==='menu'); $('bDraft').classList.toggle('hide',watch);
+  if(ph==='menu') toggleDraft(false);
+  $('menuBest').textContent=G.best?'Найдено кладов: '+G.best:''; $('menuWait').classList.toggle('hide',!board||role==='player');
+  $('live').classList.toggle('hide',!board||role==='player'||role==='solo'); const l=$('live'); l.style.top='10px'; l.style.left=(MAP.x+MAP.w/2)+'px'; }
+function menuEx(){ $('menuEx').innerHTML=hTok(['Пройди на запад ',M.F(2,5),' от 20 шагов']); }
 function setSnd(){ document.querySelectorAll('.sndB').forEach(b=>{ b.classList.toggle('off',!sndOn); b.querySelector('.w').classList.toggle('hide',!sndOn); b.querySelector('.x').classList.toggle('hide',sndOn); });
   document.querySelectorAll('.musB').forEach(b=>b.classList.toggle('off',!musOn)); }
 document.querySelectorAll('.sndB').forEach(b=>b.onclick=()=>{ sndOn=!sndOn; ac(); setSnd(); });
 document.querySelectorAll('.musB').forEach(b=>b.onclick=()=>{ musOn=!musOn; ac(); setSnd(); });
-$('bPlay').onclick=()=>{ ac(); newGame(); };
-$('bAgain').onclick=()=>{ ac(); newGame(); };
+
+$('bPlay').onclick=()=>{ ac(); startRound(false); };
 
 /* ================== синхронизация с доской (wb:ready / wb:init / wb:state) ================== */
-const n3=v=>Math.round(v*1000);
-let overAt=0, lastPush=0, lastSeq=0, pushN=0, rxN=0, rxPid='';
-function snap(){ const s={g:'lola1',pid:G.pid,n:++pushN,ph:G.ph,st:G.st,rt:G.rt,bk:G.back,gi:G.gid,tk:G.tk,in:G.inp,ac:G.act,se:G.sel,si:G.si,ep:G.ep,et:G.et,
-  mv:G.mv?{k:G.mv.k,i:G.mv.i,j:G.mv.j,t:n3(G.mv.t),d:G.mv.d,sk:G.mv.sk||0}:null,
-  ex:G.ex?{got:G.ex.got,a:G.ex.a,exp:G.ex.exp,t:+G.ex.t.toFixed(2),dt:G.ex.dt,keep:G.ex.keep?1:0,j:G.mv?G.mv.j:G.ex.j}:null,
-  tp:G.tip?[G.tip.k,+G.tip.t.toFixed(1)]:null,rs:G.res,bo:G.bo,ok:G.ok,bd:G.bd,sk:G.sk,ft:G.ft?1:0,tm:+G.tm.toFixed(1),ss:G.ss,mi:G.mist.slice(-6),ev:G.ev,be:G.best,rc:G.rec?1:0,wn:+G.win.toFixed(2)};
-  return s; }
-function push(now){ if(!board||role!=='player') return; const t=performance.now(); if(!now&&(t-lastPush<300||!(G.ph==='cd'||G.ph==='walk'||G.ph==='wrong'||G.ph==='exp'||G.ph==='win'||G.ph==='task'||G.ph==='over'&&t-overAt<10000))) return; if(!now&&(G.ph==='task'||G.ph==='over')&&t-lastPush<1200) return; lastPush=t;
-  try{ window.parent.postMessage({type:'wb:state',state:snap()},'*'); }catch(e){} }
-function apply(s,init){ if(!s||s.g!=='lola1') return; lastRx=performance.now();
-  if(s.pid===ME) return;
-  if(s.pid===rxPid&&s.n&&s.n<=rxN) return;
-  rxPid=s.pid; rxN=s.n||0;
-  G.best=Math.max(G.best,s.be||0);
-  if(s.ph==='menu'){ if(role==='watch'){ role='idle'; G.ph='menu'; ui(); } return; }
-  const was=role; role='watch'; G.pid=s.pid;
-  const phChanged=G.ph!==s.ph;
-  if(G.gid!==s.gi){ cardPop=0; cardCache=null; }
-  if(G.si!==s.si||G.ep!==s.ep) cardCache=null;
-  Object.assign(G,{ph:s.ph,st:s.st,rt:s.rt||0,back:s.bk||[],gid:s.gi,tk:s.tk,inp:s.in||[],act:s.ac,sel:s.se,si:s.si,ep:s.ep,et:s.et,res:s.rs,bo:s.bo,ok:s.ok,bd:s.bd,sk:s.sk,ft:!!s.ft,ss:s.ss||[],mist:s.mi||[],rec:!!s.rc});
-  if(Math.abs(G.tm-s.tm)>1.5) G.tm=s.tm;
-  if(Math.abs(G.win-s.wn)>.4) G.win=s.wn;
+let lastPush=0, lastSeq=0, pushN=0, rxN=0, rxPid='', endAt=0;
+function snap(){ return {g:'lola2',pid:G.pid,n:++pushN,ph:G.ph,rt:G.rt,k:G.k,dr:G.dir,in:G.inp,an:G.ans,pa:G.path,po:G.pos,
+  wk:G.wk?{f:G.wk.f,to:G.wk.to,d:G.wk.d,n:G.wk.n,real:G.wk.real||0,t:+G.wk.t.toFixed(2),dur:G.wk.dur}:null,bo:G.bo,tm:+G.tm.toFixed(1),et:+G.et.toFixed(2),dg:+G.dig.toFixed(2),fd:G.fd?1:0,ro:G.round,tp:G.tip?[G.tip.k,+G.tip.t.toFixed(1)]:null,ev:G.ev,be:G.best}; }
+function push(now){ if(!board||role!=='player') return; const t=performance.now(); if(G.ph==='end'&&!endAt) endAt=t; if(G.ph!=='end') endAt=0;
+  if(!now){ if(t-lastPush<300) return; if(G.ph==='menu') return; if((G.ph==='task'||G.ph==='end')&&t-lastPush<1200) return; if(G.ph==='end'&&t-endAt>10000) return; }
+  lastPush=t; try{ window.parent.postMessage({type:'wb:state',state:snap()},'*'); }catch(e){} }
+function apply(s,init){ if(!s||s.g!=='lola2') return; lastRx=performance.now(); if(s.pid===ME) return; if(s.pid===rxPid&&s.n&&s.n<=rxN) return; rxPid=s.pid; rxN=s.n||0;
+  G.best=Math.max(G.best,s.be||0); if(s.ph==='menu'){ if(role==='watch'){ role='idle'; G.ph='menu'; ui(); } return; }
+  const was=role; role='watch'; G.pid=s.pid; const phCh=G.ph!==s.ph; if(G.k!==s.k||G.round!==s.ro||phCh){ cardPop=0; cardCache=null; }
+  Object.assign(G,{ph:s.ph,rt:s.rt,k:s.k,dir:s.dr,inp:s.in||'',ans:s.an||[],path:s.pa||[],pos:s.po||[0,0],bo:s.bo,fd:!!s.fd,round:s.ro});
+  if(Math.abs(G.tm-s.tm)>1.5) G.tm=s.tm; if(Math.abs(G.et-s.et)>.4) G.et=s.et; if(Math.abs(G.dig-s.dg)>.4) G.dig=s.dg;
   G.tip=s.tp?{k:s.tp[0],t:s.tp[1]}:null;
-  if(s.mv){ const t=s.mv.t/1000; if(!G.mv||G.mv.k!==s.mv.k||G.mv.i!==s.mv.i||G.mv.j!==s.mv.j||phChanged) G.mv={k:s.mv.k,i:s.mv.i,j:s.mv.j,t,d:s.mv.d,sk:s.mv.sk};
-    else if(Math.abs(G.mv.t-t)>.25) G.mv.t=t; } else G.mv=null;
-  if(s.ex){ const keepT=G.ex&&!phChanged&&Math.abs(G.ex.t-s.ex.t)<.4?G.ex.t:s.ex.t; const sd=G.ex&&!phChanged?G.ex.sd:(init?1:0); G.ex={got:s.ex.got,a:s.ex.a,exp:s.ex.exp,t:keepT,dt:s.ex.dt,keep:!!s.ex.keep,j:s.ex.j,sd}; } else G.ex=null;
+  if(s.wk){ if(!G.wk||phCh||G.wk.f+''!==s.wk.f+''||G.wk.to+''!==s.wk.to+'') G.wk=Object.assign({},s.wk); else if(Math.abs(G.wk.t-s.wk.t)>.25) G.wk.t=s.wk.t; } else G.wk=null;
   for(const e of (s.ev||[])){ if(e[0]>lastSeq){ lastSeq=e[0]; if(!init) playEv(e[1],e[2]); } }
-  if(was!=='watch'||phChanged) ui(); }
+  if(was!=='watch'||phCh) ui(); }
 addEventListener('message',e=>{ if(e.source!==window.parent||window.parent===window) return; const d=e.data; if(!d||typeof d!=='object') return;
-  if(d.type==='wb:init'){ board=true; if(role==='solo') role='idle'; if(d.state&&d.state.g==='lola1'){ apply(d.state,true);
-      setTimeout(()=>{ if(role==='watch'&&G.ph!=='over'&&G.ph!=='menu'&&performance.now()-lastRx>5000){ role='idle'; G.ph='menu'; ui(); } },5200); }
-    ui(); }
+  if(d.type==='wb:init'){ board=true; if(role==='solo') role='idle'; if(d.state&&d.state.g==='lola2') apply(d.state,true); ui(); }
   else if(d.type==='wb:state'&&d.state){ board=true; if(role==='solo') role='idle'; apply(d.state,false); } });
-setInterval(()=>{ if(role==='watch'){ const stale=performance.now()-lastRx>4000&&G.ph!=='task'&&G.ph!=='exp'&&G.ph!=='over'; $('live').classList.toggle('wait',stale); $('liveT').textContent=stale?'Ждём игрока…':'Смотришь квест вживую'; } },500);
+setInterval(()=>{ if(role==='watch'){ const stale=performance.now()-lastRx>4000&&(G.ph==='walk'||G.ph==='dig'); $('live').classList.toggle('wait',stale); $('liveT').textContent=stale?'Ждём игрока…':'Смотришь квест вживую'; } },500);
 
 /* ================== цикл ================== */
 let last=performance.now();
-function frame(t){ const dt=Math.min(.05,(t-last)/1000); last=t;
-  update(dt); push(false); music(); draw(); requestAnimationFrame(frame); }
-document.querySelectorAll('img.ph').forEach(i=>i.src=$('photo').src);
+function frame(t){ const dt=Math.min(.05,(t-last)/1000); last=t; update(dt); push(false); music(); draw(); requestAnimationFrame(frame); }
 resize(); setSnd(); menuEx(); ui();
 try{ if(window.parent!==window) window.parent.postMessage({type:'wb:ready'},'*'); }catch(e){}
 requestAnimationFrame(frame);
-window.__G=G; window.__test={newGame,update,draw,snap,apply,setRole:r=>role=r,push,getRole:()=>role,resize,chooseOpt,tapLine,check,skip,retry,typeKey,hot:()=>hot,cardLayout,CARD:()=>CARD};
+window.__G=G; window.__test={startRound,update,draw,snap,apply,getRole:()=>role,push,setDir,typeKey,go,skipStep,cardLayout,land,makeRoute,resize};
 }
 </script>
 </body>
