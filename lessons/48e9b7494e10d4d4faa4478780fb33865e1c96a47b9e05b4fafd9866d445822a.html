@@ -70,6 +70,21 @@ button.x{ border:2px solid var(--ink); background:#fff; border-radius:50%; width
 body.student .tonly{ display:none!important; }
 #draft{ position:absolute; inset:8px; z-index:7; display:none; flex-direction:column; background:#fff; border:3px solid var(--ink); border-radius:18px; overflow:hidden; }
 #draft.show{ display:flex; }
+#theory{ position:absolute; inset:8px; z-index:8; display:none; flex-direction:column; background:#fff; border:3px solid var(--ink); border-radius:18px; overflow:hidden; }
+#theory.show{ display:flex; }
+.thTabs{ display:flex; gap:5px; flex-wrap:wrap; } .thTabs .btn.on{ background:var(--pink); color:#fff; }
+#thBody{ padding:12px 18px; overflow-y:auto; font-size:16px; line-height:1.45; max-width:860px; }
+#thBody p{ margin:0 0 10px; }
+.flow{ display:grid; grid-template-columns:1fr 1fr; gap:6px 10px; margin:8px 0 12px; max-width:640px; }
+.flow .fq{ grid-column:span 2; background:var(--yelL); border:2.5px solid var(--ink); border-radius:14px; padding:6px 10px; font-weight:800; }
+.flow .fy{ background:var(--good-bg); border:2px solid var(--good); border-radius:12px; padding:5px 10px; font-weight:700; }
+.flow .fn{ background:var(--pinkL); border:2px solid var(--pink); border-radius:12px; padding:5px 10px; font-weight:700; text-align:center; }
+.coach{ border-color:var(--pink-deep); background:linear-gradient(160deg,#fff 60%,var(--pinkL)); }
+.coach .cHead{ font-weight:800; font-size:13px; color:var(--pink-deep); text-transform:uppercase; letter-spacing:.04em; }
+.coach .cQ{ font-weight:700; font-size:14.5px; line-height:1.35; margin:4px 0 6px; }
+.coach .cA{ font-size:14px; line-height:1.35; background:var(--yelL); border:2px dashed var(--yellow-deep); border-radius:12px; padding:6px 9px; margin-bottom:6px; }
+.coach.done .cQ{ color:#1d7a45; }
+#lmBtn.on{ background:var(--pink); color:#fff; }
 .padbar{ display:flex; gap:6px; align-items:center; padding:6px 8px; border-bottom:2px solid var(--ink); background:var(--yelL); font-weight:800; font-size:13px; }
 .padbar .sw{ width:26px; height:26px; border-radius:50%; border:2px solid var(--ink); cursor:pointer; }
 .padbar .sw.on, .padbar .btn.on{ box-shadow:0 0 0 3px var(--pink); }
@@ -90,6 +105,8 @@ body.student .tonly{ display:none!important; }
   <div class="seg" id="roleSw"><button data-role="teacher" class="on">👩‍🏫 Я учитель</button><button data-role="student">🧑‍🎓 Я ученик</button></div>
   <span class="pill live hide" id="live">вживую на доске</span>
   <div class="hdrR">
+    <button class="btn" id="lmBtn">🎓 Обучение</button>
+    <button class="btn" id="thBtn">📖 Теория</button>
     <button class="btn yel tonly" id="setBtn">⚙ Задача</button>
     <button class="btn" id="padBtn">✏️ Черновик</button>
   </div>
@@ -97,6 +114,8 @@ body.student .tonly{ display:none!important; }
 <div class="main">
   <aside class="side">
     <div class="card task" id="task"></div>
+    <div class="card coach hide" id="coach"><div class="cHead">🦉 Помощник</div><div id="cQ" class="cQ"></div><div id="cA" class="cA hide"></div>
+      <div class="row"><button class="btn sm yel" id="cHint">💡 Подсказка</button><button class="btn sm" id="cShow">👀 Покажи шаг</button><button class="btn sm" id="cTh">📖</button></div></div>
     <div class="card">
       <div class="tools">
         <button class="btn" data-tool="line">📏 Прямая</button>
@@ -145,6 +164,7 @@ body.student .tonly{ display:none!important; }
         <button class="btn sm" id="saveTask">⭐ Сохранить задачу в «Мои задачи»</button>
       </div>
     </div>
+    <div id="theory"><div class="padbar">📖 Теория<span id="thTabs" class="thTabs"></span><button class="x" id="thClose" style="margin-left:auto">✕</button></div><div id="thBody"></div></div>
     <div id="draft">
       <div class="padbar">✏️ Черновик
         <span class="sw on" data-pc="0" style="background:#241B3A"></span><span class="sw" data-pc="1" style="background:#FF3EA5"></span><span class="sw" data-pc="2" style="background:#22B8A8"></span>
@@ -227,7 +247,7 @@ function planeND(n,p){ const l=V.len(n); if(l<1e-6) return null; const u=V.mul(n
 /* сечение выпуклого многогранника плоскостью */
 function sectionOf(F,pl){ const E=1e-6; const s=F.v.map(p=>V.dot(pl.n,p)-pl.d);
   for(let fi=0;fi<F.faces.length;fi++) if(F.faces[fi].i.every(i=>Math.abs(s[i])<E)) return {err:'face',fi};
-  const pts=[]; const add=p=>{ if(!pts.some(q=>V.dist(p,q)<1e-6)) pts.push(p); };
+  const pts=[]; const add=p=>{ if(!pts.some(q=>V.dist(p,q)<1e-5)) pts.push(p); };
   F.v.forEach((p,i)=>{ if(Math.abs(s[i])<E) add(p); });
   F.edges.forEach(e=>{ const a=s[e.a], b=s[e.b]; if(Math.abs(a)>=E&&Math.abs(b)>=E&&a*b<0){ add(V.lerp(F.v[e.a],F.v[e.b],a/(a-b))); } });
   if(pts.length<3) return {err:pts.length?'touch':'miss'};
@@ -270,6 +290,216 @@ function snapT(t){ let best=null, bd=0.03; for(const q of [2,3,4,5,6]) for(let p
 
 if(typeof module!=='undefined') module.exports={V,nice,FIGS,FIG_ORDER,buildFig,planeFrom3,planeND,sectionOf,polyKind,closest,clipToFig,ballRange,hiddenAt,onSurface,fracOf,snapT,faceName,edgeIdx,figTitle,figGen};
 
+/* ============ помощник: наводящие вопросы по шагам ============ */
+const HE=1e-5;
+const onPl=p=>D.plane&&Math.abs(V.dot(D.plane.n,p)-D.plane.d)<HE;
+const onFP=(fi,p)=>{ const f=F.faces[fi]; return Math.abs(V.dot(f.n,p)-f.d)<HE; };
+const lineOnFP=(l,fi)=>onFP(fi,l.a)&&onFP(fi,V.add(l.a,l.d));
+const lineInSec=l=>onPl(l.a)&&onPl(V.add(l.a,l.d));
+const ptOnL=(p,l)=>V.len(V.cross(V.sub(p,l.a),V.norm(l.d)))<HE;
+const parL=(d1,d2)=>V.len(V.cross(V.norm(d1),V.norm(d2)))<1e-6;
+const inExt=(l,p)=>{ const t=V.dot(V.sub(p,l.a),l.d)/V.dot(l.d,l.d); return t>=l.r0-1e-6&&t<=l.r1+1e-6; };
+const fName=fi=>faceName(F,fi);
+function knownPts(){ const K=[]; const add=(r,p,name)=>{ if(!K.some(k=>V.dist(k.p,p)<1e-4)) K.push({r,p,name}); };
+  if(S.c) S.c.slice(1).forEach(r=>{ const P=getPt(r); if(P&&onPl(P.p)) add(r,P.p,P.name); });
+  for(const r in D.pts){ const x=D.pts[r]; if(onPl(x.p)) add(r,x.p,x.name); }
+  const secL=Object.values(D.lines).filter(l=>l.kind==='s'&&lineInSec(l));
+  F.v.forEach((p,i)=>{ if(onPl(p)&&secL.some(l=>ptOnL(p,l))) add('v'+i,p,F.names[i]); });
+  /* вершины на рёбрах, которые целиком лежат в плоскости и уже содержат известную точку */
+  for(let it=0;it<3;it++) F.edges.forEach(e=>{ const a=F.v[e.a], b=F.v[e.b]; if(!onPl(a)||!onPl(b)) return; const l={a,d:V.sub(b,a)}; if(K.some(k=>ptOnL(k.p,l))){ add('v'+e.a,a,F.names[e.a]); add('v'+e.b,b,F.names[e.b]); } });
+  return K; }
+function lineRefsAll(){ return Object.keys(D.lines); }
+function traceOf(fi){ for(const r in D.lines){ const l=D.lines[r]; if(lineInSec(l)&&lineOnFP(l,fi)) return r; } return null; }
+function edgeWith(p){ return F.edges.findIndex((e,k)=>{ const l=D.lines['e'+k]; return ptOnL(p,l)&&V.dot(V.sub(p,l.a),l.d)>=-1e-7&&V.dot(V.sub(p,l.a),l.d)<=V.dot(l.d,l.d)+1e-7; }); }
+function lname(r){ const l=D.lines[r]; return l?l.name:'?'; }
+function candAt(p){ return D.cands.find(c=>V.dist(c.p,p)<1e-4); }
+function sideFaces(){ const T=D.sec, set=new Set(); T.forEach((p,i)=>{ const q=T[(i+1)%T.length]; F.faces.forEach((f,fi)=>{ if(onFP(fi,p)&&onFP(fi,q)) set.add(fi); }); }); return set; }
+/* направления, параллельные плоскости сечения: [ref1, ref2] пары из условия */
+function condDirPairs(){ const c=S.c; if(!c) return []; if(c[0]==='lL') return [[c[3],c[4]]]; if(c[0]==='pLL') return [[c[2],c[3]],[c[4],c[5]]]; if(c[0]==='pP') return [[c[2],c[3]],[c[2],c[4]],[c[3],c[4]]]; return []; }
+function lineThrough(ra,rb){ const A=getPt(ra), B=getPt(rb); if(!A||!B) return null; for(const r in D.lines){ const l=D.lines[r]; if(ptOnL(A.p,l)&&ptOnL(B.p,l)) return r; } return null; }
+
+function nextHint(){
+  if(!S.c) return {q:'Задачи пока нет.',a:isT()?'Открой «⚙ Задача», выбери фигуру и плоскость.':'Подожди, пока Соня задаст задачу.',hl:[]};
+  if(!D.sec) return {q:'С плоскостью что-то не так.',a:D.secErr||'',hl:[]};
+  const T=D.sec, K=knownPts(); const isK=p=>K.some(k=>V.dist(k.p,p)<1e-4); const unknownV=T.filter(p=>!isK(p));
+  /* 0. сечение отмечено */
+  if(D.closed){ const r=checkPoly(); if(r&&r.ok) return {done:true,q:'Сечение построено! 🎉',a:r.m,hl:[]};
+    return {q:'Сечение обведено, но с ошибкой. Посмотри на сообщение под инструментами.',a:'Нажми «⬠ Отметить сечение заново» и обведи вершины по порядку.',hl:[],act:null,th:'base'}; }
+  /* 1. все вершины найдены */
+  if(!unknownV.length){ const refs=T.map(p=>K.find(k=>V.dist(k.p,p)<1e-4).r);
+    return {q:'Все вершины сечения найдены. Что осталось сделать?',a:'Обведи сечение: инструмент «⬠ Сечение», нажимай вершины по порядку ('+refs.map(r=>getPt(r).name).join(' → ')+') и снова первую.',hl:refs.map(r=>({t:'p',r})),act:refs.map(r=>['Q',r]).concat([['C']]),th:'base',tool:'poly'}; }
+  /* 2. появилась точка — вершина сечения */
+  for(const c of D.cands){ if(T.some(p=>V.dist(p,c.p)<1e-4)){ const e=edgeWith(c.p);
+      return {q:'Посмотри на бирюзовый кружок '+c.name+'. Он лежит и на ребре'+(e>=0?' '+lname('e'+e):'')+', и в плоскости сечения. Что это за точка?',a:'Это вершина сечения. Нажми на кружок, чтобы отметить точку.',hl:[{t:'c',p:c.p}],act:[['X',c.a,c.b]],th:'base'}; } }
+  /* 3. две точки в одной грани — соединить */
+  const SF=sideFaces();
+  const faceOrder=[...F.faces.keys()].sort((a,b)=>(SF.has(b)?1:0)-(SF.has(a)?1:0));
+  for(const fi of faceOrder){ if(traceOf(fi)) continue; const KK=K.filter(k=>onFP(fi,k.p)); if(KK.length<2) continue;
+    const a=KK[0], b=KK[1]; const inFace=SF.has(fi);
+    return {q:'Точки '+a.name+' и '+b.name+' лежат в плоскости сечения и обе лежат в '+(inFace?'грани ':'плоскости грани ')+fName(fi)+'. Что можно провести через две точки одной грани?',
+      a:'Соедини '+a.name+' и '+b.name+'. Прямая '+a.name+b.name+' лежит и в плоскости сечения, и в плоскости грани '+fName(fi)+(inFace?': это сторона сечения.':'.'),hl:[{t:'p',r:a.r},{t:'p',r:b.r},{t:'f',fi}],act:[['L',a.r,b.r]],th:'base',tool:'line'}; }
+  /* 4. прямая сечения не дотянулась до ребра — продлить */
+  for(const r in D.lines){ const l=D.lines[r]; if(l.kind!=='s'||!lineInSec(l)) continue;
+    for(const p of unknownV){ if(!ptOnL(p,l)) continue; const e=edgeWith(p); if(!inExt(l,p)&&!l.ext) return {q:'Прямая '+l.name+' лежит в плоскости сечения. Если её продолжить, где она встретит ребро'+(e>=0?' '+lname('e'+e):'')+'?',a:'Продли прямую '+l.name+' (инструмент «↔ Продлить»), и появится новая вершина сечения.',hl:[{t:'l',r},...(e>=0?[{t:'l',r:'e'+e}]:[])],act:[['E',r]],th:'trace',tool:'ext'}; } }
+  /* 5. параллельные грани: через точку параллельно стороне сечения */
+  const tryPar=(onlySide)=>{ for(const fi of faceOrder){ if(onlySide&&!SF.has(fi)) continue; if(traceOf(fi)) continue; const KK=K.filter(k=>onFP(fi,k.p)); if(!KK.length) continue;
+      const t=V.cross(D.plane.n,F.faces[fi].n); if(V.len(t)<1e-6) continue; const X=KK[0];
+      const cands=Object.keys(D.lines).filter(r=>{ const l=D.lines[r]; return parL(l.d,t)&&!ptOnL(X.p,l); });
+      const score=r=>{ const l=D.lines[r]; const sec=lineInSec(l)?2:0; const par=F.faces.some((g,gi)=>gi!==fi&&V.len(V.cross(g.n,F.faces[fi].n))<1e-6&&lineOnFP(l,gi))?1:0; return sec+par+(l.kind==='e'?0.5:0); };
+      cands.sort((a,b)=>score(b)-score(a)); if(!cands.length) continue; const r=cands[0], l=D.lines[r];
+      const parFace=F.faces.findIndex((g,gi)=>gi!==fi&&V.len(V.cross(g.n,F.faces[fi].n))<1e-6&&lineOnFP(l,gi));
+      if(lineInSec(l)&&parFace>=0) return {q:'Грани '+fName(fi)+' и '+fName(parFace)+' параллельны. Как секущая плоскость пересекает две параллельные плоскости?',a:'По параллельным прямым. Проведи через '+X.name+' прямую, параллельную '+l.name+' (инструмент «∥ Параллельная»).',hl:[{t:'p',r:X.r},{t:'l',r},{t:'f',fi}],act:[['P',X.r,r]],th:'par',tool:'par'};
+      return {q:'В грани '+fName(fi)+' есть точка сечения '+X.name+'. Какая прямая подскажет, куда пойдёт сечение в этой грани?',a:'Прямая '+l.name+' параллельна плоскости сечения'+(lineOnFP(l,fi)?' и лежит в плоскости грани '+fName(fi):'')+'. Значит, в этой грани сечение идёт параллельно '+l.name+'. Проведи через '+X.name+' прямую ∥ '+l.name+'.',hl:[{t:'p',r:X.r},{t:'l',r},{t:'f',fi}],act:[['P',X.r,r]],th:'pplane',tool:'par'}; } return null; };
+  let h=tryPar(true); if(h) return h;
+  /* 6. метод следов */
+  let best=null;
+  for(const r in D.lines){ const l=D.lines[r]; if(!lineInSec(l)) continue;
+    F.faces.forEach((f,fi)=>{ if(!lineOnFP(l,fi)) return;
+      F.faces[fi].i.forEach((vi,j)=>{ const vj=F.faces[fi].i[(j+1)%F.faces[fi].i.length]; const k=F.edges.findIndex(e=>(e.a===vi&&e.b===vj)||(e.a===vj&&e.b===vi)); const e=F.edges[k], el=D.lines['e'+k];
+        const fj=e.f[0]===fi?e.f[1]:e.f[0]; if(traceOf(fj)) return; const Y=K.find(x=>onFP(fj,x.p)&&!ptOnL(x.p,l)); if(!Y) return;
+        const c=closest(l,el); if(!c||c.gap>HE) return; if(isK(c.p)||V.dist(c.p,Y.p)<1e-4) return; if(F.v.some(p=>V.dist(p,c.p)<1e-4)) return;
+        if((!inExt(l,c.p)&&l.ext)||(!inExt(el,c.p)&&el.ext)) return;
+        const d=V.len(c.p); if(d>F.R*4) return; if(!best||d<best.d) best={d,r,l,k,el,fj,Y,p:c.p,fi}; }); }); }
+  if(best){ const {r,l,k,el,fj,Y,p,fi}=best; const nm=lname('e'+k);
+    const base={q:'Прямая '+l.name+' и ребро '+nm+' лежат в одной плоскости грани '+fName(fi)+'. Пересекутся ли они, если их продолжить?',hl:[{t:'l',r},{t:'l',r:'e'+k},{t:'p',r:Y.r}],th:'trace'};
+    if(!inExt(l,p)) return Object.assign(base,{a:'Да. Продли прямую '+l.name+' за пределы фигуры (инструмент «↔ Продлить»).',act:[['E',r]],tool:'ext'});
+    if(!inExt(el,p)) return Object.assign(base,{a:'Да. Продли ребро '+nm+' (инструмент «↔ Продлить»).',act:[['E','e'+k]],tool:'ext'});
+    const cd=candAt(p); if(cd) return Object.assign(base,{q:'Прямые '+l.name+' и '+nm+' пересеклись. Почему эта точка важна?',a:'Она лежит и в плоскости сечения (на '+l.name+'), и в плоскости грани '+fName(fj)+' (на '+nm+'). В этой грани уже есть точка '+Y.name+'. Отметь точку пересечения, потом соедини её с '+Y.name+'.',act:[['X',cd.a,cd.b]],hl:[{t:'c',p},{t:'p',r:Y.r},{t:'f',fi:fj}],tool:'line'}); }
+  /* 7. прямая, параллельная плоскости сечения */
+  const dirLines=[]; for(const r in D.lines){ const l=D.lines[r]; if(Math.abs(V.dot(V.norm(l.d),D.plane.n))<1e-6) dirLines.push(r); }
+  for(const X of K) for(const r of dirLines){ const l=D.lines[r]; if(ptOnL(X.p,l)) continue; const lx={a:X.p,d:l.d};
+    if(unknownV.some(p=>ptOnL(p,lx))) return {q:'Прямая '+l.name+' параллельна плоскости сечения. Через какую точку сечения провести прямую, параллельную ей?',a:'Через '+X.name+': прямая через '+X.name+' ∥ '+l.name+' лежит в плоскости сечения и доходит до ребра. Инструмент «∥ Параллельная».',hl:[{t:'p',r:X.r},{t:'l',r}],act:[['P',X.r,r]],th:'pline',tool:'par'}; }
+  /* 8. недостающая прямая из условия */
+  for(const [ra,rb] of condDirPairs()){ if(lineThrough(ra,rb)) continue; const A=getPt(ra), B=getPt(rb); if(!A||!B) continue; const d=V.sub(B.p,A.p);
+    const useful=K.some(X=>unknownV.some(p=>ptOnL(p,{a:X.p,d})))||true;
+    if(useful) return {q:'В условии сказано про параллельность '+A.name+B.name+'. Эта прямая уже нарисована?',a:'Проведи прямую '+A.name+B.name+': по ней мы будем строить параллельные прямые.',hl:[{t:'p',r:ra},{t:'p',r:rb}],act:[['L',ra,rb]],th:S.c[0]==='pP'?'pplane':'pline',tool:'line'}; }
+  h=tryPar(false); if(h) return h;
+  /* 9. вспомогательная прямая через вершины, параллельная сечению в грани */
+  for(const fi of faceOrder){ if(traceOf(fi)) continue; const KK=K.filter(k=>onFP(fi,k.p)); if(!KK.length) continue; const t=V.cross(D.plane.n,F.faces[fi].n); if(V.len(t)<1e-6) continue;
+    for(let i=0;i<F.v.length;i++) for(let j=i+1;j<F.v.length;j++){ if(!parL(V.sub(F.v[j],F.v[i]),t)) continue; if(lineThrough('v'+i,'v'+j)) continue;
+      return {q:'В грани '+fName(fi)+' есть точка '+KK[0].name+', но не видно, куда идёт сечение. Какая прямая через вершины ему параллельна?',a:'Прямая '+F.names[i]+F.names[j]+' параллельна плоскости сечения. Проведи её, а потом через '+KK[0].name+' прямую ∥ '+F.names[i]+F.names[j]+'.',hl:[{t:'p',r:'v'+i},{t:'p',r:'v'+j},{t:'f',fi}],act:[['L','v'+i,'v'+j]],th:'pline',tool:'line'}; } }
+  /* 10. вспомогательная точка внутри плоскости сечения */
+  const dirs=dirLines.map(r=>D.lines[r].d).concat(condDirPairs().map(([a,b])=>{ const A=getPt(a),B=getPt(b); return A&&B?V.sub(B.p,A.p):null; }).filter(Boolean));
+  for(const r in D.lines){ const l=D.lines[r]; if(l.kind!=='s'||!lineInSec(l)) continue;
+    for(let i=0;i<F.v.length;i++) for(let j=i+1;j<F.v.length;j++){ const ul={a:F.v[i],d:V.sub(F.v[j],F.v[i])}; const c=closest(l,ul); if(!c||c.gap>HE) continue; const O=c.p;
+      if(isK(O)||!F.faces.every(f=>V.dot(f.n,O)-f.d<=1e-6)) continue; if(!dirs.some(d=>unknownV.some(p=>ptOnL(p,{a:O,d})))) continue;
+      const ex=lineThrough('v'+i,'v'+j); const nm=F.names[i]+F.names[j];
+      if(!ex) return {q:'Нужна точка внутри плоскости сечения, через которую пройдёт параллельная прямая. Какая прямая пересечёт '+l.name+'?',a:'Проведи вспомогательную прямую '+nm+': она пересечёт '+l.name+' внутри фигуры.',hl:[{t:'l',r},{t:'p',r:'v'+i},{t:'p',r:'v'+j}],act:[['L','v'+i,'v'+j]],th:'pline',tool:'line'};
+      const cd=candAt(O); if(cd) return {q:'Прямые '+l.name+' и '+nm+' пересеклись. Зачем нам эта точка?',a:'Она лежит в плоскости сечения. Отметь её: через неё пойдёт параллельная прямая.',hl:[{t:'c',p:O}],act:[['X',cd.a,cd.b]],th:'pline',tool:'line'};
+      if(!inExt(l,O)&&!l.ext) return {q:'Прямая '+l.name+' не доходит до '+nm+'.',a:'Продли '+l.name+'.',hl:[{t:'l',r}],act:[['E',r]],th:'trace',tool:'ext'}; } }
+  /* 12. след без точки в соседней грани */
+  { let b2=null; for(const r in D.lines){ const l=D.lines[r]; if(!lineInSec(l)) continue;
+      F.faces.forEach((f,fi)=>{ if(!lineOnFP(l,fi)) return; F.faces[fi].i.forEach((vi,j)=>{ const vj=F.faces[fi].i[(j+1)%F.faces[fi].i.length]; const k=F.edges.findIndex(e=>(e.a===vi&&e.b===vj)||(e.a===vj&&e.b===vi)); const e=F.edges[k], el=D.lines['e'+k];
+        const fj=e.f[0]===fi?e.f[1]:e.f[0]; if(traceOf(fj)) return; const c=closest(l,el); if(!c||c.gap>HE) return; if(isK(c.p)||F.v.some(p=>V.dist(p,c.p)<1e-4)) return;
+        if((!inExt(l,c.p)&&l.ext)||(!inExt(el,c.p)&&el.ext)) return; const d=V.len(c.p); if(d>F.R*4) return; if(!b2||d<b2.d) b2={d,r,l,k,el,fj,fi,p:c.p}; }); }); }
+    if(b2){ const {r,l,k,el,fj,fi,p}=b2; const nm=lname('e'+k); const base={q:'В плоскости грани '+fName(fj)+' пока нет точек сечения. Как их получить из прямой '+l.name+'?',hl:[{t:'l',r},{t:'l',r:'e'+k},{t:'f',fi:fj}],th:'trace'};
+      if(!inExt(l,p)) return Object.assign(base,{a:'Прямая '+l.name+' и ребро '+nm+' лежат в одной грани '+fName(fi)+'. Продли '+l.name+' до пересечения с прямой '+nm+'.',act:[['E',r]],tool:'ext'});
+      if(!inExt(el,p)) return Object.assign(base,{a:'Продли ребро '+nm+' до пересечения с '+l.name+'.',act:[['E','e'+k]],tool:'ext'});
+      const cd=candAt(p); if(cd) return Object.assign(base,{q:'Прямые '+l.name+' и '+nm+' пересеклись. В какой плоскости лежит эта точка?',a:'И в плоскости сечения, и в плоскости грани '+fName(fj)+'. Отметь её: понадобится вторая такая точка в этой плоскости.',act:[['X',cd.a,cd.b]],hl:[{t:'c',p},{t:'f',fi:fj}],tool:'line'}); } }
+  /* 13. две точки сечения не в одной грани — всё равно прямая сечения */
+  for(let i=0;i<K.length;i++) for(let j=i+1;j<K.length;j++){ const X=K[i], Y=K[j]; if(lineThrough(X.r,Y.r)) continue; if(F.faces.some((f,fi)=>onFP(fi,X.p)&&onFP(fi,Y.p))) continue;
+    const L0={a:X.p,d:V.sub(Y.p,X.p)};
+    /* полезна, если пересекает прямую через две вершины одной грани (диагональ) */
+    let useful=false; for(let u=0;u<F.v.length&&!useful;u++) for(let w=u+1;w<F.v.length;w++){ if(!F.faces.some((f,fi)=>onFP(fi,F.v[u])&&onFP(fi,F.v[w]))) continue; const c=closest(L0,{a:F.v[u],d:V.sub(F.v[w],F.v[u])}); if(c&&c.gap<HE&&V.len(c.p)<F.R*4&&!isK(c.p)){ useful=true; break; } }
+    if(useful) return {q:'Точки '+X.name+' и '+Y.name+' не лежат в одной грани, но обе в плоскости сечения. Что можно сказать о прямой '+X.name+Y.name+'?',a:'Она тоже лежит в плоскости сечения. Проведи '+X.name+Y.name+': её можно пересекать с прямыми той же вспомогательной плоскости.',hl:[{t:'p',r:X.r},{t:'p',r:Y.r}],act:[['L',X.r,Y.r]],th:'proj',tool:'line'}; }
+  /* 14. пересечь прямую сечения с прямой через две вершины грани */
+  { let b3=null; for(const r in D.lines){ const l=D.lines[r]; if(l.kind!=='s'||!lineInSec(l)) continue; if(F.faces.some((f,fi)=>lineOnFP(l,fi))) continue;
+      for(let u=0;u<F.v.length;u++) for(let w=u+1;w<F.v.length;w++){ const fb=F.faces.findIndex((f,fi)=>onFP(fi,F.v[u])&&onFP(fi,F.v[w])); if(fb<0||traceOf(fb)) continue;
+        const ul={a:F.v[u],d:V.sub(F.v[w],F.v[u])}; const c=closest(l,ul); if(!c||c.gap>HE) continue; if(isK(c.p)) continue; const d=V.len(c.p); if(d>F.R*4) continue; if(!b3||d<b3.d) b3={d,r,l,u,w,fb,p:c.p}; } }
+    if(b3){ const {r,l,u,w,fb,p}=b3; const nm=F.names[u]+F.names[w]; const lr=lineThrough('v'+u,'v'+w);
+      const base={q:'Прямая '+l.name+' и прямая '+nm+' лежат в одной плоскости. Где они пересекутся?',hl:[{t:'l',r},{t:'p',r:'v'+u},{t:'p',r:'v'+w},{t:'f',fi:fb}],th:'proj'};
+      if(!lr) return Object.assign(base,{a:'Проведи прямую '+nm+'.',act:[['L','v'+u,'v'+w]],tool:'line'});
+      const LR=D.lines[lr]; if(!inExt(l,p)&&!l.ext) return Object.assign(base,{a:'Продли '+l.name+'.',act:[['E',r]],tool:'ext'});
+      if(!inExt(LR,p)&&!LR.ext) return Object.assign(base,{a:'Продли '+nm+'.',act:[['E',lr]],tool:'ext'});
+      const cd=candAt(p); if(cd) return Object.assign(base,{q:'Прямые '+l.name+' и '+nm+' пересеклись. Где лежит эта точка?',a:'В плоскости сечения и в плоскости грани '+fName(fb)+'. Отметь её.',act:[['X',cd.a,cd.b]],hl:[{t:'c',p},{t:'f',fi:fb}],tool:'line'}); } }
+  /* 15. параллельная прямая к соседней грани */
+  { const dl=[]; for(const r in D.lines){ const l=D.lines[r]; if(Math.abs(V.dot(V.norm(l.d),D.plane.n))<1e-6) dl.push(r); }
+    let b4=null; for(const X of K) for(const r of dl){ const l=D.lines[r]; if(ptOnL(X.p,l)) continue; const lx={a:X.p,d:l.d};
+      if(Object.values(D.lines).some(m=>ptOnL(X.p,m)&&parL(m.d,l.d))) continue;
+      F.edges.forEach((e,k)=>{ const c=closest(lx,D.lines['e'+k]); if(!c||c.gap>HE) return; if(isK(c.p)||V.len(c.p)>F.R*4) return;
+        const good=e.f.some(fi=>!traceOf(fi)&&K.some(y=>onFP(fi,y.p))); if(!good) return; const d=V.len(c.p); if(!b4||d<b4.d) b4={d,X,r}; }); }
+    if(b4) return {q:'Прямая '+lname(b4.r)+' параллельна плоскости сечения. Как использовать это для точки '+b4.X.name+'?',a:'Проведи через '+b4.X.name+' прямую, параллельную '+lname(b4.r)+': она лежит в плоскости сечения. Потом пересеки её с продолжением ребра.',hl:[{t:'p',r:b4.X.r},{t:'l',r:b4.r}],act:[['P',b4.X.r,b4.r]],th:'pline',tool:'par'}; }
+  /* 11. проекция на основание (две точки не в одной грани) */
+  { const h11=projHint(K,isK); if(h11) return h11; }
+  return {q:'Найди грань, где уже есть точка сечения, и подумай: какая прямая в этой грани лежит в плоскости сечения?',a:'Попробуй метод следов: продли сторону сечения до пересечения с продолжением ребра той же грани.',hl:[],th:'trace'};
+}
+
+function projHint(K,isK){ const pyr=/^(tetra|pyr)/.test(F.k); const opts=[];
+  for(const BF of (pyr?[0]:[0,1])){ if(traceOf(BF)) continue; const Z=K.filter(k=>onFP(BF,k.p)); if(!Z.length) continue;
+    const ups0=K.filter(k=>!onFP(BF,k.p)); for(let i=0;i<ups0.length;i++) for(let j=i+1;j<ups0.length;j++) opts.push({BF,Z,X:ups0[i],Y:ups0[j]}); }
+  const scored=opts.map(o=>{ o.T=projT(o); return o; }).filter(o=>o.T&&V.len(o.T)<F.R*4).sort((a,b)=>V.len(a.T)-V.len(b.T));
+  for(const o of scored){ const h=projStep(o,K,isK,pyr); if(h) return h; }
+  return null; }
+function projT(o){ const pyr=/^(tetra|pyr)/.test(F.k); const base=F.faces[o.BF], n=base.n, ap=F.v.length-1, nb=F.faces[0].i.length, up=pyr?null:V.sub(F.v[nb],F.v[0]);
+  const prj=X=>{ if(pyr){ const S0=F.v[ap], d=V.sub(X,S0); const den=V.dot(n,d); if(Math.abs(den)<1e-9) return null; return V.add(S0,V.mul(d,(base.d-V.dot(n,S0))/den)); } const t=(V.dot(n,X)-base.d)/V.dot(n,up); return V.sub(X,V.mul(up,t)); };
+  if(F.faces.some((f,fi)=>onFP(fi,o.X.p)&&onFP(fi,o.Y.p))) return null; const X1=prj(o.X.p), Y1=prj(o.Y.p); if(!X1||!Y1||V.dist(X1,Y1)<1e-6) return null; o.X1=X1; o.Y1=Y1;
+  const c=closest({a:o.X.p,d:V.sub(o.Y.p,o.X.p)},{a:X1,d:V.sub(Y1,X1)}); if(!c||c.gap>HE) return null; return c.p; }
+function projStep(o,K,isK,pyr){ const base=F.faces[o.BF]; const Z=o.Z; const BF=o.BF;
+  const ap=F.v.length-1; const n=base.n;
+  const nb=F.faces[0].i.length; const up=pyr?null:V.sub(F.v[nb],F.v[0]);
+  const findPt=p=>{ const i=F.v.findIndex(v=>V.dist(v,p)<1e-4); if(i>=0) return 'v'+i; for(const r in D.pts) if(V.dist(D.pts[r].p,p)<1e-4) return r; return null; };
+  const lateral=X=>{ if(pyr) return null; for(const r in D.lines){ const l=D.lines[r]; if(parL(l.d,up)&&!ptOnL(X,l)) return r; } return null; };
+  { const X=o.X, Y=o.Y, X1=o.X1, Y1=o.Y1, T=o.T; if(isK(T)) return null;
+    const intro='Точки '+X.name+' и '+Y.name+' лежат в разных гранях. Как перенести их на плоскость основания '+fName(BF)+'?';
+    /* проекции */
+    for(const [P,P1] of [[X,X1],[Y,Y1]]){ if(findPt(P1)) continue;
+      if(pyr){ const lr=lineThrough('v'+ap,P.r); if(!lr) return {q:intro,a:'Спроецируй из вершины '+F.names[ap]+': проведи прямую '+F.names[ap]+P.name+'. Где она встретит плоскость '+fName(BF)+', там проекция точки '+P.name+'.',hl:[{t:'p',r:'v'+ap},{t:'p',r:P.r},{t:'f',fi:BF}],act:[['L','v'+ap,P.r]],th:'proj',tool:'line'};
+        const cd=candAt(P1); if(cd) return {q:'Прямая '+F.names[ap]+P.name+' встретила плоскость '+fName(BF)+'. Что это за точка?',a:'Это проекция точки '+P.name+' на плоскость '+fName(BF)+'. Отметь её.',hl:[{t:'c',p:P1}],act:[['X',cd.a,cd.b]],th:'proj',tool:'line'};
+        return {q:'Прямая '+F.names[ap]+P.name+' не доходит до плоскости '+fName(BF)+'.',a:'Продли прямую '+F.names[ap]+P.name+'.',hl:[{t:'l',r:lr}],act:[['E',lr]],th:'proj',tool:'ext'}; }
+      const ex=Object.keys(D.lines).find(r=>{ const l=D.lines[r]; return parL(l.d,up)&&ptOnL(P.p,l); });
+      if(!ex){ const lat=lateral(P.p); if(!lat) return null; return {q:intro,a:'Спроецируй их вдоль боковых рёбер. Проведи через '+P.name+' прямую, параллельную ребру '+lname(lat)+': она дойдёт до плоскости '+fName(BF)+'.',hl:[{t:'p',r:P.r},{t:'l',r:lat},{t:'f',fi:BF}],act:[['P',P.r,lat]],th:'proj',tool:'par'}; }
+      const cd=candAt(P1); if(cd) return {q:'Прямая через '+P.name+' ∥ боковому ребру дошла до плоскости '+fName(BF)+'. Что это за точка?',a:'Это проекция точки '+P.name+' на плоскость '+fName(BF)+'. Отметь её.',hl:[{t:'c',p:P1}],act:[['X',cd.a,cd.b]],th:'proj',tool:'line'};
+      return {q:'Прямая через '+P.name+' не доходит до плоскости '+fName(BF)+'.',a:'Продли её.',hl:[{t:'l',r:ex}],act:[['E',ex]],th:'proj',tool:'ext'}; }
+    const rx=findPt(X1), ry=findPt(Y1); if(!rx||!ry) return null; const nx=getPt(rx).name, ny=getPt(ry).name;
+    let lp=lineThrough(rx,ry); if(!lp) return {q:'Проекции точек '+X.name+' и '+Y.name+' на плоскость '+fName(BF)+' — '+nx+' и '+ny+'. Что дальше?',a:'Проведи прямую '+nx+ny+': это проекция прямой '+X.name+Y.name+' на плоскость '+fName(BF)+'.',hl:[{t:'p',r:rx},{t:'p',r:ry}],act:[['L',rx,ry]],th:'proj',tool:'line'};
+    let lx=lineThrough(X.r,Y.r); if(!lx) return {q:'Прямая '+X.name+Y.name+' лежит в плоскости сечения, хотя точки в разных гранях. Проведём её?',a:'Проведи прямую '+X.name+Y.name+'. Она и прямая '+nx+ny+' лежат в одной плоскости, поэтому пересекутся.',hl:[{t:'p',r:X.r},{t:'p',r:Y.r}],act:[['L',X.r,Y.r]],th:'proj',tool:'line'};
+    const LX=D.lines[lx], LP=D.lines[lp];
+    if((!inExt(LX,T)&&LX.ext)||(!inExt(LP,T)&&LP.ext)) return null;
+    if(!inExt(LX,T)) return {q:'Прямые '+LX.name+' и '+LP.name+' лежат в одной плоскости. Где они пересекутся?',a:'Продли прямую '+LX.name+'.',hl:[{t:'l',r:lx},{t:'l',r:lp}],act:[['E',lx]],th:'proj',tool:'ext'};
+    if(!inExt(LP,T)) return {q:'Прямые '+LX.name+' и '+LP.name+' лежат в одной плоскости. Где они пересекутся?',a:'Продли прямую '+LP.name+'.',hl:[{t:'l',r:lx},{t:'l',r:lp}],act:[['E',lp]],th:'proj',tool:'ext'};
+    const cd=candAt(T); if(cd) return {q:'Прямые '+LX.name+' и '+LP.name+' пересеклись. Чем хороша эта точка?',a:'Она лежит в плоскости сечения (на '+LX.name+') и в плоскости основания (на '+LP.name+'). Отметь её и соедини с точкой '+Z[0].name+' в плоскости '+fName(BF)+'.',hl:[{t:'c',p:T},{t:'p',r:Z[0].r}],act:[['X',cd.a,cd.b]],th:'proj',tool:'line'}; }
+  return null; }
+
+/* ---------- теория ---------- */
+const THEORY={
+ base:{t:'Главные правила',h:`<p><b>1. Две точки — в одной грани.</b> Если две точки сечения лежат в одной грани, соедини их. Отрезок — сторона сечения.</p>
+<p><b>2. Вершины — на рёбрах.</b> Каждая вершина сечения лежит на ребре фигуры. Сечение многогранника — многоугольник, его стороны лежат на гранях.</p>
+<p><b>3. Параллельные грани.</b> Если плоскость пересекает две параллельные грани, то по параллельным отрезкам.</p>
+<p><b>4. Прямая ∥ плоскости.</b> Если прямая параллельна плоскости сечения, то в любой плоскости, где она лежит, сечение идёт параллельно ей.</p>
+<p><b>5. Видно — сплошная, не видно — пунктир.</b> Тренажёр рисует это сам, когда ты крутишь фигуру.</p>`},
+ three:{t:'Через три точки',h:`<p>Порядок действий: на каждом шаге смотри, какое правило подходит.</p>
+<div class="flow"><div class="fq">Есть две точки сечения в одной грани?</div><div class="fy">Да → соедини их</div><div class="fn">Нет ↓</div>
+<div class="fq">Есть сторона сечения в параллельной грани?</div><div class="fy">Да → проведи через точку параллельную</div><div class="fn">Нет ↓</div>
+<div class="fq">Есть сторона сечения и ребро той же грани?</div><div class="fy">Да → метод следов: продли их до пересечения</div></div>
+<p>Каждая новая точка на ребре — вершина сечения. Когда все вершины есть, обведи многоугольник.</p>`},
+ trace:{t:'Метод следов',h:`<p>Работает, когда в соседней грани только одна точка сечения.</p>
+<p><b>Шаг 1.</b> Возьми сторону сечения <b>XY</b> в грани и ребро <b>этой же грани</b>, которое не параллельно XY.</p>
+<p><b>Шаг 2.</b> Продли обе прямые до пересечения. Получится точка <b>T</b> вне фигуры.</p>
+<p><b>Шаг 3.</b> T лежит на XY, значит, в плоскости сечения. И T лежит на прямой ребра, значит, в плоскости соседней грани.</p>
+<p><b>Шаг 4.</b> В соседней грани уже есть точка сечения K. Соедини T и K: прямая TK — след сечения в этой грани. Где TK пересекает рёбра, там новые вершины.</p>
+<p>⚠ Пересекать можно только прямые <b>одной плоскости</b>. Скрещивающиеся прямые на рисунке «пересекаются», а в пространстве нет: тренажёр такие точки не покажет.</p>`},
+ par:{t:'Параллельные грани',h:`<p>У куба, параллелепипеда и призмы есть параллельные грани.</p>
+<p><b>Правило:</b> если две параллельные плоскости пересечены третьей, то линии пересечения параллельны.</p>
+<p>Поэтому, если в одной грани сторона сечения уже есть, а в параллельной грани есть одна точка, проведи через эту точку прямую, параллельную построенной стороне.</p>`},
+ proj:{t:'Проекция на основание',h:`<p>Бывает, что три точки лежат в трёх разных гранях и ни одна пара не лежит в одной грани. Тогда помогает проекция.</p>
+<p><b>Шаг 1.</b> Спроецируй две точки X и Y на основание: в призме — прямыми, параллельными боковым рёбрам, в пирамиде — прямыми из вершины. Получатся X′ и Y′.</p>
+<p><b>Шаг 2.</b> Проведи XY и X′Y′. Они лежат в одной плоскости (XX′Y′Y), поэтому пересекаются в точке T.</p>
+<p><b>Шаг 3.</b> T лежит и в плоскости сечения, и в плоскости основания. Соедини T с третьей точкой в основании: это след сечения на основании. Дальше — метод следов.</p>`},
+ pplane:{t:'Параллельно плоскости',h:`<p>Задача: сечение через точку M параллельно плоскости (QRS).</p>
+<p><b>Правило:</b> параллельные плоскости пересекаются третьей плоскостью по параллельным прямым.</p>
+<p><b>Шаг 1.</b> Посмотри на грань, где лежит M. Как плоскость QRS пересекает эту грань или параллельную ей? Это даёт направление.</p>
+<p><b>Шаг 2.</b> Проведи через M прямую, параллельную этой линии. Если такой линии ещё нет, сначала нарисуй её через вершины.</p>
+<p><b>Шаг 3.</b> Продолжай так для соседних граней. Обычно хватает двух прямых, параллельных сторонам треугольника QRS.</p>`},
+ pline:{t:'Через прямую ∥ прямой',h:`<p>Задача: сечение через прямую a параллельно прямой b.</p>
+<p><b>Правило:</b> если прямая b параллельна плоскости сечения, то в любой плоскости, проходящей через b, сечение идёт параллельно b.</p>
+<p><b>Шаг 1.</b> Проведи a (она вся в сечении) и прямую b.</p>
+<p><b>Шаг 2.</b> Найди плоскость, в которой лежат b и какая-нибудь точка O на a. Часто для этого проводят вспомогательную прямую через вершины (например, диагональ основания) и отмечают её пересечение с a.</p>
+<p><b>Шаг 3.</b> Проведи через O прямую, параллельную b. Где она пересечёт ребро — там вершина сечения.</p>
+<p>Через точку параллельно двум прямым: проведи через точку прямые, параллельные каждой из них, и дальше действуй так же.</p>`},
+};
+const THEORY_ORDER=['base','three','trace','par','proj','pplane','pline'];
+function theoryFor(){ const c=S.c; if(!c) return 'base'; return c[0]==='3'?'three':c[0]==='pP'?'pplane':'pline'; }
+
 /* ============ тренажёр сечений · SonyaMath ============ */
 const $=id=>document.getElementById(id);
 const ME=Math.random().toString(36).slice(2,10);
@@ -286,7 +516,7 @@ const isT=()=>ROLE==='teacher';
 const POOL_T=['M','N','K','P','L','Q','R','T','H','G'];
 const POOL_S=['X','Y','Z','U','V','W','O','I','J','E'];
 function freshState(f){ return {g:'sech1', tv:[0,''], sv:[0,''], vv:[0,''],
-  f:f||'cube', tp:[], tn:1, c:null, hint:0, ans:0,     /* задача (учитель) */
+  f:f||'cube', tp:[], tn:1, c:null, hint:0, ans:0, lm:0,     /* задача (учитель) */
   o:[], on:1, lg:[],                                     /* построение */
   vw:[-0.62,0.36,1], sh:1 }; }                           /* вид */
 let S=freshState('cube');
@@ -297,7 +527,7 @@ let D={pts:{},lines:{},poly:[],closed:false,cands:[],plane:null,sec:null,secErr:
 function vtxPt(i){ return {p:F.v[i],name:F.names[i],kind:'v'}; }
 function getPt(ref){ if(!ref) return null; if(ref[0]==='v'){ const i=+ref.slice(1); return F.v[i]?vtxPt(i):null; } return D.pts[ref]||null; }
 function getLine(ref){ return D.lines[ref]||null; }
-function bigRange(a,d){ return ballRange(a,d,F.R*2); }
+function bigRange(a,d){ return ballRange(a,d,F.R*4.3); }
 function rebuild(){ D={pts:{},lines:{},poly:[],closed:false,cands:[],plane:null,sec:null,secErr:null};
   S.tp.forEach(t=>{ D.pts['t'+t.i]={p:t.p,name:t.n,kind:'t',d:t.d}; });
   F.edges.forEach((e,k)=>{ const a=F.v[e.a], d=V.sub(F.v[e.b],a); D.lines['e'+k]={a,d,t0:0,t1:1,ext:false,kind:'e',name:F.names[e.a]+F.names[e.b]}; });
@@ -315,7 +545,7 @@ function rebuild(){ D={pts:{},lines:{},poly:[],closed:false,cands:[],plane:null,
   }
   for(const k in D.lines){ const l=D.lines[k]; if(l.ext){ const r=bigRange(l.a,l.d); l.r0=Math.min(r[0],l.t0); l.r1=Math.max(r[1],l.t1); } else { l.r0=l.t0; l.r1=l.t1; } }
   /* плоскость задачи и правильное сечение */
-  const pl=planeOfCond(S.c); if(pl&&pl.err){ D.secErr=pl.err; } else if(pl){ D.plane=pl; const s=sectionOf(F,pl); if(s.err) D.secErr=({face:'Плоскость совпадает с гранью '+faceName(F,s.fi),touch:'Плоскость только касается фигуры',miss:'Плоскость не пересекает фигуру'})[s.err]; else D.sec=s.pts; }
+  const pl=planeOfCond(S.c); if(pl&&pl.err){ D.secErr=pl.err; } else if(pl){ D.plane=pl; const s=sectionOf(F,pl); if(s.err) D.secErr=s.err==='face'?'Плоскость совпадает с гранью '+faceName(F,s.fi):s.err==='touch'?'Плоскость только касается фигуры':'Плоскость не пересекает фигуру'; else D.sec=s.pts; }
   /* точки пересечения, которые «появляются» */
   const L=Object.entries(D.lines), allP=[...F.v.map((p,i)=>p),...Object.values(D.pts).map(x=>x.p)];
   for(let i=0;i<L.length;i++) for(let j=i+1;j<L.length;j++){ const [ka,la]=L[i], [kb,lb]=L[j]; if(la.kind==='e'&&lb.kind==='e'&&!la.ext&&!lb.ext) continue;
@@ -380,6 +610,7 @@ function label(p,txt,col,size){ const s=proj(p), c=proj([0,0,0]); let dx=s[0]-c[
 function draw(){ ctx.setTransform(DPR,0,0,DPR,0,0); ctx.clearRect(0,0,W,H);
   const eye=toEye(); const front=F.faces.map(f=>V.dot(f.n,eye)>1e-9);
   F.faces.forEach((f,i)=>{ if(!front[i]) return; polyPath(f.i.map(j=>F.v[j])); ctx.fillStyle='rgba(140,107,255,.07)'; ctx.fill(); });
+  if(S.lm&&HINT&&HINT.hl) drawHL(HINT.hl,'f');
   const showAns=(S.ans||(isT()&&localAns))&&D.sec;
   if(showAns){ polyPath(D.sec); ctx.fillStyle='rgba(47,174,100,.22)'; ctx.fill(); }
   if(D.closed){ polyPath(D.poly.map(r=>getPt(r).p)); const ok=checkPoly(); ctx.fillStyle=ok&&ok.ok?'rgba(255,62,165,.32)':'rgba(255,198,41,.35)'; ctx.fill(); }
@@ -394,6 +625,7 @@ function draw(){ ctx.setTransform(DPR,0,0,DPR,0,0); ctx.clearRect(0,0,W,H);
   for(const k in D.lines){ const l=D.lines[k]; if(l.kind!=='s') continue; const hl=(hover&&hover.t==='l'&&hover.r===k)||(pend&&pend.r===k); drawLine3(l,hl?3.8:2.4,hl?COL.purple:COL.pinkD,hl?2.4:1.4); }
   /* появившиеся пересечения */
   D.cands.forEach((c,i)=>{ const hl=hover&&hover.t==='c'&&hover.i===i; dot(c.p,hl?8:6,'rgba(255,255,255,.85)',COL.teal,hl?3:2.2); });
+  if(S.lm&&HINT&&HINT.hl) drawHL(HINT.hl,'x');
   /* вершины и точки */
   const inPl=p=>D.plane&&Math.abs(V.dot(D.plane.n,p)-D.plane.d)<1e-4;
   const condRefs=S.c?S.c.slice(1):[];
@@ -404,6 +636,21 @@ function draw(){ ctx.setTransform(DPR,0,0,DPR,0,0); ctx.clearRect(0,0,W,H);
     else { let fill=COL.pink; if(S.hint) fill=inPl(x.p)?COL.good:'#9AA3B5'; dot(x.p,hl?7:5.2,fill,COL.ink,1.6); label(x.p,x.name,S.hint?(inPl(x.p)?'#1d7a45':'#6b7385'):COL.pinkD,16); } }
 }
 
+let HINT=null, hintKey='', hintOpen=false, pulse=0;
+function drawHL(hl,ph){ const k=0.5+0.5*Math.sin(pulse); ctx.setLineDash([]);
+  hl.forEach(h=>{ if((h.t==='f')!==(ph==='f')) return; if(h.t==='f'){ polyPath(F.faces[h.fi].i.map(j=>F.v[j])); ctx.fillStyle='rgba(255,226,75,'+(0.18+0.14*k)+')'; ctx.fill(); }
+    else if(h.t==='l'){ const l=D.lines[h.r]; if(!l) return; const a=proj(V.add(l.a,V.mul(l.d,l.r0))), b=proj(V.add(l.a,V.mul(l.d,l.r1))); seg(a,b,false,10,'rgba(255,198,41,'+(0.35+0.3*k)+')'); }
+    else { const P=h.t==='p'?getPt(h.r):{p:h.p}; if(!P) return; dot(P.p,13+4*k,null,'rgba(255,62,165,'+(0.45+0.4*k)+')',3); } }); }
+setInterval(()=>{ if(S.lm&&HINT&&HINT.hl&&HINT.hl.length){ pulse+=0.25; draw(); } },90);
+function coachUI(){ const box=$('coach'); box.classList.toggle('hide',!S.lm); $('lmBtn').classList.toggle('on',!!S.lm); if(!S.lm) return;
+  HINT=nextHint(); const key=HINT.q; if(key!==hintKey){ hintKey=key; hintOpen=false; }
+  $('cQ').textContent=HINT.q; $('cA').textContent=HINT.a||''; $('cA').classList.toggle('hide',!hintOpen||!HINT.a);
+  $('cHint').classList.toggle('hide',hintOpen||!HINT.a||!!HINT.done); $('cShow').classList.toggle('hide',!HINT.act||!!HINT.done);
+  $('cTh').textContent='📖 '+(THEORY[HINT.th||theoryFor()]||THEORY.base).t; $('coach').classList.toggle('done',!!HINT.done); }
+function showStep(){ if(!HINT||!HINT.act) return; const ops=HINT.act; const txt=HINT.a.split('.')[0];
+  ops.forEach(op=>{ op=op.slice(); op.unshift(S.on++); S.o.push(op); rebuild(); });
+  if(HINT.tool) setTool(HINT.tool); logA('помощник показал шаг'); bump('sv'); changed(); }
+function openTheory(k){ k=k||theoryFor(); $('theory').classList.add('show'); $('thTabs').innerHTML=THEORY_ORDER.map(x=>'<button class="btn sm'+(x===k?' on':'')+'" data-th="'+x+'">'+THEORY[x].t+'</button>').join(''); $('thBody').innerHTML=THEORY[k].h; }
 /* ---------- выбор объекта под курсором ---------- */
 function pick(x,y,opt){ opt=opt||{}; let best=null, bd=14;
   const tryP=(p,o)=>{ const s=proj(p); const d=Math.hypot(s[0]-x,s[1]-y); if(d<bd){ bd=d; best=o; } };
@@ -463,11 +710,11 @@ function teacherClick(x,y){ if(!isT()) return;
   if(tool==='tDel'){ const h=pick(x,y,{lines:false,cands:false}); if(h&&h.t==='p'&&h.r[0]==='t'){ delTPoint(+h.r.slice(1)); } return; }
   if(tool==='tEdge'){ const h=pick(x,y,{points:false}); if(!h||h.t!=='l'||h.r[0]!=='e'){ toast('Нажми на ребро'); return; } const k=+h.r.slice(1), l=D.lines[h.r];
     let t=h.u; if(!l.ext) t=Math.max(0,Math.min(1,t)); t=snapT(t); if(Math.abs(t)<0.02||Math.abs(t-1)<0.02){ toast('Это вершина, её можно брать в условие как есть'); return; }
-    const n=nextTName(); const p=V.add(l.a,V.mul(l.d,t)).map(v=>+v.toFixed(5)); S.tp.push({i:S.tn++,n,p,e:[k,t],d:edgeDescr(n,k,t)}); bump('tv'); changed(); renderSetup(); return; }
+    const n=nextTName(); const p=V.add(l.a,V.mul(l.d,t)).map(v=>+v.toFixed(9)); S.tp.push({i:S.tn++,n,p,e:[k,t],d:edgeDescr(n,k,t)}); bump('tv'); changed(); renderSetup(); return; }
   if(tool==='tFace'){ const [X,Y]=unproj(x,y); const eye=toEye(); let best=null;
     F.faces.forEach((f,fi)=>{ if(V.dot(f.n,eye)<=1e-6) return; /* луч: p(z)=unrot([X,Y,z]) */ const p0=unrot([X,Y,0]); const t=(f.d-V.dot(f.n,p0))/V.dot(f.n,eye); const p=V.add(p0,V.mul(eye,t));
       if(F.faces.every(g=>V.dot(g.n,p)-g.d<=1e-6)){ if(!best||t>best.t) best={t,p,fi}; } });
-    if(!best){ toast('Нажми на видимую грань'); return; } const n=nextTName(); const p=best.p.map(v=>+v.toFixed(5));
+    if(!best){ toast('Нажми на видимую грань'); return; } const n=nextTName(); const p=best.p.map(v=>+v.toFixed(9));
     S.tp.push({i:S.tn++,n,p,fc:best.fi,d:n+' лежит в грани '+faceName(F,best.fi)}); bump('tv'); changed(); renderSetup(); return; } }
 function delTPoint(i){ const r='t'+i; S.tp=S.tp.filter(t=>t.i!==i); if(S.c&&S.c.includes(r)) S.c=null; const ids=S.o.filter(op=>op.slice(2).includes(r)).map(op=>op[0]); if(ids.length){ removeOps(ids); bump('sv'); } bump('tv'); changed(); renderSetup(); }
 function setFigure(k){ if(!FIGS[k]) return; S.f=k; S.tp=[]; S.c=null; S.ans=0; S.o=[]; S.lg=[]; F=buildFig(k); pend=null; bump('tv'); bump('sv'); changed(); renderSetup(); }
@@ -488,7 +735,7 @@ const PRESETS=[
  {t:'Шестиугольная призма: через A, C и D₁',f:'prism6',p:[],c:['3','A','C','D1']},
 ];
 function loadPreset(P){ S.f=P.f; F=buildFig(P.f); S.tp=[]; S.o=[]; S.lg=[]; S.ans=0; S.c=null;
-  P.p.forEach(([n,a,b,t])=>{ let k=edgeIdx(F,a,b); const e=F.edges[k]; if(F.raw[e.a]!==a) t=1-t; const p=V.lerp(F.v[e.a],F.v[e.b],t).map(v=>+v.toFixed(5)); S.tp.push({i:S.tn++,n,p,e:[k,t],d:edgeDescr(n,k,t)}); });
+  P.p.forEach(([n,a,b,t])=>{ let k=edgeIdx(F,a,b); const e=F.edges[k]; if(F.raw[e.a]!==a) t=1-t; const p=V.lerp(F.v[e.a],F.v[e.b],t).map(v=>+v.toFixed(9)); S.tp.push({i:S.tn++,n,p,e:[k,t],d:edgeDescr(n,k,t)}); });
   const ref=nm=>{ const t=S.tp.find(x=>x.n===nm); if(t) return 't'+t.i; const i=F.raw.indexOf(nm); return 'v'+i; };
   S.c=[P.c[0],...P.c.slice(1).map(ref)]; pend=null; bump('tv'); bump('sv'); changed(); renderSetup(); }
 function myTasks(){ try{ return JSON.parse(localStorage.getItem('sech-my-tasks')||'[]'); }catch(e){ return []; } }
@@ -502,7 +749,7 @@ function cmpV(a,b){ if(a[0]!==b[0]) return a[0]-b[0]; return a[1]===b[1]?0:(a[1]
 function post(){ if(!board) return; S.vw=S.vw.map(x=>Math.round(x*1000)/1000); try{ window.parent.postMessage({type:'wb:state',state:JSON.parse(JSON.stringify(S))},'*'); }catch(e){} lastPost=Date.now(); }
 function postSoon(){ const dt=Date.now()-lastPost; clearTimeout(postT); if(dt>220) post(); else postT=setTimeout(post,230-dt); }
 function applyRemote(s,init){ if(!s||s.g!=='sech1') return; let tchg=false, schg=false;
-  if(init||cmpV(s.tv,S.tv)>0){ const figCh=s.f!==S.f; S.f=s.f; S.tp=s.tp; S.tn=s.tn; S.c=s.c; S.hint=s.hint; S.ans=s.ans; S.tv=s.tv; if(figCh||!F||F.k!==S.f) F=buildFig(S.f); tchg=true; }
+  if(init||cmpV(s.tv,S.tv)>0){ const figCh=s.f!==S.f; S.f=s.f; S.tp=s.tp; S.tn=s.tn; S.c=s.c; S.hint=s.hint; S.ans=s.ans; S.lm=s.lm||0; S.tv=s.tv; if(figCh||!F||F.k!==S.f) F=buildFig(S.f); tchg=true; }
   if(init||cmpV(s.sv,S.sv)>0){ S.o=s.o; S.on=Math.max(s.on,S.on); S.lg=s.lg; S.sv=s.sv; schg=true; }
   if(s.sh!==undefined&&(init||cmpV(s.vv,S.vv)>0)){ S.sh=s.sh; if(s.sh||init) S.vw=s.vw.slice(); S.vv=s.vv; }
   S.on=Math.max(S.on,s.on||1); S.tn=Math.max(S.tn,s.tn||1);
@@ -528,6 +775,7 @@ function ui(){ $('task').innerHTML=taskHTML();
   $('live').classList.toggle('hide',!board); $('shBtn').textContent=S.sh?'🔗 вид общий':'🔓 вид свой';
   /* статус ответа для учителя */
   const st=$('ansSt'); if(st){ if(!S.c) st.textContent='Плоскость не задана'; else if(D.secErr){ st.textContent='⚠ '+D.secErr; st.className='ansSt bad'; } else if(D.sec){ st.textContent='Ответ: '+polyKind(D.sec)+' ('+D.sec.length+' верш.)'; st.className='ansSt ok'; } }
+  coachUI();
   if($('cbHint')) $('cbHint').checked=!!S.hint; if($('cbAns')) $('cbAns').checked=!!S.ans; if($('cbMine')) $('cbMine').checked=localAns;
   draw(); }
 function opt(v,t,sel){ return '<option value="'+v+'"'+(sel?' selected':'')+'>'+t+'</option>'; }
@@ -557,7 +805,7 @@ cv.addEventListener('pointermove',e=>{ const r=cv.getBoundingClientRect(), x=e.c
 cv.addEventListener('pointerup',e=>{ if(!drag) return; const d=drag; drag=null; if(d.moved){ viewChanged(true); return; } onClick(d.x0,d.y0); });
 cv.addEventListener('pointerleave',()=>{ if(!drag){ hover=null; draw(); } });
 cv.addEventListener('wheel',e=>{ e.preventDefault(); zoomBy(e.deltaY<0?1.08:1/1.08); },{passive:false});
-function zoomBy(k){ S.vw[2]=Math.max(0.5,Math.min(2.4,S.vw[2]*k)); viewChanged(true); }
+function zoomBy(k){ S.vw[2]=Math.max(0.3,Math.min(2.4,S.vw[2]*k)); viewChanged(true); }
 function viewChanged(fin){ if(S.sh){ bump('vv'); if(fin) postSoon(); else { if(Date.now()-lastPost>420) post(); } } draw(); }
 document.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>setTool(b.dataset.tool));
 $('undoBtn').onclick=undo; $('clrBtn').onclick=()=>{ if(S.o.length&&confirmInline('clrBtn')) clearBuild(); }; $('polyReset').onclick=resetPoly;
@@ -579,6 +827,13 @@ $('cbHint').onchange=e=>{ S.hint=e.target.checked?1:0; bump('tv'); changed(); };
 $('cbAns').onchange=e=>{ S.ans=e.target.checked?1:0; bump('tv'); if(S.ans) logA('показала ответ'); bump('sv'); changed(); };
 $('cbMine').onchange=e=>{ localAns=e.target.checked; draw(); };
 $('saveTask').onclick=saveTask;
+$('lmBtn').onclick=()=>{ S.lm=S.lm?0:1; bump('tv'); logA(S.lm?'включил режим обучения':'выключил режим обучения'); bump('sv'); changed(); };
+$('cHint').onclick=()=>{ hintOpen=true; logA('открыл подсказку'); bump('sv'); changed(); };
+$('cShow').onclick=showStep;
+$('cTh').onclick=()=>openTheory(HINT&&HINT.th);
+$('thBtn').onclick=()=>openTheory();
+$('thClose').onclick=()=>$('theory').classList.remove('show');
+$('thTabs').addEventListener('click',e=>{ const k=e.target.dataset.th; if(k) openTheory(k); });
 document.querySelectorAll('[data-role]').forEach(b=>b.onclick=()=>{ ROLE=b.dataset.role; document.querySelectorAll('[data-role]').forEach(x=>x.classList.toggle('on',x===b)); if(!isT()){ $('setup').classList.remove('show'); localAns=false; if(['tEdge','tFace','tDel'].includes(tool)) setTool('line'); } ui(); });
 window.addEventListener('resize',resize);
 window.addEventListener('keydown',e=>{ if(e.target.tagName==='INPUT'||e.target.tagName==='SELECT') return; if((e.ctrlKey||e.metaKey)&&e.key==='z'){ e.preventDefault(); undo(); } if(e.key==='Escape'){ pend=null; draw(); } });
@@ -604,7 +859,7 @@ window.addEventListener('keydown',e=>{ if(e.target.tagName==='INPUT'||e.target.t
 /* ---------- старт ---------- */
 rebuild(); resize(); setTool('line'); renderSetup(); ui();
 try{ if(inBoard) window.parent.postMessage({type:'wb:ready'},'*'); }catch(e){}
-window.__T={S:()=>S,D:()=>D,F:()=>F,onClick:(x,y)=>onClick(x,y),proj,setTool,loadPreset,PRESETS,checkPoly,rebuild,setRole:r=>{ROLE=r;ui();},promote,pick,undo,addOp,applyRemote,setFigure,teacherClick};
+window.__T={hint:()=>nextHint(),showStep,S:()=>S,D:()=>D,F:()=>F,onClick:(x,y)=>onClick(x,y),proj,setTool,loadPreset,PRESETS,checkPoly,rebuild,setRole:r=>{ROLE=r;ui();},promote,pick,undo,addOp,applyRemote,setFigure,teacherClick};
 
 </script>
 </body>
