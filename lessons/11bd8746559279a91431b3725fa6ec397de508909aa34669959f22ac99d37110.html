@@ -452,14 +452,14 @@ function sRefresh(it,st){ const nb=$('nb'); if(!nb) return; let h=`<div class="n
 function sPanel(it,st){ const P=$('panel');
   if(st.done){ P.innerHTML=`<div class="say good">✓ Решено! ${st.errs?'Ошибок: '+st.errs+'.':'Без ошибок! 🔥'} Жми «Дальше →».</div>`; return; }
   const s=it.ST[st.k];
-  if(s.sort){ drawBoard(it,st,P); return; }
+  if(s.sort){ const sd=sides(it,st.mv); if(!sd.L.some(t=>!t.x)&&!sd.R.some(t=>t.x)){ sAdvance(it,st); sRefresh(it,st); return; } drawBoard(it,st,P); return; }
   let h;
   if(s.o) h=`<div class="say">${M(s.q||'Что вписать в пропуск?')}</div><div class="chips mx">${shuffle(s.o,it.no+'#'+st.k+(s.seed||'')).map(o=>`<button class="chip" type="button" data-v="${attr(o)}">${M(o)}</button>`).join('')}</div>`;
   else h=`<div class="say">${M(s.q||'Впиши число:')}</div><div class="inRow"><input class="inp" id="ans" autocomplete="off" inputmode="text"><button class="btn primary" id="chk" type="button">Проверить</button><span class="small">минус — обычный «-», дробь — через запятую</span></div>`;
   h+='<div class="hint2" id="hint"></div>'; P.innerHTML=h;
-  const wrong=(els,msg)=>{ st.errs++; st.be=(st.be||0)+1; els.forEach(x=>{ x.classList.remove('no'); void x.offsetWidth; x.classList.add('no'); }); setHint(msg||s.h||it.h||'Проверь ещё раз.');
-    if(st.be>=2){ $('hint').insertAdjacentHTML('beforeend','<div style="margin-top:6px"><button class="btn" id="fixBtn" type="button">🔎 Показать разбор</button></div>'); $('fixBtn').onclick=()=>{ const v=s.o?s.o[0]:fN(s.n); st.vals[st.k]=v; st.rv=(st.rv||0)+1; sAdvance(it,st); sRefresh(it,st); setHint('🔎 Разбор: '+(s.ex||s.h||it.h||'')+' Правильно: <b>'+M(v)+'</b>. Запомни и идём дальше 💪'); }; } };
-  const ok=v=>{ st.vals[st.k]=v; sAdvance(it,st); sRefresh(it,st); setHint(GOOD[Math.floor(Math.random()*GOOD.length)],true); };
+  const wrong=(els,msg)=>{ st=stOf(idx); st.errs++; st.be=(st.be||0)+1; els.forEach(x=>{ x.classList.remove('no'); void x.offsetWidth; x.classList.add('no'); }); setHint(msg||s.h||it.h||'Проверь ещё раз.');
+    if(st.be>=2){ $('hint').insertAdjacentHTML('beforeend','<div style="margin-top:6px"><button class="btn" id="fixBtn" type="button">🔎 Показать разбор</button></div>'); $('fixBtn').onclick=()=>{ st=stOf(idx); const v=s.o?s.o[0]:fN(s.n); st.vals[st.k]=v; st.rv=(st.rv||0)+1; sAdvance(it,st); sRefresh(it,st); setHint('🔎 Разбор: '+(s.ex||s.h||it.h||'')+' Правильно: <b>'+M(v)+'</b>. Запомни и идём дальше 💪'); }; } };
+  const ok=v=>{ st=stOf(idx); st.vals[st.k]=v; sAdvance(it,st); sRefresh(it,st); setHint(GOOD[Math.floor(Math.random()*GOOD.length)],true); };
   if(s.o){ P.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{ if(c.dataset.v===s.o[0]) ok(s.o[0]); else wrong([c],(s.ho&&s.ho[c.dataset.v])||null); }); return; }
   const inp=$('ans'); const chk=()=>{ let t=inp.value.trim(); if(t==='-'||t==='−') t='-1'; const x=num(t); if(!isFinite(x)) return;
     if(Math.abs(x-s.n)<1e-9) ok(fN(s.n)); else wrong([inp],Math.abs(x+s.n)<1e-9&&s.n!==0?'Почти! Проверь знак.':null); };
@@ -470,14 +470,14 @@ function boardHtml(it,st){ const sd=sides(it,st.mv);
   return `<div class="sb"><div class="sbS sbL"><div class="sbLab">⬅ иксы сюда</div><div class="sbRow" id="sbL">${row(sd.L)}</div></div><div class="sbEq">=</div><div class="sbS sbR"><div class="sbLab">числа сюда ➡</div><div class="sbRow" id="sbR">${row(sd.R)}</div></div></div>`; }
 function drawBoard(it,st,P){ P.innerHTML=`<div class="say">${M(it.sq||'Сортировка: нажимай на плитку, которая стоит не на своей стороне. Перелетая через «=», она меняет знак!')}</div><div id="board">${boardHtml(it,st)}</div><div class="hint2" id="hint"></div>`;
   const T=tilesOf(it);
-  P.querySelectorAll('.tl').forEach(b=>b.onclick=()=>{ if(flying) return; const i=+b.dataset.i, t=T[i], moved=st.mv.indexOf(i)>=0;
+  P.querySelectorAll('.tl').forEach(b=>b.onclick=()=>{ if(flying) return; const st=stOf(idx); const i=+b.dataset.i, t=T[i], moved=st.mv.indexOf(i)>=0;
     const side=moved?1-t.s:t.s; const bad=(side===0&&!t.x)||(side===1&&t.x);
     if(!bad){ st.errs++; b.classList.remove('no'); void b.offsetWidth; b.classList.add('no'); setHint(t.x?'Этот x уже слева — на своём месте. Ищи число слева или икс справа.':'Это число уже справа — на своём месте. Ищи икс справа или число слева.'); return; }
     const r0=b.getBoundingClientRect(), html0=b.innerHTML, cls=b.className;
     st.mv.push(i); $('board').innerHTML=boardHtml(it,st);
     const nb=$('board').querySelector(`.tl[data-i="${i}"]`); setHint('');
     const done=!sides(it,st.mv).L.some(t=>!t.x)&&!sides(it,st.mv).R.some(t=>t.x);
-    const finish=()=>{ if(done){ setTimeout(()=>{ sAdvance(it,st); sRefresh(it,st); setHint('Отсортировали! Иксы слева, числа справа ✓ Теперь считаем.',true); try{ wbSchedule(); }catch(e){} },450); } else drawBoard(it,st,P); };
+    const finish=()=>{ if(done){ setTimeout(()=>{ const st=stOf(idx); if(ITEMS[idx]!==it||it.ST[st.k]&&!it.ST[st.k].sort) return; sAdvance(it,st); sRefresh(it,st); setHint('Отсортировали! Иксы слева, числа справа ✓ Теперь считаем.',true); try{ wbSchedule(); }catch(e){} },450); } else drawBoard(it,stOf(idx),P); };
     flyTile(r0,nb,html0,cls,finish);
     if(typeof SFX_WHOOSH==='function') SFX_WHOOSH(); });
   if(!st.mv.length) setHint(''); }
@@ -1039,7 +1039,7 @@ function wbApply(s){ if(!s||typeof s!=='object') return; wbApplying=true; clearT
     if(Array.isArray(s.h)){ const hb=$('hint'); if(hb){ hb.innerHTML=String(s.h[0]); hb.className='hint2'+(s.h[1]?' good':''); } }
     wbLast=wbSnapshot();
   }catch(e){ console.error(e); } finally{ wbApplying=false; } }
-window.addEventListener('message',e=>{ if(e.source!==window.parent) return; const d=e.data; if(!d||typeof d!=='object') return;
+window.addEventListener('message',e=>{ if(window.parent===window||e.source!==window.parent) return; const d=e.data; if(!d||typeof d!=='object') return;
   if(d.type==='wb:init'){ if(d.state) wbApply(d.state); }
   else if(d.type==='wb:state'&&d.state) wbApply(d.state); });
 
