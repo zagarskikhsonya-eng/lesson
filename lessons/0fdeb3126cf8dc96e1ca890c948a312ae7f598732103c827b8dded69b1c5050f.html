@@ -470,7 +470,8 @@ const THEORY={
  three:{t:'Через три точки',h:`<p>Порядок действий: на каждом шаге смотри, какое правило подходит.</p>
 <div class="flow"><div class="fq">Есть две точки сечения в одной грани?</div><div class="fy">Да → соедини их</div><div class="fn">Нет ↓</div>
 <div class="fq">Есть сторона сечения в параллельной грани?</div><div class="fy">Да → проведи через точку параллельную</div><div class="fn">Нет ↓</div>
-<div class="fq">Есть сторона сечения и ребро той же грани?</div><div class="fy">Да → метод следов: продли их до пересечения</div></div>
+<div class="fq">Есть сторона сечения и ребро той же грани?</div><div class="fy">Да → метод следов: продли их до пересечения</div><div class="fn">Нет ↓</div>
+<div class="fq">Все точки в разных гранях?</div><div class="fy">Да → проекция на основание</div></div>
 <p>Каждая новая точка на ребре — вершина сечения. Когда все вершины есть, обведи многоугольник.</p>`},
  trace:{t:'Метод следов',h:`<p>Работает, когда в соседней грани только одна точка сечения.</p>
 <p><b>Шаг 1.</b> Возьми сторону сечения <b>XY</b> в грани и ребро <b>этой же грани</b>, которое не параллельно XY.</p>
@@ -670,18 +671,18 @@ function promote(i){ const c=D.cands[i]; addOp(['X',c.a,c.b],null); rebuild(); c
 function removeOps(ids){ const dead=new Set(ids.map(i=>'o'+i)); let grew=true;
   while(grew){ grew=false; for(const op of S.o){ const R='o'+op[0]; if(dead.has(R)) continue; if(op.slice(2).some(a=>typeof a==='string'&&dead.has(a))){ dead.add(R); grew=true; } } }
   S.o=S.o.filter(op=>!dead.has('o'+op[0])); }
-function undo(){ if(!S.o.length) return; const last=S.o[S.o.length-1]; removeOps([last[0]]); logA('отменил шаг'); bump('sv'); pend=null; changed(); }
-function clearBuild(){ if(!S.o.length) return; S.o=[]; logA('стёр построение'); bump('sv'); pend=null; changed(); }
+function undo(){ if(!S.o.length) return; const last=S.o[S.o.length-1]; removeOps([last[0]]); logA('шаг отменён'); bump('sv'); pend=null; changed(); }
+function clearBuild(){ if(!S.o.length) return; S.o=[]; logA('построение стёрто'); bump('sv'); pend=null; changed(); }
 function resetPoly(){ const ids=S.o.filter(op=>op[1]==='Q'||op[1]==='C').map(op=>op[0]); if(!ids.length) return; removeOps(ids); bump('sv'); changed(); }
 
 function onClick(x,y){ const h=pick(x,y,{lines:true});
   if(tool==='tEdge'||tool==='tFace'||tool==='tDel') return teacherClick(x,y);
   if(tool==='erase'){ if(!h) return; let ref=null;
     if(h.t==='p'&&h.r[0]==='o') ref=h.r; else if(h.t==='l'&&h.r[0]==='o') ref=h.r;
-    else if(h.t==='l'&&h.r[0]==='e'){ const ext=S.o.filter(op=>op[1]==='E'&&op[2]===h.r); if(ext.length){ removeOps(ext.map(o=>o[0])); logA('убрал продолжение '+D.lines[h.r].name); bump('sv'); changed(); } return; }
-    if(!ref) return; const nm=(D.pts[ref]||D.lines[ref]).name; removeOps([+ref.slice(1)]); logA('стёр '+nm); bump('sv'); changed(); return; }
+    else if(h.t==='l'&&h.r[0]==='e'){ const ext=S.o.filter(op=>op[1]==='E'&&op[2]===h.r); if(ext.length){ removeOps(ext.map(o=>o[0])); logA('без продолжения: '+D.lines[h.r].name); bump('sv'); changed(); } return; }
+    if(!ref) return; const nm=(D.pts[ref]||D.lines[ref]).name; removeOps([+ref.slice(1)]); logA('стёрто: '+nm); bump('sv'); changed(); return; }
   let pt=null; if(h&&h.t==='c'){ pt=promote(h.i); if(!pt) return; } else if(h&&h.t==='p') pt=h.r;
-  if(tool==='ext'){ if(h&&h.t==='l'){ const l=D.lines[h.r]; addOp(['E',h.r],(l.ext?'убрал продолжение ':'продлил ')+l.name); } else if(pt) changed(); return; }
+  if(tool==='ext'){ if(h&&h.t==='l'){ const l=D.lines[h.r]; addOp(['E',h.r],(l.ext?'без продолжения: ':'продолжение ')+l.name); } else if(pt) changed(); return; }
   if(tool==='line'){ if(!pt){ if(!h) { pend=null; changed(false); } return; }
     if(!pend||pend.t!=='p'){ pend={t:'p',r:pt}; changed(false); return; }
     if(pend.r===pt){ pend=null; changed(false); return; }
@@ -824,11 +825,11 @@ $('tpList').addEventListener('input',e=>{ const i=e.target.dataset.ti; if(i===un
   const old=t.n; t.n=nice(v.charAt(0).toUpperCase()+v.slice(1)); t.d=t.d.split(old).join(t.n); bump('tv'); changed(); });
 $('tpList').addEventListener('click',e=>{ const d=e.target.dataset.del; if(d!==undefined) delTPoint(+d); });
 $('cbHint').onchange=e=>{ S.hint=e.target.checked?1:0; bump('tv'); changed(); };
-$('cbAns').onchange=e=>{ S.ans=e.target.checked?1:0; bump('tv'); if(S.ans) logA('показала ответ'); bump('sv'); changed(); };
+$('cbAns').onchange=e=>{ S.ans=e.target.checked?1:0; bump('tv'); if(S.ans) logA('ответ показан'); bump('sv'); changed(); };
 $('cbMine').onchange=e=>{ localAns=e.target.checked; draw(); };
 $('saveTask').onclick=saveTask;
-$('lmBtn').onclick=()=>{ S.lm=S.lm?0:1; bump('tv'); logA(S.lm?'включил режим обучения':'выключил режим обучения'); bump('sv'); changed(); };
-$('cHint').onclick=()=>{ hintOpen=true; logA('открыл подсказку'); bump('sv'); changed(); };
+$('lmBtn').onclick=()=>{ S.lm=S.lm?0:1; bump('tv'); logA(S.lm?'режим обучения включён':'режим обучения выключен'); bump('sv'); changed(); };
+$('cHint').onclick=()=>{ hintOpen=true; logA('подсказка открыта'); bump('sv'); changed(); };
 $('cShow').onclick=showStep;
 $('cTh').onclick=()=>openTheory(HINT&&HINT.th);
 $('thBtn').onclick=()=>openTheory();
