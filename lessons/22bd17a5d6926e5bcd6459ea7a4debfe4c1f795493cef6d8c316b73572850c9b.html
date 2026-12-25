@@ -356,8 +356,10 @@ function unrot(q){ const [yaw,pit]=S.vw; const cy=Math.cos(yaw), sy=Math.sin(yaw
   const y=cp*q[1]+sp*q[2], z1=-sp*q[1]+cp*q[2]; return [cy*q[0]-sy*z1,y,sy*q[0]+cy*z1]; }
 const toEye=()=>unrot([0,0,1]);
 function scale(){ return Math.min(W*0.62,H)*0.37*S.vw[2]/Math.max(F.R,1.5); }
-function proj(p){ const q=rot(p), k=scale(); return [W/2+q[0]*k, H/2-q[1]*k+H*0.02]; }
-function unproj(x,y){ const k=scale(); return [(x-W/2)/k, -(y-H/2-H*0.02)/k]; }
+const cx0=()=>W/2+(setupOpen()?Math.min(175,W*0.18):0);
+function setupOpen(){ const el=document.getElementById('setup'); return !!(el&&el.classList.contains('show')); }
+function proj(p){ const q=rot(p), k=scale(); return [cx0()+q[0]*k, H/2-q[1]*k+H*0.02]; }
+function unproj(x,y){ const k=scale(); return [(x-cx0())/k, -(y-H/2-H*0.02)/k]; }
 
 /* ---------- рисование ---------- */
 const COL={ink:'#241B3A',soft:'#8A7FA0',pink:'#FF3EA5',pinkD:'#E01E85',yel:'#FFE24B',teal:'#22B8A8',good:'#2FAE64',purple:'#8C6BFF'};
@@ -395,10 +397,10 @@ function draw(){ ctx.setTransform(DPR,0,0,DPR,0,0); ctx.clearRect(0,0,W,H);
   /* вершины и точки */
   const inPl=p=>D.plane&&Math.abs(V.dot(D.plane.n,p)-D.plane.d)<1e-4;
   const condRefs=S.c?S.c.slice(1):[];
-  F.v.forEach((p,i)=>{ const r='v'+i, hl=(hover&&hover.t==='p'&&hover.r===r)||(pend&&pend.r===r)||D.poly.includes(r); if(condRefs.includes(r)) dot(p,9,'rgba(255,226,75,.75)',null);
+  F.v.forEach((p,i)=>{ const r='v'+i, hl=(hover&&hover.t==='p'&&hover.r===r)||(pend&&pend.r===r)||D.poly.includes(r); if(condRefs.includes(r)) dot(p,11,'rgba(255,62,165,.22)',null);
     dot(p,hl?6:3.4,hl?COL.pink:COL.ink,hl?COL.ink:null,1.5); label(p,F.names[i],COL.ink,16); });
   for(const r in D.pts){ const x=D.pts[r]; const hl=(hover&&hover.t==='p'&&hover.r===r)||(pend&&pend.r===r)||D.poly.includes(r);
-    if(x.kind==='t'){ if(condRefs.includes(r)) dot(x.p,10,'rgba(255,226,75,.7)',null); dot(x.p,hl?7.5:6,COL.yel,COL.ink,2.2); label(x.p,x.name,COL.ink,17); }
+    if(x.kind==='t'){ if(condRefs.includes(r)) dot(x.p,12,'rgba(255,62,165,.22)',null); dot(x.p,hl?9:7.5,COL.yel,COL.ink,2.6); label(x.p,x.name,COL.ink,17); }
     else { let fill=COL.pink; if(S.hint) fill=inPl(x.p)?COL.good:'#9AA3B5'; dot(x.p,hl?7:5.2,fill,COL.ink,1.6); label(x.p,x.name,S.hint?(inPl(x.p)?'#1d7a45':'#6b7385'):COL.pinkD,16); } }
 }
 
@@ -521,7 +523,7 @@ function ui(){ $('task').innerHTML=taskHTML();
   const r=checkPoly(); const res=$('res'); if(r){ res.className='res '+(r.ok?'ok':'bad'); res.textContent=r.m; } else { res.className='res'; res.textContent=D.poly.length?'Отмечено вершин: '+D.poly.length+'. Замкни на первую точку.':''; }
   $('feed').innerHTML=S.lg.slice().reverse().map(x=>'<div>'+x.replace(/</g,'&lt;')+'</div>').join('')||'<div class="mute">Здесь будут шаги построения</div>';
   document.body.classList.toggle('teacher',isT()); document.body.classList.toggle('student',!isT());
-  $('rolePill').textContent=isT()?'👩‍🏫 учитель':'🧑‍🎓 ученик'; $('rolePill').classList.toggle('hide',!roleFixed&&!inBoard?false:false);
+  $('rolePill').textContent=isT()?'👩‍🏫 учитель':'🧑‍🎓 ученик'; $('rolePill').classList.toggle('hide',!roleFixed);
   $('roleSw').classList.toggle('hide',roleFixed);
   $('live').classList.toggle('hide',!board); $('shBtn').textContent=S.sh?'🔗 вид общий':'🔓 вид свой';
   /* статус ответа для учителя */
@@ -563,8 +565,8 @@ $('zIn').onclick=()=>zoomBy(1.15); $('zOut').onclick=()=>zoomBy(1/1.15); $('vRes
 $('vTop').onclick=()=>{ S.vw=[S.vw[0],1.45,S.vw[2]]; viewChanged(true); }; $('vFront').onclick=()=>{ S.vw=[0,0.02,S.vw[2]]; viewChanged(true); };
 $('shBtn').onclick=()=>{ S.sh=S.sh?0:1; bump('vv'); post(); ui(); };
 function confirmInline(id){ const b=$(id); if(b.dataset.sure==='1'){ b.dataset.sure=''; b.textContent=b.dataset.txt; return true; } b.dataset.txt=b.textContent; b.dataset.sure='1'; b.textContent='Точно стереть?'; setTimeout(()=>{ if(b.dataset.sure==='1'){ b.dataset.sure=''; b.textContent=b.dataset.txt; } },2500); return false; }
-$('setBtn').onclick=()=>{ $('setup').classList.toggle('show'); renderSetup(); };
-$('setClose').onclick=()=>{ $('setup').classList.remove('show'); if(['tEdge','tFace','tDel'].includes(tool)) setTool('line'); };
+$('setBtn').onclick=()=>{ $('setup').classList.toggle('show'); renderSetup(); draw(); };
+$('setClose').onclick=()=>{ $('setup').classList.remove('show'); draw(); if(['tEdge','tFace','tDel'].includes(tool)) setTool('line'); };
 $('figSel').onchange=e=>setFigure(e.target.value);
 $('preSel').onchange=e=>{ const v=e.target.value; if(!v) return; if(v[0]==='p') loadPreset(PRESETS[+v.slice(1)]); else loadMine(myTasks()[+v.slice(1)]); };
 $('nextPre').onclick=()=>{ const cur=PRESETS.findIndex(p=>p.f===S.f&&JSON.stringify(p.c.slice(1))===JSON.stringify((S.c||[]).slice(1).map(refName))); loadPreset(PRESETS[(cur+1)%PRESETS.length]); };
