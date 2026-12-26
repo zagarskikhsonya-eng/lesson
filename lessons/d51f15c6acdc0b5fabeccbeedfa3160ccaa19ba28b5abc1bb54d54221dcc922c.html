@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>§ 8. Равносильные уравнения и неравенства · Алгебра · 10 класс</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{ --pink:#FF3EA5; --pink-deep:#E01E85; --yellow:#FFE24B; --yellow-deep:#FFC629; --yelL:#FFF6C2; --pinkL:#FFE3F2; --cream:#FFF3F8; --ink:#241B3A; --ink-soft:#7A6E8C; --good:#2FAE64; --good-bg:#E4F8EB; --bad:#FF5D5D; --bad-bg:#FFEAEA; --teal:#22B8A8; --purple:#8C6BFF; --pen:#1d3c8f; }
+*{ box-sizing:border-box; }
+html,body{ margin:0; height:100%; }
+body{ font-family:'Space Grotesk',sans-serif; color:var(--ink); overflow:hidden; min-height:100vh;
+  background: radial-gradient(circle at 8% 4%, rgba(255,226,75,.55) 0, transparent 40%), radial-gradient(circle at 96% 8%, rgba(140,107,255,.28) 0, transparent 40%), radial-gradient(circle at 88% 96%, rgba(34,184,168,.25) 0, transparent 42%), linear-gradient(135deg,#FFE3F2 0%,#FFF3F8 100%); }
+.shell{ max-width:1640px; margin:0 auto; height:100vh; max-height:820px; padding:10px 12px; display:flex; gap:12px; }
+.wrap{ flex:1; min-width:0; height:100%; display:flex; flex-direction:column; gap:8px; }
+header{ display:flex; align-items:center; gap:12px; }
+.avatar{ width:48px; height:48px; border-radius:50%; border:3px solid var(--pink-deep); object-fit:cover; box-shadow:0 2px 0 rgba(36,27,58,.15); flex:none; }
+header h1{ font-size:18px; margin:0 0 3px; font-weight:800; line-height:1.1; }
+.handle{ display:inline-block; font-size:12px; font-weight:700; color:#fff; background:var(--pink); padding:2px 10px; border-radius:20px; text-decoration:none; border:1.5px solid var(--ink); }
+.hdrRight{ margin-left:auto; display:flex; gap:8px; }
+.topbar{ display:flex; align-items:center; gap:10px; font-size:12.5px; font-weight:700; }
+.secTag{ font-size:12.5px; font-weight:800; background:var(--yellow); padding:4px 12px; border-radius:20px; border:2px solid var(--ink); white-space:nowrap; }
+.stepNo{ font-family:'JetBrains Mono',monospace; color:var(--ink-soft); white-space:nowrap; font-size:12.5px; }
+.bar{ flex:1; height:12px; border:2px solid var(--ink); border-radius:10px; background:#fff; overflow:hidden; }
+.bar>div{ height:100%; width:0; background:linear-gradient(90deg,var(--pink),var(--yellow-deep)); transition:width .3s; }
+.btn{ font:inherit; font-weight:800; font-size:14px; border:2.5px solid var(--ink); background:#fff; border-radius:14px; padding:7px 13px; cursor:pointer; box-shadow:3px 3px 0 rgba(36,27,58,.2); color:var(--ink); }
+.btn:active{ transform:translate(2px,2px); box-shadow:1px 1px 0 rgba(36,27,58,.2); }
+.btn.primary{ background:var(--pink); color:#fff; }
+.btn.yel{ background:var(--yellow); }
+.btn[disabled]{ opacity:.45; cursor:default; }
+.btn.mini{ font-size:12px; padding:2px 9px; border-width:2px; border-radius:9px; box-shadow:none; }
+.card{ flex:1; min-height:0; background:#fff; border:3px solid var(--ink); border-radius:22px; box-shadow:6px 6px 0 rgba(36,27,58,.2); padding:14px 16px; display:flex; gap:14px; }
+.left{ flex:1.5; min-width:0; display:flex; flex-direction:column; gap:8px; overflow:auto; }
+.right{ flex:1; min-width:0; display:flex; flex-direction:column; }
+.right:empty{ display:none; }
+.tag{ align-self:flex-start; display:inline-block; font-size:12px; font-weight:800; color:var(--ink); border:2px solid var(--ink); border-radius:999px; padding:1px 10px; }
+.tag.theory{ background:var(--yelL); } .tag.practice{ background:var(--pinkL); } .tag.task{ background:var(--yellow); }
+.q{ font-size:21px; font-weight:800; line-height:1.25; }
+.txt{ font-size:15.5px; line-height:1.42; }
+.txt p{ margin:0 0 7px; }
+.v{ color:var(--pink-deep); font-weight:700; background:var(--pinkL); border-radius:5px; padding:0 2px; }
+.rule{ background:var(--yelL); border:2px dashed var(--ink); border-radius:12px; padding:9px 12px; font-weight:700; font-size:17px; line-height:1.35; margin:4px 0 6px; }
+.facts{ margin:0; padding-left:20px; } .facts li{ margin-bottom:6px; }
+.demo{ display:flex; flex-direction:column; gap:8px; }
+.fr{ display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; line-height:1.05; margin:0 2px; font-size:.82em; }
+.fr>span{ padding:0 2px; } .fr>span:last-child{ border-top:1.6px solid currentColor; }
+.nl .fr{ font-size:.78em; line-height:.95; }
+.frIn{ display:inline-flex; flex-direction:column; align-items:center; gap:3px; } .frIn .inp{ width:70px; text-align:center; padding:2px 6px; } .frBar{ display:block; width:84px; height:3px; background:var(--ink); border-radius:2px; }
+.signs{ display:grid; grid-template-columns:repeat(3,1fr); gap:6px; }
+.signs>div{ background:#fff; border:2px solid var(--ink); border-radius:10px; padding:4px 8px; font-size:13px; line-height:1.25; }
+.signs b{ display:block; font-size:20px; color:var(--pink); }
+.signs i{ display:block; font-style:normal; font-weight:700; margin-top:2px; }
+/* математика */
+.mx sup{ font-size:.62em; }
+.rt{ display:inline-flex; align-items:baseline; white-space:nowrap; } .rt>.ri{ position:relative; top:-1em; margin-right:-.32em; font-size:.5em; } .rt>.rs{ font-size:1.25em; line-height:1; transform:scaleY(1.04); transform-origin:bottom; } .rt>.ov{ border-top:.065em solid currentColor; padding:.02em .1em 0; margin-left:-.04em; }
+sup .fr{ font-size:.95em; }
+.nc{ border:2.5px solid var(--yellow-deep); background:var(--yelL); border-radius:999px; padding:0 .18em; }
+.cm{ color:var(--pink-deep); font-weight:800; } .cn{ color:var(--teal); font-weight:800; }
+.big{ font-size:44px; font-weight:700; line-height:1.4; text-align:center; }
+.rcard{ background:var(--yelL); border:2px dashed var(--ink); border-radius:16px; padding:10px 14px; font-size:30px; font-weight:700; text-align:center; }
+.rnote{ display:flex; gap:10px; justify-content:center; flex-wrap:wrap; font-size:15px; font-weight:700; margin-top:6px; } .rnote>span{ border:2px solid var(--ink); border-radius:999px; padding:2px 10px; background:#fff; }
+.parts{ display:grid; grid-template-columns:repeat(var(--pc,3),auto); gap:4px 14px; justify-content:start; margin-top:6px; font-size:19px; }
+.parts>div{ padding:1px 8px; border-radius:8px; } .parts>div.cur{ background:var(--yellow); font-weight:700; } .parts>div.ok{ color:var(--good); }
+.cond{ font-size:16px !important; }
+/* перетаскивание */
+.drow{ border-radius:16px; padding:6px 12px; display:flex; align-items:center; gap:18px; justify-content:center; }
+.drow.cur{ background:var(--yelL); border:2px dashed var(--ink); padding:14px 12px; } .drow.done{ font-size:24px; color:var(--good); }
+.drow.cur{ font-size:64px; padding:18px 12px 10px; } .drow sup{ font-size:.66em; } .drow .rt>.ri{ font-size:.6em; top:-.75em; margin-right:-.15em; } .drow .tile, .drow .slot{ font-size:1em; } .drow .dfr{ gap:4px; }
+.drow .arr{ font-size:34px; color:var(--ink-soft); }
+.tile{ display:inline-block; min-width:1.1em; text-align:center; padding:0 .12em; border:3px solid var(--ink); border-radius:12px; background:var(--yellow); cursor:grab; touch-action:none; user-select:none; box-shadow:2px 2px 0 rgba(36,27,58,.2); line-height:1.15; }
+.tile.ghost{ background:#fff; border-style:dashed; color:var(--ink-soft); }
+.tile.used{ visibility:hidden; } .tile.sel{ outline:4px solid var(--pink); }
+.tile.fly{ position:fixed; z-index:50; pointer-events:none; cursor:grabbing; transform:translate(-50%,-50%) scale(1.08); }
+.slot{ display:inline-block; min-width:1.2em; min-height:1.1em; border:3px dashed var(--ink); border-radius:12px; background:#fff; vertical-align:middle; line-height:1.1; text-align:center; }
+.slot.hov{ background:var(--pinkL); border-color:var(--pink); } .slot.ok{ border:3px solid var(--good); background:var(--good-bg); } .slot.no{ border-color:var(--bad); background:var(--bad-bg); animation:shake .3s; }
+.dfr{ display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; gap:2px; } .dfr>i{ display:block; width:100%; min-width:1.6em; height:.09em; background:currentColor; border-radius:2px; }
+.dcap{ font-size:17px; font-weight:700; line-height:1.35; background:var(--yelL); border:2px dashed var(--ink); border-radius:12px; padding:8px 12px; min-height:46px; }
+.cheat{ display:grid; grid-template-columns:1fr 1fr; gap:8px; } .cheat>div{ background:var(--yelL); border:2px solid var(--ink); border-radius:12px; padding:8px 10px; font-size:15.5px; line-height:1.3; }
+.dsteps{ margin:0; padding-left:22px; font-size:15px; line-height:1.38; display:flex; flex-direction:column; gap:4px; }
+.dsteps li{ padding:3px 7px; border-radius:9px; color:var(--ink-soft); }
+.dsteps li.cur{ background:var(--yelL); border:2px dashed var(--ink); color:var(--ink); font-weight:600; }
+.inRow{ display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+.inp{ font:inherit; font-family:'JetBrains Mono',monospace; font-size:17px; font-weight:700; width:130px; border:2.5px solid var(--ink); border-radius:12px; background:#fff; padding:5px 10px; outline:none; }
+.inp:focus{ border-color:var(--pink); }
+.inp.no{ border-color:var(--bad); background:var(--bad-bg); animation:shake .3s; }
+@keyframes shake{ 25%{transform:translateX(-5px)} 75%{transform:translateX(5px)} }
+.cond{ font-size:14px; line-height:1.42; background:var(--cream); border:2px dashed var(--ink); border-radius:14px; padding:8px 11px; flex:none; }
+.spr{ font-size:13px; color:var(--ink-soft); margin-top:3px; font-family:'JetBrains Mono',monospace; }
+/* тетрадь */
+.nb{ flex:1; min-height:120px; overflow:auto; position:relative; border:2px solid var(--ink); border-radius:14px; background-color:#fff;
+  background-image:linear-gradient(90deg,transparent 33px,rgba(255,62,165,.55) 33px,rgba(255,62,165,.55) 35px,transparent 35px),linear-gradient(rgba(70,130,200,.17) 1px,transparent 1px),linear-gradient(90deg,rgba(70,130,200,.17) 1px,transparent 1px);
+  background-size:100% 100%,26px 26px,26px 26px; background-attachment:local;
+  padding:3px 10px 14px 42px; font-family:'Caveat','Segoe Print','Comic Sans MS',cursive; font-size:24px; line-height:26px; color:var(--pen); }
+.nl{ position:relative; padding:0 6px; border-radius:6px; min-height:26px; }
+.nl.h{ font-weight:700; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; }
+.nl.cur{ background:rgba(255,226,75,.55); }
+.nl.ok::before{ content:'✓'; position:absolute; left:-30px; top:0; font:800 15px 'Space Grotesk',sans-serif; color:var(--good); }
+.bk{ display:inline-block; min-width:44px; padding:0 4px; border-bottom:2px solid var(--pen); text-align:center; line-height:23px; }
+.bk.cur{ background:var(--yellow); border-radius:6px 6px 0 0; border-bottom:3px solid var(--pink-deep); color:var(--pink-deep); font-weight:700; }
+.bk.f{ color:var(--pink-deep); font-weight:700; border-bottom-color:transparent; }
+.wait{ color:#8b93a8; }
+.u{ text-decoration:underline; text-underline-offset:3px; }
+.cl{ margin:0; padding-left:26px; }
+/* панель ответа */
+.panel{ flex:none; border:2px solid var(--ink); border-radius:14px; background:var(--cream); padding:8px 10px; display:flex; flex-direction:column; gap:7px; }
+.say{ font-weight:700; font-size:15px; line-height:1.32; }
+.say.good{ color:var(--good); font-size:16px; }
+.small{ font-size:13.5px; color:var(--ink-soft); line-height:1.3; }
+.alt{ font-size:14px; line-height:1.35; }
+.chips{ display:flex; flex-wrap:wrap; gap:7px; }
+.chip{ font:inherit; font-weight:700; font-size:14.5px; line-height:1.25; border:2.5px solid var(--ink); background:#fff; border-radius:12px; padding:5px 11px; cursor:pointer; box-shadow:2px 2px 0 rgba(36,27,58,.18); color:var(--ink); text-align:left; }
+.chip:hover{ background:var(--yelL); }
+.chip.no{ background:var(--bad-bg); border-color:var(--bad); animation:shake .3s; }
+.cards .chip{ background:#fff; border-style:dashed; }
+.selRow{ font-size:14px; display:flex; gap:8px; align-items:center; }
+.hint2{ font-size:14px; line-height:1.35; color:#7a2a00; background:#FFF1D6; border-radius:10px; padding:5px 9px; }
+.hint2.good{ color:var(--good); background:var(--good-bg); }
+.hint2:empty{ display:none; }
+.qz{ border-radius:14px; padding:8px 11px; display:flex; flex-direction:column; gap:7px; }
+.qz.cur{ background:var(--yelL); border:2px dashed var(--ink); }
+.qz.done{ opacity:.85; }
+.qq{ font-weight:700; font-size:16px; line-height:1.3; }
+.qa{ color:var(--good); font-weight:700; }
+/* чертёж */
+.figbox{ flex:1; min-height:0; position:relative; border:2px solid var(--ink); border-radius:16px; background:#fffdf8; overflow:hidden; }
+.figbox canvas{ position:absolute; left:0; top:0; width:100%; height:calc(100% - 20px); touch-action:none; cursor:grab; }
+.figtools{ position:absolute; right:8px; top:8px; display:flex; gap:5px; }
+.figtools .btn{ padding:1px 9px; font-size:15px; box-shadow:none; border-width:2px; border-radius:10px; }
+.fighint{ position:absolute; left:0; right:0; bottom:3px; font-size:11.5px; color:var(--ink-soft); text-align:center; }
+/* чертежи */
+.figbox2{ flex:1; min-height:0; border:2px solid var(--ink); border-radius:16px; background:#fffdf8; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; padding:8px; overflow:auto; }
+.gfig{ user-select:none; touch-action:none; width:100%; max-height:100%; flex:1 1 auto; min-height:0; }
+.gfig .vl{ font:italic 700 20px 'Times New Roman',serif; text-anchor:middle; fill:var(--ink); }
+.gfig .sl{ font:700 15px 'Space Grotesk',sans-serif; text-anchor:middle; fill:#7a2a00; }
+.gfig .av{ font:700 13px 'Space Grotesk',sans-serif; text-anchor:middle; fill:var(--pink-deep); }
+.gfig .md{ font:700 15px 'Space Grotesk',sans-serif; text-anchor:middle; fill:var(--ink); }
+.gfig .hit{ cursor:pointer; } .gfig .hit:hover{ stroke:rgba(255,198,41,.45); }
+.fcap{ font-size:14px; font-weight:600; line-height:1.3; text-align:center; color:var(--ink-soft); flex:none; }
+.ctl{ display:flex; gap:14px; flex-wrap:wrap; justify-content:center; font-weight:700; font-size:15px; flex:none; }
+.ctl label{ display:flex; gap:6px; align-items:center; } .ctl input[type=range]{ width:150px; accent-color:var(--pink); }
+.vbox{ background:var(--yelL); border:2px dashed var(--ink); border-radius:12px; padding:6px 12px; font-size:17px; font-weight:600; text-align:center; line-height:1.5; flex:none; }
+.chip.okchip{ background:var(--good-bg); border-color:var(--good); }
+.cmp{ border-collapse:collapse; width:100%; font-size:14.5px; line-height:1.3; margin:4px 0 8px; } .cmp td,.cmp th{ border:2px solid var(--ink); padding:5px 8px; text-align:left; vertical-align:top; } .cmp th{ background:var(--yellow); }
+.inp.sm{ width:72px; } .rsg{ font-size:28px; font-weight:800; margin:0 -2px; }
+.sheet{ width:100%; max-width:440px; font-size:17px; line-height:1.45; }
+.sheet h4{ margin:0 0 6px; font-size:18px; color:var(--pink-deep); text-align:center; }
+.sheet .rw{ background:var(--yelL); border:2px dashed var(--ink); border-radius:12px; padding:6px 10px; margin:5px 0; font-weight:600; }
+.sheet .rw b{ color:var(--pink-deep); }
+.xpr{ font-size:30px; font-weight:700; text-align:center; line-height:1.6; padding:10px; }
+.xpr .fr{ font-size:.85em; }
+.hl{ background:var(--yellow); border-radius:6px; padding:0 3px; } .hl2{ background:#C9F1EC; border-radius:6px; padding:0 3px; }
+.ftab{ border-collapse:collapse; font-size:19px; margin:4px auto; } .ftab td{ border:1.5px solid var(--ink); padding:4px 10px; text-align:center; background:#fff; }
+.flow{ display:flex; flex-direction:column; gap:6px; width:100%; max-width:440px; font-size:16px; }
+.flow .st{ border:2px solid var(--ink); border-radius:12px; padding:6px 10px; background:#fff; font-weight:600; }
+.flow .st.on{ background:var(--yellow); } .flow .ar{ text-align:center; font-weight:800; color:var(--pink-deep); }
+.okc{ color:var(--good); } .noc{ color:var(--bad); }
+.plist{ display:flex; gap:8px; flex-wrap:wrap; font-size:20px; font-weight:800; } .plist>span{ border:3px solid; border-radius:12px; padding:2px 12px; background:#fff; }
+.plist .say{ flex-basis:100%; }
+.prow{ display:flex; align-items:center; justify-content:center; gap:16px; font-size:40px; font-weight:800; background:var(--yelL); border:2px dashed var(--ink); border-radius:16px; padding:10px; }
+.prow .dfr{ gap:6px; } .prow .dfr>i{ height:4px; min-width:2.4em; } .prow .fx{ color:var(--pink-deep); }
+.prow .slot{ min-width:2.4em; min-height:1.15em; font-size:1em; }
+.tiles{ display:flex; gap:14px; justify-content:center; font-size:30px; font-weight:800; }
+.tile{ padding:0 .25em; }
+.tile.fly{ font-size:30px; font-weight:800; }
+.donel{ font-size:20px; color:var(--good); display:flex; gap:22px; flex-wrap:wrap; }
+.gfig .hd{ cursor:grab; }
+.starsChip{ font-weight:800; font-size:16px; background:var(--yellow); border:2.5px solid var(--ink); border-radius:999px; padding:5px 14px; align-self:center; }
+.ctlB{ display:flex; gap:6px; flex-wrap:wrap; justify-content:center; flex:none; } .ctlB .btn{ font-size:15px; padding:3px 11px; box-shadow:none; border-width:2px; } .ctlB .btn.on{ background:var(--yellow); }
+.fcol{ display:flex; flex-direction:column; align-items:center; gap:8px; font-size:26px; font-weight:800; }
+.fcol .row{ display:flex; gap:8px; align-items:center; flex-wrap:wrap; justify-content:center; } .fcol .fbar{ width:100%; min-width:260px; height:4px; background:var(--ink); border:none; border-radius:2px; flex:none; }
+.pf{ font:inherit; font-size:24px; font-weight:800; min-width:44px; border:2.5px solid var(--ink); border-radius:12px; background:#fff; cursor:pointer; padding:2px 8px; color:var(--ink); }
+.pf:hover{ background:var(--yelL); } .pf.x{ text-decoration:line-through; text-decoration-color:var(--pink-deep); text-decoration-thickness:4px; opacity:.45; cursor:default; } .pf.no{ background:var(--bad-bg); border-color:var(--bad); animation:shake .3s; }
+.dotx{ color:var(--ink-soft); font-size:20px; }
+.mrow{ display:flex; gap:5px; align-items:center; flex-wrap:wrap; font-size:17px; font-weight:700; width:100%; } .mrow>b{ min-width:92px; font-size:15px; }
+.mc{ font:inherit; font-size:16px; font-weight:800; border:2px solid var(--ink); border-radius:9px; background:#fff; padding:2px 7px; cursor:pointer; color:var(--ink); }
+.mc:hover{ background:var(--yelL); } .mc.cm2{ background:#C9F1EC; } .mc.win{ background:var(--yellow); outline:3px solid var(--pink); } .mc.no{ background:var(--bad-bg); border-color:var(--bad); animation:shake .3s; }
+footer{ display:flex; gap:8px; align-items:center; }
+footer .sp{ flex:1; }
+.menu{ position:fixed; inset:0; background:rgba(36,27,58,.45); display:none; align-items:center; justify-content:center; z-index:20; }
+.menu.show{ display:flex; }
+.menuBox{ background:#fff; border:3px solid var(--ink); border-radius:22px; width:min(820px,94vw); max-height:86vh; overflow:auto; padding:14px; box-shadow:6px 6px 0 rgba(36,27,58,.2); }
+.menuHead{ display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
+.mItem{ display:block; width:100%; text-align:left; font:inherit; font-size:14px; border:none; background:none; padding:4px 8px; border-radius:9px; cursor:pointer; color:var(--ink); }
+.mItem:hover{ background:var(--yelL); }
+.mSec{ font-weight:800; margin:8px 0 2px; color:var(--pink-deep); }
+.draft{ width:300px; flex:none; display:flex; flex-direction:column; background:#fff; border:3px solid var(--ink); border-radius:22px; overflow:hidden; box-shadow:6px 6px 0 rgba(36,27,58,.2); }
+.draftBar{ display:flex; gap:7px; align-items:center; flex-wrap:wrap; padding:7px 10px; border-bottom:2px solid var(--ink); background:var(--yellow); font-weight:800; font-size:14px; }
+.draftBar .btn{ font-size:13px; padding:4px 11px; border-radius:999px; box-shadow:none; border-width:2px; }
+.dot{ width:28px; height:28px; border-radius:50%; border:3px solid #fff; outline:2px solid var(--ink); cursor:pointer; }
+.dot.on{ outline:4px solid var(--ink); }
+#pad{ flex:1; min-height:0; width:100%; touch-action:none; cursor:crosshair; background-color:#fff;
+  background-image:linear-gradient(rgba(34,184,168,.3) 1px,transparent 1px),linear-gradient(90deg,rgba(34,184,168,.3) 1px,transparent 1px); background-size:24px 24px; }
+.end{ font-size:30px; font-weight:800; }
+.rep{ background:#fff; border:2px solid var(--ink); border-radius:14px; padding:10px 12px; width:100%; font-size:14px; }
+.rstats{ display:flex; gap:18px; font-weight:700; margin:6px 0; font-size:15px; flex-wrap:wrap; }
+.rtab{ width:100%; border-collapse:collapse; font-size:13px; }
+.rtab td{ border-bottom:1px dashed rgba(36,27,58,.25); padding:2px 5px; }
+.rtab td.bad{ color:var(--bad); font-weight:700; } .rtab td.ok{ color:var(--good); font-weight:700; } .rtab td.skip{ color:#8a6d00; font-weight:700; }
+.rIn{ font:inherit; border:2px solid var(--ink); border-radius:10px; padding:3px 8px; width:220px; }
+.rrow{ display:flex; gap:10px; align-items:center; margin:6px 0; flex-wrap:wrap; }
+.rrow label{ display:flex; gap:8px; align-items:center; font-weight:700; }
+.hint{ font-size:13.5px; color:var(--ink-soft); }
+@media (max-width:1200px){ .draft{ width:230px; } .nb{ font-size:21px; line-height:24px; background-size:100% 100%,24px 24px,24px 24px; } .nl{ min-height:24px; } .chip{ font-size:13.5px; } .cond{ font-size:14px; } }
+@media (max-width:1000px){ body{ overflow:auto; } .shell{ flex-direction:column; max-height:none; height:auto; } .wrap{ height:auto; min-height:92vh; } .card{ flex-direction:column; } .right{ min-height:360px; } .draft{ width:auto; height:40vh; } }
+</style>
+<style>
+.cond{ font-size:16px !important; }
+.mxn{ display:inline-flex; align-items:center; gap:1px; white-space:nowrap; }
+.plb{ color:var(--pink-deep); font-family:'Space Grotesk',sans-serif; font-size:17px; }
+.nl.pick{ cursor:pointer; } .nl.pick:hover{ background:var(--pinkL); }
+.nl.wrongl{ background:var(--bad-bg); text-decoration:line-through; text-decoration-color:var(--bad); }
+.nl.shk{ background:var(--bad-bg); animation:shake .3s; }
+.oddRow{ display:flex; gap:8px; align-items:center; flex-wrap:wrap; padding:5px 8px; border-radius:12px; }
+.oddRow.cur{ background:var(--yelL); border:2px dashed var(--ink); }
+.oddRow.wait{ opacity:.5; }
+.oddRow .mc{ font-size:19px; padding:3px 12px; }
+.oddRow .mc[disabled]{ cursor:default; }
+.why{ font-size:14px; color:var(--good); font-weight:700; }
+.qq .fr{ font-size:.85em; }
+.prow{ font-size:36px; padding:8px; }
+.tiles .tile{ cursor:pointer; }
+.slot{ cursor:pointer; }
+.flow .st .fr{ font-size:.9em; }
+.vbox .fr{ font-size:.9em; }
+.rule .fr{ font-size:.9em; }
+.txt{ font-size:16px; }
+.ctl select{ font-size:15px; }
+.tw{ width:100%; }
+@media (max-height:700px){ .q{ font-size:19px; } .txt{ font-size:15.5px; line-height:1.36; } .rule{ font-size:16px; padding:7px 10px; } }
+</style>
+
+<style>
+.nb sup{ font-size:.62em; } .nb .fr{ font-size:.72em; } .nb sup .fr{ font-size:.95em; }
+.cond sup, .parts sup, .qq sup, .chip sup, .say sup, .txt sup, .rule sup, .hint2 sup, .mc sup{ font-size:.66em; }
+.cond .fr, .parts .fr{ font-size:.85em; }
+.chip .rt>.ri, .nb .rt>.ri{ font-size:.55em; }
+.viewsB{ display:flex; gap:6px; flex-wrap:wrap; justify-content:center; flex:none; } .viewsB .btn{ font-size:14px; padding:3px 11px; box-shadow:none; border-width:2px; } .viewsB .btn.on{ background:var(--yellow); }
+.chip svg{ display:block; width:150px; height:96px; }
+.flow2{ display:grid; grid-template-columns:1fr 1fr; gap:6px; font-size:15px; } .flow2 .st{ border:2px solid var(--ink); border-radius:12px; padding:6px 9px; background:#fff; font-weight:600; } .flow2 .top{ grid-column:1/3; background:var(--yelL); text-align:center; } .flow2 .ar{ text-align:center; font-weight:800; color:var(--pink-deep); }
+.ttab{ border-collapse:collapse; font-size:16px; margin:4px auto; } .ttab td,.ttab th{ border:1.5px solid var(--ink); padding:3px 9px; text-align:center; background:#fff; } .ttab th{ background:var(--yellow); }
+.parts>div{ white-space:nowrap; }
+</style>
+
+<style>
+.vr{ color:#9a8fb0; font-style:italic; font-weight:700; }
+.nl .ttab{ display:inline-table; vertical-align:middle; font-size:15px; margin:2px 0; }
+.nl .ttab td,.nl .ttab th{ padding:2px 7px; }
+.cond .ttab{ font-size:15px; } .cond .ttab td,.cond .ttab th{ padding:2px 8px; }
+.tri{ font:800 22px 'Space Grotesk',sans-serif; }
+.leg{ display:flex; gap:10px; flex-wrap:wrap; justify-content:center; font-size:14px; font-weight:700; flex:none; }
+.leg span{ border:2px solid var(--ink); border-radius:10px; padding:2px 8px; cursor:pointer; background:#fff; }
+.leg span.on{ background:var(--yellow); }
+.vbox{ font-size:14.5px; font-weight:600; text-align:center; line-height:1.3; flex:none; }
+.mv{ display:flex; flex-direction:column; gap:6px; width:100%; font-size:15px; }
+.mv .rowm{ border:2px solid var(--ink); border-radius:12px; padding:6px 9px; background:#fff; }
+</style>
+</head><body>
+<div class="shell"><div class="wrap"><header><img class="avatar" src="data:image/jpeg;base64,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" alt="Sonya"><div><h1>Алгебра · Алимов · Глава II. Степенная функция · § 8. Равносильные уравнения и неравенства · 10 класс</h1><a class="handle" href="https://t.me/SonyaMath" target="_blank">@SonyaMath</a></div><div class="hdrRight"><span class="starsChip" id="stars">⭐ 0</span><button class="btn" id="menuBtn">☰ Все задания</button></div></header>
+<div class="topbar"><span class="secTag" id="secTag"></span><span class="stepNo" id="stepNo"></span><div class="bar"><div id="bar"></div></div></div>
+<div class="card" id="card"><div class="left" id="left"></div><div class="right" id="right"></div></div>
+<footer><button class="btn" id="prevBtn">← Назад</button><span class="sp"></span><button class="btn" id="skipBtn">Пропустить задание ⏭</button><button class="btn primary" id="nextBtn">Дальше →</button></footer></div>
+<aside class="draft" id="draft"><div class="draftBar"><span>✏️ Черновик</span><span class="dot on" data-c="#241B3A" style="background:#241B3A"></span><span class="dot" data-c="#FF3EA5" style="background:#FF3EA5"></span><span class="dot" data-c="#22B8A8" style="background:#22B8A8"></span><button class="btn" id="eraser" title="Ластик">🧽</button><button class="btn" id="clearPad">Очистить</button></div><canvas id="pad"></canvas></aside></div>
+<div class="menu" id="menu"><div class="menuBox"><div class="menuHead"><b>Все задания</b><button class="btn" id="menuClose">✕ Закрыть</button></div><div id="menuList"></div></div></div>
+<script>
+const ITEMS=[{"k": "th", "sec": "Повторение", "title": "Что было в прошлый раз", "html": "<p>§ 7: взаимно обратные функции.</p><div class=\"rule\">Обратная функция: выражаем x через y и меняем буквы местами.<br>D обратной = E данной, и наоборот.<br>Графики симметричны относительно прямой y=x.</div><p>Сегодня — какие преобразования уравнений безопасны, а какие добавляют лишние корни или теряют нужные.</p>", "chk": {"q": "Обратная к y=5x+2: □", "b": {"o": ["y=<span class=\"fr\"><span>x−2</span><span>5</span></span>", "y=<span class=\"fr\"><span>x+2</span><span>5</span></span>", "y=5x−2", "y=<span class=\"fr\"><span>5</span><span>x+2</span></span>"]}}}, {"k": "tower", "sec": "Повторение", "title": "Разминка: уравнения 8–9 класса", "qs": [{"q": "3x+21=2x+14, x= □", "b": {"n": -7}}, {"q": "x<sup>2</sup>−5x+6=0: больший корень □", "b": {"n": 3}}, {"q": "x<sup>2</sup>=4: сколько корней? □", "b": {"n": 2}}, {"q": "При каком x не определена дробь <span class=\"fr\"><span>5</span><span>x−3</span></span>? x = □", "b": {"n": 3}}, {"q": "Обратная к y=x<sup>3</sup>: □", "b": {"o": ["y=<span class=\"rt\"><span class=\"ri\">3</span><span class=\"rs\">√</span><span class=\"ov\">x</span></span>", "y=x<sup>−3</sup>", "y=3x"]}}, {"q": "|x|=−2: сколько корней? □", "b": {"n": 0}}], "menu": "Разминка", "intro": "Повторяем. Верный ответ — поднимаешься на этаж. Ошибка — падаешь на этаж вниз, задание вернётся позже."}, {"k": "th", "sec": "Теория", "title": "Равносильные уравнения", "html": "<div class=\"rule\">Уравнения <b>равносильны</b>, если у них одинаковые множества корней. Два уравнения без корней тоже равносильны.</div><p>2x−4=0 и x−2=0: у обоих корень 2 — равносильны.<br>x<sup>2</sup>=4 и x=2: у первого корни 2 и −2 — <b>не</b> равносильны.</p><div class=\"flow2\"><div class=\"st\">Можно, получим равносильное:<br>• перенос слагаемого с другим знаком<br>• умножение/деление на число \\ne0<br>• тождественные преобразования</div><div class=\"st\">Опасно:<br>• умножение на выражение с x<br>• возведение в квадрат<br>• деление на выражение с x</div></div>", "chk": {"q": "Равносильны ли x<sup>2</sup>=9 и x=3? □", "b": {"o": ["нет", "да"]}, "h": "Корни первого: 3 и −3."}}, {"k": "th", "sec": "Теория", "title": "Следствие и посторонние корни", "html": "<div class=\"rule\">Уравнение 2 — <b>следствие</b> уравнения 1, если все корни уравнения 1 являются корнями уравнения 2. У следствия могут появиться лишние, <b>посторонние</b> корни.</div><p><b>Задача 2.</b> <span class=\"fr\"><span>2x</span><span>x−2</span></span>−<span class=\"fr\"><span>x+1</span><span>x−1</span></span>=<span class=\"fr\"><span>4</span><span>(x−1)(x−2)</span></span></p><div class=\"flow\"><div class=\"st on\">Умножаем на (x−1)(x−2): 2x(x−1)−(x+1)(x−2)=4</div><div class=\"ar\">↓</div><div class=\"st\">x<sup>2</sup>−x−2=0, x<sub>1</sub>=2, x<sub>2</sub>=−1</div><div class=\"ar\">↓</div><div class=\"st\">Проверка: при x=2 знаменатель 0 — посторонний. Ответ: x=−1</div></div>", "chk": {"q": "После умножения на знаменатель обязательно □", "b": {"o": ["проверить корни", "разделить обратно", "возвести в квадрат"]}}}, {"k": "th", "sec": "Теория", "title": "Потеря корней", "html": "<p><b>Задача 3.</b> x<sup>2</sup>−4=7x−14.</p><div class=\"flow2\"><div class=\"st\">Неверно: (x+2)(x−2)=7(x−2), делим на x−2: x+2=7, x=5.<br><b>Корень 2 потерян!</b></div><div class=\"st\">Верно: (x−2)(x+2)−7(x−2)=0, (x−2)(x−5)=0.<br>x=2 или x=5.</div></div><div class=\"rule\">Не делите на выражение с неизвестным. Выносите его за скобки: произведение равно нулю, если хотя бы один множитель равен нулю.</div><p class=\"small\">Посторонние корни ловит проверка, а потерянные уже не вернуть. Поэтому каждое следующее уравнение должно быть <b>следствием</b> предыдущего.</p>", "chk": {"q": "x(x−3)=5(x−3). Корни: □", "b": {"o": ["3 и 5", "только 5", "только 3", "0 и 3"]}}}, {"k": "th", "sec": "Теория", "title": "Равносильные неравенства", "html": "<div class=\"rule\">Неравенства равносильны, если множества их решений совпадают.</div><div class=\"flow2\"><div class=\"st\">Умножить на <b>положительное</b>: знак сохраняем</div><div class=\"st\">Умножить на <b>отрицательное</b>: знак меняем</div></div><p>На выражение с x умножать нельзя: его знак неизвестен. Переносим всё в одну часть и решаем <b>методом интервалов</b>.</p><p><b>Задача 5.</b> <span class=\"fr\"><span>3</span><span>x−1</span></span>&gt;<span class=\"fr\"><span>2</span><span>x+1</span></span> → <span class=\"fr\"><span>x+5</span><span>(x−1)(x+1)</span></span>&gt;0 → нули −5, −1, 1. Ответ: −5&lt;x&lt;−1, x&gt;1.</p>", "chk": {"q": "Неравенство −2x&gt;6 равносильно □", "b": {"o": ["x&lt;−3", "x&gt;−3", "x&gt;3", "x&lt;3"]}, "h": "Делим на −2 — знак меняется."}, "side": "<svg class=\"gfig\" viewBox=\"0 0 360 90\" style=\"max-height:110px\"><line x1=\"10\" y1=\"55\" x2=\"352\" y2=\"55\" stroke=\"#241B3A\" stroke-width=\"2.5\"/><polygon points=\"356,55 346,50 346,60\" fill=\"#241B3A\"/><path d=\"M14,52 Q60,18 106,52\" fill=\"none\" stroke=\"#22B8A8\" stroke-width=\"2\"/><text x=\"60\" y=\"30\" class=\"md\" style=\"font-size:20px;fill:#22B8A8\">−</text><path d=\"M114,52 Q145,18 176,52\" fill=\"none\" stroke=\"#E01E85\" stroke-width=\"2\"/><text x=\"145\" y=\"30\" class=\"md\" style=\"font-size:20px;fill:#E01E85\">+</text><path d=\"M184,52 Q215,18 246,52\" fill=\"none\" stroke=\"#22B8A8\" stroke-width=\"2\"/><text x=\"215\" y=\"30\" class=\"md\" style=\"font-size:20px;fill:#22B8A8\">−</text><path d=\"M254,52 Q298,18 342,52\" fill=\"none\" stroke=\"#E01E85\" stroke-width=\"2\"/><text x=\"298\" y=\"30\" class=\"md\" style=\"font-size:20px;fill:#E01E85\">+</text><circle cx=\"110\" cy=\"55\" r=\"6\" fill=\"#fff\" stroke=\"#241B3A\" stroke-width=\"2.5\"/><text x=\"110\" y=\"82\" class=\"md\" style=\"font-size:15px\">−5</text><circle cx=\"180\" cy=\"55\" r=\"6\" fill=\"#fff\" stroke=\"#241B3A\" stroke-width=\"2.5\"/><text x=\"180\" y=\"82\" class=\"md\" style=\"font-size:15px\">−1</text><circle cx=\"250\" cy=\"55\" r=\"6\" fill=\"#fff\" stroke=\"#241B3A\" stroke-width=\"2.5\"/><text x=\"250\" y=\"82\" class=\"md\" style=\"font-size:15px\">1</text></svg>"}, {"k": "th", "sec": "Теория", "title": "Проверь себя", "html": "<div class=\"flow\"><div class=\"st on\">Привёл к целому уравнению (умножил на знаменатель, возвёл в квадрат)?</div><div class=\"ar\">↓ это следствие</div><div class=\"st\">Обязательно проверка: знаменатели не 0, корень подходит</div></div><div class=\"flow\" style=\"margin-top:8px\"><div class=\"st on\">Хочется разделить на выражение с x?</div><div class=\"ar\">↓ нельзя</div><div class=\"st\">Выноси за скобки и приравнивай каждый множитель к нулю</div></div>", "chk": {"q": "Какое преобразование может дать <b>посторонний</b> корень? □", "b": {"o": ["возведение обеих частей в квадрат", "перенос слагаемого", "деление на 5", "раскрытие скобок"]}}}, {"k": "task", "sec": "Алимов § 8", "no": "№ 138", "cond": "Решить уравнение:", "parts": [{"e": "1) (x+7)·3=2x+14", "L": [{"t": "3x+21=2x+14, x= □", "b": [{"n": -7}]}]}, {"e": "2) x<sup>2</sup>+<span class=\"fr\"><span>1</span><span>x<sup>2</sup>−4</span></span>=4+<span class=\"fr\"><span>1</span><span>x<sup>2</sup>−4</span></span>", "L": [{"t": "x<sup>2</sup>=4, x=\\pm2. Но при x=\\pm2 знаменатель □", "b": [{"o": ["равен 0", "не равен 0"]}]}, {"t": "Ответ: □", "b": [{"o": ["корней нет", "x=\\pm2", "x=2"]}]}]}, {"e": "3) <span class=\"fr\"><span>x−2</span><span>x<sup>2</sup>−1</span></span>=<span class=\"fr\"><span>1−2x</span><span>x<sup>2</sup>−1</span></span>", "L": [{"t": "x−2=1−2x, x= □", "b": [{"n": 1}]}, {"t": "Ответ: □", "b": [{"o": ["корней нет", "x=1", "x=−1"]}], "h": "x<sup>2</sup>−1 при x=1 равно 0."}]}, {"e": "4) <span class=\"fr\"><span>5x−15</span><span>(x−3)(x+2)</span></span>=<span class=\"fr\"><span>2</span><span>x+2</span></span>", "L": [{"t": "5x−15=2(x−3), 3x= □", "b": [{"n": 9}]}, {"t": "x=3. Ответ: □", "b": [{"o": ["корней нет", "x=3", "x=−2"]}]}]}], "short": "посторонние корни", "pc": 2}, {"k": "task", "sec": "Алимов § 8", "no": "№ 139", "cond": "Равносильны ли следующие уравнения:", "parts": [{"e": "1) 3x−7=5x+5 и 2x+12=0", "L": [{"t": "Корень первого □, второго □", "b": [{"n": -6}, {"n": -6}]}, {"t": "□", "b": [{"o": ["равносильны", "не равносильны"]}]}]}, {"e": "2) <span class=\"fr\"><span>1</span><span>5</span></span>(2x−1)=1 и <span class=\"fr\"><span>3x−1</span><span>8</span></span>=1", "L": [{"t": "Корни: □ и □", "b": [{"n": 3}, {"n": 3}]}, {"t": "□", "b": [{"o": ["равносильны", "не равносильны"]}]}]}, {"e": "3) x<sup>2</sup>−3x+2=0 и x<sup>2</sup>+3x+2=0", "L": [{"t": "□", "b": [{"o": ["не равносильны", "равносильны"]}], "h": "Корни: 1, 2 и −1, −2."}]}, {"e": "4) (x−5)<sup>2</sup>=3(x−5) и x−5=3", "L": [{"t": "□", "b": [{"o": ["не равносильны", "равносильны"]}], "h": "У первого корни 5 и 8."}]}, {"e": "5) x<sup>2</sup>−1=0 и 2<sup>x−1</sup>=0", "L": [{"t": "□", "b": [{"o": ["не равносильны", "равносильны"]}], "h": "Степень 2<sup>x−1</sup> всегда положительна."}]}, {"e": "6) |x−2|=−3 и 3<sup>x</sup>=(−1)<sup>3</sup>", "L": [{"t": "□", "b": [{"o": ["равносильны", "не равносильны"]}], "h": "Оба уравнения не имеют корней."}]}], "short": "равносильны ли уравнения", "pc": 3}, {"k": "task", "sec": "Алимов § 8", "no": "№ 140", "cond": "Равносильны ли следующие неравенства:", "parts": [{"e": "1) 2x−1≥2 и 2(x−1)≥1", "L": [{"t": "Оба дают x≥ □", "b": [{"fr": [3, 2]}]}, {"t": "□", "b": [{"o": ["равносильны", "не равносильны"]}]}]}, {"e": "2) (x−1)(x+2)&lt;0 и x<sup>2</sup>+x&lt;2", "L": [{"t": "□", "b": [{"o": ["равносильны", "не равносильны"]}], "h": "Раскрой скобки в первом."}]}, {"e": "3) (x−2)(x+1)&lt;3x+3 и x−2&lt;3", "L": [{"t": "Первое: (x+1)(x−5)&lt;0, то есть □ &lt;x&lt;5", "b": [{"n": -1}]}, {"t": "Второе: x&lt;5. □", "b": [{"o": ["не равносильны", "равносильны"]}]}]}, {"e": "4) x(x+3)≥2x и x<sup>2</sup>(x+3)≥2x<sup>2</sup>", "L": [{"t": "Первое: x(x+1)≥0. Число x=−2 решение первого? □", "b": [{"o": ["да", "нет"]}]}, {"t": "Второе: x<sup>2</sup>(x+1)≥0. x=−2 решение второго? □", "b": [{"o": ["нет", "да"]}]}, {"t": "□", "b": [{"o": ["не равносильны", "равносильны"]}]}]}], "short": "равносильны ли неравенства", "pc": 2}, {"k": "task", "sec": "Алимов § 8", "no": "№ 141", "cond": "Установить, какое из двух уравнений является следствием другого уравнения:", "parts": [{"e": "1) x−3=0 и x<sup>2</sup>−5x+6=0", "L": [{"t": "Корни второго: 2 и □", "b": [{"n": 3}]}, {"t": "Следствием является □", "b": [{"o": ["второе", "первое"]}], "h": "Корень первого (3) — корень второго."}]}, {"e": "2) <span class=\"fr\"><span>x<sup>2</sup>−3x+2</span><span>x−1</span></span>=0 и x<sup>2</sup>−3x+2=0", "L": [{"t": "Корни второго: □ и 2", "b": [{"n": 1}]}, {"t": "У первого x\\ne1, корень только 2. Следствием является □", "b": [{"o": ["второе", "первое"]}]}]}], "short": "следствие", "pc": 2}, {"k": "task", "sec": "Алимов § 8", "no": "№ 142 (1–2)", "cond": "Решить уравнение: 1) <span class=\"fr\"><span>x</span><span>x+1</span></span>+<span class=\"fr\"><span>2x</span><span>x−1</span></span>=<span class=\"fr\"><span>4x</span><span>x<sup>2</sup>−1</span></span>; 2) <span class=\"fr\"><span>x−1</span><span>x−2</span></span>−<span class=\"fr\"><span>2</span><span>x</span></span>=<span class=\"fr\"><span>1</span><span>x−2</span></span>.", "parts": [{"e": "1)", "L": [{"t": "Умножаем на x<sup>2</sup>−1: x(x−1)+2x(x+1)=4x → 3x<sup>2</sup>−3x=0. Корни x=0 и x= □", "b": [{"n": 1}]}, {"t": "Посторонний: x= □. Ответ: x= □", "b": [{"n": 1}, {"n": 0}]}]}, {"e": "2)", "L": [{"t": "Умножаем на x(x−2): x(x−1)−2(x−2)=x → x<sup>2</sup>−4x+ □ =0", "b": [{"n": 4}]}, {"t": "x= □", "b": [{"n": 2}]}, {"t": "Ответ: □", "b": [{"o": ["корней нет", "x=2", "x=0"]}], "h": "При x=2 знаменатель x−2 равен 0."}]}], "short": "дробные уравнения", "pc": 2}, {"k": "task", "sec": "Алимов § 8", "no": "№ 142 (3–4)", "cond": "Решить уравнение: 3) (x−3)(x−5)=3(x−5); 4) (x−2)(x<sup>2</sup>+1)=2(x<sup>2</sup>+1).", "parts": [{"e": "3)", "L": [{"t": "Не делим на x−5! (x−5)(x−3−3)=0, то есть (x−5)(x− □ )=0", "b": [{"n": 6}]}, {"t": "Меньший корень □, больший □", "b": [{"n": 5}, {"n": 6}]}]}, {"e": "4)", "L": [{"t": "x<sup>2</sup>+1 может быть нулём? □", "b": [{"o": ["нет, x<sup>2</sup>+1&gt;0", "да, при x=1", "да, при x=−1"]}]}, {"t": "Значит делить на него можно: x−2=2, x= □", "b": [{"n": 4}]}]}], "short": "не теряем корни", "pc": 2}, {"k": "task", "sec": "Алимов § 8", "no": "№ 143", "cond": "Решить неравенство: 1) <span class=\"fr\"><span>x+3</span><span>2+x<sup>2</sup></span></span>&lt;3; 2) <span class=\"fr\"><span>x−2</span><span>5−x</span></span>&gt;1.", "parts": [{"e": "1)", "L": [{"t": "2+x<sup>2</sup>&gt;0, умножаем без смены знака: x+3&lt;6+3x<sup>2</sup> → 3x<sup>2</sup>−x+ □ &gt;0", "b": [{"n": 3}]}, {"t": "Дискриминант 1−36 □ 0", "b": [{"o": ["&lt;", "&gt;", "="]}]}, {"t": "Ответ: □", "b": [{"o": ["x — любое число", "решений нет", "x&gt;3"]}]}]}, {"e": "2)", "L": [{"t": "<span class=\"fr\"><span>x−2</span><span>5−x</span></span>−1&gt;0 → <span class=\"fr\"><span>2x−7</span><span>5−x</span></span>&gt;0. Нули: □ и 5", "b": [{"n": 3.5, "disp": "3,5"}]}, {"t": "Ответ: □ &lt;x&lt; □", "b": [{"n": 3.5, "disp": "3,5"}, {"n": 5}]}]}], "short": "неравенства", "pc": 2, "fig": "<svg class=\"gfig\" viewBox=\"0 0 360 90\" style=\"max-height:110px\"><line x1=\"10\" y1=\"55\" x2=\"352\" y2=\"55\" stroke=\"#241B3A\" stroke-width=\"2.5\"/><polygon points=\"356,55 346,50 346,60\" fill=\"#241B3A\"/><path d=\"M14,52 Q72,18 129,52\" fill=\"none\" stroke=\"#22B8A8\" stroke-width=\"2\"/><text x=\"72\" y=\"30\" class=\"md\" style=\"font-size:20px;fill:#22B8A8\">−</text><path d=\"M137,52 Q180,18 223,52\" fill=\"none\" stroke=\"#E01E85\" stroke-width=\"2\"/><text x=\"180\" y=\"30\" class=\"md\" style=\"font-size:20px;fill:#E01E85\">+</text><path d=\"M231,52 Q286,18 342,52\" fill=\"none\" stroke=\"#22B8A8\" stroke-width=\"2\"/><text x=\"286\" y=\"30\" class=\"md\" style=\"font-size:20px;fill:#22B8A8\">−</text><circle cx=\"133\" cy=\"55\" r=\"6\" fill=\"#fff\" stroke=\"#241B3A\" stroke-width=\"2.5\"/><text x=\"133\" y=\"82\" class=\"md\" style=\"font-size:15px\">3,5</text><circle cx=\"227\" cy=\"55\" r=\"6\" fill=\"#fff\" stroke=\"#241B3A\" stroke-width=\"2.5\"/><text x=\"227\" y=\"82\" class=\"md\" style=\"font-size:15px\">5</text></svg>", "fcap": "знаки <span class=\"fr\"><span>2x−7</span><span>5−x</span></span>"}, {"k": "task", "sec": "Алимов § 8", "no": "№ 144", "cond": "Выяснить, равносильны ли уравнения:", "parts": [{"e": "1) |2x−1|=3 и 2x−1=3", "L": [{"t": "Первое: 2x−1=3 или 2x−1= □", "b": [{"n": -3}]}, {"t": "Корни 2 и −1, у второго только 2. □", "b": [{"o": ["не равносильны", "равносильны"]}]}]}, {"e": "2) <span class=\"fr\"><span>3x−2</span><span>3</span></span>−<span class=\"fr\"><span>4−x</span><span>2</span></span>−<span class=\"fr\"><span>3x−5</span><span>6</span></span>=2x−2 и 2x+3=<span class=\"fr\"><span>10</span><span>3</span></span>", "L": [{"t": "Умножаем первое на 6: 6x−11=12x−12, x= □", "b": [{"fr": [1, 6]}]}, {"t": "Второе: 2x=<span class=\"fr\"><span>1</span><span>3</span></span>, x= □", "b": [{"fr": [1, 6]}]}, {"t": "□", "b": [{"o": ["равносильны", "не равносильны"]}]}]}], "short": "с модулем и дробями", "pc": 2}, {"k": "task", "sec": "Алимов § 8", "no": "№ 145", "cond": "Выяснить, равносильны ли уравнения:", "parts": [{"e": "1) 2x−1=4−1,5x и 3,5x−5=0", "L": [{"t": "Перенесли слагаемые: □", "b": [{"o": ["равносильны", "не равносильны"]}]}]}, {"e": "2) x(x−1)=2x+5 и x<sup>2</sup>−3x−5=0", "L": [{"t": "Раскрыли скобки и перенесли: □", "b": [{"o": ["равносильны", "не равносильны"]}]}]}, {"e": "3) 2<sup>3x+1</sup>=2<sup>−3</sup> и 3x+1=−3", "L": [{"t": "Равные степени с основанием 2 — равные показатели: □", "b": [{"o": ["равносильны", "не равносильны"]}]}]}, {"e": "4) <span class=\"rt\"><span class=\"rs\">√</span><span class=\"ov\">x+2</span></span>=3 и x+2=9", "L": [{"t": "Корень первого x= □, второго x= □", "b": [{"n": 7}, {"n": 7}]}, {"t": "□", "b": [{"o": ["равносильны", "не равносильны"]}], "h": "Здесь x+2=9\\ge0, корень подходит."}]}], "short": "ещё пары", "pc": 2}, {"k": "task", "sec": "Алимов § 8", "no": "№ 147", "cond": "Решить уравнение <span class=\"fr\"><span>1</span><span>3x+1</span></span>−<span class=\"fr\"><span>2</span><span>3x−1</span></span>−<span class=\"fr\"><span>5x</span><span>9x<sup>2</sup>−1</span></span>=<span class=\"fr\"><span>3x<sup>2</sup></span><span>1−9x<sup>2</sup></span></span>.", "parts": [{"e": "", "L": [{"t": "Знаменатель 1−9x<sup>2</sup>=−(9x<sup>2</sup>−1). Умножаем на 9x<sup>2</sup>−1: (3x−1)−2(3x+1)−5x=−3x<sup>2</sup> → 3x<sup>2</sup>−8x− □ =0", "b": [{"n": 3}]}, {"t": "D=64+36= □", "b": [{"n": 100}]}, {"t": "Корни: x&lt;sub&gt;1&lt;/sub≥ □, x&lt;sub&gt;2&lt;/sub≥ □", "b": [{"n": 3}, {"fr": [-1, 3]}], "h": "x=<span class=\"fr\"><span>8\\pm10</span><span>6</span></span>. Сначала больший."}, {"t": "При x=−<span class=\"fr\"><span>1</span><span>3</span></span> знаменатель 3x+1=0. Ответ: x= □", "b": [{"n": 3}]}]}], "short": "дробное уравнение", "pc": 1, "noParts": true}, {"k": "task", "sec": "Алимов § 8", "no": "№ 148 (1)", "cond": "Найти корни уравнения <span class=\"fr\"><span>3</span><span>x−1</span></span>−<span class=\"fr\"><span>4x−1</span><span>x+1</span></span>=<span class=\"fr\"><span>x<sup>2</sup>+5</span><span>x<sup>2</sup>−1</span></span>−5.", "parts": [{"e": "", "L": [{"t": "Умножаем на x<sup>2</sup>−1: 3(x+1)−(4x−1)(x−1)=x<sup>2</sup>+5−5(x<sup>2</sup>−1), то есть −4x<sup>2</sup>+8x+2=−4x<sup>2</sup>+ □", "b": [{"n": 10}]}, {"t": "8x=8, x= □", "b": [{"n": 1}]}, {"t": "Ответ: □", "b": [{"o": ["корней нет", "x=1", "x=−1"]}], "h": "При x=1 знаменатель x−1 равен 0."}]}], "short": "посторонний корень", "pc": 1, "noParts": true}, {"k": "task", "sec": "Алимов § 8", "no": "№ 148 (2)", "cond": "Найти корни уравнения <span class=\"fr\"><span>x+2</span><span>x−2</span></span>−<span class=\"fr\"><span>x(x−4)</span><span>x<sup>2</sup>−4</span></span>=<span class=\"fr\"><span>x−2</span><span>x+2</span></span>−<span class=\"fr\"><span>4(3+x)</span><span>4−x<sup>2</sup></span></span>.", "parts": [{"e": "", "L": [{"t": "Знаменатель 4−x<sup>2</sup>=−(x<sup>2</sup>−4). Умножаем на x<sup>2</sup>−4: (x+2)<sup>2</sup>−x(x−4)=(x−2)<sup>2</sup>+4(3+x), то есть 8x+4=x<sup>2</sup>+ □", "b": [{"n": 16}]}, {"t": "x<sup>2</sup>−8x+12=0, корни □ и □", "b": [{"n": 2}, {"n": 6}], "h": "Сначала меньший."}, {"t": "Ответ: x= □", "b": [{"n": 6}]}]}], "short": "проверка корней", "pc": 1, "noParts": true}, {"k": "task", "sec": "Алимов § 8", "no": "№ 149", "cond": "Решить неравенство: 1) x<sup>3</sup>−3x<sup>2</sup>+2x−6&gt;2x<sup>3</sup>−x<sup>2</sup>+4x−2; 2) x<sup>3</sup>−3x<sup>2</sup>−4x+12&gt;−3x<sup>3</sup>+x<sup>2</sup>+12x−4.", "parts": [{"e": "1)", "L": [{"t": "Переносим: x<sup>3</sup>+2x<sup>2</sup>+2x+4&lt;0, группируем: (x+2)(x<sup>2</sup>+ □ )&lt;0", "b": [{"n": 2}]}, {"t": "x<sup>2</sup>+2&gt;0, делим на него. Ответ: x&lt; □", "b": [{"n": -2}]}]}, {"e": "2)", "L": [{"t": "Переносим и делим на 4: x<sup>3</sup>−x<sup>2</sup>−4x+4&gt;0 → (x−1)(x−2)(x+ □ )&gt;0", "b": [{"n": 2}]}, {"t": "Ответ: □", "b": [{"o": ["−2&lt;x&lt;1, x&gt;2", "x&lt;−2, 1&lt;x&lt;2", "x&gt;2", "−2&lt;x&lt;2"]}]}]}], "short": "группировка", "pc": 2, "fig": "<svg class=\"gfig\" viewBox=\"0 0 360 90\" style=\"max-height:110px\"><line x1=\"10\" y1=\"55\" x2=\"352\" y2=\"55\" stroke=\"#241B3A\" stroke-width=\"2.5\"/><polygon points=\"356,55 346,50 346,60\" fill=\"#241B3A\"/><path d=\"M14,52 Q60,18 106,52\" fill=\"none\" stroke=\"#22B8A8\" stroke-width=\"2\"/><text x=\"60\" y=\"30\" class=\"md\" style=\"font-size:20px;fill:#22B8A8\">−</text><path d=\"M114,52 Q145,18 176,52\" fill=\"none\" stroke=\"#E01E85\" stroke-width=\"2\"/><text x=\"145\" y=\"30\" class=\"md\" style=\"font-size:20px;fill:#E01E85\">+</text><path d=\"M184,52 Q215,18 246,52\" fill=\"none\" stroke=\"#22B8A8\" stroke-width=\"2\"/><text x=\"215\" y=\"30\" class=\"md\" style=\"font-size:20px;fill:#22B8A8\">−</text><path d=\"M254,52 Q298,18 342,52\" fill=\"none\" stroke=\"#E01E85\" stroke-width=\"2\"/><text x=\"298\" y=\"30\" class=\"md\" style=\"font-size:20px;fill:#E01E85\">+</text><circle cx=\"110\" cy=\"55\" r=\"6\" fill=\"#fff\" stroke=\"#241B3A\" stroke-width=\"2.5\"/><text x=\"110\" y=\"82\" class=\"md\" style=\"font-size:15px\">−2</text><circle cx=\"180\" cy=\"55\" r=\"6\" fill=\"#fff\" stroke=\"#241B3A\" stroke-width=\"2.5\"/><text x=\"180\" y=\"82\" class=\"md\" style=\"font-size:15px\">1</text><circle cx=\"250\" cy=\"55\" r=\"6\" fill=\"#fff\" stroke=\"#241B3A\" stroke-width=\"2.5\"/><text x=\"250\" y=\"82\" class=\"md\" style=\"font-size:15px\">2</text></svg>", "fcap": "знаки (x−1)(x−2)(x+2)"}, {"k": "task", "sec": "Алимов, упр. к гл. II", "no": "№ 182", "cond": "Являются ли равносильными уравнения:", "parts": [{"e": "1) 2<sup>x<sup>2</sup>+3x</sup>=2<sup>2</sup> и x<sup>2</sup>+3x=2", "L": [{"t": "□", "b": [{"o": ["да", "нет"]}], "h": "Степени с одним основанием равны — показатели равны."}]}, {"e": "2) <span class=\"rt\"><span class=\"rs\">√</span><span class=\"ov\">x<sup>2</sup>+3x</span></span>=<span class=\"rt\"><span class=\"rs\">√</span><span class=\"ov\">2</span></span> и x<sup>2</sup>+3x=2", "L": [{"t": "□", "b": [{"o": ["да", "нет"]}], "h": "Если x<sup>2</sup>+3x=2, то под корнем 2 > 0 — всё определено."}]}, {"e": "3) <span class=\"rt\"><span class=\"ri\">3</span><span class=\"rs\">√</span><span class=\"ov\">x+18</span></span>=<span class=\"rt\"><span class=\"ri\">3</span><span class=\"rs\">√</span><span class=\"ov\">2−x</span></span> и x+18=2−x", "L": [{"t": "□", "b": [{"o": ["да", "нет"]}], "h": "Кубический корень определён при всех x и возрастает."}]}], "short": "упражнения к главе", "pc": 3}, {"k": "err", "sec": "Игры", "menu": "Найди ошибку", "title": "Найди ошибку", "cond": "Ученик решал x<sup>2</sup>−4=7x−14. В какой строке ошибка?", "lines": ["(x−2)(x+2)=7(x−2)", "Делим на x−2: x+2=7", "Ответ: x=5"], "bad": 1, "why": "Деление на x−2 теряет корень x=2. Надо: (x−2)(x+2−7)=0, корни 2 и 5.", "h": "Подставь x=2 в исходное уравнение.", "fix": {"b": {"o": ["(x−2)(x−5)=0", "x+2=7(x−2)", "x−2=7"]}}}, {"k": "err", "sec": "Игры", "menu": "Найди ошибку", "title": "Найди ошибку", "cond": "Ученик решал <span class=\"fr\"><span>x+3</span><span>x−1</span></span>&gt;0. В какой строке ошибка?", "lines": ["Умножаем на x−1: x+3&gt;0", "x&gt;−3", "Ответ: x&gt;−3"], "bad": 0, "why": "Знак x−1 неизвестен, умножать на него нельзя. Методом интервалов: x&lt;−3 или x&gt;1.", "h": "Проверь x=0: <span class=\"fr\"><span>3</span><span>−1</span></span>&gt;0?", "fix": {"b": {"o": ["Методом интервалов: нули −3 и 1", "Умножаем на x−1 и меняем знак", "Делим на x+3"]}}}, {"k": "odd", "sec": "Игры", "title": "Какой лишний?", "groups": [{"items": ["2x=6 и x=3", "x+1=4 и x=3", "x<sup>2</sup>=9 и x=3", "5x=15 и x=3"], "odd": 2, "why": "У x<sup>2</sup>=9 два корня: 3 и −3. Остальные пары равносильны.", "h": "Сравни множества корней."}, {"items": ["перенос слагаемого", "умножение на 7", "деление на x−1", "раскрытие скобок"], "odd": 2, "why": "Деление на выражение с x может потерять корень.", "h": "Какое преобразование опасно?"}, {"items": ["x<sup>2</sup>=−1 и |x|=−5", "<span class=\"rt\"><span class=\"rs\">√</span><span class=\"ov\">x</span></span>=−2 и 2<sup>x</sup>=0", "x+1=x и x<sup>2</sup>+1=0", "x<sup>2</sup>=0 и x+1=1"], "odd": 3, "why": "Последняя пара имеет корень 0, а в остальных обе части без корней (тоже равносильны).", "h": "Где есть корни?"}], "text": "Найди лишнее в каждой четвёрке."}, {"k": "task", "sec": "Самостоятельная", "no": "С-1", "cond": "Самостоятельная работа (составлена по образцу школьных). Равносильные уравнения и неравенства.", "parts": [{"e": "1. x<sup>2</sup>=16 и x=4", "L": [{"t": "□", "b": [{"o": ["не равносильны", "равносильны"]}]}]}, {"e": "2. <span class=\"fr\"><span>x<sup>2</sup>−9</span><span>x−3</span></span>=0", "L": [{"t": "x= □", "b": [{"n": -3}], "h": "x=3 обращает знаменатель в 0."}]}, {"e": "3. (x−4)(x+1)=2(x−4)", "L": [{"t": "Меньший корень □, больший □", "b": [{"n": 1}, {"n": 4}]}]}, {"e": "4. <span class=\"fr\"><span>x</span><span>x−2</span></span>+<span class=\"fr\"><span>8</span><span>4−x<sup>2</sup></span></span>=<span class=\"fr\"><span>1</span><span>x+2</span></span>", "L": [{"t": "После умножения на x<sup>2</sup>−4: x<sup>2</sup>+x−6=0, корни 2 и −3. Ответ: x= □", "b": [{"n": -3}]}]}, {"e": "5. <span class=\"fr\"><span>x−3</span><span>x+2</span></span>&lt;0", "L": [{"t": "□ &lt;x&lt; □", "b": [{"n": -2}, {"n": 3}]}]}, {"e": "6. Следствие уравнения x−5=0", "L": [{"t": "□", "b": [{"o": ["x<sup>2</sup>=25", "x<sup>2</sup>=5", "x+5=0", "<span class=\"rt\"><span class=\"rs\">√</span><span class=\"ov\">x</span></span>=−5"]}]}]}], "short": "самостоятельная", "pc": 3}, {"k": "tower", "sec": "Игры", "title": "Башня: равносильность", "qs": [{"q": "x=7 и x<sup>2</sup>=49 равносильны? □", "b": {"o": ["нет", "да"]}}, {"q": "Какое из уравнений x=7 и x<sup>2</sup>=49 — следствие другого? □", "b": {"o": ["x<sup>2</sup>=49", "x=7"]}}, {"q": "<span class=\"fr\"><span>x<sup>2</sup>−1</span><span>x+1</span></span>=0: x= □", "b": {"n": 1}}, {"q": "x(x+4)=3(x+4): меньший корень □", "b": {"n": -4}}, {"q": "−3x&lt;12 равносильно □", "b": {"o": ["x&gt;−4", "x&lt;−4", "x&gt;4"]}}, {"q": "<span class=\"fr\"><span>x+1</span><span>x−6</span></span>&lt;0: наибольшее целое решение □", "b": {"n": 5}}, {"q": "<span class=\"fr\"><span>2</span><span>x−1</span></span>=<span class=\"fr\"><span>x+1</span><span>x−1</span></span>: x= □", "b": {"o": ["корней нет", "1", "2"]}, "h": "2=x+1, x=1 — но знаменатель..."}], "menu": "Башня", "intro": "Верный ответ — поднимаешься на этаж. Ошибка — падаешь на этаж вниз, а задание вернётся позже."}, {"k": "end", "sec": "Финиш", "title": "Урок пройден! Посторонние корни ловим проверкой, а корни не теряем — не делим на выражение с x."}];
+/* ===== движок урока ===== */
+const $=id=>document.getElementById(id);
+function hash(s){ let h=2166136261; for(const c of String(s)){ h^=c.charCodeAt(0); h=Math.imul(h,16777619); } return h>>>0; }
+function shuffle(arr,seed){ const a=arr.slice(); let x=hash(seed)||1; const rnd=()=>{ x^=x<<13; x>>>=0; x^=x>>>17; x^=x<<5; x>>>=0; return x/4294967296; };
+  for(let i=a.length-1;i>0;i--){ const j=Math.floor(rnd()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function gcd(a,b){ a=Math.abs(a); b=Math.abs(b); while(b){ [a,b]=[b,a%b]; } return a; }
+/* разметка: {p/q} — дробь горизонтальной чертой, {w p/q} — смешанное число */
+function M(s){ if(s==null) return ''; s=String(s);
+  s=s.replace(/\{(\d+) ([^{}\/]+)\/([^{}]+)\}/g,(m,w,p,q)=>`<span class="mxn">${w}<span class="fr"><span>${p}</span><span>${q}</span></span></span>`);
+  return s.replace(/\{([^{}\/]+)\/([^{}]+)\}/g,(m,p,q)=>`<span class="fr"><span>${p}</span><span>${q}</span></span>`); }
+function fT(p,q){ if(q===1) return String(p); const w=Math.floor(p/q), r=p%q; return w&&r?`{${w} ${r}/${q}}`:(r?`{${p}/${q}}`:String(w)); }
+function fI(p,q){ return q===1?String(p):`{${p}/${q}}`; }
+function num(v){ v=String(v||'').trim().replace(/\s+/g,'').replace(',','.').replace('−','-'); if(!/^-?\d+(\.\d+)?$/.test(v)) return NaN; return Number(v); }
+
+const TASKY=new Set(['task','tower','err','digits','odd']);
+let idx=0; const ST={}; let stars=0;
+function stOf(i){ return ST[i]||(ST[i]={k:0,bi:0,vals:{},errs:0,he:0,done:false,skipped:false}); }
+
+/* ---------- общее: поле ответа ---------- */
+function fmtB(b){ if(b.disp) return b.disp; if(b.o) return b.o[0]; if(b.fr) return fI(b.fr[0],b.fr[1]); if(b.mx) return `{${b.mx[0]} ${b.mx[1]}/${b.mx[2]}}`; return String(b.n); }
+function inputHTML(b,seed){
+  if(b.o){ const order=b.ord?b.ord:shuffle(b.o.map((o,i)=>i),seed);
+    return `<div class="say">${M(b.q||'Выбери верный вариант:')}</div><div class="chips">${order.map(i=>`<button class="chip" type="button" data-i="${i}">${M(b.o[i])}</button>`).join('')}</div>`; }
+  if(b.mx) return `<div class="say">${M(b.q||'Впиши смешанное число: слева целая часть, справа дробная часть (сократи её).')}</div><div class="inRow"><input class="inp sm" id="an0" autocomplete="off"><span class="frIn"><input class="inp" id="an1" autocomplete="off"><span class="frBar"></span><input class="inp" id="an2" autocomplete="off"></span><button class="btn primary" id="chk" type="button">Проверить</button></div>`;
+  if(b.fr) return `<div class="say">${M(b.q||'Впиши дробь: сверху числитель, снизу знаменатель.')}</div><div class="inRow"><span class="frIn"><input class="inp" id="an1" autocomplete="off"><span class="frBar"></span><input class="inp" id="an2" autocomplete="off"></span><button class="btn primary" id="chk" type="button">Проверить</button></div>`;
+  return `<div class="say">${M(b.q||'Впиши число в пустую клетку:')}</div><div class="inRow"><input class="inp" id="an1" autocomplete="off"><button class="btn primary" id="chk" type="button">Проверить</button></div>`;
+}
+function readAns(b,chipI){
+  if(b.o) return {i:chipI};
+  if(b.mx) return {w:$('an0').value.trim()===''?0:num($('an0').value), p:num($('an1').value), q:num($('an2').value)};
+  if(b.fr) return {p:num($('an1').value), q:num($('an2').value)};
+  return {n:num($('an1').value)};
+}
+/* 'ok' | 'no' | строка-подсказка (верно по величине, но не в той форме) */
+function judge(b,a){
+  if(b.o) return a.i===0?'ok':'no';
+  if(b.mx){ const [W,P,Q]=b.mx; if([a.w,a.p,a.q].some(isNaN)||!a.q) return 'empty';
+    const v=a.w*a.q+a.p; if(v*Q!==(W*Q+P)*a.q) return 'no';
+    if(a.w===W&&a.p===P&&a.q===Q) return 'ok';
+    if(a.p>=a.q) return 'Значение верное, но выдели целую часть до конца.';
+    return 'Значение верное, но дробную часть надо сократить.'; }
+  if(b.fr){ const [P,Q]=b.fr; if(isNaN(a.p)||isNaN(a.q)||!a.q) return 'empty';
+    if(a.p*Q!==P*a.q) return 'no';
+    if(a.p===P&&a.q===Q) return 'ok';
+    if(b.eq) return 'ok';
+    if(gcd(a.p,a.q)>1&&gcd(P,Q)===1) return 'Значение верное, но дробь можно сократить. Сократи до конца.';
+    return `Значение верное, но здесь нужен знаменатель ${Q}.`; }
+  if(isNaN(a.n)) return 'empty';
+  return a.n===b.n?'ok':'no';
+}
+function genHint(b){ if(b.o) return 'Подумай ещё раз и сравни варианты.'; if(b.fr||b.mx) return 'Проверь числитель и знаменатель. Посчитай в черновике справа.'; return 'Пересчитай ещё раз, можно в черновике справа.'; }
+/* вешает обработчики на панель; onRes(res) */
+function wirePanel(P,b,onRes){
+  const go=i=>{ const a=readAns(b,i), r=judge(b,a); if(r==='empty'){ const e=P.querySelector('.inp'); if(e){ e.classList.remove('no'); void e.offsetWidth; e.classList.add('no'); } return; } onRes(r,i); };
+  P.querySelectorAll('.chip').forEach(c=>c.onclick=()=>go(+c.dataset.i));
+  const ch=P.querySelector('#chk'); if(ch) ch.onclick=()=>go();
+  P.querySelectorAll('.inp').forEach((e,k,all)=>e.onkeydown=ev=>{ if(ev.key==='Enter'){ ev.preventDefault(); go(); } });
+  const f=P.querySelector('.inp'); if(f) setTimeout(()=>f.focus({preventScroll:true}),30);
+}
+function badFx(P,i){ if(i!=null){ const c=P.querySelector(`.chip[data-i="${i}"]`); if(c){ c.classList.remove('no'); void c.offsetWidth; c.classList.add('no'); } }
+  else P.querySelectorAll('.inp').forEach(e=>{ e.classList.remove('no'); void e.offsetWidth; e.classList.add('no'); }); }
+
+/* ---------- отрисовка ---------- */
+function render(){ const it=ITEMS[idx], st=stOf(idx), L=$('left'), R=$('right');
+  $('secTag').textContent=it.sec||''; $('stepNo').textContent=`${idx+1} / ${ITEMS.length}`;
+  $('bar').style.width=(100*idx/(ITEMS.length-1))+'%';
+  L.innerHTML=''; R.innerHTML=''; L.scrollTop=0;
+  ({th:renderTh,task:renderTask,tower:renderTower,err:renderErr,digits:renderDigits,odd:renderOdd,end:renderEnd})[it.k](it,st,L,R);
+  footer(); }
+function footer(){ const it=ITEMS[idx], st=stOf(idx);
+  $('prevBtn').disabled=idx===0;
+  $('skipBtn').style.display=(it.k==='end'||it.k==='th'||st.done)?'none':'';
+  $('nextBtn').style.display=it.k==='end'?'none':'';
+  $('nextBtn').disabled=TASKY.has(it.k)&&!st.done;
+  $('stars').textContent='⭐ '+stars; }
+function go(i){ idx=Math.max(0,Math.min(ITEMS.length-1,i)); render(); }
+function finish(st){ if(!st.done){ st.done=true; st.skipped=false; stars++; } }
+
+/* теория */
+function renderTh(it,st,L,R){
+  L.innerHTML=`<span class="tag theory">📘 Теория</span><div class="q">${M(it.title)}</div><div class="txt">${M(it.html)}</div>${it.chk?'<div class="panel" id="panel"></div>':''}`;
+  if(it.w) WIDGETS[it.w.t](R,it.w); else if(it.side) R.innerHTML=`<div class="figbox2">${M(it.side)}</div>`;
+  if(it.chk) drawThChk(it,st); }
+function drawThChk(it,st){ const P=$('panel'), c=it.chk, b=c.b;
+  const line=M(c.q).replace('□',st.done?`<span class="bk f">${M(fmtB(b))}</span>`:'<span class="bk cur">?</span>');
+  if(st.done){ P.innerHTML=`<div class="say">Проверь себя: ${line}</div><div class="hint2 good">✓ Верно! ${M(c.ok||'')}</div>`; return; }
+  P.innerHTML=`<div class="say">Проверь себя: ${line}</div>${inputHTML(b,it.title).replace(/<div class="say">[\s\S]*?<\/div>/,'')}<div class="hint2" id="h2">${st.he?M(c.h||genHint(b)):''}</div>`;
+  wirePanel(P,b,(r,i)=>{ if(r==='ok'){ st.done=true; drawThChk(it,st); }
+    else if(r==='no'){ st.he++; badFx(P,i); $('h2').innerHTML=M(c.h||genHint(b)); } else $('h2').innerHTML=M(r); }); }
+
+/* задание по шагам */
+function flat(it){ if(it._f) return it._f; const F=[]; it.parts.forEach((p,pi)=>p.L.forEach((l,li)=>F.push(Object.assign({},l,{pi,li,id:pi+'_'+li,pre:(li===0&&it.parts.length>1)?`<b class="plb">${p.lb!=null?p.lb:'абвгдежзик'[pi]+')'}</b> `:'',ph:p.h})))); return it._f=F; }
+function renderTask(it,st,L,R){
+  L.innerHTML=`<div class="cond"><span class="tag task">★ ${it.no}</span> ${M(it.cond)}<div class="parts" id="parts" style="--pc:${it.pc||Math.min(4,it.parts.length)}"></div></div><div class="nb" id="nb"></div><div class="panel" id="panel"></div>`;
+  if(it.w) WIDGETS[it.w.t](R,it.w); else if(it.fig) R.innerHTML=`<div class="figbox2">${M(it.fig)}${it.fcap?`<div class="fcap">${M(it.fcap)}</div>`:''}</div>`;
+  refresh(); }
+function refresh(){ const it=ITEMS[idx], st=stOf(idx); drawFig(it,st); drawParts(it,st); drawNB(it,st); drawPanel(it,st); footer(); }
+function drawParts(it,st){ const E=$('parts'); if(it.parts.length<2||it.noParts){ E.style.display='none'; return; } const F=flat(it), cp=st.done?-1:F[st.k].pi;
+  E.innerHTML=it.parts.map((p,i)=>{ const ok=st.done||i<cp; return `<div class="${i===cp?'cur':ok?'ok':''}">${ok?'✓ ':''}${p.lb!=null?p.lb:'абвгдежзик'[i]+')'} ${M(p.e||'')}</div>`; }).join(''); }
+function lineHTML(l,st,cur){ const vals=st.vals[l.id]||[]; let j=0;
+  const h=M(l.t).replace(/□/g,()=>{ const v=vals[j], me=j++; return v!=null?`<span class="bk f">${M(v)}</span>`:(cur&&st.bi===me?'<span class="bk cur">?</span>':'<span class="bk">&nbsp;</span>'); });
+  return l.pre+h; }
+function drawNB(it,st){ const F=flat(it), nb=$('nb'); let h='';
+  for(let i=0;i<=st.k&&i<F.length;i++){ const l=F[i], cur=i===st.k&&!st.done;
+    if(l.pre&&i>0) h+='<div class="nl"></div>';
+    h+=`<div class="nl${cur?' cur':''}${!cur?' ok':''}"${cur?' id="curLine"':''}>${lineHTML(l,st,cur)}</div>`; }
+  nb.innerHTML=h; const c=$('curLine');
+  if(c){ const top=c.offsetTop, bot=top+c.offsetHeight; if(bot>nb.scrollTop+nb.clientHeight-8) nb.scrollTop=bot-nb.clientHeight+30; else if(top<nb.scrollTop) nb.scrollTop=top-8; }
+  else nb.scrollTop=nb.scrollHeight; }
+function drawPanel(it,st){ const P=$('panel'), F=flat(it);
+  if(st.done){ P.innerHTML=`<div class="say good">✓ Номер решён! ${st.errs?'Ошибок: '+st.errs+'.':'Без ошибок! 🔥'} Жми «Дальше →».</div>`; return; }
+  const l=F[st.k], b=l.b[st.bi];
+  P.innerHTML=inputHTML(b,it.no+l.id+st.bi)+`<div class="hint2" id="h2">${st.he?M(b.h||l.h||l.ph||genHint(b)):''}</div>`;
+  wirePanel(P,b,(r,i)=>{
+    if(r==='ok'){ (st.vals[l.id]=st.vals[l.id]||[])[st.bi]=fmtB(b); st.bi++; st.he=0;
+      if(st.bi>=l.b.length){ st.k++; st.bi=0; if(st.k>=F.length){ st.k=F.length-1; finish(st); } } refresh(); }
+    else if(r==='no'){ st.errs++; st.he++; badFx(P,i); $('h2').innerHTML=M(b.h||l.h||l.ph||genHint(b)); }
+    else $('h2').innerHTML=M(r); }); }
+
+/* Башня */
+function renderTower(it,st,L,R){
+  if(!st.q){ st.q=it.qs.map((x,i)=>i); st.fl=0; st.miss={}; }
+  L.innerHTML=`<span class="tag practice">🏰 Игра «Башня»</span><div class="q">${M(it.title)}</div><div class="txt small">${M(it.intro||'Верный ответ — поднимаешься на этаж. Ошибка — падаешь на этаж вниз, а задание вернётся позже.')}</div><div class="qz cur" id="twq"></div><div class="panel" id="panel"></div>`;
+  R.innerHTML=`<div class="figbox2" id="twr"></div>`; drawTower(it,st); }
+function drawTower(it,st){ const H=it.qs.length, R=$('twr'); const fh=Math.min(44,330/H), W=220, top=26;
+  let s=`<svg class="gfig" viewBox="0 0 ${W+80} ${top+fh*H+40}" style="max-height:100%">`;
+  s+=`<polygon points="${40},${top} ${40+W/2},4 ${40+W},${top}" fill="#FF3EA5" stroke="#241B3A" stroke-width="2.5"/>`;
+  for(let f=0;f<H;f++){ const y=top+fh*(H-1-f), on=f<st.fl; s+=`<rect x="40" y="${y}" width="${W}" height="${fh}" fill="${on?'#FFE24B':'#fff'}" stroke="#241B3A" stroke-width="2.5"/><text x="28" y="${y+fh/2+5}" class="md">${f+1}</text>`; }
+  const cy=top+fh*(H-st.fl)+(st.fl>=H?-6:fh*0.15);
+  s+=`<text x="${40+W/2}" y="${Math.min(cy+fh*0.6, top+fh*H+30)}" text-anchor="middle" style="font-size:${Math.max(18,fh*0.75)}px">${st.done?'🏆':'🧗'}</text>`;
+  s+=`<rect x="20" y="${top+fh*H}" width="${W+40}" height="8" fill="#22B8A8"/></svg><div class="fcap">Этаж ${st.fl} из ${H}${st.falls?` · падений: ${st.falls}`:''}</div>`;
+  R.innerHTML=s; drawTwQ(it,st); footer(); }
+function drawTwQ(it,st){ const Q=$('twq'), P=$('panel');
+  if(st.done){ Q.innerHTML=`<div class="qq">🏆 Ты на вершине башни!</div>`; P.innerHTML=`<div class="say good">✓ Башня покорена! ${st.errs?'Ошибок: '+st.errs+'.':'Без единой ошибки! 🔥'} Жми «Дальше →».</div>`; return; }
+  const qi=st.q[0], q=it.qs[qi];
+  Q.innerHTML=`<div class="qq">${M(q.q).replace('□','<span class="bk cur">?</span>')}</div>`;
+  P.innerHTML=inputHTML(q.b,it.title+qi+(st.miss[qi]||0)).replace(/<div class="say">[\s\S]*?<\/div>/,'')+`<div class="hint2" id="h2">${st.miss[qi]?M(q.h||genHint(q.b)):''}</div>`;
+  wirePanel(P,q.b,(r,i)=>{
+    if(r==='ok'){ st.q.shift(); st.fl++; if(st.fl>=it.qs.length){ finish(st); } else if(!st.q.length){ const back=Object.keys(st.miss).map(Number); st.q=back.length?back:it.qs.map((x,j)=>j); } drawTower(it,st); }
+    else if(r==='no'){ st.errs++; st.falls=(st.falls||0)+1; st.miss[qi]=(st.miss[qi]||0)+1; st.fl=Math.max(0,st.fl-1); st.q.push(st.q.shift());
+      badFx(P,i); setTimeout(()=>{ drawTower(it,st); $('h2').innerHTML='Упс, этаж вниз! Это задание вернётся позже.'; },350); }
+    else $('h2').innerHTML=M(r); }); }
+
+/* Найди ошибку */
+function renderErr(it,st,L,R){
+  L.innerHTML=`<span class="tag practice">🔎 Найди ошибку</span><div class="cond">${M(it.cond)}</div><div class="nb" id="nb" style="flex:none;min-height:0"></div><div class="panel" id="panel"></div>`;
+  if(it.side) R.innerHTML=`<div class="figbox2">${M(it.side)}</div>`;
+  drawErr(it,st); }
+function drawErr(it,st){ const nb=$('nb'), P=$('panel');
+  nb.innerHTML=it.lines.map((l,i)=>`<div class="nl${st.found&&i===it.bad?' wrongl':''}${!st.found?' pick':''}" data-i="${i}">${M(l)}</div>`).join('');
+  if(!st.found){ P.innerHTML=`<div class="say">${M(it.ask||'В решении ровно одна ошибка. Нажми на строку, где она.')}</div><div class="hint2" id="h2">${st.he?M(it.h):''}</div>`;
+    nb.querySelectorAll('.nl').forEach(e=>e.onclick=()=>{ const i=+e.dataset.i;
+      if(i===it.bad){ st.found=true; st.he=0; if(!it.fix) finish(st); drawErr(it,st); footer(); }
+      else { st.errs++; st.he++; e.classList.remove('shk'); void e.offsetWidth; e.classList.add('shk'); $('h2').innerHTML=M(it.h); } });
+    return; }
+  if(st.done){ P.innerHTML=`<div class="hint2 good">✓ ${M(it.why)}</div>${it.fix?`<div class="say good">Верный ответ: ${M(fmtB(it.fix.b))}</div>`:''}<div class="say good">Жми «Дальше →».</div>`; return; }
+  const b=it.fix.b;
+  P.innerHTML=`<div class="hint2 good">✓ Нашёл! ${M(it.why)}</div>${inputHTML(b,it.cond)}<div class="hint2" id="h2">${st.he?M(it.fix.h||genHint(b)):''}</div>`;
+  wirePanel(P,b,(r,i)=>{ if(r==='ok'){ finish(st); drawErr(it,st); footer(); } else if(r==='no'){ st.errs++; st.he++; badFx(P,i); $('h2').innerHTML=M(it.fix.h||genHint(b)); } else $('h2').innerHTML=M(r); }); }
+
+/* Цифры в клетки */
+function dgVal(it,d){ const [a,b,c,e]=d; if(it.op==='+') return [a*e+c*b,b*e]; return [a*c,b*e]; }
+function dgScore(it,v){ const [p,q]=v, [tp,tq]=it.target; const dn=p*tq-tp*q, dd=q*tq; // v-T
+  if(it.rule==='below'){ return dn<0?[-dn,dd]:null; }
+  if(dn===0&&it.noEq) return null; return [Math.abs(dn),dd]; }
+function lessF(a,b){ return a[0]*b[1]<b[0]*a[1]; } function eqF(a,b){ return a[0]*b[1]===b[0]*a[1]; }
+function dgBest(it){ if(it._best) return it._best; let best=null; const D=[1,2,3,4,5,6,7,8,9];
+  for(const a of D)for(const b of D)for(const c of D)for(const e of D){ if(new Set([a,b,c,e]).size<4) continue; if(it.proper&&(a>=b||c>=e)) continue; const s=dgScore(it,dgVal(it,[a,b,c,e])); if(s&&(!best||lessF(s,best))) best=s; }
+  return it._best=best; }
+function renderDigits(it,st,L,R){
+  if(!st.d) st.d=[null,null,null,null];
+  L.innerHTML=`<span class="tag practice">🔢 Цифры в клетки</span><div class="q">${M(it.title)}</div><div class="txt">${M(it.text)}</div>
+   <div class="prow" id="dgRow"></div><div class="tiles" id="dgTiles"></div><div class="inRow" style="justify-content:center"><button class="btn primary" id="dgChk">Проверить</button><button class="btn" id="dgClr">Очистить клетки</button></div><div class="panel" id="panel"><div class="hint2" id="h2"></div><div class="say" id="dgSay"></div></div>`;
+  if(it.side) R.innerHTML=`<div class="figbox2">${M(it.side)}</div>`;
+  drawDigits(it,st); }
+function drawDigits(it,st){ const d=st.d;
+  const slot=i=>`<span class="slot${d[i]!=null?' ok':''}" data-s="${i}">${d[i]!=null?d[i]:''}</span>`;
+  const fr=(i,j)=>`<span class="dfr">${slot(i)}<i></i>${slot(j)}</span>`;
+  $('dgRow').innerHTML=`${fr(0,1)}<span>${it.op==='+'?'+':'·'}</span>${fr(2,3)}${it.show?`<span class="fx">${M(it.show)}</span>`:''}`;
+  $('dgTiles').innerHTML=[1,2,3,4,5,6,7,8,9].map(n=>`<span class="tile${d.includes(n)?' used':''}${st.sel===n?' sel':''}" data-n="${n}">${n}</span>`).join('');
+  if(st.done){ $('dgChk').disabled=true; $('dgClr').disabled=true; $('dgSay').innerHTML=`<span class="okc">✓ Лучше не придумать! ${M(it.win||'')}</span> Жми «Дальше →».`; return; }
+  document.querySelectorAll('#dgTiles .tile').forEach(t=>t.onclick=()=>{ const n=+t.dataset.n; const e=d.indexOf(null); if(e>=0&&!d.includes(n)){ d[e]=n; } drawDigits(it,st); });
+  document.querySelectorAll('#dgRow .slot').forEach(s=>s.onclick=()=>{ const i=+s.dataset.s; if(d[i]!=null) d[i]=null; drawDigits(it,st); });
+  $('dgClr').onclick=()=>{ st.d=[null,null,null,null]; st.sel=null; drawDigits(it,st); };
+  $('dgChk').onclick=()=>{ if(d.includes(null)){ $('dgSay').textContent='Сначала заполни все четыре клетки.'; return; }
+    if(it.proper&&(d[0]>=d[1]||d[2]>=d[3])){ $('dgSay').textContent='Обе дроби должны быть правильными: числитель меньше знаменателя.'; return; }
+    const v=dgVal(it,d), g=gcd(v[0],v[1]), vs=fT(v[0]/g,v[1]/g), s=dgScore(it,v), best=dgBest(it);
+    if(s&&eqF(s,best)){ finish(st); $('dgSay').innerHTML=`${it.op==='+'?'Сумма':'Произведение'} = ${M(vs)}. `; drawDigits(it,st); footer(); return; }
+    st.errs++; st.he++;
+    let msg=`${it.op==='+'?'Сумма':'Произведение'} = ${M(vs)}. `;
+    if(!s) msg+=M(it.noMsg||'Так нельзя по условию. Попробуй другие цифры.'); else msg+='Неплохо, но можно ещё ближе! Попробуй переставить цифры.';
+    $('dgSay').innerHTML=msg; $('h2').innerHTML=M(it.h||''); };
+}
+
+/* Какой лишний */
+function renderOdd(it,st,L,R){ if(st.g==null) st.g=0;
+  L.innerHTML=`<span class="tag practice">🧩 Какой лишний?</span><div class="q">${M(it.title)}</div><div class="txt">${M(it.text||'В каждой строке одно число не такое, как остальные. Нажми на лишнее.')}</div><div id="odd" style="display:flex;flex-direction:column;gap:6px"></div><div class="hint2" id="h2"></div>`;
+  if(it.side) R.innerHTML=`<div class="figbox2">${M(it.side)}</div>`;
+  drawOdd(it,st); }
+function drawOdd(it,st){ const E=$('odd');
+  E.innerHTML=it.groups.map((g,gi)=>{ const order=shuffle(g.items.map((x,i)=>i),it.title+gi);
+    const cls=gi<st.g||st.done?'done':gi===st.g?'cur':'wait';
+    return `<div class="oddRow ${cls}"><b>${gi+1}.</b>${order.map(i=>`<button class="mc${(gi<st.g||st.done)&&i===g.odd?' win':''}" data-g="${gi}" data-i="${i}" ${gi!==st.g||st.done?'disabled':''}>${M(g.items[i])}</button>`).join('')}${gi<st.g||st.done?`<span class="why">✓ ${M(g.why)}</span>`:''}</div>`; }).join('');
+  if(st.done){ $('h2').className='hint2 good'; $('h2').innerHTML='✓ Все строки разобраны! Жми «Дальше →».'; return; }
+  E.querySelectorAll('.mc:not([disabled])').forEach(b=>b.onclick=()=>{ const g=it.groups[st.g], i=+b.dataset.i;
+    if(i===g.odd){ st.g++; st.he=0; $('h2').innerHTML=''; if(st.g>=it.groups.length){ finish(st); footer(); } drawOdd(it,st); }
+    else { st.errs++; st.he++; b.classList.remove('no'); void b.offsetWidth; b.classList.add('no'); $('h2').innerHTML=M(g.h||'Посчитай каждое число и сравни.'); } }); }
+
+/* финал */
+function renderEnd(it,st,L,R){
+  const rows=ITEMS.map((x,i)=>[x,i]).filter(([x])=>TASKY.has(x.k)).map(([x,i])=>{ const s=stOf(i); const st2=s.done?(s.errs?`<td class="ok">✓ ошибок: ${s.errs}</td>`:'<td class="ok">✓ без ошибок</td>'):s.skipped?'<td class="skip">↷ пропущено</td>':'<td class="bad">не решено</td>';
+    return `<tr><td><button class="mItem" data-go="${i}">${M(x.menu||x.no||x.title)}</button></td>${st2}</tr>`; }).join('');
+  const all=ITEMS.filter(x=>TASKY.has(x.k)).length, dn=ITEMS.filter((x,i)=>TASKY.has(x.k)&&stOf(i).done).length;
+  L.innerHTML=`<div class="end">🎉 ${M(it.title||'Урок пройден!')}</div><div class="rep"><div class="rstats"><span>⭐ ${stars}</span><span>Решено: ${dn} из ${all}</span></div><table class="rtab">${rows}</table></div><div class="small">Нажми на задание, чтобы вернуться к нему.</div>`;
+  if(it.side) R.innerHTML=`<div class="figbox2">${M(it.side)}</div>`;
+  L.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go)); }
+
+/* меню */
+function openMenu(){ let h='', sec=null;
+  ITEMS.forEach((x,i)=>{ if(x.sec!==sec){ sec=x.sec; h+=`<div class="mSec">${M(sec)}</div>`; } const s=stOf(i);
+    const mk=TASKY.has(x.k)?(s.done?'✓':s.skipped?'↷':'·'):(x.k==='th'?'📘':'🏁');
+    h+=`<button class="mItem" data-go="${i}">${mk} ${i+1}. ${M(x.menu||(x.no?x.no+' '+(x.short||''):x.title))}</button>`; });
+  $('menuList').innerHTML=h; $('menuList').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{ $('menu').classList.remove('show'); go(+b.dataset.go); });
+  $('menu').classList.add('show'); }
+$('menuBtn').onclick=openMenu; $('menuClose').onclick=()=>$('menu').classList.remove('show');
+$('menu').onclick=e=>{ if(e.target.id==='menu') $('menu').classList.remove('show'); };
+$('prevBtn').onclick=()=>go(idx-1);
+$('nextBtn').onclick=()=>go(idx+1);
+$('skipBtn').onclick=()=>{ const s=stOf(idx); if(!s.done) s.skipped=true; go(idx+1); };
+
+/* ---------- виджеты теории ---------- */
+const WIDGETS={};
+function cells(x,y,w,h,n,k,fill){ let s=''; for(let i=0;i<n;i++) s+=`<rect x="${x+w*i/n}" y="${y}" width="${w/n}" height="${h}" fill="${i<k?fill:'#fff'}" stroke="#241B3A" stroke-width="${n>30?1:1.6}"/>`; return s+`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="#241B3A" stroke-width="2.6"/>`; }
+function svgFr(x,y,p,q,col){ return `<text x="${x}" y="${y-4}" class="md" style="font-size:19px;fill:${col||'#241B3A'}">${p}</text><line x1="${x-14}" y1="${y}" x2="${x+14}" y2="${y}" stroke="${col||'#241B3A'}" stroke-width="2"/><text x="${x}" y="${y+18}" class="md" style="font-size:19px;fill:${col||'#241B3A'}">${q}</text>`; }
+/* полоски: две дроби, каждую часть режем на k кусков */
+WIDGETS.strips=(R,w)=>{ const st={k1:1,k2:1};
+  R.innerHTML=`<div class="figbox2"><svg class="gfig" id="wsv" viewBox="0 0 420 ${w.mode==='sum'?250:180}"></svg><div class="ctl"><label>Режем части 1-й дроби на <b id="k1v">1</b> <input type="range" id="k1" min="1" max="${w.max||8}" value="1"></label><label>2-й дроби на <b id="k2v">1</b> <input type="range" id="k2" min="1" max="${w.max||8}" value="1"></label></div><div class="vbox" id="wtx"></div></div>`;
+  const draw=()=>{ const [a,b]=w.a,[c,d]=w.b, B=b*st.k1, D=d*st.k2, same=B===D; let s='';
+    s+=svgFr(30,38,a*st.k1,B,'#E01E85')+cells(60,20,340,40,B,a*st.k1,'#FF3EA5');
+    s+=svgFr(30,118,c*st.k2,D,'#B8860B')+cells(60,100,340,40,D,c*st.k2,'#FFC629');
+    if(w.mode==='sum'&&same){ const S=a*st.k1+c*st.k2; s+=svgFr(30,198,S,B,'#22B8A8')+(S<=B?cells(60,180,340,40,B,S,'#22B8A8'):''); }
+    $('wsv').innerHTML=s; $('k1v').textContent=st.k1; $('k2v').textContent=st.k2;
+    let t;
+    if(!same) t=`Знаменатели разные: ${B} и ${D}. Двигай ползунки, пока кусочки не станут одинаковыми.`;
+    else if(w.mode==='compare'){ const x=a*st.k1, y=c*st.k2; t=`Знаменатели одинаковые! ${M(fI(x,B))} ${x>y?'&gt;':x<y?'&lt;':'='} ${M(fI(y,D))}, значит ${M(fI(a,b))} ${x>y?'&gt;':x<y?'&lt;':'='} ${M(fI(c,d))}.`; }
+    else if(w.mode==='sum'){ const S=a*st.k1+c*st.k2; t=`Кусочки одинаковые: ${M(fI(a*st.k1,B))} + ${M(fI(c*st.k2,D))} = ${M(fI(S,B))}.`; }
+    else t=`Знаменатели одинаковые: ${M(fI(a,b))} = ${M(fI(a*st.k1,B))} и ${M(fI(c,d))} = ${M(fI(c*st.k2,D))}. Общий знаменатель ${B}.`;
+    $('wtx').innerHTML=t; };
+  $('k1').oninput=e=>{ st.k1=+e.target.value; draw(); }; $('k2').oninput=e=>{ st.k2=+e.target.value; draw(); }; draw(); };
+/* площадь: a/b · c/d в квадрате 1×1 */
+WIDGETS.area=(R,w)=>{ const st={a:w.a,b:w.b,c:w.c,d:w.d};
+  const rng=(id,lab,min,max,v)=>`<label>${lab} <b id="${id}v">${v}</b><input type="range" id="${id}" min="${min}" max="${max}" value="${v}"></label>`;
+  R.innerHTML=`<div class="figbox2"><svg class="gfig" id="wsv" viewBox="0 0 330 300"></svg><div class="ctl" style="gap:4px 10px">${rng('wa','числ. 1',1,8,w.a)}${rng('wb','знам. 1',2,8,w.b)}${rng('wc','числ. 2',1,8,w.c)}${rng('wd','знам. 2',2,8,w.d)}</div><div class="vbox" id="wtx"></div></div>`;
+  const draw=()=>{ if(st.a>st.b) st.a=st.b; if(st.c>st.d) st.c=st.d; const {a,b,c,d}=st, X=70, Y=20, S=240; let s='';
+    for(let i=0;i<b;i++) for(let j=0;j<d;j++){ const inA=i<a, inC=j<c; const col=inA&&inC?'#E01E85':inA?'#FFC6E5':inC?'#FFF0A0':'#fff';
+      s+=`<rect x="${X+S*i/b}" y="${Y+S*j/d}" width="${S/b}" height="${S/d}" fill="${col}" stroke="#241B3A" stroke-width="1.3"/>`; }
+    s+=`<rect x="${X}" y="${Y}" width="${S}" height="${S}" fill="none" stroke="#241B3A" stroke-width="3"/>`;
+    s+=`<line x1="${X}" y1="${Y+S+12}" x2="${X+S*a/b}" y2="${Y+S+12}" stroke="#E01E85" stroke-width="4"/><text x="${X+S*a/b/2}" y="${Y+S+30}" class="av">${a} из ${b}</text>`;
+    s+=`<line x1="${X-12}" y1="${Y}" x2="${X-12}" y2="${Y+S*c/d}" stroke="#B8860B" stroke-width="4"/><text x="${X-38}" y="${Y+S*c/d/2+5}" class="md">${c} из ${d}</text>`;
+    $('wsv').innerHTML=s; ['a','b','c','d'].forEach(k=>{ $('w'+k+'v').textContent=st[k]; $('w'+k).value=st[k]; });
+    $('wtx').innerHTML=`${M(fI(a,b))} · ${M(fI(c,d))} = ${M(`{${a}·${c}/${b}·${d}}`)} = ${M(fI(a*c,b*d))}<div class="small">Тёмных клеток ${a*c}, всего клеток ${b*d}.</div>`; };
+  ['a','b','c','d'].forEach(k=>$('w'+k).oninput=e=>{ st[k]=+e.target.value; draw(); }); draw(); };
+/* точки: часть от числа N */
+WIDGETS.dots=(R,w)=>{ const N=w.n, divs=[]; for(let q=2;q<=N;q++) if(N%q===0) divs.push(q); const st={q:w.q,p:w.p};
+  R.innerHTML=`<div class="figbox2"><svg class="gfig" id="wsv" viewBox="0 0 360 230"></svg><div class="ctl"><label>Знаменатель <select id="wq" class="inp sm" style="width:70px">${divs.map(q=>`<option ${q===st.q?'selected':''}>${q}</option>`).join('')}</select></label><label>Числитель <b id="wpv"></b><input type="range" id="wp" min="1" value="${st.p}"></label></div><div class="vbox" id="wtx"></div></div>`;
+  const cols=['#FF3EA5','#FFC629','#22B8A8','#8C6BFF','#2FAE64','#FF8A3D','#4AA3FF'];
+  const draw=()=>{ const {q}=st; if(st.p>q) st.p=q; const p=st.p, g=N/q; $('wp').max=q; $('wp').value=p; $('wpv').textContent=p; let s='';
+    const per=Math.ceil(Math.sqrt(N*1.6)), rr=Math.min(12,150/per);
+    for(let i=0;i<N;i++){ const grp=Math.floor(i/g), x=20+(i%per)*(320/per)+rr, y=20+Math.floor(i/per)*(rr*2.6)+rr; const on=grp<p;
+      s+=`<circle cx="${x}" cy="${y}" r="${rr}" fill="${on?cols[grp%cols.length]:'#fff'}" stroke="${cols[grp%cols.length]}" stroke-width="3"/>`; }
+    $('wsv').innerHTML=s;
+    $('wtx').innerHTML=`${M(fI(p,q))} от ${N}: делим ${N} на ${q} групп по <b>${g}</b>, берём ${p} ${p===1?'группу':p<5?'группы':'групп'}: ${g} · ${p} = <b>${g*p}</b>.<div class="small">Короче: ${N} · ${M(fI(p,q))} = ${g*p}</div>`; };
+  $('wq').onchange=e=>{ st.q=+e.target.value; draw(); }; $('wp').oninput=e=>{ st.p=+e.target.value; draw(); }; draw(); };
+/* повторение: n раз по p/q */
+WIDGETS.repeat=(R,w)=>{ const st={n:w.n||3};
+  R.innerHTML=`<div class="figbox2"><svg class="gfig" id="wsv" viewBox="0 0 400 260"></svg><div class="ctl"><label>Сколько раз <b id="wnv"></b><input type="range" id="wn" min="1" max="${w.max||5}" value="${st.n}"></label></div><div class="vbox" id="wtx"></div></div>`;
+  const draw=()=>{ const {n}=st, p=w.p, q=w.q; let s='';
+    for(let i=0;i<n;i++) s+=svgFr(24,22+i*46+18,p,q,'#E01E85')+cells(52,22+i*46,330,32,q,p,'#FF3EA5');
+    $('wsv').setAttribute('viewBox',`0 0 400 ${Math.max(140,30+n*46)}`); $('wsv').innerHTML=s; $('wnv').textContent=n;
+    $('wtx').innerHTML=`${M(fI(p,q))} · ${n} = ${Array(n).fill(M(fI(p,q))).join(' + ')} = ${M(`{${p}·${n}/${q}}`)} = ${M(fI(p*n,q))}${p*n>q&&(p*n)%q?' = '+M(fT(p*n,q)):''}`; };
+  $('wn').oninput=e=>{ st.n=+e.target.value; draw(); }; draw(); };
+
+
+
+/* ---------- виджеты для 6 класса ---------- */
+const fmtN=x=>{ const r=Math.round(x*1000)/1000; return String(r).replace('.',','); };
+/* прямоугольник: a = b · c */
+WIDGETS.rect=(R,w)=>{ let b=w.b0, c=w.c0;
+  R.innerHTML=`<div class="figbox2"><svg class="gfig" id="wsv" viewBox="0 0 340 230"></svg><div class="ctl"><label>${w.bn} = <b id="wbv"></b> ${w.ub}<input type="range" id="wb" min="1" max="${w.bmax}" value="${b}"></label><label>${w.cn} = <b id="wcv"></b> ${w.uc}<input type="range" id="wc" min="1" max="${w.cmax}" value="${c}"></label></div><div class="vbox" id="wtx"></div></div>`;
+  const draw=()=>{ const sx=300/w.cmax, sy=180/w.bmax; let s='';
+    for(let i=0;i<c;i++) for(let j=0;j<b;j++) s+=`<rect x="${20+i*sx}" y="${200-(j+1)*sy}" width="${sx}" height="${sy}" fill="${(i+j)%2?'#FFE3F2':'#FFF6C2'}" stroke="#241B3A" stroke-width="1"/>`;
+    s+=`<rect x="20" y="${200-b*sy}" width="${c*sx}" height="${b*sy}" fill="none" stroke="#E01E85" stroke-width="3"/>`;
+    s+=`<text x="${20+c*sx/2}" y="220" class="md">${w.cn} = ${c}</text><text x="12" y="${200-b*sy/2}" class="md" style="text-anchor:end;writing-mode:initial">${b}</text>`;
+    $('wsv').innerHTML=s; $('wbv').textContent=b; $('wcv').textContent=c;
+    $('wtx').innerHTML=`<b>${w.an} = ${w.bn} · ${w.cn} = ${b} · ${c} = ${b*c}</b> ${w.ua}<br><span class="small">${w.note||''}</span>`; };
+  $('wb').oninput=e=>{ b=+e.target.value; draw(); }; $('wc').oninput=e=>{ c=+e.target.value; draw(); }; draw(); };
+/* прямая и обратная пропорциональность */
+WIDGETS.prop=(R,w)=>{ let k=w.k0, mode=w.mode;
+  R.innerHTML=`<div class="figbox2">${w.both?'<div class="leg"><span data-m="d">прямая y = kx</span><span data-m="i">обратная y = k : x</span></div>':''}<svg class="gfig" id="wsv" viewBox="0 0 340 240"></svg><div class="ctl"><label>k = <b id="wkv"></b><input type="range" id="wk" min="1" max="${w.kmax}" value="${k}"></label></div><table class="ttab" id="wtb"></table><div class="vbox" id="wtx"></div></div>`;
+  const X=x=>34+x*36, Y=y=>210-y*16;
+  const draw=()=>{ let s='';
+    for(let x=0;x<=8;x++) s+=`<line x1="${X(x)}" y1="14" x2="${X(x)}" y2="210" stroke="#e3ddef"/><text x="${X(x)}" y="226" class="md" style="font-size:11px">${x}</text>`;
+    for(let y=0;y<=12;y+=2) s+=`<line x1="34" y1="${Y(y)}" x2="330" y2="${Y(y)}" stroke="#e3ddef"/><text x="28" y="${Y(y)+4}" class="md" style="font-size:11px;text-anchor:end">${y}</text>`;
+    s+=`<line x1="34" y1="210" x2="334" y2="210" stroke="#241B3A" stroke-width="2"/><line x1="34" y1="210" x2="34" y2="8" stroke="#241B3A" stroke-width="2"/><text x="326" y="204" class="md">x</text><text x="44" y="16" class="md">y</text>`;
+    const f=mode==='d'?(x=>k*x):(x=>k/x); let d='';
+    for(let i=1;i<=400;i++){ const x=mode==='d'?8*i/400:0.05+8*i/400; const y=f(x); if(y>12.5) continue; d+=(d?'L':'M')+X(x).toFixed(1)+','+Y(y).toFixed(1); }
+    if(mode==='d') d='M'+X(0)+','+Y(0)+'L'+d.slice(1);
+    s+=`<path d="${d}" fill="none" stroke="${mode==='d'?'#E01E85':'#22B8A8'}" stroke-width="3.5"/>`;
+    const xs=[1,2,4]; xs.forEach(x=>{ const y=f(x); if(y<=12.5) s+=`<circle cx="${X(x)}" cy="${Y(y)}" r="5" fill="#FFC629" stroke="#241B3A" stroke-width="2"/>`; });
+    $('wsv').innerHTML=s; $('wkv').textContent=k;
+    $('wtb').innerHTML=`<tr><th>x</th>${xs.map(x=>`<td>${x}</td>`).join('')}</tr><tr><th>y</th>${xs.map(x=>`<td>${fmtN(f(x))}</td>`).join('')}</tr>`;
+    $('wtx').innerHTML=mode==='d'?`y = ${k} · x. x увеличили в 2 раза — <b>y тоже увеличился в 2 раза</b>.`:`y = ${k} : x. x увеличили в 2 раза — <b>y уменьшился в 2 раза</b>.`;
+    R.querySelectorAll('[data-m]').forEach(e=>e.classList.toggle('on',e.dataset.m===mode)); };
+  R.querySelectorAll('[data-m]').forEach(e=>e.onclick=()=>{ mode=e.dataset.m; draw(); });
+  $('wk').oninput=e=>{ k=+e.target.value; draw(); }; draw(); };
+/* семейство графиков y=kx или y=k/x */
+WIDGETS.fam=(R,w)=>{ const on=w.ks.map(()=>true); const cols=['#8C6BFF','#22B8A8','#E01E85','#F28C28'];
+  R.innerHTML=`<div class="figbox2"><svg class="gfig" id="wsv" viewBox="0 0 340 250"></svg><div class="leg">${w.ks.map((k,i)=>`<span data-i="${i}" style="color:${cols[i]}">${w.kind==='lin'?`y = ${fmtN(k)}x`:`y = ${k} : x`}</span>`).join('')}</div><div class="vbox">${w.note||''}</div></div>`;
+  const xm=w.xm, ym=w.ym, X=x=>34+x*(296/xm), Y=y=>220-y*(206/ym);
+  const draw=()=>{ let s='';
+    for(let x=0;x<=xm;x+=w.xs) s+=`<line x1="${X(x)}" y1="10" x2="${X(x)}" y2="220" stroke="#e3ddef"/><text x="${X(x)}" y="236" class="md" style="font-size:11px">${x}</text>`;
+    for(let y=0;y<=ym;y+=w.ys) s+=`<line x1="34" y1="${Y(y)}" x2="334" y2="${Y(y)}" stroke="#e3ddef"/><text x="28" y="${Y(y)+4}" class="md" style="font-size:11px;text-anchor:end">${y}</text>`;
+    s+=`<line x1="34" y1="220" x2="336" y2="220" stroke="#241B3A" stroke-width="2"/><line x1="34" y1="220" x2="34" y2="6" stroke="#241B3A" stroke-width="2"/><text x="328" y="214" class="md">x</text><text x="44" y="16" class="md">y</text>`;
+    w.ks.forEach((k,i)=>{ if(!on[i]) return; let d='';
+      for(let j=0;j<=400;j++){ const x=w.kind==='lin'?xm*j/400:0.02+xm*j/400; const y=w.kind==='lin'?k*x:k/x; if(y>ym*1.01) continue; d+=(d?'L':'M')+X(x).toFixed(1)+','+Y(y).toFixed(1); }
+      s+=`<path d="${d}" fill="none" stroke="${cols[i]}" stroke-width="3.2"/>`; });
+    $('wsv').innerHTML=s; R.querySelectorAll('[data-i]').forEach(e=>e.classList.toggle('on',on[+e.dataset.i])); };
+  R.querySelectorAll('[data-i]').forEach(e=>e.onclick=()=>{ on[+e.dataset.i]=!on[+e.dataset.i]; draw(); }); draw(); };
+
+/* ---------- виджеты для 8 класса ---------- */
+const f1=x=>(Math.round(x*10)/10).toString().replace('.',',');
+const f3=x=>(Math.round(x*1000)/1000).toString().replace('.',',');
+function triBase(R,note,sl){ R.innerHTML=`<div class="figbox2"><svg class="gfig" id="wsv" viewBox="0 0 340 250"></svg><div class="ctl">${sl}</div><div class="vbox" id="wtx">${note||''}</div></div>`; }
+const LN=(p,q,c,w,da)=>`<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="${c}" stroke-width="${w}" ${da?'stroke-dasharray="7 5"':''} stroke-linecap="round"/>`;
+const TX=(p,t,dx,dy,c)=>`<text x="${p[0]+(dx||0)}" y="${p[1]+(dy||0)}" class="vl" ${c?`style="fill:${c}"`:''}>${t}</text>`;
+const DT=p=>`<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="#E01E85" stroke="#fff" stroke-width="1.5"/>`;
+const mid=(p,q)=>[(p[0]+q[0])/2,(p[1]+q[1])/2], dist=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1]);
+/* средняя линия: двигаем вершину A */
+WIDGETS.mid=(R,w)=>{ let ax=130, ay=30;
+  triBase(R,'',`<label>Вершина A влево-вправо<input type="range" id="wx" min="20" max="320" value="${ax}"></label><label>вверх-вниз<input type="range" id="wy" min="15" max="170" value="${ay}"></label>`);
+  const B=[30,215], C=[310,215];
+  const draw=()=>{ const A=[ax,ay], M=mid(A,B), N=mid(A,C);
+    let s=`<polygon points="${A} ${B} ${C}" fill="#FFF6C2" stroke="#241B3A" stroke-width="3"/>`;
+    s+=LN(M,N,'#E01E85',5)+LN(B,C,'#22B8A8',5)+DT(M)+DT(N);
+    s+=TX(A,'A',-6,-10)+TX(B,'B',-18,8)+TX(C,'C',6,8)+TX(M,'M',-22,0)+TX(N,'N',8,0);
+    $('wsv').innerHTML=s; const bc=dist(B,C)/20, mn=dist(M,N)/20;
+    $('wtx').innerHTML=`<b style="color:#22B8A8">BC = ${f1(bc)}</b> клетки, <b style="color:#E01E85">MN = ${f1(mn)}</b> клетки.<br>Как ни двигай A: MN ∥ BC и MN в 2 раза короче.`; };
+  $('wx').oninput=e=>{ ax=+e.target.value; draw(); }; $('wy').oninput=e=>{ ay=+e.target.value; draw(); }; draw(); };
+/* медианы: точка пересечения делит каждую 2 : 1 */
+WIDGETS.med=(R,w)=>{ let ax=110, ay=25;
+  triBase(R,'',`<label>Вершина A влево-вправо<input type="range" id="wx" min="20" max="320" value="${ax}"></label><label>вверх-вниз<input type="range" id="wy" min="15" max="170" value="${ay}"></label>`);
+  const B=[30,215], C=[310,215];
+  const draw=()=>{ const A=[ax,ay], A1=mid(B,C), B1=mid(A,C), C1=mid(A,B), O=[(A[0]+B[0]+C[0])/3,(A[1]+B[1]+C[1])/3];
+    let s=`<polygon points="${A} ${B} ${C}" fill="#FFF6C2" stroke="#241B3A" stroke-width="3"/>`;
+    s+=LN(A,A1,'#E01E85',3.5)+LN(B,B1,'#22B8A8',3)+LN(C,C1,'#8C6BFF',3)+DT(A1)+DT(B1)+DT(C1);
+    s+=`<circle cx="${O[0]}" cy="${O[1]}" r="6" fill="#FFC629" stroke="#241B3A" stroke-width="2"/>`;
+    s+=TX(A,'A',-6,-10)+TX(B,'B',-18,8)+TX(C,'C',6,8)+TX(A1,'A₁',-8,24)+TX(O,'O',10,-6);
+    $('wsv').innerHTML=s; const ao=dist(A,O)/20, oa=dist(O,A1)/20;
+    $('wtx').innerHTML=`<b style="color:#E01E85">AO = ${f1(ao)}</b>, <b style="color:#E01E85">OA₁ = ${f1(oa)}</b> клетки.<br>AO всегда в 2 раза длиннее OA₁. Все три медианы проходят через O.`; };
+  $('wx').oninput=e=>{ ax=+e.target.value; draw(); }; $('wy').oninput=e=>{ ay=+e.target.value; draw(); }; draw(); };
+/* синус, косинус, тангенс: двигаем угол */
+WIDGETS.trig=(R,w)=>{ let al=w.a0||35;
+  triBase(R,'',`<label>Угол A = <b id="wav"></b>°<input type="range" id="wa" min="5" max="80" value="${al}"></label>`);
+  const draw=()=>{ const r=al*Math.PI/180, c=Math.min(270,195/Math.sin(r)), A=[45,218], Cc=[45+c*Math.cos(r),218], Bp=[45+c*Math.cos(r),218-c*Math.sin(r)];
+    let s=`<polygon points="${A} ${Cc} ${Bp}" fill="#FFF6C2" stroke="#241B3A" stroke-width="3"/>`;
+    s+=LN(Cc,Bp,'#E01E85',5)+LN(A,Cc,'#22B8A8',5)+LN(A,Bp,'#8C6BFF',4);
+    s+=`<rect x="${Cc[0]-12}" y="${Cc[1]-12}" width="12" height="12" fill="none" stroke="#241B3A" stroke-width="2"/>`;
+    s+=`<path d="M${A[0]+30},${A[1]} A30,30 0 0 0 ${A[0]+30*Math.cos(r)},${A[1]-30*Math.sin(r)}" fill="none" stroke="#241B3A" stroke-width="2"/>`;
+    s+=TX(A,'A',-20,6)+TX(Cc,'C',4,22)+TX(Bp,'B',6,-4);
+    $('wsv').innerHTML=s; $('wav').textContent=al;
+    $('wtx').innerHTML=`sin A = <b style="color:#E01E85">BC</b> : <b style="color:#8C6BFF">AB</b> ≈ ${f3(Math.sin(r))}<br>cos A = <b style="color:#22B8A8">AC</b> : <b style="color:#8C6BFF">AB</b> ≈ ${f3(Math.cos(r))}<br>tg A = <b style="color:#E01E85">BC</b> : <b style="color:#22B8A8">AC</b> ≈ ${f3(Math.tan(r))}`; };
+  $('wa').oninput=e=>{ al=+e.target.value; draw(); }; draw(); };
+/* стандартный вид: двигаем порядок */
+WIDGETS.sci=(R,w)=>{ let n=w.n0||3; const a=w.a||'3,7';
+  R.innerHTML=`<div class="figbox2"><div style="font-size:30px;font-weight:700;text-align:center">${a} · 10<sup id="wnv"></sup></div><div id="wdec" style="font-size:24px;text-align:center;margin:10px 0;word-break:break-all"></div><div class="ctl"><label>Порядок n<input type="range" id="wn" min="-7" max="9" value="${n}"></label></div><div class="vbox" id="wtx"></div></div>`;
+  const digs=a.replace(',',''), intLen=a.indexOf(',')<0?a.length:a.indexOf(',');
+  const draw=()=>{ const pos=intLen+n; let s;
+    if(pos<=0) s='0,'+'0'.repeat(-pos)+digs; else if(pos>=digs.length) s=digs+'0'.repeat(pos-digs.length); else s=digs.slice(0,pos)+','+digs.slice(pos);
+    if(pos>=digs.length) s=s.replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+    $('wnv').textContent=n<0?'−'+(-n):String(n); $('wdec').textContent='= '+s;
+    $('wtx').innerHTML=n>0?`Запятая уходит <b>вправо</b> на ${n}: число большое.`:n<0?`Запятая уходит <b>влево</b> на ${-n}: число маленькое.`:'10⁰ = 1, число не меняется.'; };
+  $('wn').oninput=e=>{ n=+e.target.value; draw(); }; draw(); };
+
+/* ---------- виджеты для уроков ---------- */
+const fc=x=>String(x).replace('.',',');
+/* между какими целыми лежит корень */
+WIDGETS.between=(R,w)=>{ const vals=w.vals; let k=w.start||0;
+  R.innerHTML=`<div class="figbox2"><svg class="gfig" id="wsv" viewBox="0 0 340 150"></svg><div class="ctl"><label>Число под корнем: <b id="wav"></b><input type="range" id="wa" min="0" max="${vals.length-1}" value="${k}"></label></div><div class="vbox" id="wtx"></div></div>`;
+  const draw=()=>{ const a=vals[k], r=Math.sqrt(a), n=Math.floor(r+1e-9), lo=Math.max(0,n-2), hi=lo+5, X=x=>25+(x-lo)*58;
+    let s=`<line x1="15" y1="80" x2="325" y2="80" stroke="#241B3A" stroke-width="2.5"/>`;
+    s+=`<rect x="${X(n)}" y="66" width="58" height="28" fill="#FFF6C2" stroke="#FFC629" stroke-width="2"/>`;
+    for(let i=lo;i<=hi;i++){ s+=`<line x1="${X(i)}" y1="72" x2="${X(i)}" y2="88" stroke="#241B3A" stroke-width="2"/><text x="${X(i)}" y="110" class="md" style="font-size:15px">${i}</text><text x="${X(i)}" y="132" class="md" style="font-size:12px;fill:#8a7fa3">${i*i}</text>`; }
+    s+=`<text x="8" y="132" class="md" style="font-size:12px;fill:#8a7fa3;text-anchor:start">n²</text>`;
+    s+=`<circle cx="${X(r)}" cy="80" r="7" fill="#E01E85" stroke="#fff" stroke-width="2"/><text x="${X(r)}" y="52" class="md" style="font-size:15px;fill:#E01E85">√${fc(a)}</text>`;
+    $('wsv').innerHTML=s; $('wav').textContent=fc(a);
+    $('wtx').innerHTML=Math.abs(r-n)<1e-9?`${fc(a)} = ${n}², поэтому √${fc(a)} = <b>${n}</b> — целое число.`:`${n*n} &lt; ${fc(a)} &lt; ${(n+1)*(n+1)}, поэтому <b>${n} &lt; √${fc(a)} &lt; ${n+1}</b>`; };
+  $('wa').oninput=e=>{ k=+e.target.value; draw(); }; draw(); };
+/* график y = √x: двигаем точку */
+WIDGETS.sqrtg=(R,w)=>{ let x=w.x0||4;
+  R.innerHTML=`<div class="figbox2"><svg class="gfig" id="wsv" viewBox="0 0 340 220"></svg><div class="ctl"><label>x = <b id="wav"></b><input type="range" id="wa" min="0" max="90" value="${x*10}"></label></div><div class="vbox" id="wtx"></div></div>`;
+  const X=v=>30+v*32, Y=v=>190-v*50;
+  const draw=()=>{ let s='';
+    for(let i=0;i<=9;i++) s+=`<line x1="${X(i)}" y1="25" x2="${X(i)}" y2="190" stroke="#e4def0"/><text x="${X(i)}" y="207" class="md" style="font-size:12px">${i}</text>`;
+    for(let j=0;j<=3;j++) s+=`<line x1="30" y1="${Y(j)}" x2="325" y2="${Y(j)}" stroke="#e4def0"/><text x="20" y="${Y(j)+4}" class="md" style="font-size:12px">${j}</text>`;
+    s+=`<line x1="30" y1="190" x2="330" y2="190" stroke="#241B3A" stroke-width="2"/><line x1="30" y1="190" x2="30" y2="15" stroke="#241B3A" stroke-width="2"/>`;
+    let d=''; for(let i=0;i<=300;i++){ const v=9*i/300; d+=(i?'L':'M')+X(v).toFixed(1)+','+Y(Math.sqrt(v)).toFixed(1); }
+    s+=`<path d="${d}" fill="none" stroke="#22B8A8" stroke-width="3.5"/>`;
+    const y=Math.sqrt(x);
+    s+=`<line x1="${X(x)}" y1="190" x2="${X(x)}" y2="${Y(y)}" stroke="#E01E85" stroke-width="2" stroke-dasharray="5 4"/><line x1="30" y1="${Y(y)}" x2="${X(x)}" y2="${Y(y)}" stroke="#E01E85" stroke-width="2" stroke-dasharray="5 4"/>`;
+    s+=`<circle cx="${X(x)}" cy="${Y(y)}" r="6" fill="#E01E85" stroke="#fff" stroke-width="2"/><text x="305" y="40" class="md" style="font-size:14px;fill:#22B8A8">y = √x</text>`;
+    $('wsv').innerHTML=s; $('wav').textContent=fc(x);
+    $('wtx').innerHTML=`x = ${fc(x)} &nbsp;→&nbsp; y = √${fc(x)} ≈ <b>${fc(Math.round(y*100)/100)}</b><br>Чем больше x, тем больше y. Но растёт y всё медленнее.`; };
+  $('wa').oninput=e=>{ x=+e.target.value/10; draw(); }; draw(); };
+/* модуль: √(x²) = |x| */
+WIDGETS.absq=(R,w)=>{ let x=w.x0||-3;
+  R.innerHTML=`<div class="figbox2"><div id="wbig" style="font-size:26px;font-weight:700;text-align:center;line-height:2"></div><div class="ctl"><label>x = <b id="wav"></b><input type="range" id="wa" min="-8" max="8" value="${x}"></label></div><div class="vbox" id="wtx"></div></div>`;
+  const draw=()=>{ const sx=x<0?`(−${-x})`:String(x);
+    $('wbig').innerHTML=`√(${sx}²) = √${x*x} = <span style="color:#E01E85">${Math.abs(x)}</span>`; $('wav').textContent=x<0?'−'+(-x):x;
+    $('wtx').innerHTML=x<0?`x отрицательный, а корень — нет. Ответ равен <b>−x = ${-x}</b>, то есть |x|.`:`x ≥ 0, ответ равен самому <b>x</b>.`; };
+  $('wa').oninput=e=>{ x=+e.target.value; draw(); }; draw(); };
+
+/* ---------- общие виджеты ---------- */
+function drawFig(it,st){ if(!it.figs) return; const F=flat(it); const fi=st.done?(F[F.length-1].f!=null?F[F.length-1].f:it.figs.length-1):(F[st.k].f!=null?F[st.k].f:0);
+  const R=$('right'); if(R.dataset.fi!==String(fi)||!R.innerHTML){ R.dataset.fi=String(fi); R.innerHTML=`<div class="figbox2">${it.figs[fi]}${it.fcaps&&it.fcaps[fi]?`<div class="fcap">${it.fcaps[fi]}</div>`:''}</div>`; } }
+/* переключатель картинок */
+WIDGETS.views=(R,w)=>{ let cur=0;
+  R.innerHTML=`<div class="figbox2"><div id="wvv" style="flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center"></div><div class="viewsB">${w.v.map((x,i)=>`<button class="btn" data-v="${i}">${x.b}</button>`).join('')}</div><div class="vbox" id="wtx"></div></div>`;
+  const draw=()=>{ $('wvv').innerHTML=w.v[cur].svg; $('wtx').innerHTML=w.v[cur].t; R.querySelectorAll('[data-v]').forEach(b=>b.classList.toggle('on',+b.dataset.v===cur)); };
+  R.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{ cur=+b.dataset.v; draw(); }); draw(); };
+/* приближения a^√2 */
+WIDGETS.approx=(R,w)=>{ const ds=w.ds; let n=1;
+  R.innerHTML=`<div class="figbox2"><table class="ttab" id="wtb"></table><div class="ctl"><label>Знаков после запятой <b id="wnv">1</b><input type="range" id="wn" min="1" max="${ds.length}" value="1"></label></div><div class="vbox" id="wtx"></div></div>`;
+  const fmt=x=>String(x).replace('.',',');
+  const draw=()=>{ let h=`<tr><th>показатель r</th><th>${w.a}<sup>r</sup></th></tr>`;
+    for(let i=0;i<n;i++){ const r=ds[i]; h+=`<tr><td>${fmt(r)}</td><td>${fmt(Math.pow(w.a,r).toFixed(6))}</td></tr>`; }
+    $('wtb').innerHTML=h; $('wnv').textContent=n;
+    $('wtx').innerHTML=`Чем точнее показатель, тем ближе ${w.a}<sup>r</sup> к числу ${w.a}<sup>${w.lbl}</sup> ≈ ${fmt(Math.pow(w.a,w.x).toFixed(6))}`; };
+  $('wn').oninput=e=>{ n=+e.target.value; draw(); }; draw(); };
+/* график y=a^x */
+WIDGETS.expo=(R,w)=>{ const vals=w.vals; let k=w.start||0;
+  R.innerHTML=`<div class="figbox2"><svg class="gfig" id="wsv" viewBox="0 0 340 260"></svg><div class="ctl"><label>Основание a = <b id="wav"></b><input type="range" id="wa" min="0" max="${vals.length-1}" value="${k}"></label></div><div class="vbox" id="wtx"></div></div>`;
+  const X=x=>170+x*45, Y=y=>230-y*36;
+  const draw=()=>{ const a=vals[k].v; let s='';
+    for(let x=-3;x<=3;x++) s+=`<line x1="${X(x)}" y1="10" x2="${X(x)}" y2="235" stroke="#ddd"/>`;
+    for(let y=0;y<=6;y++) s+=`<line x1="20" y1="${Y(y)}" x2="320" y2="${Y(y)}" stroke="#ddd"/>`;
+    s+=`<line x1="20" y1="${Y(0)}" x2="325" y2="${Y(0)}" stroke="#241B3A" stroke-width="2"/><line x1="${X(0)}" y1="235" x2="${X(0)}" y2="5" stroke="#241B3A" stroke-width="2"/>`;
+    s+=`<text x="318" y="${Y(0)-6}" class="md">x</text><text x="${X(0)+10}" y="16" class="md">y</text><text x="${X(0)-10}" y="${Y(1)+5}" class="md" style="font-size:12px">1</text>`;
+    let d=''; for(let i=0;i<=120;i++){ const x=-3.3+6.6*i/120, y=Math.pow(a,x); if(y>6.3) continue; d+=(d?'L':'M')+X(x).toFixed(1)+','+Y(y).toFixed(1); }
+    s+=`<path d="${d}" fill="none" stroke="${a>1?'#E01E85':a<1?'#22B8A8':'#8C6BFF'}" stroke-width="3.5"/>`;
+    s+=`<circle cx="${X(0)}" cy="${Y(1)}" r="5" fill="#FFC629" stroke="#241B3A" stroke-width="2"/>`;
+    $('wsv').innerHTML=s; $('wav').innerHTML=vals[k].l;
+    $('wtx').innerHTML=a>1?'a &gt; 1: график <b>поднимается</b>. Больше показатель — больше степень.':a<1?'0 &lt; a &lt; 1: график <b>опускается</b>. Больше показатель — <b>меньше</b> степень.':'a = 1: 1<sup>x</sup> = 1 при любом x.'; };
+  $('wa').oninput=e=>{ k=+e.target.value; draw(); }; draw(); };
+
+/* ---------- черновик ---------- */
+const pad=$('pad'), ctx=pad.getContext('2d'); let color='#241B3A', erasing=false, drawing=false, last=null;
+function sizePad(){ const r=pad.getBoundingClientRect(); const img=pad.width?ctx.getImageData(0,0,pad.width,pad.height):null; pad.width=r.width; pad.height=r.height; if(img) ctx.putImageData(img,0,0); }
+sizePad(); window.addEventListener('resize',sizePad);
+document.querySelectorAll('.dot').forEach(d=>d.onclick=()=>{ document.querySelectorAll('.dot').forEach(x=>x.classList.remove('on')); d.classList.add('on'); color=d.dataset.c; erasing=false; $('eraser').classList.remove('yel'); });
+$('eraser').onclick=()=>{ erasing=!erasing; $('eraser').classList.toggle('yel',erasing); };
+$('clearPad').onclick=()=>ctx.clearRect(0,0,pad.width,pad.height);
+const pos=e=>{ const r=pad.getBoundingClientRect(); return [e.clientX-r.left,e.clientY-r.top]; };
+pad.onpointerdown=e=>{ drawing=true; last=pos(e); pad.setPointerCapture(e.pointerId); };
+pad.onpointermove=e=>{ if(!drawing) return; const p=pos(e); ctx.lineCap='round'; ctx.lineJoin='round';
+  ctx.globalCompositeOperation=erasing?'destination-out':'source-over'; ctx.strokeStyle=color; ctx.lineWidth=erasing?22:3;
+  ctx.beginPath(); ctx.moveTo(last[0],last[1]); ctx.lineTo(p[0],p[1]); ctx.stroke(); last=p; };
+pad.onpointerup=()=>{ drawing=false; };
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') $('menu').classList.remove('show'); });
+
+render();
+
+</script>
+<script>
+/* ---- синхронизация с доской «Совместный урок» (postMessage wb:ready / wb:init / wb:state) ---- */
+(function(){
+  if(window.parent===window) return;               /* открыт просто в браузере — доски нет */
+  const LIM=7600; let applying=false, last='', tm=null;
+  const bytes=s=>{ try{ return new TextEncoder().encode(s).length; }catch(e){ return s.length*2; } };
+  function snap(){ const s={v:1,i:idx,S:JSON.parse(JSON.stringify(ST,(k,v)=>k==='_f'?undefined:v))};
+    let j=JSON.stringify(s); if(bytes(j)<=LIM) return j;
+    Object.keys(s.S).forEach(k=>{ if(+k!==idx&&s.S[k]) delete s.S[k].vals; }); j=JSON.stringify(s); if(bytes(j)<=LIM) return j;
+    s.S={}; if(ST[idx]) s.S[idx]=ST[idx]; return JSON.stringify(s); }
+  function sendNow(){ tm=null; if(applying) return; const j=snap(); if(j===last) return; last=j;
+    try{ window.parent.postMessage({type:'wb:state',state:JSON.parse(j)},'*'); }catch(e){} }
+  function sched(){ if(applying) return; clearTimeout(tm); tm=setTimeout(sendNow,90); }
+  ['click','pointerup','input','change','keyup'].forEach(ev=>document.addEventListener(ev,sched));
+  function apply(s){ if(!s||typeof s!=='object') return; applying=true; clearTimeout(tm); tm=null;
+    try{ Object.keys(ST).forEach(k=>delete ST[k]); const src=(s.S&&typeof s.S==='object')?s.S:{};
+      Object.keys(src).forEach(k=>{ if(src[k]&&typeof src[k]==='object') ST[k]=src[k]; });
+      if(typeof s.i==='number'&&s.i>=0&&s.i<ITEMS.length) idx=s.i;
+      render(); last=snap(); }catch(e){ console.error(e); } finally{ applying=false; } }
+  window.addEventListener('message',e=>{ if(e.source!==window.parent) return; const d=e.data; if(!d||typeof d!=='object') return;
+    if(d.type==='wb:init'){ if(d.state) apply(d.state); } else if(d.type==='wb:state'&&d.state) apply(d.state); });
+  last=snap(); try{ window.parent.postMessage({type:'wb:ready'},'*'); }catch(e){}
+})();
+</script>
+</body></html>
