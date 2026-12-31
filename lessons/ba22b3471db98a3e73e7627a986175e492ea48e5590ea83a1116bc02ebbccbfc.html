@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>§4. Зависимости между величинами · 6 класс</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{ --pink:#FF3EA5; --pink-deep:#E01E85; --pink-soft:#FFE3F1; --yellow:#FFE24B; --yellow-deep:#FFC629; --teal:#22B8A8; --purple:#8C6BFF; --cream:#FFF3F8; --ink:#241B3A; --ink-soft:#7A6E8C; --card:#fff; --good:#2FAE64; --good-bg:#E4F8EB; --bad:#FF5D5D; --bad-bg:#FFEAEA; }
+  *{box-sizing:border-box;} html,body{margin:0;padding:0;}
+  body{ font-family:'Space Grotesk',sans-serif; color:var(--ink); min-height:100vh; padding:12px 14px 16px;
+    background: radial-gradient(circle at 8% 4%, rgba(255,226,75,.55) 0, transparent 40%), radial-gradient(circle at 96% 8%, rgba(140,107,255,.28) 0, transparent 40%), radial-gradient(circle at 88% 96%, rgba(34,184,168,.25) 0, transparent 40%), linear-gradient(180deg,#FFF6FA 0%,#FFE9F4 100%); }
+  .wrap{ max-width:720px; margin:0 auto; }
+  header{ display:flex; align-items:center; gap:12px; margin-bottom:6px; }
+  .avatar{ width:42px; height:42px; border-radius:50%; border:3px solid var(--pink-deep); object-fit:cover; }
+  h1{ font-size:15px; margin:0 0 3px; font-weight:800; }
+  .handle{ display:inline-block; font-size:12px; font-weight:700; color:#fff; background:var(--pink); padding:2px 10px; border-radius:20px; text-decoration:none; border:1.5px solid var(--ink); }
+  .topbar{ display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px; flex-wrap:wrap; }
+  .secTag{ font-size:12.5px; font-weight:800; background:var(--yellow); padding:4px 12px; border-radius:20px; border:2px solid var(--ink); }
+  .stepNo{ font-size:12px; font-weight:700; color:var(--ink-soft); }
+  .timer{ font-family:'JetBrains Mono',monospace; font-size:13px; font-weight:700; background:#fff; border:2px solid var(--ink); border-radius:10px; padding:3px 9px; }
+  .bar{ height:11px; background:#fff; border:2px solid var(--ink); border-radius:10px; overflow:hidden; margin-bottom:8px; }
+  .bar > div{ height:100%; width:0; background:linear-gradient(90deg,var(--pink),var(--yellow-deep)); transition:width .4s; }
+  .card{ background:var(--card); border:3px solid var(--ink); border-radius:22px; padding:12px 16px 14px; box-shadow:6px 6px 0 rgba(36,27,58,.2); }
+  .tag{ display:inline-block; font-size:11.5px; font-weight:800; background:var(--pink); color:#fff; padding:3px 11px; border-radius:20px; margin-bottom:5px; }
+  .tag.theory{ background:var(--teal); }
+  .q{ font-size:16px; font-weight:700; line-height:1.4; margin-bottom:6px; }
+  .hint{ font-size:13px; color:var(--ink-soft); font-weight:600; margin:4px 0 8px; }
+  .lines{ background:var(--cream); border:2px dashed var(--ink); border-radius:13px; padding:8px 12px; margin-bottom:8px; }
+  .lines p{ font-size:14.5px; font-weight:600; line-height:1.45; margin:5px 0; }
+  .say{ background:var(--yellow); border:2px solid var(--ink); border-radius:13px; padding:8px 11px; margin:8px 0; font-size:14px; font-weight:700; line-height:1.4; }
+  .pic{ background:#fff; border:2px solid var(--ink); border-radius:13px; padding:6px 8px; margin:6px 0 8px; }
+  .options{ display:flex; flex-direction:column; gap:6px; margin-top:6px; }
+  .opt{ display:flex; align-items:center; gap:10px; text-align:left; border:2.5px solid var(--ink); background:#fff; border-radius:14px; padding:8px 12px; cursor:pointer; font-family:inherit; font-size:15px; font-weight:700; color:var(--ink); }
+  .opt:disabled{ cursor:default; }
+  .opt .letter{ font-size:12px; font-weight:800; color:#fff; border-radius:8px; width:24px; height:24px; display:flex; align-items:center; justify-content:center; flex-shrink:0; background:var(--pink); }
+  .opt:nth-child(2) .letter{ background:var(--teal); } .opt:nth-child(3) .letter{ background:var(--purple); } .opt:nth-child(4) .letter{ background:var(--yellow-deep); }
+  .opt.correct{ border-color:var(--good); background:var(--good-bg); } .opt.wrong{ border-color:var(--bad); background:var(--bad-bg); }
+  .inp{ width:100%; font-family:'JetBrains Mono',monospace; font-size:18px; text-align:center; border:2.5px solid var(--ink); border-radius:13px; padding:8px; outline:none; margin-bottom:6px; background:#fff; color:var(--ink); }
+  .inp:focus{ border-color:var(--pink); } .inp.correct{ border-color:var(--good); background:var(--good-bg); } .inp.wrong{ border-color:var(--bad); background:var(--bad-bg); }
+  .btn{ width:100%; border:2.5px solid var(--ink); background:var(--teal); color:#fff; font-family:inherit; font-weight:800; font-size:15px; padding:10px; border-radius:14px; cursor:pointer; box-shadow:3px 3px 0 rgba(36,27,58,.2); }
+  .btn:disabled{ opacity:.45; cursor:default; }
+  .feedback{ margin-top:6px; font-size:15px; min-height:20px; text-align:center; font-weight:800; line-height:1.4; }
+  .feedback.good{ color:var(--good); } .feedback.bad{ color:var(--bad); }
+  .explain{ font-size:14px; color:var(--ink); margin-top:6px; font-weight:600; line-height:1.45; background:var(--cream); border-radius:12px; padding:8px 10px; display:none; }
+  .explain.show{ display:block; }
+  .row{ display:flex; gap:8px; margin-top:8px; }
+  .next{ flex:1; border:2.5px solid var(--ink); background:var(--pink); color:#fff; font-family:inherit; font-weight:800; font-size:15px; padding:10px; border-radius:14px; cursor:pointer; display:none; }
+  .next.show{ display:block; }
+  .next:disabled{ opacity:.45; cursor:default; }
+  .skip{ flex:0 0 auto; border:2.5px solid var(--ink); background:#fff; color:var(--ink); font-family:inherit; font-weight:800; font-size:14px; padding:10px 12px; border-radius:14px; cursor:pointer; }
+  .skip.hide{ display:none; }
+  .fr{ display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; font-size:0.92em; line-height:1.05; margin:0 2px; }
+  .fr .nu{ border-bottom:1.6px solid currentColor; padding:0 4px 1px; }
+  .fr .de{ padding:1px 4px 0; }
+  .slider{ display:block; font-weight:700; margin:4px 0; font-size:14.5px; }
+  .slider input{ width:100%; accent-color:var(--pink); }
+  #reportBox{ display:none; background:#fff; border:3px solid var(--ink); border-radius:22px; padding:16px; box-shadow:6px 6px 0 rgba(36,27,58,.2); }
+  .rbig{ font-size:24px; font-weight:800; text-align:center; margin:6px 0; }
+  .rsub{ text-align:center; font-size:13px; font-weight:700; color:var(--ink-soft); margin-bottom:10px; }
+  .rtable{ width:100%; border-collapse:collapse; font-size:13px; font-weight:700; margin-bottom:12px; }
+  .rtable td{ border-bottom:1.5px solid rgba(36,27,58,.15); padding:6px 4px; } .rtable td:last-child{ text-align:right; }
+  .rwrong{ border:2px solid var(--bad); background:var(--bad-bg); border-radius:13px; padding:8px 11px; margin-bottom:7px; font-size:13px; line-height:1.45; }
+  .rwrong b{ color:var(--bad); }
+  .rbtn{ width:100%; margin-top:7px; border:2.5px solid var(--ink); font-family:inherit; font-weight:800; font-size:14px; padding:10px; border-radius:13px; cursor:pointer; }
+  .rbtn.redo{ background:var(--yellow); color:var(--ink); } .rbtn.all{ background:#fff; color:var(--ink); }
+  .hidden{ display:none !important; }
+  @media (min-height:700px) and (min-width:900px){ .q{ font-size:15px; } .opt{ padding:6px 11px; } .lines p{ margin:3px 0; } }
+
+.wrapTwo{ max-width:1080px; margin:0 auto; display:grid; grid-template-columns:1fr 300px; gap:14px; align-items:start; }
+@media (max-width:860px){ .wrapTwo{ grid-template-columns:1fr; } }
+.pad{ background:#fff; border:3px solid var(--ink); border-radius:22px; padding:10px 12px 12px; box-shadow:6px 6px 0 rgba(36,27,58,.2); position:sticky; top:8px; }
+.pad .ph{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; font-weight:800; font-size:14px; margin-bottom:6px; }
+.pens{ display:flex; align-items:center; gap:4px; }
+.pens button{ width:26px; height:26px; border-radius:50%; border:2.5px solid #fff; box-shadow:0 0 0 2px var(--ink); cursor:pointer; }
+.pens button.clr{ width:auto; height:auto; border-radius:10px; padding:3px 9px; background:#fff; color:var(--ink); border:2px solid var(--ink); box-shadow:none; margin-left:6px; font-size:12px; font-weight:700; font-family:inherit; }
+.pad canvas{ display:block; width:100%; height:330px; touch-action:none; border:2.5px solid var(--ink); border-radius:13px;
+  background-color:#fff; background-image:linear-gradient(#cfe3ee 1px,transparent 1px),linear-gradient(90deg,#cfe3ee 1px,transparent 1px); background-size:20px 20px; }
+.cond{ background:#fff; border:2px solid var(--ink); border-radius:13px; padding:9px 12px; font-size:15px; line-height:1.5; margin-bottom:8px; }
+.parts{ margin:6px 0; }
+.part{ padding:6px 10px; border-radius:10px; font-size:15px; font-weight:600; margin:3px 0; border:2px solid transparent; }
+.part.cur{ background:#FFF3B0; border-color:var(--ink); font-weight:800; }
+.flow{ display:flex; flex-direction:column; align-items:center; gap:4px; margin:8px 0; }
+.flow .box{ border:2.5px solid var(--ink); border-radius:14px; padding:7px 12px; background:#fff; font-weight:700; text-align:center; font-size:15px; }
+.flow .box.ok{ background:var(--good-bg); } .flow .box.bad{ background:var(--bad-bg); } .flow .box.res{ background:var(--yellow); }
+.flow .arr{ font-size:20px; font-weight:800; }
+.flow .split{ display:flex; gap:24px; }
+.fence{ display:flex; flex-wrap:wrap; gap:3px; width:300px; margin:8px auto; }
+.m2{ width:14px; height:24px; background:#FFE24B; border:1.5px solid var(--ink); border-radius:3px; }
+.cakes{ display:flex; gap:6px; align-items:flex-end; justify-content:center; height:200px; margin:8px 0; }
+.piece{ width:44px; background:var(--pink-soft); border:2px solid var(--ink); border-radius:8px 8px 0 0; display:flex; align-items:flex-end; justify-content:center; font-weight:800; padding-bottom:2px; font-size:14px; }
+.ibox svg{ max-width:300px !important; }
+.ibox{ background:var(--cream); border:2px dashed var(--ink); border-radius:14px; padding:10px 12px; margin:8px 0; }
+.vr{ border:1.5px solid #FFD84D; border-radius:6px; padding:0 3px; font-weight:700; }
+.tg{ background:#FFD84D; font-weight:800; border-radius:6px; padding:0 4px; }
+.fx{ display:inline-block; background:#FFF0F7; border-radius:10px; padding:4px 10px; font-weight:700; }
+.sb{ border:2px solid var(--ink); border-radius:12px; padding:8px 10px; margin:6px 0; background:#fff; }
+.sb.act{ background:#FFF3B0; }
+.sq{ font-weight:700; margin-bottom:4px; font-size:15px; }
+.sa{ color:var(--good); font-weight:700; font-size:14.5px; }
+.bl{ display:inline-block; min-width:40px; border-bottom:2px solid var(--ink); padding:0 4px; text-align:center; text-decoration:none; }
+.options{ display:flex; flex-wrap:wrap; gap:8px; margin:6px 0; }
+.inrow{ display:flex; align-items:center; gap:8px; margin:6px 0; }
+.inrow .inp{ width:150px; margin:0; }
+.unit{ font-weight:700; font-size:15px; }
+.opt2{ border:2.5px solid var(--ink); background:#fff; color:var(--ink); font-family:inherit; font-weight:700; font-size:14px; padding:7px 12px; border-radius:12px; cursor:pointer; }
+.opt2:hover{ background:var(--pink-soft); }
+table.tb{ border-collapse:collapse; margin:6px auto; font-size:14.5px; font-weight:700; }
+table.tb th, table.tb td{ border:2px solid var(--ink); padding:4px 8px; text-align:center; }
+table.tb th{ background:var(--yellow); }
+.lines .pend{ min-height:30px; }
+.prevb{ flex:0 0 auto; border:2.5px solid var(--ink); background:#fff; color:var(--ink); font-family:inherit; font-weight:800; font-size:14px; padding:10px 12px; border-radius:14px; cursor:pointer; }
+.prevb:disabled{ opacity:.4; cursor:default; }
+.all{ border:2.5px solid var(--ink); background:#fff; color:var(--ink); font-family:inherit; font-weight:800; font-size:13px; padding:5px 12px; border-radius:20px; cursor:pointer; }
+.good{ color:var(--good); font-weight:800; }
+p.good{ font-size:15px; }
+.lines .line, .lines p{ font-size:15.5px; font-weight:700; line-height:1.7; margin:3px 0; }
+#list{ position:fixed; top:70px; right:14px; width:300px; background:#fff; border:3px solid var(--ink); border-radius:18px; padding:8px; display:none; max-height:70vh; overflow:auto; z-index:9; }
+#list button{ display:block; width:100%; text-align:left; margin:2px 0; padding:6px 8px; border:0; border-radius:9px; background:none; cursor:pointer; font-family:inherit; font-size:14px; font-weight:700; color:var(--ink); }
+#list button:hover{ background:var(--pink-soft); }
+</style>
+</head><body>
+<div class="wrap" style="max-width:1080px">
+  <header>
+    <img class="avatar" src="data:image/jpeg;base64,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" alt="">
+    <div>
+      <h1>§4. Зависимости между величинами · 6 класс · Дорофеев, Петерсон</h1>
+      <a class="handle" href="https://t.me/SonyaMath" target="_blank">@SonyaMath</a>
+    </div>
+  </header>
+  <div class="topbar">
+    <span class="secTag" id="secTag"></span>
+    <span class="stepNo" id="stepNo"></span>
+    <button class="all" onclick="toggleList()">Все задания</button>
+  </div>
+  <div class="bar"><div id="bar"></div></div>
+  <div class="wrapTwo">
+    <div class="card" id="card">
+      <div id="tagLine"></div>
+      <div class="q" id="qText"></div>
+      <div id="body"></div>
+      <div class="feedback" id="feedback"></div>
+      <div class="explain" id="explain"></div>
+      <div class="row">
+        <button class="prevb" id="prevBtn" onclick="prev()">← Назад</button>
+        <button class="skip" id="skipBtn" onclick="skip()">Пропустить задание →</button>
+        <button class="next" id="nextBtn" onclick="next()">Дальше →</button>
+      </div>
+    </div>
+    <div class="pad">
+      <div class="ph"><span>Черновик</span>
+        <span class="pens">
+          <button style="background:#FF3EA5" onclick="pen='#FF3EA5'"></button><button style="background:#22B8A8" onclick="pen='#22B8A8'"></button><button style="background:#241B3A" onclick="pen='#241B3A'"></button>
+          <button class="clr" onclick="clearPad()">Очистить</button>
+        </span>
+      </div>
+      <canvas id="pad"></canvas>
+    </div>
+  </div>
+</div>
+<div id="list"></div>
+<script>
+const CUBE = `<svg viewBox="0 0 220 170" width="220" style="display:block;margin:6px auto">
+<polygon points="40,50 140,50 140,150 40,150" fill="#FFE3F1" stroke="#241B3A" stroke-width="2.5"/>
+<polygon points="40,50 80,15 180,15 140,50" fill="#FFF3B0" stroke="#241B3A" stroke-width="2.5"/>
+<polygon points="140,50 180,15 180,115 140,150" fill="#D9F7F2" stroke="#241B3A" stroke-width="2.5"/>
+<text x="150" y="100" font-size="15" font-weight="700" fill="#241B3A">a</text>
+<text x="80" y="8" font-size="15" font-weight="700" fill="#241B3A">a</text>
+<text x="20" y="104" font-size="15" font-weight="700" fill="#241B3A">a</text>
+<text x="80" y="170" font-size="15" font-weight="700" fill="#241B3A">a</text>
+</svg>`;
+
+const GRAPH140 = `<svg viewBox="0 0 360 240" width="100%" style="max-width:380px;display:block;margin:6px auto">
+<g stroke="#d9cfe0" stroke-width="1">${[0,1,2,3,4,5,6,7,8,9,10].map(i=>`<line x1="50" x2="320" y1="${190-i*17}" y2="${190-i*17}"/>`).join('')}
+${[0,1,2,3,4,5,6,7,8,9,10].map(i=>`<line y1="20" y2="190" x1="${50+i*27}" x2="${50+i*27}"/>`).join('')}</g>
+<line x1="50" y1="190" x2="320" y2="190" stroke="#241B3A" stroke-width="2"/>
+<line x1="50" y1="190" x2="50" y2="20" stroke="#241B3A" stroke-width="2"/>
+<polyline points="50,190 320,20" fill="none" stroke="#FF3EA5" stroke-width="3"/>
+${[1,2,3,4,5,6,7,8,9,10].map(i=>`<text x="${50+i*27-9}" y="206" font-size="10" font-weight="700">${i*10}</text>`).join('')}
+${[1,2,3,4,5,6,7,8,9,10].map(i=>`<text x="4" y="${190-i*17+4}" font-size="10" font-weight="700">${String((i*0.8).toFixed(1)).replace('.',',')}</text>`).join('')}
+<text x="290" y="228" font-size="12" font-weight="700">s, км</text>
+<text x="56" y="14" font-size="12" font-weight="700">B, л</text>
+</svg>`;
+
+const TABLE144 = `<table class="tb"><tr><th>P, м²</th><td>120</td><td>80</td><td>60</td><td>48</td><td>40</td><td>30</td><td>24</td><td>20</td></tr>
+<tr><th>v, м/с</th><td>0,2</td><td>0,3</td><td>0,4</td><td>0,5</td><td>0,6</td><td>0,8</td><td>1</td><td>1,2</td></tr></table>`;
+
+const ITEMS = [
+{k:'th', title:'Одна величина зависит от другой', body:`
+<p>Величины часто зависят друг от друга. Путь зависит от времени: чем дольше идёшь, тем дальше уйдёшь.</p>
+<p>Пешеход идёт со скоростью <b>4 км/ч</b>. Его путь вычисляется по формуле {{s = 4 · t}}, где {t} — время в часах, {s} — путь в километрах.</p>
+<div class="ibox"><b>Двигай ползунок — это меняется время t.</b>
+<input type="range" id="z1" min="0" max="5" step="0.5" value="1" oninput="z1Upd()" style="width:100%">
+<svg id="g1" viewBox="0 0 340 220" width="100%" style="max-width:440px;display:block;margin:4px auto">
+  <line x1="50" y1="190" x2="320" y2="190" stroke="#241B3A" stroke-width="2"/>
+  <line x1="50" y1="190" x2="50" y2="20" stroke="#241B3A" stroke-width="2"/>
+  <polyline points="50,190 300,30" fill="none" stroke="#FF3EA5" stroke-width="3"/>
+  <line id="gv1" stroke="#22B8A8" stroke-width="2" stroke-dasharray="6 5"/>
+  <line id="gh1" stroke="#22B8A8" stroke-width="2" stroke-dasharray="6 5"/>
+  <circle id="pt1" r="7" fill="#FFE24B" stroke="#241B3A" stroke-width="2.5"/>
+  <text x="300" y="212" font-size="13" font-weight="700">t, ч</text>
+  <text x="8" y="22" font-size="13" font-weight="700">s, км</text>
+</svg>
+<p id="tx1" style="font-weight:700;text-align:center">t = 1 ч</p>
+<p style="font-size:14px;color:#7A6E8C">Когда ты двигаешь ползунок, время t меняется, а точка на графике едет вверх по прямой: путь s растёт вместе с временем.</p>
+</div>`},
+
+{k:'th', title:'Строим график по точкам', body:`
+<p>Таблица: при {t} = 0, 1, 2, 3, 4, 5 путь {s} = 0, 4, 8, 12, 16, 20 км.</p>
+<p>Нажимай «Отметить точку»: точка появится на графике, и линия дорисуется до неё. Нажми на точку — увидишь её координаты.</p>
+<div class="ibox">
+<svg id="g2" viewBox="0 0 340 220" width="100%" style="max-width:440px;display:block;margin:4px auto">
+  <line x1="50" y1="190" x2="320" y2="190" stroke="#241B3A" stroke-width="2"/>
+  <line x1="50" y1="190" x2="50" y2="20" stroke="#241B3A" stroke-width="2"/>
+  <polyline id="pl2" points="" fill="none" stroke="#FF3EA5" stroke-width="3"/>
+  <g id="pts2"></g>
+  <text x="300" y="212" font-size="13" font-weight="700">t, ч</text>
+  <text x="8" y="22" font-size="13" font-weight="700">s, км</text>
+</svg>
+<p id="tx2" style="font-weight:700;text-align:center;min-height:24px"></p>
+<div style="text-align:center"><button class="btn" style="width:auto;padding:8px 18px" id="b2" onclick="pt2()">Отметить точку</button></div>
+</div>`},
+
+{k:'th', title:'Единицы должны совпадать', body:`
+<p>Прежде чем подставлять числа в формулу, проверь единицы. Если скорость в <b>км/ч</b>, то время должно быть в <b>часах</b>.</p>
+<p>Если время дано в минутах, его нужно перевести в часы. В одном часе <b>60 минут</b>, поэтому минуты делим на 60.</p>
+<p>Если в формуле минуты, а скорость в км/ч, ответ получится неверным. Поэтому сначала переводим единицы.</p>`},
+
+{k:'th', title:'Как выразить величину из формулы', body:`
+<p>Ты уже знаешь похожее: если <b>3 · 4 = 12</b>, то, зная 12 и 4, можно найти 3, а зная 12 и 3, можно найти 4. Умножение «отменяется» делением.</p>
+<p>Так же и с формулой {{s = v · t}}: если известны произведение и один множитель, второй множитель находится делением. Попробуй сам.</p>
+<div class="ibox"><b>Вопрос 1.</b> Как выразить <<v>> из формулы {{s = v · t}}?
+<div class="options" style="justify-content:center">
+<button class="opt2" onclick="thOpt(this,false,'','Вспомни: 3 · 4 = 12, чтобы найти 3, делим 12 на 4. Попробуй ещё раз.','fb4a')">v = s · t</button>
+<button class="opt2" onclick="thOpt(this,true,'Верно! Формула: v = s : t','','fb4a')">v = s : t</button>
+<button class="opt2" onclick="thOpt(this,false,'','Вспомни: 3 · 4 = 12, чтобы найти 3, делим 12 на 4. Попробуй ещё раз.','fb4a')">v = t : s</button>
+</div>
+<div id="fb4a" style="text-align:center;min-height:30px"></div></div>
+<div class="ibox"><b>Вопрос 2.</b> Как выразить <<t>> из той же формулы {{s = v · t}}?
+<div class="options" style="justify-content:center">
+<button class="opt2" onclick="thOpt(this,false,'','Подумай: t нужно найти по s и v. Какое действие с s и v? Попробуй ещё раз.','fb4b')">t = s · v</button>
+<button class="opt2" onclick="thOpt(this,false,'','Подумай: t нужно найти по s и v. Какое действие с s и v? Попробуй ещё раз.','fb4b')">t = v : s</button>
+<button class="opt2" onclick="thOpt(this,true,'Верно! Формула: t = s : v','','fb4b')">t = s : v</button>
+</div>
+<div id="fb4b" style="text-align:center;min-height:30px"></div></div>`},
+
+{k:'t', n:'Тренажёр', title:'Тренажёр: переводим единицы', cond:`Турист идёт со скоростью 4 км/ч. Сколько километров он пройдёт за 30 минут?`, steps:[
+  {q:'Сначала переведи 30 минут в часы.', ans:0.5, unit:'ч', line:'30 мин = 30 : 60 = □ ч', hint:'В одном часе 60 минут. Раздели 30 на 60.'},
+  {q:'Теперь найди путь по формуле {{s = v · t}}.', ans:2, unit:'км', line:'s = 4 · 0,5 = □ км', hint:'Подставь скорость 4 км/ч и время, которое получилось в часах.'}
+]},
+
+{k:'t', n:'132', title:'Формула произведения', cond:`Величины связаны формулой {{C = a · n}}: {C} — стоимость, {a} — цена одной вещи, {n} — количество вещей. Выразим <<a>>, а потом <<n>>.`, steps:[
+  {q:'Чтобы найти цену <<a>>, что делаем со стоимостью C и количеством n?', opts:['a = C · n','a = C : n','a = n : C'], ans:1, line:'□', hint:'Представь: 12 ₽ за 3 одинаковые тетради. Как найти цену одной?'},
+  {q:'Теперь выразим количество <<n>>. Что делаем с C и a?', opts:['n = C : a','n = C · a','n = a : C'], ans:0, line:'□', hint:'Вспомни: стоимость получается умножением цены на количество. Значит количество найдём обратным действием.'}
+]},
+
+{k:'t', n:'133', title:'Тетради за 600 рублей', cond:`Выведи формулу и посчитай, как в каждом пункте.`, parts:[
+  'а) Купили {n} одинаковых тетрадей, всего заплатили <b>600</b> рублей. Одна тетрадь стоит {a} рублей.',
+  'б) Рукопись на <b>240</b> страниц набирают на компьютере. Компьютер набирает {w} страниц в минуту, на всю работу уходит {t} минут.'
+], steps:[
+  {pi:0, q:'Какая формула для количества тетрадей <<n>>?', opts:['n = 600 · a','n = a : 600','n = 600 : a'], ans:2, line:'□', hint:'Всего денег = цена · количество. Какое действие найдёт количество, если известны деньги и цена?'},
+  {pi:0, q:'Сколько тетрадей можно купить, если одна стоит 150 рублей?', ans:4, unit:'шт.', line:'n = 600 : 150 = □ шт.', hint:'Раздели 600 на 150.'},
+  {pi:1, q:'Какая формула для времени <<t>>?', opts:['t = 240 · w','t = w : 240','t = 240 : w'], ans:2, line:'□', hint:'Объём работы = скорость · время. Значит время найдём делением объёма на скорость.'},
+  {pi:1, q:'Сколько минут уйдёт, если компьютер набирает 40 страниц в минуту?', ans:6, unit:'мин', line:'t = 240 : 40 = □ мин', hint:'Раздели 240 на 40.'}
+]},
+
+{k:'t', n:'134', title:'Единицы в формуле пути', cond:`В формуле {{s = v · t}} путь {s} измеряется в километрах, а скорость {v} — в км/ч.`, steps:[
+  {q:'В каких единицах будет время {t}?', opts:['мин','с','ч','км'], ans:2, line:'t измеряется в □', hint:'Подумай, что получится, если километры разделить на километры в час.'}
+]},
+
+{k:'t', n:'135', title:'Встречное движение', cond:`Два автомобиля выехали навстречу друг другу. Скорость первого <b>v₁ = 36 км/ч</b>, скорость второго <b>v₂ = 14 км/ч</b>. Через <b>0,5 ч</b> они встретились. Какой путь {s} они проехали вместе?`, steps:[
+  {q:'Машины едут навстречу друг другу. Что делаем со скоростями?', opts:['Вычитаем','Складываем','Умножаем','Ничего не делаем'], ans:1, line:'при движении навстречу скорости □', hint:'Машины приближаются друг к другу, и их скорости складываются.'},
+  {q:'Чему равна скорость сближения v₁ + v₂?', ans:50, unit:'км/ч', line:'v₁ + v₂ = 36 + 14 = □ км/ч', hint:'Сложи 36 и 14.'},
+  {q:'Сколько километров они проехали вместе за 0,5 ч?', ans:25, unit:'км', line:'s = 50 · 0,5 = □ км', hint:'Путь = скорость · время, здесь скорость — скорость сближения.'}
+]},
+
+{k:'t', n:'136', title:'Расстояние между машинами', cond:`Две машины едут по дороге. Сейчас расстояние между ними {s₀} км. Через {t} ч оно стало {d} км. Скорости машин {v₁} и {v₂}. Разберём четыре случая.`, parts:[
+  'а) Машины едут навстречу друг другу.',
+  'б) Машины едут в противоположных направлениях.',
+  'в) Первая машина догоняет вторую (едут в одну сторону, v₁ > v₂).',
+  'г) Первая машина отстаёт от второй (едут в одну сторону, v₂ > v₁).'
+], steps:[
+  {pi:0, q:'Машины едут навстречу. Расстояние между ними увеличивается или уменьшается?', opts:['увеличивается','уменьшается'], ans:1, line:'расстояние □', hint:'Что происходит с расстоянием, когда машины едут навстречу друг другу?'},
+  {pi:0, q:'Какая формула для <<d>>?', opts:['d = s₀ + (v₁ + v₂) · t','d = s₀ − (v₁ + v₂) · t','d = s₀ − (v₁ − v₂) · t'], ans:1, line:'d = □', hint:'Расстояние уменьшилось на путь, который машины проехали вместе: (v₁ + v₂) · t.'},
+  {pi:0, q:'Вырази время <<t>> из этой формулы.', opts:['t = (s₀ − d) : (v₁ + v₂)','t = (s₀ − d) · (v₁ + v₂)','t = (v₁ + v₂) : (s₀ − d)'], ans:0, line:'t = □', hint:'Переставь части формулы, как в уравнении: сначала отдели слагаемое с t.'},
+  {pi:1, q:'Машины едут в противоположных направлениях. Расстояние увеличивается или уменьшается?', opts:['уменьшается','увеличивается'], ans:1, line:'расстояние □', hint:'Машины разъезжаются. Как меняется расстояние между ними?'},
+  {pi:1, q:'Какая формула для <<d>>?', opts:['d = s₀ + (v₁ + v₂) · t','d = s₀ − (v₁ + v₂) · t','d = s₀ + (v₁ − v₂) · t'], ans:0, line:'d = □', hint:'Расстояние растёт на путь, который машины проехали в разные стороны вместе.'},
+  {pi:2, q:'Первая машина догоняет вторую. Расстояние между ними увеличивается или уменьшается?', opts:['увеличивается','уменьшается'], ans:1, line:'расстояние □', hint:'Догоняет — значит приближается к другой машине.'},
+  {pi:2, q:'На сколько в час первая машина приближается ко второй?', opts:['v₁ + v₂','v₁ − v₂','v₂ − v₁'], ans:1, line:'скорость сближения: □', hint:'Вторая машина тоже едет вперёд. Насколько первая быстрее второй?'},
+  {pi:2, q:'Какая формула для <<d>>?', opts:['d = s₀ − (v₁ − v₂) · t','d = s₀ + (v₁ − v₂) · t','d = s₀ − (v₁ + v₂) · t'], ans:0, line:'d = □', hint:'Расстояние уменьшается на путь, который первая машина «выиграла» у второй.'},
+  {pi:3, q:'Первая машина отстаёт. Расстояние между ними увеличивается или уменьшается?', opts:['уменьшается','увеличивается'], ans:1, line:'расстояние □', hint:'Первая отстаёт от второй, значит они отдаляются друг от друга.'},
+  {pi:3, q:'Какая формула для <<d>>?', opts:['d = s₀ + (v₂ − v₁) · t','d = s₀ − (v₂ − v₁) · t','d = s₀ + (v₁ − v₂) · t'], ans:0, line:'d = □', hint:'Расстояние растёт на разницу скоростей, умноженную на время.'}
+]},
+
+{k:'t', n:'138', title:'Телеграмма', cond:`За подачу телеграммы платят <b>18 р.</b>, а за каждое слово — <b>1,1 р.</b> В телеграмме {n} слов, её стоимость — {C} рублей.`, steps:[
+  {q:'Какая формула для стоимости <<C>> при {n} словах?', opts:['C = 18 · 1,1 · n','C = 1,1 · n : 18','C = (18 + 1,1) · n','C = 18 + 1,1 · n'], ans:3, line:'C = □', hint:'18 рублей платим один раз, а 1,1 рубля — за каждое слово.'},
+  {q:'Сколько стоит телеграмма из 10 слов?', ans:29, unit:'р.', line:'при n = 10: C = 18 + 1,1 · 10 = □ р.', hint:'Сначала посчитай 1,1 · 10, потом прибавь 18.'}
+]},
+
+{k:'t', n:'139', title:'Объём куба', cond:CUBE + `<div style="text-align:center">Ребро куба — {a}. Объём {V} — это сколько кубиков с ребром 1 помещается внутрь.</div>`, steps:[
+  {q:'Какая формула связывает объём <<V>> и ребро {a} куба?', opts:['V = 6a²','V = a²','V = 4a','V = a³'], ans:3, line:'V = □', hint:'Объём = длина · ширина · высота. У куба все три равны a: a · a · a.'}
+]},
+
+{k:'t', n:'140', title:'Расход бензина', cond:`Расход бензина {B} (л) зависит от пробега {s} (км). На графике одна клетка по горизонтали — 10 км, по вертикали — 0,8 л.` + GRAPH140, steps:[
+  {q:'По графику: сколько литров тратится на 100 км?', ans:8, unit:'л', line:'при s = 100 км: B = □ л', hint:'Найди на горизонтали отметку 100 и подними взгляд до графика. Какая у точки высота B?'},
+  {q:'Сколько литров тратится на 10 км?', ans:0.8, unit:'л', line:'при s = 10 км: B = □ л', hint:'Найди на графике точку, где s = 10 км. Сколько клеток по вертикали она поднята от нуля?'},
+  {q:'Сколько литров тратится на 70 км?', ans:5.6, unit:'л', line:'при s = 70 км: B = □ л', hint:'Сколько раз по 10 км укладывается в 70 км? Сколько литров на каждые 10 км?'}
+]},
+
+{k:'t', n:'143', title:'Труба и бассейн', cond:`Труба подаёт в бассейн <b>2 м³</b> воды в минуту. Объём воды {V} (м³) зависит от времени {t} (мин).`, steps:[
+  {q:'Какая формула связывает объём <<V>> и время {t}?', opts:['V = 2 : t','V = t : 2','V = 2 · t','V = t + 2'], ans:2, line:'V = □', hint:'За каждую минуту прибавляется по 2 м³. Значит, за t минут — 2 умножить на t.'},
+  {q:'Сколько м³ воды будет через 7 минут?', ans:14, unit:'м³', line:'при t = 7: V = 2 · 7 = □ м³', hint:'Подставь t = 7 в формулу V = 2 · t.'},
+  {q:'Сколько м³ воды будет через 10 минут?', ans:20, unit:'м³', line:'при t = 10: V = 2 · 10 = □ м³', hint:'Подставь t = 10 в формулу V = 2 · t.'}
+]},
+
+{k:'t', n:'144', title:'Течение реки', cond:`В таблице — скорость течения {v} на участках реки с разной площадью сечения {P}. Найдём скорость течения при P = 15 м².` + TABLE144, steps:[
+  {q:'Возьми первый столбец: P = 120 м², v = 0,2 м/с. Чему равно произведение P · v?', ans:24, line:'120 · 0,2 = □', hint:'Перемножь 120 и 0,2.'},
+  {q:'Проверь второй столбец: P = 80 м², v = 0,3 м/с. Чему равно P · v?', ans:24, line:'80 · 0,3 = □', hint:'Умножь 80 на 0,3.'},
+  {q:'Какое число получается во всех столбцах при умножении P на v?', ans:24, line:'P · v = □', hint:'Проверь ещё любой столбец: результат должен совпасть с тем, что ты уже получил.'},
+  {q:'Чему равна скорость течения при P = 15 м²?', ans:1.6, unit:'м/с', line:'v = 24 : 15 = □ м/с', hint:'Раз P · v = 24, раздели 24 на P = 15.'}
+]}
+];
+
+const $ = id => document.getElementById(id);
+const GOOD=['Верно! 🎉','Точно! ⭐','Отлично! 🔥','Так держать! ✨'];
+const LET=['А','Б','В','Г','Д'];
+function plain(x){ return x.replace(/\[\[([^\[\]|]+)\|([^\[\]]+)\]\]/g,(m,a,b)=>FR(a,b)).replace(/\{([^{}]+)\}/g,'$1'); }
+function FR(a,b){ return '<span class="fr"><span class="nu">'+a.trim()+'</span><span class="de">'+b.trim()+'</span></span>'; }
+function fmt(h){
+  h = String(h);
+  h = h.replace(/\{\{([\s\S]+?)\}\}/g,(m,x)=>'<span class="fx">'+plain(x)+'</span>');
+  h = h.replace(/\[\[([^\[\]|]+)\|([^\[\]]+)\]\]/g,(m,a,b)=>FR(a,b));
+  h = h.replace(/<<([^<>]+)>>/g,(m,x)=>'<span class="tg">'+x+'</span>');
+  h = h.replace(/\{([^{}]+)\}/g,(m,x)=>'<span class="vr">'+x+'</span>');
+  return h;
+}
+let cur=0, st=null, states={}, done=new Set(), skipped=new Set(), pen='#FF3EA5';
+function fresh(){ return {si:0, lines:[], ans:[], msg:'', finished:false}; }
+
+function render(){
+  const it = ITEMS[cur];
+  $('bar').style.width = (cur/ITEMS.length*100)+'%';
+  $('prevBtn').disabled = (cur===0);
+  $('feedback').innerHTML = ''; $('explain').className='explain'; $('explain').textContent='';
+  if (it.k==='th'){
+    $('secTag').textContent = 'Теория';
+    $('stepNo').textContent = (cur+1)+' / '+ITEMS.length;
+    $('tagLine').innerHTML = '';
+    $('qText').innerHTML = fmt(it.title);
+    $('body').innerHTML = fmt(it.body);
+    $('skipBtn').className = 'skip hide';
+    $('nextBtn').className = 'next show';
+    return;
+  }
+  $('nextBtn').className = 'next';
+  $('secTag').textContent = 'Задание '+it.n;
+  $('stepNo').textContent = st.finished ? 'готово' : 'шаг '+(st.si+1)+' из '+it.steps.length;
+  $('tagLine').innerHTML = '<b>'+fmt(it.title)+'</b>';
+  $('qText').innerHTML = '';
+  let h = '<div class="cond">'+fmt(it.cond||'')+'</div>';
+  const curPi = (!st.finished && it.steps[st.si]) ? (it.steps[st.si].pi||0) : -1;
+  if (it.parts){
+    h += it.parts.map((p,i)=>'<div class="part'+(i===curPi?' cur':'')+'">'+((st.finished||i<curPi)?'✓ ':'')+fmt(p)+'</div>').join('');
+  }
+  const last = st.finished ? it.steps.length-1 : st.si;
+  for (let j=0;j<=last;j++){
+    const s = it.steps[j], isCur = !st.finished && j===st.si;
+    h += '<div class="sb'+(isCur?' act':'')+'"><div class="sq">'+fmt(s.q)+'</div>';
+    if (isCur){
+      if (s.opts) h += '<div class="options">'+s.opts.map((o,i)=>'<button class="opt" onclick="pick('+i+')"><span class="letter">'+LET[i]+'</span>'+fmt(o)+'</button>').join('')+'</div>';
+      else h += '<div class="inrow"><input class="inp" id="ans" placeholder="число" onkeydown="if(event.key===\'Enter\')checkNum()"><span class="unit">'+(s.unit||'')+'</span><button class="btn" style="width:auto;padding:8px 14px" onclick="checkNum()">Проверить</button></div>';
+    } else {
+      h += '<div class="sa">✓ '+fmt(st.ans[j]||'')+'</div>';
+    }
+    h += '</div>';
+  }
+  let lines = st.lines.map(l=>'<p>'+fmt(l)+'</p>').join('');
+  if (!st.finished) lines += '<p class="pend"><u class="bl" style="min-width:260px">&nbsp;</u></p>';
+  h += '<div class="lines" style="margin-top:8px">'+lines+'</div>';
+  $('body').innerHTML = h;
+  if (st.msg) $('feedback').innerHTML = '<span style="color:var(--good)">'+st.msg+'</span>';
+  $('skipBtn').className = st.finished ? 'skip hide' : 'skip';
+  if (st.finished) $('nextBtn').className = 'next show';
+}
+
+function wrongFb(s){
+  $('feedback').innerHTML = '<span style="color:var(--bad)">Пока не так, попробуй ещё раз</span>';
+  $('explain').innerHTML = '<b>Подсказка:</b> ' + fmt(s.hint || 'попробуй ещё раз');
+  $('explain').className = 'explain show';
+}
+function pick(i){
+  const s = ITEMS[cur].steps[st.si];
+  const btns = document.querySelectorAll('.opt');
+  if (i === s.ans){
+    btns[i].classList.add('correct');
+    correct(s.line.replace('□', '<u class="bl">'+s.opts[i]+'</u>'), s.opts[i]);
+  } else {
+    btns[i].classList.add('wrong');
+    wrongFb(s);
+  }
+}
+function checkNum(){
+  const s = ITEMS[cur].steps[st.si];
+  const raw = $('ans').value.trim();
+  const v = parseFloat(raw.replace(',','.'));
+  if (!isNaN(v) && Math.abs(v - s.ans) < 0.001){
+    correct(s.line.replace('□', '<u class="bl">'+raw+'</u>'), raw+(s.unit?' '+s.unit:''));
+  } else {
+    $('ans').classList.add('wrong');
+    wrongFb(s);
+  }
+}
+function correct(lineHtml, ansText){
+  const it = ITEMS[cur];
+  st.lines.push(lineHtml);
+  st.ans[st.si] = ansText;
+  st.si++;
+  if (st.si >= it.steps.length){
+    st.finished = true; st.msg = GOOD[cur % GOOD.length]; done.add(cur);
+  } else {
+    st.msg = GOOD[st.si % GOOD.length];
+  }
+  render();
+}
+function saveState(){ if (st) states[cur] = st; }
+function next(){ goto(cur+1); }
+function prev(){ if (cur>0) goto(cur-1); }
+function skip(){
+  if (ITEMS[cur].k==='t' && !st.finished) skipped.add(cur);
+  next();
+}
+function goto(i){
+  saveState();
+  $('list').style.display = 'none';
+  if (i >= ITEMS.length){
+    $('bar').style.width = '100%';
+    $('tagLine').innerHTML = ''; $('secTag').textContent = ''; $('stepNo').textContent = '';
+    $('qText').innerHTML = 'Все задания пройдены! 🎉';
+    $('body').innerHTML = '<p>Выполнено: '+done.size+' из '+ITEMS.filter(x=>x.k==='t').length+'. Пропущено: '+skipped.size+'.</p><button class="btn" style="width:auto" onclick="goto(0)">Начать сначала</button>';
+    $('skipBtn').className = 'skip hide'; $('nextBtn').className = 'next'; $('feedback').textContent=''; $('explain').className='explain';
+    return;
+  }
+  cur = i; st = states[i] || fresh();
+  render();
+}
+function toggleList(){
+  const L = $('list');
+  L.innerHTML = ITEMS.map((it,i)=>'<button onclick="goto('+i+')">'+(i+1)+'. '+(it.k==='th' ? 'Теория: '+it.title : '№ '+it.n+'. '+it.title)+(done.has(i)?' ✓':skipped.has(i)?' ↷':'')+'</button>').join('');
+  L.style.display = L.style.display==='block' ? 'none' : 'block';
+}
+/* теоретические вопросы */
+function thOpt(el, ok, okMsg, noMsg, fbId){
+  el.classList.add(ok?'correct':'wrong');
+  $(fbId).innerHTML = ok ? '<div class="good">'+fmt(okMsg)+'</div>' : '<div class="hint">'+fmt(noMsg)+'</div>';
+}
+/* ---- интерактив теории 4.1 ---- */
+function z1Upd(){
+  const t = +$('z1').value, cx = 50 + t*50, cy = 190 - 32*t;
+  $('pt1').setAttribute('cx', cx); $('pt1').setAttribute('cy', cy);
+  const gv = $('gv1'), gh = $('gh1');
+  gv.setAttribute('x1',cx); gv.setAttribute('x2',cx); gv.setAttribute('y1',190); gv.setAttribute('y2',cy);
+  gh.setAttribute('x1',50); gh.setAttribute('x2',cx); gh.setAttribute('y1',cy); gh.setAttribute('y2',cy);
+  $('tx1').innerHTML = 't = '+String(t).replace('.',',')+' ч → s = 4 · '+String(t).replace('.',',')+' = '+String(4*t).replace('.',',')+' км';
+}
+const PTS2 = [[0,0],[1,4],[2,8],[3,12],[4,16],[5,20]];
+let k2 = 0;
+function pt2(){
+  if (k2 >= PTS2.length) return;
+  const [t,s] = PTS2[k2];
+  const x = 50 + t*50, y = 190 - s*8;
+  $('pts2').insertAdjacentHTML('beforeend', '<circle cx="'+x+'" cy="'+y+'" r="7" fill="#FFE24B" stroke="#241B3A" stroke-width="2.5" style="cursor:pointer" onclick="showP2('+k2+')"/>');
+  k2++;
+  $('pl2').setAttribute('points', PTS2.slice(0,k2).map(([a,b])=>(50+a*50)+','+(190-b*8)).join(' '));
+  $('tx2').innerHTML = 'Точка: (' + t + '; ' + s + ')';
+  if (k2 >= PTS2.length) $('b2').disabled = true;
+}
+function showP2(i){ const [t,s]=PTS2[i]; $('tx2').innerHTML = 'Точка: (' + t + '; ' + s + ')'; }
+
+/* ---- урок 4.2 ---- */
+
+/* ---- урок 4.2 ---- */
+function fzUpd(){
+  const n = +$('fz').value;
+  $('fzt').innerHTML = n + (n===1?' банка':(n<5?' банки':' банок')) + ' → ' + (5*n) + ' м² забора';
+  let h=''; for(let i=0;i<5*n;i++) h+='<div class="m2"></div>';
+  $('fence').innerHTML = h;
+}
+const NCAKE=[1,2,3,4,6];
+function cakeUpd(){
+  const n = NCAKE[+$('cake').value], per = 12/n;
+  let h=''; for(let i=0;i<n;i++) h+='<div class="piece" style="height:'+(per*16)+'px">'+String(per).replace('.',',')+'</div>';
+  $('cakes').innerHTML = h;
+  $('caket').innerHTML = n + (n===1?' человек':(n<5?' человека':' человек'))+' · '+per+' кусков каждому = 12 кусков';
+}
+function th4(el,ok){
+  const right = ok===1;
+  el.classList.add(right?'ok':'bad');
+  $('th4fb').innerHTML = right ? '<div class="good">Верно! Одна растёт, другая уменьшается: это обратная пропорциональность.</div>'
+    : '<div class="hint">Подумай: что делает вторая величина, когда первая растёт?</div>';
+}
+const PTS6=[[1,12],[2,6],[3,4],[4,3],[6,2],[12,1]];
+let k6=0;
+function pt6(){
+  if(k6>=PTS6.length) return;
+  const [x,y]=PTS6[k6]; const px=50+x*20, py=190-y*15;
+  $('pts6').insertAdjacentHTML('beforeend','<circle cx="'+px+'" cy="'+py+'" r="6" fill="#FFE24B" stroke="#241B3A" stroke-width="2" style="cursor:pointer" onclick="showP6('+k6+')"/>');
+  k6++;
+  $('pl6').setAttribute('points', PTS6.slice(0,k6).map(([a,b])=>(50+a*20)+','+(190-b*15)).join(' '));
+  $('tx6').innerHTML='Точка: (' + x + '; ' + y + ')';
+  if(k6>=PTS6.length) $('b6').disabled=true;
+}
+function showP6(i){ const [x,y]=PTS6[i]; $('tx6').innerHTML='Точка: (' + x + '; ' + y + ')'; }
+
+/* ---- черновик ---- */
+const cv = $('pad'), ctx = cv.getContext('2d');
+function fit(){
+  const r = cv.getBoundingClientRect(), d = window.devicePixelRatio || 1;
+  cv.width = r.width*d; cv.height = r.height*d;
+  ctx.setTransform(d,0,0,d,0,0); ctx.lineWidth = 3; ctx.lineCap='round'; ctx.lineJoin='round';
+}
+function clearPad(){ ctx.save(); ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,cv.width,cv.height); ctx.restore(); }
+let drawing=false;
+function pos(e){ const r=cv.getBoundingClientRect(); return {x:e.clientX-r.left, y:e.clientY-r.top}; }
+cv.addEventListener('pointerdown', e=>{ drawing=true; ctx.strokeStyle=pen; const p=pos(e); ctx.beginPath(); ctx.moveTo(p.x,p.y); });
+cv.addEventListener('pointermove', e=>{ if(!drawing) return; const p=pos(e); ctx.lineTo(p.x,p.y); ctx.stroke(); });
+window.addEventListener('pointerup', ()=> drawing=false);
+window.addEventListener('resize', fit);
+fit();
+goto(0);
+
+</script></body></html>

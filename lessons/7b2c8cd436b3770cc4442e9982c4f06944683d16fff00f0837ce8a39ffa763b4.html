@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Смешанные числа: занимаем единицу (Виленкин, 5 класс, п. 32)</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{ --pink:#FF3EA5; --pink-deep:#E01E85; --yellow:#FFE24B; --yellow-deep:#FFC629; --yelL:#FFF6C2; --pinkL:#FFE3F2; --cream:#FFF3F8; --ink:#241B3A; --ink-soft:#7A6E8C; --good:#2FAE64; --good-bg:#E4F8EB; --bad:#FF5D5D; --bad-bg:#FFEAEA; --teal:#22B8A8; --purple:#8C6BFF; }
+*{ box-sizing:border-box; }
+html,body{ margin:0; height:100%; }
+body{ font-family:'Space Grotesk',sans-serif; color:var(--ink); overflow:hidden; min-height:100vh;
+  background: radial-gradient(circle at 8% 4%, rgba(255,226,75,.55) 0, transparent 40%), radial-gradient(circle at 96% 8%, rgba(140,107,255,.28) 0, transparent 40%), radial-gradient(circle at 88% 96%, rgba(34,184,168,.25) 0, transparent 42%), linear-gradient(135deg,#FFE3F2 0%,#FFF3F8 100%); }
+.wrap{ max-width:1240px; margin:0 auto; height:100vh; max-height:720px; padding:10px 16px; display:flex; flex-direction:column; gap:8px; }
+header{ display:flex; align-items:center; gap:12px; }
+.avatar{ width:48px; height:48px; border-radius:50%; border:3px solid var(--pink-deep); object-fit:cover; box-shadow:0 2px 0 rgba(36,27,58,.15); flex:none; }
+header h1{ font-size:18px; margin:0 0 3px; font-weight:800; line-height:1.1; }
+.handle{ display:inline-block; font-size:12px; font-weight:700; color:#fff; background:var(--pink); padding:2px 10px; border-radius:20px; text-decoration:none; border:1.5px solid var(--ink); }
+.hdrRight{ margin-left:auto; display:flex; gap:8px; }
+.topbar{ display:flex; align-items:center; gap:10px; font-size:12.5px; font-weight:700; }
+.secTag{ font-size:12.5px; font-weight:800; background:var(--yellow); padding:4px 12px; border-radius:20px; border:2px solid var(--ink); white-space:nowrap; }
+.stepNo{ font-family:'JetBrains Mono',monospace; color:var(--ink-soft); white-space:nowrap; }
+.bar{ flex:1; height:12px; border:2px solid var(--ink); border-radius:10px; background:#fff; overflow:hidden; }
+.bar>div{ height:100%; width:0; background:linear-gradient(90deg,var(--pink),var(--yellow-deep)); transition:width .3s; }
+.btn{ font:inherit; font-weight:800; font-size:14px; border:2.5px solid var(--ink); background:#fff; border-radius:14px; padding:7px 13px; cursor:pointer; box-shadow:3px 3px 0 rgba(36,27,58,.2); color:var(--ink); }
+.btn:active{ transform:translate(2px,2px); box-shadow:1px 1px 0 rgba(36,27,58,.2); }
+.btn.primary{ background:var(--pink); color:#fff; }
+.btn.yel{ background:var(--yellow); }
+.btn[disabled]{ opacity:.45; cursor:default; }
+.card{ flex:1; min-height:0; background:#fff; border:3px solid var(--ink); border-radius:22px; box-shadow:6px 6px 0 rgba(36,27,58,.2); padding:16px 20px; display:flex; gap:20px; }
+.left{ flex:1.1; min-width:0; display:flex; flex-direction:column; gap:8px; overflow:hidden; }
+.right{ flex:1; min-width:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; }
+.right:empty{ display:none; }
+.tag{ align-self:flex-start; font-size:12px; font-weight:800; color:var(--ink); border:2px solid var(--ink); border-radius:999px; padding:1px 10px; }
+.tag.theory{ background:var(--yelL); } .tag.practice{ background:var(--pinkL); } .tag.task{ background:var(--yellow); }
+.q{ font-size:19px; font-weight:700; line-height:1.3; }
+.txt{ font-size:15.5px; line-height:1.4; }
+.txt p{ margin:0 0 6px; }
+.formula{ font-family:'JetBrains Mono',monospace; font-weight:700; font-size:19px; background:var(--yelL); border:2px dashed var(--ink); border-radius:13px; padding:6px 12px; display:inline-flex; align-items:center; gap:8px; align-self:flex-start; }
+.fr{ display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; line-height:1.1; margin:0 2px; }
+.fr>span{ white-space:nowrap; }
+.fr>span:first-child{ padding:0 4px 1px; }
+.fr>span:last-child{ border-top:2px solid currentColor; padding:1px 4px 0; width:100%; text-align:center; }
+.opts{ display:grid; grid-template-columns:1fr 1fr; gap:9px; }
+.opt{ font:inherit; font-size:16px; font-weight:700; text-align:left; border:2.5px solid var(--ink); background:#fff; border-radius:14px; padding:8px 12px; cursor:pointer; box-shadow:3px 3px 0 rgba(36,27,58,.15); color:var(--ink); }
+.opt:hover{ background:var(--cream); }
+.opt b{ display:inline-flex; align-items:center; justify-content:center; width:26px; height:24px; margin-right:8px; border-radius:8px; color:#fff; background:var(--pink); font-size:12px; vertical-align:middle; }
+.opt.ok{ background:var(--good-bg); border-color:var(--good); }
+.opt.no{ background:var(--bad-bg); border-color:var(--bad); animation:shake .3s; }
+@keyframes shake{ 25%{transform:translateX(-5px)} 75%{transform:translateX(5px)} }
+.inRow{ display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+.inp{ font:inherit; font-family:'JetBrains Mono',monospace; font-size:18px; font-weight:700; width:130px; border:2.5px solid var(--ink); border-radius:13px; background:var(--cream); padding:7px 10px; outline:none; }
+.inp:focus{ border-color:var(--pink); }
+.inp.no{ border-color:var(--bad); background:var(--bad-bg); animation:shake .3s; }
+.fb{ font-weight:800; min-height:20px; font-size:15px; }
+.fb.ok{ color:var(--good); } .fb.no{ color:var(--bad); }
+.explain{ display:none; font-size:14.5px; line-height:1.4; background:var(--cream); border:2px solid var(--ink); border-left:6px solid var(--pink); border-radius:12px; padding:7px 11px; }
+.explain.show{ display:block; }
+.cond{ font-size:15.5px; line-height:1.4; background:var(--cream); border:2px dashed var(--ink); border-radius:14px; padding:9px 12px; }
+.lines{ display:flex; flex-direction:column; gap:6px; font-family:'JetBrains Mono',monospace; font-size:16px; background:#fffdf7; border:2px solid var(--ink); border-radius:14px; padding:10px 12px; }
+.line{ padding:4px 8px; border-radius:9px; }
+.line.cur{ background:var(--yelL); border:2px dashed var(--ink); }
+.blank{ display:inline-block; min-width:44px; border-bottom:3px solid var(--ink); text-align:center; margin:0 3px; color:transparent; }
+.filled{ display:inline-block; min-width:30px; border-bottom:3px solid var(--good); color:var(--good); text-align:center; margin:0 3px; font-weight:800; }
+.line .inp{ width:96px; font-size:16px; padding:2px 6px; }
+.stepOpts{ display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
+.stepOpts .opt{ font-size:14px; padding:4px 10px; }
+.hint{ font-size:13.5px; color:var(--ink-soft); }
+footer{ display:flex; gap:8px; align-items:center; }
+footer .sp{ flex:1; }
+.ctrl{ display:flex; flex-direction:column; gap:4px; width:100%; max-width:380px; font-size:14px; font-weight:700; }
+.ctrl label{ display:flex; align-items:center; gap:8px; }
+.ctrl input[type=range]{ flex:1; accent-color:var(--pink); }
+.figTxt{ font-family:'JetBrains Mono',monospace; font-weight:700; font-size:16px; text-align:center; }
+svg text{ font-family:'Space Grotesk',sans-serif; font-weight:700; }
+.flow{ display:flex; flex-direction:column; align-items:center; gap:6px; width:100%; }
+.fbox{ border:2px solid var(--ink); border-radius:12px; padding:5px 10px; background:var(--yelL); font-weight:700; font-size:14px; text-align:center; }
+.fbox.root{ background:var(--pink); color:#fff; }
+.frow{ display:flex; gap:6px; justify-content:center; flex-wrap:wrap; max-width:440px; }
+.frow .fbox{ background:#fff; font-size:13px; display:flex; flex-direction:column; align-items:center; gap:3px; min-width:92px; }
+.frow .fbox .fm{ font-family:'JetBrains Mono',monospace; font-size:14px; color:var(--pink-deep); display:flex; align-items:center; white-space:nowrap; }
+.arrows{ font-size:18px; line-height:1; letter-spacing:40px; }
+.menu{ position:fixed; inset:0; background:rgba(36,27,58,.45); display:none; align-items:center; justify-content:center; z-index:20; }
+.menu.show{ display:flex; }
+.menuBox{ background:#fff; border:3px solid var(--ink); border-radius:22px; width:min(820px,94vw); max-height:86vh; overflow:auto; padding:14px; box-shadow:6px 6px 0 rgba(36,27,58,.2); }
+.menuHead{ display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
+.mItem{ display:block; width:100%; text-align:left; font:inherit; font-size:14px; border:none; background:none; padding:4px 8px; border-radius:9px; cursor:pointer; }
+.mItem:hover{ background:var(--yelL); }
+.mSec{ font-weight:800; margin:8px 0 2px; color:var(--pink-deep); }
+.draft{ position:fixed; left:0; right:0; bottom:0; height:42vh; min-height:220px; z-index:30; display:none; flex-direction:column; background:#fff; border-top:3px solid var(--ink); box-shadow:0 -6px 18px rgba(36,27,58,.18); }
+.draft.show{ display:flex; }
+.draftBar{ display:flex; gap:8px; align-items:center; padding:6px 12px; border-bottom:2px solid var(--ink); background:var(--yellow); font-weight:800; font-size:14px; }
+.draftBar .btn{ font-size:13px; padding:4px 11px; border-radius:999px; box-shadow:none; border-width:2px; }
+.dot{ width:28px; height:28px; border-radius:50%; border:3px solid #fff; outline:2px solid var(--ink); cursor:pointer; }
+.dot.on{ outline:4px solid var(--ink); }
+#padBox{ }
+#pad_unused{ flex:1; min-height:0; width:100%; touch-action:none; cursor:crosshair; background-color:#fff;
+  background-image:linear-gradient(rgba(34,184,168,.3) 1px,transparent 1px),linear-gradient(90deg,rgba(34,184,168,.3) 1px,transparent 1px);
+  background-size:24px 24px; }
+.end{ font-size:30px; font-weight:800; }
+.sq{white-space:nowrap}.rb{border-top:2px solid currentColor;padding:0 2px 0 1px;}
+.rep{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:10px 12px;width:100%;font-size:14px;}
+.rstats{display:flex;gap:18px;font-weight:700;margin:6px 0;font-size:15px;}
+.rtab{width:100%;border-collapse:collapse;font-size:12px;}
+.rtab td{border-bottom:1px dashed rgba(36,27,58,.25);padding:1px 4px;line-height:1.2;vertical-align:top;}
+.rtab td.bad{color:var(--bad);font-weight:700;white-space:nowrap;} .rtab td.ok{color:var(--good);font-weight:700;white-space:nowrap;}
+.rIn{font:inherit;border:2px solid var(--ink);border-radius:10px;padding:3px 8px;width:220px;}
+.rrow{display:flex;gap:10px;align-items:center;margin:6px 0;flex-wrap:wrap;}
+.rrow label{display:flex;gap:8px;align-items:center;font-weight:700;}
+.opt.hint{background:var(--yelL);border-color:var(--ink);}
+.ov{text-decoration:overline;text-decoration-thickness:1.5px;}
+.rtab .skip{color:#8a6d00;font-weight:700}
+
+/* --- элементы урока (в стиле уроков Софии) --- */
+.ib{font:inherit;font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:700;width:58px;height:40px;border:2.5px solid var(--ink);border-radius:12px;background:var(--cream);text-align:center;outline:none;color:var(--ink);padding:0}
+.ib:focus{border-color:var(--pink);background:#fff}
+.ifr{display:inline-flex;flex-direction:column;align-items:center;gap:0;vertical-align:middle}
+.ifr .ib{width:58px;height:30px;font-size:16px;border-radius:10px}
+.ifr .ib.f{border-bottom-width:4px}
+.ansrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:center}
+.ask{font-size:18px;font-weight:700;text-align:center}
+.tet{font-family:'JetBrains Mono',monospace;font-size:16px;background:#fffdf7;border:2px solid var(--ink);border-radius:14px;padding:8px 12px;display:flex;flex-direction:column;gap:4px;width:100%;max-height:100%;overflow-y:auto}
+.tet .line{padding:4px 8px;border-radius:9px;border:none;font-family:inherit}
+.tet .line b{color:var(--pink-deep)}
+.hint:not(:empty){font-size:15px;color:var(--ink);background:var(--yelL);border:2px dashed var(--ink);border-radius:12px;padding:8px 12px;font-weight:700;width:100%}
+.hint:empty{display:none}
+.okbox{font-weight:800;color:var(--good);font-size:18px;background:var(--good-bg);border:2px solid var(--good);border-radius:12px;padding:8px 12px}
+.subs{display:flex;flex-direction:column;gap:5px;width:100%}
+.sub{font-family:'JetBrains Mono',monospace;font-size:16px;padding:4px 10px;border-radius:10px;border:2px solid transparent}
+.sub.on{background:var(--yellow);border-color:var(--ink);font-weight:800}
+.sub b{font-family:'Space Grotesk',sans-serif}
+.btn.y{background:var(--yellow)}
+.btn:not(.y):not(.g){background:var(--pink);color:#fff}
+.btn.g{background:#fff;color:var(--pink-deep)}
+.drop{border:2.5px dashed var(--pink);border-radius:16px;min-height:92px;display:flex;align-items:center;justify-content:center;gap:10px;padding:6px;font-weight:700;background:var(--cream);text-align:center;width:100%}
+.res{font-size:16px;line-height:1.4;background:var(--pinkL);border:2px solid var(--ink);border-radius:12px;padding:8px 12px;width:100%}
+.res:empty{display:none}
+.lab{font-size:14px;font-weight:800;color:var(--ink-soft);width:100%;text-align:center}
+.row{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;width:100%}
+.pzd{touch-action:none;cursor:grab;user-select:none}
+.pzd:active{cursor:grabbing}
+.left .cond{font-size:20px;font-weight:700}
+.left .big{font-size:30px;margin:8px 0}
+.right .big{font-family:'JetBrains Mono',monospace;font-size:26px;font-weight:800;text-align:center;width:100%}
+.right p{font-size:15.5px;line-height:1.45;margin:0 0 6px;text-align:left}
+.left p{margin:0 0 6px;font-size:15.5px;line-height:1.45}
+.left .hl{background:var(--yelL);padding:0 4px;border-radius:6px}
+.left .pzRow{display:flex;gap:10px;justify-content:center}
+.pad{position:fixed;right:18px;bottom:64px;width:490px;background:#fff;border:3px solid var(--ink);border-radius:18px;padding:10px;z-index:99;display:none;box-shadow:6px 6px 0 rgba(36,27,58,.2)}
+.padbar{display:flex;gap:8px;align-items:center;margin-bottom:6px}
+.pc{width:28px;height:28px;border-radius:50%;border:2.5px solid var(--ink);cursor:pointer}
+.pc.on{outline:3px solid var(--ink);outline-offset:2px}
+#cv{display:block;width:460px;height:300px;border-radius:10px;border:2px solid var(--ink);cursor:crosshair;background-color:#fff;background-image:linear-gradient(rgba(36,27,58,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(36,27,58,.13) 1px,transparent 1px);background-size:20px 20px}
+.grp{display:flex;flex-direction:column;align-items:center;gap:2px}
+.under{display:flex;gap:14px;justify-content:center;font-size:14px;font-weight:700}
+.ulW,.ulF{border-bottom:3px solid var(--ink);padding:0 8px 2px}
+.ulF{border-bottom-color:var(--pink-deep)}
+.plus{font-size:28px;font-weight:800;color:var(--pink-deep)}
+.drop{border:2.5px dashed var(--pink);border-radius:16px;padding:6px;background:var(--cream);min-width:120px;min-height:100px;display:flex;align-items:center;justify-content:center}
+.fracTwo{display:flex;gap:8px;align-items:center}
+.pzdWrap{height:0;overflow:hidden}
+.pzd{cursor:grab;touch-action:none;user-select:none;display:inline-block}
+.pzd:active{cursor:grabbing}
+.ghost{filter:drop-shadow(4px 6px 6px rgba(36,27,58,.35))}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img class="avatar" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDAwMDAgQDAwMEBAQFBgoGBgUFBgwICQcKDgwPDg4MDQ0PERYTDxAVEQ0NExoTFRcYGRkZDxIbHRsYHRYYGRj/2wBDAQQEBAYFBgsGBgsYEA0QGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBj/wAARCAFAAUADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD787Uc5o7c0poASjvRijtQAc9KOc0A4ozjvQAfjScUp6UDr0oAO3FGcUY/ClIFACdaBjvQOKUDNACUUhwKqXGqWVsuXnUkHG1Tk1hWxNKguarJJebKjCUnaKLn0o71iTeIBuKwQjH9+Q4FUpPE9yIwEgiD55YkkV4lfinLqLtKd/RHTDA1pbI6jNFcSfEGqbv9cn02Cpo/EOoo3zPG49WTH8q82PHWXuVmpfcbPLK3kdhRxXMw+KJgT59srj/YOP51fg8RafM21y8J/wBscfmK9TC8T5biLKNVJ+en/AMJ4KtDeJr8YopiSRyoHjcMp6EHNP5r3oyUleLujls1uGPeij8KKoAJHSjrxSfhS0AHQ4oH5UUdqADoeKO9FFABRiijJxQAUUUHmgAooxz1o470AJzS5GKDRQAfSjoaBk0HNABRRRxQAfWgetHXpRnFAC5yKT6UZ9qORQAexozzSdKKAF7UfhRSEheSaTdtQFrM1HWrawBRf3s39xT0+p7Vmarr5aQ21i+FH3ph39h/jWCEkkk4DOx/HNfAZ3xg4zeGy9c0tubf7u56uGy+656uiLN7qd9fsfMlKp1CJwB/jUMSyOf3UZz6KMmqHiDxR4T8E+Gn8QeKtYt7OxRghlckgsf4FA5ZuDwPSvDYf23vh9H4km0+48N6nBpiOwhvoWV2kUdGMXBGfTORXn4XhbGY5+3x1Rpv5v8A4BvPG06fu0on0UNPu5cGUhc+pyfyFS/2Uqr88pGP9ivgf4xftXeMfGk8mneDLu48OaKDtCQybLicf3pJByB/srx65rxH/hPPGYspraXxfrbRTjbMhv5djg9iC3Ne9Q4Ryyn8cXJ923+hzSxtZ7Ox+rCyaDIsvla3ZSOgwQt1HhT6HnirltYW11ZiaC4ZT0ZWwwB+o6/WvyE82SHLJcSRq3URjG76mu18FfGLx74BuvM8M+INQgiP37eaTzYX+sbcf1rqfDeVtW9ivxJ+s1/5j9Qn02USYWVG/Aiq8sEsL4dCvvjg+9fE/h/9sjxTa3SP4o06w1GFj80cZe2bH+yVJH5g19I+BPj94E8erZw6Bq0qahO219Ju/wDWoAMsw7Mo9QefSvIxfBWCqRfsG4v7zeGYVIv39T0q1vLmzk3wSsn+z2P4V09hr9tcIFuCIJc4weh/Guf+zwz2omRkX3HT6e1VGRlkMZBz6V4UKmacN1FFvmpv5r/gM3cKOMV1oz0IHIznNH4Vz2i60jIlpcnaRhUc9D7Guh4NfpWV5pQzGiq1F+q7PseNWoyoy5ZBxQPpRgZoHevSMQ6jpR7Zo7UZyKADHvRyaOe3SjmgBMClHTrRxR0NABQcZo4xRQAdBRRR14oAKP1oxQOaADpR1FFFABR2pMe9LQAUUc0UAFHXrmijoaADr1ooFGeOlABWB4i1Boo1soXwzjMhHUL6fjWxeXMdpZvcSfdUZx6n0rhnee9vjIxBllb8P/1V8XxhmsqFFYOg/wB5U006L/g7Ho5fh1OXtJbIIIGcnadigbmc9BXm/wAWfjN4J+GNq1lql/PNqksW+OwtcF8Hoznoo+v4CvRPFniTT/B3gu81nUWVbKygkllJ/jAUnH1J4/Gvyb8e+KdV8ZeL9S1vUZWMl3K0shZshAfuoD7DAH0rbIeH6OXU1KSvUe77eSHicVKq7LRHa/FX4xa58Rb8tcXbR6VHM0lrYiTekLEAH5upJx1PrXkh/eSbWZhtbcp/un0qpbSfvZIUcOrL90+1buj2sdxdKkg9sHvX0bdjnirkIieSQu2Qi8mrMMfz75ADKeVT+4K6e50Exv5cEZMYOcnvxWVLpEi2shYSIWcCQgfNis+dM19m0ZEzknYsu5v7qcmq/k3xlGxLgjr0Nam4WsRWKzdc8Ki9T7santppXVpCymQHCqp4U/1NHNYXIU7ezuWI89ZvZSpwPqa1dPEumajHe2008VxG4eOWBirIR0KkHj8K1bMtFH5r3B46AHINRT6rZXL+XdWSxMCR5qjg/XH86hzb2L9nY+nPg5+02lnbpoXj+5nmDOPK1YLkp7TAdR/tAfUd6+rLPVbPVoVnsZ0uI2AIkRxt5GeD3r8treKFnDKpj2nkoSwb3FfVXwD+MMWm6HH4H124J+YLYXDDBVSeYmP57T749KirSp4iLp1VdMnlcHzRPqd0MfHAz6HNdRoGpG6gNtMf3sY4J7iuWhuba/tla1lTplVU5I9qktJ5bW6S4hyCnOPUdxX50/acOZonC/spfiv80ehZYujr8SO/oNQ2txHd2qTxHKsPy9qmwDX6vSqRqwU4O6ep4LTTsw+tB5HFB5FJ2qxC8/jQD2o7c0DpQAdOKMUd6O9ABxQcelGM0UAFHTkUe9AzQAZNFB55oJoAOtFGKKAEpaOPSjmgAzzR+FFFAAKCaO9FABRR+NIzBVLHoBk0pNJXYI5nxNelpUsEPA+d/r2FZ1giJFJdSdF4BPb1qtcytPdSztnMjE4z+VcX8YPGo8CfCW+1GGVFuBthhVhne7c4r8vym+a5zUxtRe7Db8l/me7WXsMOqa3f9M8M/a38eW8tnbeDbHUygkJur7a5zswNkbeuT82PQCvhnV7qJ5TDbJvVT/Ef1rovG/irWvE/ie61DULia5nmkLvI3Rj7e3bH4Vg2mhyXlwHRCqsc47j1HNfonMlqzzFFvRFK1Qu64gCuDwUJyPwrvfC2hzy3COucjHUZ/Cui8MeCIpY1X97MTyQcFV/E9K9Z8NeDYbSWNlhK5IAAGcn8K5K2Kitj0aGBk3qR+H/BD3kCNcxlGxj5hkEV0F38OrCW1PlpEzYAJ29QK7q1tBBbJEMDA6EdauRWrNnjC9a8mWKk3ofQU8FBR1PGNV+FNjdRFYUEff61wuo/Cu5twz24YKoJAAxxX1ZFYI7AtGpAHAPeql3oEUsZVo+o4IHWiOLmtwngqT6HxvdeFtU0+8Jl+ZFxgkbhilufDUF3bFxEsMv8EsfCsfQjtX0jqng61ETbo1IGcA+h7H2ry3X9El0y4uI7dS8ZTftPcd/xFdtPEc2x5dbCKB47cxyWcP2eWRVKtkgk4qzputXNrewyQSupjIO4Pkj3BqXVIDc3T5OGP3g3FFjodmZkmubhTjhUXtiu2MlbU8uS10Pvj4DfE2TxZ4JiGpTCbULZSk4T77ADIYj3Az+Br2SVUJWSMgI4yDn1r8+PhP4tufCPxFtmieWOC5UwHYQQxI+XGO+ePxNfcfhnXJr/AEeEXUJiYKBtOewx375614+f4GONwUlb3o6r5f5lUJOlU8mdv4dvGhvDaMfkk5Hs1dVmuCt5Sl1HKpAKsGz9K7xSGUMDwea4+B8dKthpUJO/I9PRkZlTUZqS6i/Siig46da+4PNDt7UZo7dKKADvQRzRR25FABR3oooAKMe9HegnNABzmjqaKPrQAUH86P1o6CgAoPNJ+lL1NABz0opO+KXNABRkHvmjr1oAoAD69Kp6nObfS5pAoJ27QD78VcrF8S3Ai0tYv4pHGPw615mc4lYbBVar6Jm2Hhz1IxOUWZYZhI3zIhyfcCviP9qX4o3uu6s3hyG4RLKykaQxL/FIR1Zv4iB6cDPevtvyrea0uDcAMiRM5U98CvzU+N0kd544uRICsjqZZMjGS7lhj2C7RXyfBlHkwDqfzSf4HqY6V6tuyPLNFtZdW1nyVLyMxyWavZfDvgeFLcPJGXJHU881y/w00NJFub5hn5hGrfzr3PR4FjiRAOB7V7+KrO9onXl+HTXNItaD4fihtlTbnAAJ6V2tlFHHCFCj0qjp8eIQOAT6VqQxEHgmvNbctz21FR2Nq3iV7dWxn0q7DbOyggcVXstv2YYPety0CiLvxVRp3G5hZWO/AII571pfYlAAGBipLd1xkDn0xVosrLzx7Vfs0ZymzmdV0KO6hcgBWORwM15B4u8KXkEjMULBckMvb1r399mzGOBXOa7py3lu+wAkrRD3XoZVFzqx8X+KtNWzldpIMEHB9s9K89uL2SGVhFIyIvJKnt+Ne0fFHQ7ywv5VCEAAgAjII9K8HuFmeaa2jjILHDIM4/8ArV69CzVz57EpxlY1tD8TXP8AbaXCyyMkTCQb/wCEggjpX6U+EpxqPh7T9a0+ZRFeRJIS/KneAQfwJ6++K/Ly2QQ3KqX2qhB2IMAn+tfaP7OXxFuZfCs3hC+mMi2QE1rk5Plk8r+DdP8Ae9q3cY6p7M5W21c+r0yqgNjdjnHPNd1YSrNp0DowYbAMj6V5ho2rnVoTOIyi5wM/xepHsOn4Guv0DUDDc/Y3/wBXIcr7N/8AXr854fxX9k5pPC11ZT0X6feehjKft6KnHodTnAzRnFFHTqK/VTwgI4o7UUgoAWijpQM4oAKMUnHY0tABkZ4oozmgigAo4Paj8KOexoAO+MUcYoowSaACigEYyKOvSgBB0paXoKQ0AGPejPHWj8aOlABXMeKGZri3jz8oUtXT89K5/wATxE20M+ANrbSfY181xbTlPK6qXk/ldHZgGlXjc5+KHzbC5gPR0Kk/UEf1r8vv2gJLqy+KUQkGVksrfaR2AUr/ADU1+nM8t59mkSweNZTjAmOFbB6Z7V+cH7RcMsfxUmjki+aGMRFHQqEIdzt98bsZHBrz+D6lN5dCMXs2vxOrGp+1bJ/hnCR4NtpMYDuxJ/GvWdMKjb+leefDqIL4Gs42Xsc49c16BaYTAziuzEXcme1g9II660ZfLHB9q07dtx2kdawNODlsEHAIwa37dNrAYrFRPQuaNs5jQomevGema6OyBe1TIw2BkdcGsHYVfKtir8N6sMSHJBbv2raKsJq5v2zHO0n9Klkdk4I49awH8Q2Gn27XF1OsaAfiT6Ad68r8R/GaV7lrfSodkTEqDJwx+go9m5bGM5xhue2CZQx3MeTnk9KcShQkqcA8E9D714xoVz451gR3EKXUQIyGlkCKfwNdWmueKdIAh1fRfNhJ5kgIyPfjipdJoFPmLHjDwZp2v2jH7KpkbIJHFfKHxL+G954aeS4g3hQxz6ex+lfaNpcxXcMc0JYow/iGCPauU8feFYte8LXkTIN4QlTiro13CSTMMThlVi+5+fEkl35q7WGeQ6NyAR6H0r1H4USa2/iizudLhuX58uZo8hVRuCCfp2ritZ07+yNZuLV4fmUsAA52/XBr6K+ESXtt8C4r7RjFBdRySmbMQLvh/X6Yr08RX5IcyPHwOE+sVfZt2PrPwgRBpiRXszwSKABCybFAxxj+99f0rsIzsKyIM4OQfcVwvwt1S48TfD+CR7cNLEfLkyflX6j09K7rAiTb0K8fka+D4thHnpYlbtP8Doo03SnOjLozvIJBNbJIOjqG/SpM1R0ck6Jbk/3KvE81+j4Kq62Hp1H1Sf3o8CpHlk0Gc0CijvXUQGPwooo+lABQKDR3oAO1FHSjvzQAe9FAo6jigBTik70nTrS9qADvRRntRj3xQAUUUcUAFFHAo60AFYviUf8AErjP/TQfyNbWaz9aga40aVVHK/N+VeRntGVXL60I78rN8NJRqxb7nHRIkreS4JU9cda+Rv2xvDsPk6HqlvEAUuJrNht6qVEikHv/ABcdvxr63jI85SeADXl3x+8F2njDwPGq3X2aa3u4ZWm2lgo3bCxHsHP4V8lwPUjLC1I9Uz08wTU0z5K+F17DP4L8kHMltO0bD9RXayXdtDJ+9lWPvycV5h8PLW70P4geJfDV9E8MkDM5jYY5jYqT+IIP0rdfQta8T3huTMLaN/uAgkKvb8a+krU0pu514Ws3TSR61oeradIAy3EbD69a6Q3lq0o8uReR614JL8Otdt8TQeII8rzgqRj8jU9jfeItMlaG5uIrkdBIpJK/Ss1BdDujXkt0e8m/VdgZs9s1U1PUnt4VC/eI3KM9a5DRNTudTt4MyfvFYBwa9Gg0AX+nxySxK23o3pUPQ6oy5ldHiOpyeJdY1p5TK0UKoyIG4CE8Z9zitbw/pvhTwxGl5qVxDJdgcSz/ADNn/ZFafjQvpt5MqxERxLkY4B+p7V5NfaB/bWiX2p3WoNJeLKhS0D7fPTPzLnsORgexz1rSF6jteyOarakudq7PabT4maEt15dpdedJ2VGTP4KWzXU6P440zUVeNZSXB/eRSoVdfqp5/pXgngbwRcyyRw3uk6PcW4jmjzcWqtIRJjGQvHyYyCTnJr0jQvh/o2jNHHb6neu8a4C+eXCe3fA9qzrxjT2lcvDVKlb442R7Bp5s3gMtrtCuc8dM0lyf3DxsScgiquhWQtoVXLkYyGZtxNXryMiQYP8A9euJtvU6HGzsfK3jb4ZW2ofElriSKWKFyWkWEjnnqM9K9h+GekaDY+CpNHt50DNLLgLyq7jwue+MDmtfWdMifxNZGeJXhmbYxP8ADnj8ulYNlpMth4yh0/T3BSSTkD+HB5/lXTOq5RSZngsPCNRyR7H8E9PmtNE1SNWKGO5AA7bgDn8Dmu/mBaVi3BLGsX4e2q2GhXF2pO2a7d3HqOBn8OtdD5JuNU8pB8zy446AZya+d4loxnCjT+03t6nnVqt8TUmtjtLeMRWscaDAVQAPwqXFIBhQKXHvX6TSjyQUeyPlm7u4D2ooHJ4oJ9q0EFGKO1FAB9cUcYoPJooAPwo/Cjv0pfagBOaDkUc0UAFFFHSgAwO1HGOtFGOeaADAFJ1FL170c9DQAA+lHvmjvRnmgBCKR0DxlG5BGDTutBpSipKzBHns8BgvJYTn5HK/rUOoWcV9ZCGYLJG0ZSRWGQQeMH8K3fEdv5WopcKvyyryfcf/AFqyplkXT0dRndkj86/J8ovlWc1cPL4Xp97VvzPfrP2+HjNbnxZ8RvBL+Ev2iNOvYpXmtNSjlg3ycsRsICse5GAM9wBVPWtXXRNFmnCnbBGSsa8dOgr2v41+G5dRj0rXoVzNp1yrNgcmMnn8AM14/qugWupNIkkSyMDjDcjj2r73FPleo8vTlFpbnkV3qvibxJ4eu9Wg1uS1it5VUwRKd7ofvOo/ujPuTz0qho0Gq3eqQKbnUv3ayGeUkzRycL5ZQ4BBJLZGe1eqJoU1vKIzpMR2nAKybP5ituLSr6WHBWG2TH8JLt+ZqViYpWSOz6jUcuaUjm/B11rGmzW9xfrJETL5bI/O5ezDvg+h5r6N0HUGn0x0U9F/OvBLyMW1zGqHKoclj1r1TwVcvcsUEhTIyD1rjqvW6PSw0FqmP8S6edQs7iNERzIAHVhkMBXmMvhW9R3k+0RRgHGDH0/Cve5dNt55XbIRz1I6Gua1XT7eK4MfnwscdB1FZxnKJu6UZM86sNKu1C27ahNLn/lnH+7X8cdq9K8L6S6WyrIEX1Cismx06P7ajAKpJ59q73S1gj8sEhcZqkud3Zq0qasjQt4FjUIMDio7sDPTJHT2rQBickDHHf1qrPCpYBceuBSnCyOWTvuYU9mZpYZSpkKPu2DvgZAFV9C0Z7PTZ9Qu41j1O5Ys5zkxgn7o+graKFN6ngqav6Np51Ga2tnBWR2bzFxwACeQe424OfU0Qg5OyM41o0k2zufDKCz8GWsLY3lCT9WP+BrZ0BBJrSEchQW5/KqMsMdqoQDK4zszxwMA/wCfStfwrCS89wewCA/rXhYuX1vPaOHjqqe/y1Z4EpfuJ1X9r9Tp/rRR1GKMV+lHhBnJo/CgdTR2oADRQAaOetAAKKKAKAF4pKM9qD1oAPrRRntRQAdutHGKKOKADI6Yo70UdKACg4o60E4oAO1AxR7g0UAHU5o/Glz7UhoAqahYx39kYX4bqrehrj5Q8cf2WUEOjEYru/auc8QWnl3UV5EPmc7T/vDpXxXFuWc1P67S+KOj9P8AgM9LAVrS9nLZ/med6xbC7ujbSICrDBBHGOn9a+cJoWttcuIlGdkrLg+gavqfUFYgzKBvBzyOtfNvi62ktPH+pxbcD7QzgezfMP51rl+N+vYKFR7rR/I9XAx9liJRFFqlyoUhcdeRmm31qsNqEVgDj6Utsx298EetVNZu9kBDNn3q+WzPpG00cdOEn1Q2nJJbBbFekeFrWWIiOIEEtwR/KuJ0u3gknmuLieGF0fcfMYL8uOvNegaFfC1t1liljePIKyKQR+dVLWxy03yts6q7S4WJIo0JfPzZ4IrgPFWm3lpeJd2oKO5Idc/KxxnNdNrus63O3k6MbX7S2C010Cyr9FGMn8cVlxW+s3KA6vcR3Mi5x5UexfrjJqGjppyRzOkeI0e48h2ZJl+9G3X/AOuK7zTb8kRyfMx6da5WbwZ9ss1muYo4bkEkGBj8vPGD16Vj3Gpa/wCFgBIUu4F/56fK35iqTIlU7ntNtdBRg5571P528YFcD4S8SJ4hsvNVTG6ttKMeVYdRXcW6AqzqSeOh9ahyexhO25ZWATDazYDDDHOMZ711nh7S4tK2zJukYx7WeRtxPuMcD6VzVvjzEJxjjOea66zciIKhBjcZUKeB7D2reWIjhsLUxD3imeFj3KVSNJPRl8yvNJkgszdh3rttKs/sWmRwn75G5j7muW0GHztciz0QF/yrtq8TgfBOp7TH1XeTdl+bOPNKtrUo7C9KQ/Wg+9B+lfoZ5AY4oHvRR+FAB360HrRjjk0cetABR9aKDQAUdqDzQBg80AGOaPrR3oyc+tABRR360tACYo4o7dKAKAD86B1ozk0UAHQ0h5pe9HFAAMClzxzSEijr2oAOAeDVTUrcXOmyoc5A3KR1yORVvOKQ8jmscTRjWpSpy2asVCTjJNHnk0UckCK4BBBDKfSvIvipoFtZXtprEKERzDyJCTnDjlTn3GR+Fey6nam01SWAZKg5XPoea5nxrog1z4fajbBN0yR+dGMfxId3H4Zr8z4XqujiK+AqaNfmtGfQ1J8rhWT/AKZ4HGwVOAprjdRuri511xIpCR/cXsfc109o3lXBjk5U9Kj1zTIxGuo26hiPkcD+dfTzdme3GblE4y+jaWXLIvXjvxV7SRexSmK3lkiVvvbDgGuE8QeO/EPhXUiureHLa9sTJgXdq7IUQnqykHpXo9jpGq6va/arDyJ4WhM8ciTcSKMfd4681t7F2uzGNWPNaTsdJpMFzBd/aZ7n5B1eR8k/hXURaxpdqGaeZpR7AKB+JrL0X4dauLvTWvdQhS2uj+8MeS0fy5HB4JPSuyvfDvgPw3Hq9vqN1De3TQJNaw3LBph8p4RR6uOuO9CoFSxVNe7G7fkcT4r8aXmh6DeahaaG7pAoJab92gyDtyx7HHYVw3g2bxT4y0BvEfjCygsVmbNraRA8J2LZ6k16Zqcc/wAQNTtzfWslrpZhj82xlKsJHRtwZiOoHYdK0dasraCwW1tlAVR0A70qnLCG2pSUnJc2nkcp4K0z7Fql2yriOSXePyr0awZlDhyOp/KuX0GD7PEVIOV/iPeuhtpA5O05rii7s1nZI2l3GyaSHiQEbecHrk498A12NkF+yJIpVt6htyjAOfQVzmjWIniYOoO04yf4Tiur0y2eRbe02bXY7SvoP/1V4/E9W9CnhaUvek9vyPEUuatKb2R1+g6dHb2i3ZyZZVzz/CPStimxoscSon3VG0U4/SvvcuwcMHh4UIK1l+PU+dq1HUm5MCDS9qTtRkjtXcZh2oxxyaPpR9aAEA5paO3FAoAOKM+1HfNFABijFH0ooATvxS0uaTvQAduaMUn1paAClxSfWg9aACijIxRxmgA70uOKSjPpQAY96OT9KBRQAUlLSd6QGD4jsvNtVvIx80fD4HVf/rVzIY48s9D1Fegv5WwrKV2kYIboa4nUrWC0vSsEySxnkbWyV9jX5pxXg5YLFxzPDSs/tLz9PPqezgKqqQdCfyPAPHfg2TQfEkkkCH7HcEy25HQeqfgf0Irn1Hm6fJbPgEjp617/AOJba31Xw7JaXMZKKCyOgyyN2I/wrwa4tpIr1h3X8iPWvXwmLo4+iq1F+q7M9bDVnB+zqbnnmsabFPKbedRgnG7Gdpqtpdrq/h+SOKwvruwhRXWNIGHk4f72FIIGcV1Wt2AaU3Ea4P8AEKNP1CL7OFnAyBjkcGu2lUtodml9VdDptX1q70eCxvPFGoGODBjWF1Q5HTLKMmrulxM9yJ7e2ae4fHmTzksT9WPJqul9aNMUijQMDjhOv0rWs5L1pt0UThTjk8VpKrY6YTil7kTtdNzaWn7x9zkctj/PFR3UbTKzYOWGB3xTNNWWRRvB3H1rYkiVIcHGVHNcdWbkQ9HdmHGohVVA5xV+xVhKX/hHQVSdTJd5zwK1bbCgccegqIKxhVndWR2/hgb9MmY/e8wDP4V2vhqJW1N5G6onHHrXFeFX3Wl1GOdrKx/Ku18OP/xNmBP3oz/MV4NVL+3qEp+X9feeRiLqjNI6ujnFHajNfqKPnAPTrQMdqOtA+tAB36UUe1L26UAJQPSjtSd80ALRSHrS/WgAzRkZ4zRR9aAAAd6O/SjvRQAdqDxQaMUAGOKO2KPpRj14oAOpxSfU1Xvb6CwtzLM2PRe7H0Fcpf67d3bMkbGGI8bFPJ+pr5/OeI8LlatUd59l+vY6sPg6lf4du51Fxqlja5Etwm4fwg5P5VnS+J7VT+6glf3OFFcrHG8jhUUsT2FWRYz4O4bT2yRXxT4qzjHN/U6Vl5K/47HpLAYel/Ekar+Krg/ctY19yxNRf8JHqBzg264OMYJz9Kzfsh34Mi9OtP8AssKL806gjnnGKI0uJ68vebS9Uhv6lHYtSa/qchIWdIx3wo/SmLqV9IvzXkvXrnFUZJLZG5nXHf5uTVO41BY4f3RJx68CrXD+e1pXrVf/ACZ/oT9Ywy0jH8DTlm3ZMjM5P95qzp7iGIkyzRp/vMBXP3Et1ezhWZwvsapHTWPLnfg4Nb/6jVK1vrFf7l+rY1j1H4ImhrHivTNLsjKZPOYkIoXgFj0GT7145rGo29hBPd3skaE5aONmwWY9FA613fjPwydd8AalpVvlLiSLdAQcHzFO5f1GPxr5MnvZzOHmkkaUHB81iWBB6c985Fe7gsow+TQcKKbct22VSc8XJSk7WPY49S0/WLI/ZyBMBlon+8v+I96zf7OJ3lF4P6Vx9ukrItzC8isvO5Dhl9xXTaZ4kltSBqEQmU9Zoxyfqvf6jFHOnuezGLWxpWFk6vwNrZ7iuq05xHcbcZOM81n2usaBeKGS7iVwMYZtpH4HFXhf6fEQ4u4v++xVLltubwnY6y1uh5QJhwT04qG5vRIrLuwM4zWJHrcc0Yjtfn7ZHA/OrdvbyO3mSnJrGckKV2W4Yg7gqDitKNCo6Uy0gBGcYq0R847VFzKSsdF4T4a5R+pQMPwNdnpEyw6zAScZbb+YxXA6HdiDWIhkBXUpz69q61GdJVdeqkEGvnM/m6FfD4uK+F/k7nBKHM5wfU9Gz2NLisfTteguUCXJEMuccnhq2Ac85r9LwOYUMbTVShK6/Fep81VpTpvlmhMUoxiiiu0zDFB60ZNHegAo70UdKAAjFID7UuO+aOO1AB+OaD7UAECjn0oABRjtRSc0ALR70Gk6nFAB3zUN3dRWdo9xM2EUfn7VN0Fcn4kvPPvRaI37uLlgO7f/AFq8XP8ANVluElXXxbL1OnC0PbVFHoZl5ez39000x9lUdFHoKd9njtrb7TfP5adVXu1FssMam6uAPLTpn+I1gXF9Nq2otOzfuwcIvYCvieHOHv7Qf9oZh73M7pPr5v8AQ9TF4r2X7qlobA1V3DCxt0hU/wARXk1XT7begmW4l4OCoOMflVmyt8IDir1lAqa9JFjieLeP95T/AIGv0ulQhSiowSS8tDx3Jt3ZnDTWC8lifc1E9jh9kqAg+orqjbqeQKils0kgbeM45B7iteUSZyrac8Mg/eP5RPBH8NNeya2m/eIJFbo2M10ot0khMbjOeDj+dVlhBRoJhkqcCjlHcwntotwdOCO1NltwMSKOMfN/jW2dPBOS2QPXrUIsXTnsalopMxmtN/FfMvxv+Hc/hvxSPEdjATpuqSZbaPlhuOrKfQNgsPfcK+tUtBtBUcD9Paq2t6DpniDw7daLq9qtzZ3KbJIzwfUEHswOCD2IrmxOHVaHKdOHxLoz5uh8W6VjyU5BBGQa1jYLINyYQnt2NS+MfAmt/DvxULK9L3Gk3Ln7DqIXCy99j/3ZB3Xv1HHTQ06MyQrle3Wvlq9KVKTjI+soVY1YqUdjH/sjPzOmM9+oq7Zads44wOhArqbW0V0A2kVPLpacMoBJ9Kyvc2skN0i3EYBJ5z2rp4pQcBBn1xWJaIEGdgyPWtqwIZgMfgKaE2btsmIeD1HftTnTDcUxW2DHX2qeMBxz+NWtdDmmQPGfschDFWCkqw7EDINdpaa5pf8AZ8Jvr2C2mKgHzmC5bHUE8GuRmX5Vi2lg5wQPTv8ApTdRjtpNMuI72JHgMbb1YZBGOlWo05xdKrHmi+hx16XtLSTs0d/K2xwvOD7VZg1bULZQsNy4QdFPIqfw/wCG3h8A6LZ3EsoubeyiRzKdxbC9G9wDjPtTbrS3gJGOxIxznHWvBx/CGOw1V18tqaPpezXl5nBDH0pLkrI3NO8RQz4jvFEL/wB/+E/4VtRTRTR+ZDIrqehU5rzhWyfl6VNBcXFtKJLeVoz6qetLCcY4zAtUMwpN267P/Jk1Mup1feoyPROoox71ylv4mu4sC4iSYeq/Ka1rfxBp0+A0phY9pBj9elfYYLifLsXpGpyvs9P+AefUwVanuvuNWg5PakWRGUMjKwPcHNBOa+gjJSV0zkF5xRRzjGaB15pgHX2ozR3o4oAOMUcY6UdRxQM96AAZoOfWjnHWk5zwaAIrqcW1lLcHoik/WuD3PPKzscuxLHJ6k11XiOYJpIizhpGAx7Dk1zdkitcrnJK/N7f5zX5lxXUeNzOjgE9Fa/q/+Ae1gEqdGVUoeJJDDYraocZAU49T/wDWz+dZ2nxBVAxzRr9w0zRydVMzn8B8o/lWnHaiOG1uFHySxBs+/ev0ehRjSgqcVojy5Sbd2XtLPm2skZx5tu+1h6g8g1YkYQavYXGeFm2N9GBH9RVSGRbLV4Ls8RTAQTe2fun8DWhqsLC2fA+ZCGB+nIroWxBuSRBX6cUwr14qyjCe1SVejgN+dQHIyKCTNgXLMv8AdJX+ops0W2cOB14NPgwNUniH8Shx+BqxOnOCOvemht6lcxDb0qIoBE3FXVXdH0qNo/3ZGKLDuVLVA8hU9Dwf6VObUDIIz7021AW4I9avbtj7WHysetIGzG1bQNK1vRbjSdYsIb2ynXEkEoyG9CO4I6gjkdq8O8Q/CbVfDMj3GimbVNIzkHGbi3Ho4H3wP74/Ed6+jfLDKGByKgeMocrx3zXLicJDEK0tzqwuMqYeV4vTsfMFjCsZBJ61rNbCQD5fccdK9k1fwXoOtyNPPaG1uTybi2wjE+rDo1cvffD3VrNC2nywagg6Lnyn/I8H8DXgVsrq037quj6GjmtGpo3ZnnT2wjPU49qsaYQ14q4JHP0q5qWmanbFkvdLvLU/3pIiB+YGKTS7ZI8yl1GR0yK4JQlHRo9FTi1ozRKFmCqMDuatxgImCfxqslxAjHfIuT7iporTV9WJj0nTbi6JO1WjQ7R9WPGK1pwlL4Uc1WSjrJli3dHkeRnXYBsx3znJ/pW34Y8NP4i1WPULlCNHt3D5I/4+pFPCj1QHknuQB61Z8P8AwynBjl8T3W+JeRYwtkN/10fuP9kce5r0YPFBCsEMaIiDaqoMBQOgAr2sJl7up1V8jwsXj1ZwpP5kkkuxDnis9WFxd7h0jB/76P8A9all8yaTYDyeeegHqfanlRBbfugTnoe59TXsnkWsZlzYW3mlimM/xJwazJrWVZRsAdMduD+Vbcsc0sbNjaAM5qL7KHiSRmx8ua5cVgqOKhyVoKS8zSFSVN3izHNjJuLRN9Fbg0ySGaLPmIw9+orWSJ57jyYXbg8n0q9JaRxJ8z4IHJJr5HGcC4KtrQbg/vX3P/M7oZnUjpLU5yG5nt23QTPGeh2nFbtj4lYER3yZHTzE4/MVUmjgugTGTleCQOKzZIZYyzFPlB6jpXzdbBZvw/L2lGTlDy1XzXQ61PD4tWkrM72KeK4TfDIrr6qc1L7VwFtcz2spe3lZG9uh+orr9L1OPULbJ+WVR86/1HtX1+Q8UUsy/dVFyz/B+h52KwMqPvLVGh7daKM8UZ5r6s4Q79aO/WjvRx7UABFH5Uc5oz2oA5bxPOGvIIB/ApY/j/8AqqlZlY7K4uGwBGh5PsCabrEnn65cMOAGCZ+gxVHWJWtvBUij5XuGES/8CbH8s1+XZW3juIqlZ7Rv+GiPcqr2eEjHv/w5k3dsX0qLPLBFJHucsf51s6DJ9u8MG3P+ttHIHrt61UvmSG9i4xFIoUn3AwD+lLpztpXiBZQP3E/yuB296/UVueR0NR7YXFo8LDhx19DVu1uGvNExN/x8Q/upff0P41JND5U2U5U/MtViyWmpLcniCceVOPT0P4VQjb0KYTaDCG+9HmMn6HFXJI+azNAPl3F/ZsfuS7wPqK2WFBD3MHBj8TQqejoy/Wr10u2ME9uKq6iNmt6dOOB5uxvxBrQvwfIY47U0NlaLle/rTXX5CaW0O6AHrjipHQ7SaYrmcnyXOfetF1DxAjqKoSDEhrQgIaH1FSUyCGUxyFCflJqy2wgDgn0qrMpDZHWnxkSxYPUUCaHGMbuKVYsjBpivIm5SM4HGakW4iYDcpFADhGV4ViB6Z4prWkEjZltbdz6tEp/pU6eU65WQVJ5YJ65pNJ7gpNbFSLS9PRvMSwtEb1WFQf5VeQhF24AA7Umwgf1qORT3cD8c01FLZCbct2JNLnhRVZUeRjt6d2PQVMnlEkAFwOpPSmXExWElsAdAB2oGiIsrXAtoiSOC792NWpUAQccYqppseXaVupNXpRyKBPcqTAC0ZemeKz7qUJCqDgBcVdunwCM9Kzo0a5vdp5Ve1DZRf0uIwWrTOPmfnmsvU7l7iYQRElnO1QK2rlxDZ7RxxWTo1t5+rNcuOE6Z9aH2Bdy8tmtjZJbJyxHzN6mqdxGIWjAXc8jbQK15hmUseaoov2jWUYj5YVz+NJpNWEjOvbAxsXiUAjqo7+4qlDczW9ws8D7XXn0z/jXUXEasucdK5u/gEUodeFYnPHAP/wBevzXirIvqn/Chg/ds9Uunmv1PXwOJ9p+6qHY2F7HqFklwnHZh/dPcVarkfDl6YdRNqzYSYcD0YV11fWcPZp/aODjVb95aP1/4JwYuh7Go49A9zR70d80fWvdOUKO+M0UZ9qAPPXkaSZ5Dkkkt061n+LLqKE6RZyZCLJ5rj2Ax/U1fthvuoxuwCwrn/E7C68XpE/IRFj69M8n9SK/NuAqTmq2Ilu3b9T2syduWBu6vasdPtmZMYXAKsGBzz/WobB0uESCXd5kZxyvpWhpRXVPCggkP7yLMZ9iKzGD2N/DeLwFbbIP0r9KPIR2dtEs1nsLBgOhB6VUntAwe3mH3hirMOAFnQnaw4ZasTASw/vRgdpF6D6+lUTsZOjs8GthJc7/L8lz/AHgOVP5ZH5V0xPNc1dK8F1b3gI3RuFbH8S10qMHiDe1IGYmst5bxMeiyoc/8CrSvObT14rK8SPssjJ6EH8jWtMQ9kGHcUwM/TmyGX3q6y8EVm6acXDr/ALVar8ChgzMnTEmM1Ys2+QqabOOSQKba8TYzSH0LEy5zkVUUmOTg1oOAVyKpyrhs44oBMmVlfmkaAYyDUCSbJMdjVlWyOO1MAWAbeVBp2EjHzEj6Ggs+OtNEXzBpDSEN3sx6kJ7nrSEtNIVXIXvTmHmScZ2gVLGoQAD86AJAqQxBRxxWZdP5kgUdKuTyYU85qhGC8/PrQNGnaJsgBNLK3tUiDEYFQXDALQLqZ924ztqXS4OWcjrVWT55Bj1rZt4xFb+mRQNlDVGwhUVJo0Pk2RcjlqqX5LzBfU1rW4EdgoxRYXQr3Mm1T60yxj2xs5HLU2T95PtHSrioEUAdhQHkRyjAA7scVQv7VHtyD1Ixn37VdUmW4LAfKvyj+tJcRb4nx6cVliKMa9KVOaumrFRk4NNHJRyPBdpKvDo2ePUV31tOlzaxzxnKuMiuIubcpcSY2gffGevvXS+HZxJpPl45iYr/AFr834SnUwWYVsDU2d7eq/4B62YJVKUaqNfkGijHOaOtfpZ4wduaBRSUAcFYp/pmSOgJrkNbGzxHczAjP2gEn8q7KzYmdiRzj+tcTqp82eeQfxysf1r4vgeioZfzLq2enmMr1TqvDkwtvEN1Ys3yzKJk+vQ1papZDLjb8rjmuakm+yXNhqi5+ULuI/ukc13jhLuwWZOcjrX2y7Hnmd4eui9q1jOcvGcDPpWxG5jYxPyp9a53y2tb4TJkY64rokdLq3WRME0IGZepK6QyRp95gSh7E+hrZ0q4F1o1vcDoyCqdzCLq0aI8OOQah8MzsbCa3cYeGVlI/WmJ7DfFEZbQrhkHKLux7d60LaXz9Ct3zndEp/SoNVAdfLblZMxt9CMVB4elMnhK1LfeRDG2fVSVP8qYhmnP/wATORfetuQfu+OtYFkca447GugfmM4pMCmV3E1BGdlwKnjYF2qB+Js0WBMv8ketQyLlecVOnMYPtTCB3osCKLpg59KdC5BwT1OKsvEGXIGaptmOZc9M0hmgNu8j0pH54quJgb1lOeelWG6U7CGdBgDrSlscU35gMkGmse1FhkU7/KRSWa7pM44psvzNirVlGQpJxSG9i0T8tULuTANXHOFNZd027PNBKC2jMs4zWxJhYMe1UrCPgMat3P8AqaED1MiQb7wDqK1JDthUDjjpWdCpe8z71oS/NMV7DiqBkcERMm49SaLqfy42K9WOBVgERxM/ZRms+EG5ufNPKJwPc0gLdunlwgHrjk+9K+MYpwHHPao3PB9cZoEc7qUbLIMDkEj+tWvDE22/lgJwHXcB7j/9dLq6boA2OSoP5VQ02YW+swP0XfgnPY//AK6/L86/2DPqWI2Umvx0Z7VD97hZQ7HcfpQcUDpRX6ajxQ/Kk5zxS9+tFAHBQHZHNJ02rnn8TXFXILQQ578n8ea66Zyml3bnqIz+eK5i9TZHHx0xXzPCEOXK6fz/ADZ349/vmaVtF9q8NQ7hyFK10PhK+Mlk2nzNl4uBnuOxrB0Rg+ltF/dkI/rRHI+mavHeJkLnbJ7ivp/M4/I7K8ttr5xUVqzwTbozlf4lrRDx3dksqnIIzmqfllZcgdDVCuXmKyJvTk/rWbpziDxLcQ9BOgkH1HB/pV6M45XiqF2Ps+r2d2o483Y2PRuP54pgi5rXyW+4DuDWboMm2zvbYEfu7uUAexOf61qa7j+zGcY4xWForFNR1BOzTs1HQRatzt1th04ro+DB+Fc22I9aDeq10ETbrcH25pAVYuJSp9abMp3jPr1oXAuTUky9OO9MRZTiJaUij/lkPag8gEUgBfpmql3FwSKtpwDmmzruXpQBks+253D2rShbfGCetZ0yYk/CrFnLztNMZcYDHNQMSW5qd+mRUDetJAiuBvm29vStJFCx4AqnFF++3VczjFAMinbAxmsxwWk281fuTkYqCKPdOMiiwGhbIFiGfSmXbARkVOBtQAVUuDlCKEIisV3T7qsj5pCfUmmWabUZsdBTouHNMCHU3dLFLeP/AFs8gRfp1Jqe3t1gt0jXsPzoljEmoxu3PloQo9Cep/QVK/DYNIBkjZIVB9aaQqxkE5J7Clkk2Jnge1MRWOM/Uj+VAFS9iV7fGeQcYx2NcyMo/uDXW3A3RSr7ZFcvcqFunX/aJr854/oe5Rrro2v1/Q9bK56yid3C4khSQdGUGndqo6PL5uiW57hdp/Dir/AFfc4Kt7ahCr3Sf3o8ypHlk4gMUd6QfhS9O9dRB5zdr/xJLojnIC/XJrn9WjIttwHIrobv/kElf70qD9aytSQPaEd8ZrwOFo2yyl6fqduNf75jPDsmVnQ9chv0rRmjWeEg85BGKxNCcreOPUA4+hrfibEpIPGa+gWxy9S74Tv2Tfplw3zJ9zPcV0M8e181xV4klpdR31uDujOTjuK7Kzuo9R0xLhCCSuTVIT7ixZznPWoNZt2l0ebZ99V3Lj1HI/UVaRcdqkcboSh5BFAFHUpxd+GYp06S+WfzIrHsB5d+zn+OZ8/99GrlqD/wilzaMfmtJyn4Bww/Q1VlHlvkdpCf1NMC3ejbfRt74Na9rLmJgT0FZd1+8bIHuKs2rfKVPekSTkfvST61Mfm61H3zwSalUbu1MCYHKYFKAdmDTBwetSrzQAgBPtTnHyYxQeDS9RUgZF2uJPwqCF9kuKtX6kOPpVJThs4qijYRtyCmMO1Mt3+UCpnOaRIikD2pd241CSQKcmSB2pgJMdxAHWpoI8cnFMK8gCrCjCCgBXbHSoWTd2qUjLUoUY5FICP/AFdsffiiEZaluDhFWiNhFbvKeiIW/SmAoZVmY9ST0ofnLE/WqtqGWJWc5bGSfU0+eXZETnk0ARs3m3GOy9atIPl9zzVe3iIj5HJ5NWScKTSBkRXezD1yP0rl75SLon+8M11cf3h+Nc3qymO46cAstfJ8aUFUy5y/laZ35dK1a3c2fDUu/S3jzykh/I81tDpzXMeF5gLmeEnllDD8P/110/GM1twpiPb5ZSfVafczPHQ5a0g5o7cijpRmvozkPOroj7HAD/FOD+QNUrtd1sxJ4PSrd7krYoeMu5H0xUVwh8o9wBXkcOw5cuoryR1Yv+NI53SD5euJGejZXmuiibEretc4uYdfgboPMHNdEoHmsMc7iRXsIwRpiETw7cZyKr6NdSaXqxtZM+RIflz2NXrXHl8E+1RX9p5sYZR8wOc1TBHSHHDLyD0NO6isnR74vH9nnPzDoa2Bge9BLMpF8rU9ShK8TW6zAepGVP8A7LWbcEOOP4ua2LsbdStJBjDFoD9GXj9VFYatuhRu+P8A61MC5E5ZBn0xVqM4wR0rPhY4J9Ktxvg4zS6gzSjOcCp1I45qnG3IqyCNvBpiJgpJzUinHFQK5I4NPhlDnBPI7UmBM33cjrUaN81PboQKq7itx7U0gIr8ZI+lUCmGBHStG+BDgjuvSqQGBk9PSmhk8LYUHr71OX9DVQHEZAqZWxjP0zSsIU9cmpox8tRcE8VKrDpQBKB82ak9qjU5qVfpSYC4xR1o7UnOKQENwfnFMnP+gMg/jIT8zTp/4ffmmTOqRRA9Scj/AD+NV0GBIVcelVEJub3v5cfX3NJPIxARBl3OAKu28AggWMc45Y+poDYmUYHPU0jcnFOHJppFJCFX7/4Vha5Hy5A6EN9Aa3F5c1m6umYmPqn8q8rO6Cr4GrTf8rN8NLlqxfmZugSbNcjXqGBXP4Zrsu3WuCsJRFqtvJnAEgP0BrvOtfL8B1b4SpS/ll+aOzNI2qJ90LyOtB5oNFfdHmH/2Q==" alt="">
+    <div>
+      <h1>Смешанные числа: занимаем единицу</h1>
+      <a class="handle" href="#">@SonyaMath</a>
+    </div>
+    <div class="hdrRight">
+      <select id="jump" onchange="goTo(+this.value)" title="Все задания" style="font:inherit;font-weight:700;border:2.5px solid var(--ink);border-radius:12px;padding:4px 8px;background:#fff;max-width:280px"></select>
+    </div>
+  </header>
+  <div class="topbar">
+    <span class="secTag" id="tag"></span>
+    <span class="stepNo" id="cnt"></span>
+    <div class="bar"><div id="bar"></div></div>
+  </div>
+  <div class="card">
+    <section class="left" id="left"></section>
+    <section class="right" id="right"></section>
+  </div>
+  <footer>
+    <button class="btn g" onclick="go(-1)">← Назад</button>
+    <span class="sp"></span>
+    <button class="btn yel" onclick="skip()">Пропустить задание</button>
+    <button class="btn" id="nextBtn" onclick="go(1)">Далее →</button>
+    <button class="btn g" onclick="togglePad()">✏️ Черновик</button>
+  </footer>
+</div>
+<div class="pad" id="padBox">
+  <div class="padbar">
+    <button class="pc on" style="background:#FF3EA5" onclick="setPc(this,'#FF3EA5')"></button>
+    <button class="pc" style="background:#FFE24B" onclick="setPc(this,'#FFE24B')"></button>
+    <button class="pc" style="background:#241B3A" onclick="setPc(this,'#241B3A')"></button>
+    <span style="flex:1"></span>
+    <button class="btn g" style="padding:4px 10px;font-size:13px" onclick="clearPad()">Очистить</button>
+    <button class="btn g" style="padding:4px 10px;font-size:13px" onclick="togglePad()">✕</button>
+  </div>
+  <canvas id="cv" width="460" height="300"></canvas>
+</div>
+<script>
+const PK='#ff3fa4', YL='#ffd84d', LN='#2b1630', WH='#ffffff';
+const fr=(n,d)=>`<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+const m=(w,n,d)=>`${w} ${fr(n,d)}`;
+
+// ---------- рисунки пироги ----------
+const INK='#241B3A', CRUST='#F4B94E', PEP='#B0123A', FADE='#FBE3F1';
+function wedge(r,i,n){
+  const a0=(-90+i*360/n)*Math.PI/180, a1=(-90+(i+1)*360/n)*Math.PI/180;
+  return [r+r*Math.cos(a0),r+r*Math.sin(a0),r+r*Math.cos(a1),r+r*Math.sin(a1)];
+}
+// pizza(size, taken): taken = true (вся пирог) или массив из 5 bool
+function pizza(size,taken,col,nn){
+  col=col||PK;
+  const n=nn||5, r=size/2, R=r-3, base=R*0.86;
+  const t=(taken===true)?Array.from({length:n},()=>1):taken;
+  let s=`<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" style="display:block;overflow:visible">`;
+  s+=`<circle cx="${r}" cy="${r}" r="${R}" fill="${CRUST}" stroke="${INK}" stroke-width="2.2"/>`;
+  for(let i=0;i<n;i++){
+    const [x0,y0,x1,y1]=wedge(r,i,n);
+    const big=(360/n>180)?1:0;
+    const on=t[i]?1:0;
+    s+=`<path d="M${r} ${r} L${x0*0.86+r*0.14*0} ${y0} " style="display:none"/>`;
+    s+=`<path d="M${r} ${r} L${r+base*Math.cos((-90+i*(360/n))*Math.PI/180)} ${r+base*Math.sin((-90+i*(360/n))*Math.PI/180)} A${base} ${base} 0 0 1 ${r+base*Math.cos((-90+(i+1)*(360/n))*Math.PI/180)} ${r+base*Math.sin((-90+(i+1)*(360/n))*Math.PI/180)} Z" fill="${on?col:FADE}" stroke="${on?INK:'#c9b4c8'}" stroke-width="${on?1.6:1.2}" ${on?'':'stroke-dasharray="4 3"'}/>`;
+    if(on){
+      const mid=(-90+(i+0.5)*(360/n))*Math.PI/180;
+      [[0.5,0],[0.72,-14],[0.72,14]].forEach(([k,d])=>{
+        const a=mid+d*Math.PI/180, rr=base*k;
+        s+=`<circle cx="${(r+rr*Math.cos(a)).toFixed(1)}" cy="${(r+rr*Math.sin(a)).toFixed(1)}" r="${(base*0.09).toFixed(1)}" fill="${PEP}" stroke="${INK}" stroke-width="0.8"/>`;
+      });
+    }
+  }
+  s+=`<circle cx="${r}" cy="${r}" r="${R}" fill="none" stroke="${INK}" stroke-width="2.2"/>`;
+  return s+'</svg>';
+}
+const whole=(sz)=>pizza(sz||96,true);
+const fullYl=(sz)=>pizza(sz||96,true,YL);
+const fracPz=(lit,sz)=>pizza(sz||96,[0,1,2,3,4].map(i=>i<lit));
+
+// ---------- перетаскивание (тянем копию пироги) ----------
+function setupDrop(onDrop){
+  let used=false;
+  document.querySelectorAll('.pzd').forEach(src=>{
+    src.onpointerdown=e=>{
+      if(used) return;
+      e.preventDefault();
+      const g=src.cloneNode(true);
+      g.classList.add('ghost');
+      const r=src.getBoundingClientRect();
+      g.style.cssText=`position:fixed;z-index:60;pointer-events:none;width:${r.width}px;height:${r.height}px;left:${r.left}px;top:${r.top}px;opacity:.9`;
+      document.body.appendChild(g);
+      g._ox=e.clientX-r.left; g._oy=e.clientY-r.top;
+      g._pid=e.pointerId;
+      g._mv=ev=>{ g.style.left=(ev.clientX-g._ox)+'px'; g.style.top=(ev.clientY-g._oy)+'px'; };
+      g._up=ev=>{
+        window.removeEventListener('pointermove',g._mv);
+        window.removeEventListener('pointerup',g._up);
+        const a=g.getBoundingClientRect(), dz=document.getElementById('drop');
+        const cx=a.left+a.width/2, cy=a.top+a.height/2;
+        const b=dz.getBoundingClientRect();
+        const hit=cx>b.left&&cx<b.right&&cy>b.top&&cy<b.bottom;
+        g.remove();
+        if(hit && !used){ used=true; onDrop(); }
+      };
+      window.addEventListener('pointermove',g._mv);
+      window.addEventListener('pointerup',g._up);
+    };
+  });
+}
+
+// ---------- уроки ----------
+// th: теория / шаг; tk: задание с ответами
+function pieN(n,k,sz){
+  return pizza(sz, k>=n?true:Array.from({length:n},(_,i)=>i<k), null, n);
+}
+function mixPies(w,k,n,sz){
+  let h=''; for(let i=0;i<w;i++) h+=pieN(n,n,sz);
+  if(k>0) h+=pieN(n,k,sz);
+  return `<div style="display:flex;gap:5px;flex-wrap:wrap;justify-content:center;align-items:center;max-width:520px">${h}</div>`;
+}
+function drawPair(a,b){
+  const n=a[2], sz=a[0]>=6?26:(n>=7?34:40);
+  return `<div style="display:flex;gap:24px;justify-content:center;align-items:flex-start;flex-wrap:wrap;margin-top:6px">
+    <div style="display:flex;flex-direction:column;gap:4px;align-items:center"><div class="lab">Было: ${m(a[0],a[1],a[2])}</div>${mixPies(a[0],a[1],a[2],sz)}</div>
+    <div style="display:flex;flex-direction:column;gap:4px;align-items:center"><div class="lab">Вычитаем: ${m(b[0],b[1],b[2])}</div>${mixPies(b[0],b[1],b[2],sz)}</div>
+  </div>`;
+}
+
+/* ---------- пошаговая теория «сложение с переносом» ---------- */
+const PZ_STEPS=[
+ {t:'btn', label:'Как считать?'},
+ {t:'ch', q:'Что нужно сделать?', opts:[['Сложить',1],['Вычесть',0]], line:`${m(3,4,5)} + ${m(1,3,5)}`, hint:'Друг пришёл ещё с пирогом, и нужно узнать, сколько вместе, — значит, складываем.'},
+ {t:'num', q:'Складываем целые: 3 + 1 = ?', a:4, line:`3 + 1 = 4`, hint:'Складываем целые с целыми: 3 и 1.'},
+ {t:'frac', q:`Складываем дробные части: ${fr(4,5)} + ${fr(3,5)} = `, a:7, line:`${fr(4,5)} + ${fr(3,5)} = ${fr(7,5)}`, hint:'Знаменатель 5 не меняется. Числители складываем: 4 + 3.'},
+ {t:'ch', q:'Какая получилась дробь?', opts:[['Правильная',0],['Неправильная',1]], line:`${fr(7,5)} — неправильная`, hint:'Числитель 7 больше знаменателя 5. Такая дробь больше одного пирога.'},
+ {t:'num', q:'Нарисуем 7 кусочков. Сколько кусочков нужно, чтобы собрать один целый пирог?', a:5, line:`1 целый пирог = 5 кусочков`, hint:'Целый пирог — это пять пятых. Значит, нужно 5 кусочков.'},
+ {t:'board', q:'Перетащите 5 кусочков в «целые пироги» — они соберутся в один целый пирог. Оставшиеся 2 кусочка перетащите в «дробную часть».', line:`5 кусочков — в целый пирог, 2 кусочка — в дробной части`, hint:'В «целые» должно попасть ровно 5 кусочков, в «дробную часть» — 2.'},
+ {t:'num', q:'Сколько теперь целых пирогов?', a:5, line:`4 + 1 = 5`, hint:'Было 4 целых пирога, и собрали ещё один.'},
+ {t:'frac', q:'Сколько пятых осталось в дробной части? Впишите числитель.', a:2, line:`${fr(2,5)}`, hint:'Осталось 2 кусочка из 5, значит 2 пятых.'}
+];
+let PZ={idx:-1};
+let PZ_INSTALLED=false;
+function pzInit(){
+  PZ={idx:idx, s:0, lines:[], hint:'', done:false, loose:[0,1,2,3,4,5,6], wholeLoose:0, wholeCount:4, fracCount:0};
+  if(!PZ_INSTALLED){ PZ_INSTALLED=true; installPz(); }
+}
+function pzSlice(sz){
+  const r=sz/2, R=r-3, base=R*0.86, a0=-Math.PI/2, a1=a0+2*Math.PI/5, mid=(a0+a1)/2;
+  const P=(rad,a)=>[r+rad*Math.cos(a), r+rad*Math.sin(a)];
+  const [x0,y0]=P(base,a0), [x1,y1]=P(base,a1), [u0,v0]=P(R,a0), [u1,v1]=P(R,a1);
+  let cher='';
+  [[0.5,0],[0.72,-14],[0.72,14]].forEach(([k,d])=>{
+    const [cx,cy]=P(base*k, mid+d*Math.PI/180);
+    cher+=`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${(base*0.09).toFixed(1)}" fill="${PEP}" stroke="${INK}" stroke-width="0.8"/>`;
+  });
+  return `<svg width="${sz}" height="${sz}" viewBox="0 0 ${sz} ${sz}" style="display:block;overflow:visible"><path d="M${r} ${r} L${x0} ${y0} A${base} ${base} 0 0 1 ${x1} ${y1} Z" fill="${PK}" stroke="${INK}" stroke-width="1.6"/><path d="M${u0} ${v0} A${R} ${R} 0 0 1 ${u1} ${v1}" fill="none" stroke="${CRUST}" stroke-width="4"/>${cher}</svg>`;
+}
+function pzBoard(){
+  const can=PZ.s===6;
+  const loose=PZ.loose.map(i=>`<div class="pzp" data-id="${i}" style="cursor:${can?'grab':'default'};touch-action:none;user-select:none">${pzSlice(40)}</div>`).join('');
+  const wh=Array.from({length:PZ.wholeCount},()=>`<div>${pizza(36,true)}</div>`).join('');
+  const wl=Array.from({length:PZ.wholeLoose},()=>`<div>${pzSlice(40)}</div>`).join('');
+  const fz=Array.from({length:PZ.fracCount},()=>`<div>${pzSlice(40)}</div>`).join('');
+  const box=(id,w,inner,h)=>`<div id="${id}" style="width:${w}px;min-height:${h}px;border:2.5px dashed var(--pink);border-radius:14px;display:flex;gap:4px;justify-content:center;align-items:center;flex-wrap:wrap;padding:4px;background:#fff8fc">${inner}</div>`;
+  const brace=(w,label)=>`<svg width="${w}" height="10" viewBox="0 0 ${w} 10" style="display:block"><path d="M3 1 Q3 7 12 7 L${w/2-6} 7 Q${w/2} 7 ${w/2} 10 Q${w/2} 7 ${w/2+6} 7 L${w-12} 7 Q${w-3} 7 ${w-3} 1" fill="none" stroke="${INK}" stroke-width="2"/></svg><div style="font-size:13px;font-weight:800">${label}</div>`;
+  return `<div style="width:100%;display:flex;flex-direction:column;align-items:center;gap:4px">
+    ${box('pzLoose',400,loose,46)}
+    <div style="display:flex;gap:18px;align-items:flex-start;justify-content:center">
+      <div style="display:flex;flex-direction:column;align-items:center">${box('pzWhole',230,wh+wl,52)}${brace(230,'целые пироги')}</div>
+      <div style="display:flex;flex-direction:column;align-items:center">${box('pzFrac',150,fz,52)}${brace(150,'дробная часть')}</div>
+    </div></div>`;
+}
+function pzRight(){
+  const tet=`<div class="tet">${PZ.lines.join('')}</div>`;
+  if(PZ.done) return tet+`<div class="ok">Готово ✓ Нажмите «Далее».</div>`;
+  const st=PZ_STEPS[PZ.s];
+  const hint=PZ.hint?`<div class="hint" id="hint">${PZ.hint}</div>`:'';
+  if(st.t==='btn') return tet+`<div class="ansrow"><button class="btn primary" onclick="pzNext()">${st.label}</button></div>`;
+  if(st.t==='ch') return tet+`<div class="ask">${st.q}</div><div class="ansrow">${st.opts.map((o,i)=>`<button class="btn" onclick="pzChoose(${i})">${o[0]}</button>`).join('')}</div>${hint}`;
+  if(st.t==='board') return tet+`<div class="ask">${st.q}</div><div class="ansrow"><button class="btn primary" onclick="pzCheckBoard()">Проверить</button></div>${hint}`;
+  const inp = st.t==='frac'
+    ? `<span style="display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 6px"><input id="pzIn" class="ib" inputmode="numeric" maxlength="2" autocomplete="off" style="margin-bottom:2px"><span style="width:52px;border-top:3px solid var(--ink)"></span><span style="font-weight:800">5</span></span>`
+    : `<input id="pzIn" class="ib" inputmode="numeric" maxlength="2" autocomplete="off">`;
+  return tet+`<div class="ask">${st.q}</div><div class="ansrow">${inp} <button class="btn primary" onclick="pzCheckNum()">Проверить</button></div>${hint}`;
+}
+function pzRender(L,R){
+  if(PZ.idx!==idx) pzInit();
+  const it=ITEMS[idx];
+  const board = PZ.s>=5 ? pzBoard() : '';
+  L.innerHTML=`<div class="sec">${it.sec}</div><h2>${it.title}</h2><div class="cond" style="font-size:15.5px;line-height:1.35">${it.cond}</div>${board}`;
+  const nb=document.getElementById('nextBtn'); if(nb) nb.disabled=!PZ.done;
+  R.innerHTML=pzRight();
+  const f=document.getElementById('pzIn'); if(f && !PZ.done) f.focus();
+  L.scrollTop=0; R.scrollTop=0;
+}
+function pzRerender(){ pzRender(document.getElementById('left'), document.getElementById('right')); }
+function pzAccept(){
+  const st=PZ_STEPS[PZ.s];
+  PZ.lines.push(`<div class="line">${st.line}</div>`);
+  PZ.s++; PZ.hint='';
+  if(PZ.s>=PZ_STEPS.length){ PZ.done=true; PZ.lines.push(`<div class="line"><b>Ответ: ${m(5,2,5)}</b></div>`); }
+  pzRerender();
+}
+function pzNext(){ PZ.s=1; pzRerender(); }
+function pzChoose(i){
+  const st=PZ_STEPS[PZ.s];
+  if(st.opts[i][1]) pzAccept(); else { PZ.hint=st.hint; pzRerender(); }
+}
+function pzCheckNum(){
+  const st=PZ_STEPS[PZ.s];
+  const v=parseInt(document.getElementById('pzIn').value,10);
+  if(Number.isNaN(v)){ PZ.hint='Впишите число.'; pzRerender(); return; }
+  if(v===st.a) pzAccept(); else { PZ.hint=st.hint; pzRerender(); }
+}
+function pzCheckBoard(){
+  if(PZ.loose.length===0 && PZ.wholeCount===5 && PZ.fracCount===2) pzAccept();
+  else { PZ.hint=PZ_STEPS[PZ.s].hint; pzRerender(); }
+}
+function installPz(){
+  document.addEventListener('pointerdown', e=>{
+    const src=e.target.closest && e.target.closest('#pzLoose .pzp');
+    if(!src || PZ.s!==6) return;
+    e.preventDefault();
+    const r=src.getBoundingClientRect();
+    const g=src.cloneNode(true); g.removeAttribute('class');
+    g.style.cssText=`position:fixed;z-index:60;pointer-events:none;width:${r.width}px;height:${r.height}px;left:${r.left}px;top:${r.top}px;filter:drop-shadow(4px 6px 6px rgba(36,27,58,.35))`;
+    document.body.appendChild(g);
+    const ox=e.clientX-r.left, oy=e.clientY-r.top, id=+src.dataset.id;
+    const mv=ev=>{ g.style.left=(ev.clientX-ox)+'px'; g.style.top=(ev.clientY-oy)+'px'; };
+    const up=()=>{
+      window.removeEventListener('pointermove',mv); window.removeEventListener('pointerup',up);
+      const a=g.getBoundingClientRect(); g.remove();
+      const cx=a.left+a.width/2, cy=a.top+a.height/2;
+      const hit=eid=>{ const q=document.getElementById(eid).getBoundingClientRect(); return cx>q.left&&cx<q.right&&cy>q.top&&cy<q.bottom; };
+      if(hit('pzWhole')){
+        PZ.loose=PZ.loose.filter(x=>x!==id); PZ.wholeLoose++;
+        if(PZ.wholeLoose===5){ PZ.wholeLoose=0; PZ.wholeCount++; }
+        pzRerender();
+      } else if(hit('pzFrac')){
+        PZ.loose=PZ.loose.filter(x=>x!==id); PZ.fracCount++;
+        pzRerender();
+      }
+    };
+    window.addEventListener('pointermove',mv); window.addEventListener('pointerup',up);
+  });
+}
+
+
+function drawAdd(a,b){
+  const n=a[2], sz=a[0]>=6?26:(n>=7?34:40);
+  return `<div style="display:flex;gap:24px;justify-content:center;align-items:flex-start;flex-wrap:wrap;margin-top:6px">
+    <div style="display:flex;flex-direction:column;gap:4px;align-items:center"><div class="lab">Первое: ${m(a[0],a[1],a[2])}</div>${mixPies(a[0],a[1],a[2],sz)}</div>
+    <div style="display:flex;flex-direction:column;gap:4px;align-items:center"><div class="lab">Второе: ${m(b[0],b[1],b[2])}</div>${mixPies(b[0],b[1],b[2],sz)}</div>
+  </div>`;
+}
+const ITEMS=[
+// 0 — текст задачи, первое действие по кнопке
+{k:'th', lock:true, sec:'Задача', title:'Степан и вишнёвый пирог',
+ html:`<p class="cond">Степан купил ${m(3,2,5)} вишнёвого пирога.</p>
+ <p class="cond">Ему нужно отдать лучшему другу ${m(1,4,5)} пирога.</p>
+ <p class="cond">Сколько пирога осталось?</p>`,
+ draw:`<div id="act" style="display:flex;flex-direction:column;align-items:center;gap:14px"><button class="btn" id="showAct" type="button">Что делаем первым?</button></div>`,
+ post:()=>{
+   document.getElementById('showAct').onclick=()=>{
+     document.getElementById('act').innerHTML=`
+       <div class="big">${m(3,2,5)} − ${m(1,4,5)}</div>
+       <p class="cond">Как считать? Не получается</p>
+       <button class="btn yel" type="button" onclick="go(idx+1)">Дальше →</button>`;
+   };
+ }},
+// 1 — перетаскиваем все пироги вниз и вписываем число на одном экране
+{k:'th', sec:'Пирог', title:'Целые и дробная часть',
+ html:`<p>Степан купил ${m(3,2,5)} вишнёвого пирога.</p>
+ <p>Перетяните пироги вниз: целые — в <b>целую часть</b>, дробный — в <b>дробную</b>. Потом впишите, сколько целых и сколько пятых.</p>`,
+ draw:(()=>{
+   const W=250,F=160;
+   const brace=(w,label)=>`<svg width="${w}" height="12" viewBox="0 0 ${w} 12" style="display:block"><path d="M3 1 Q3 8 12 8 L${w/2-6} 8 Q${w/2} 8 ${w/2} 12 Q${w/2} 8 ${w/2+6} 8 L${w-12} 8 Q${w-3} 8 ${w-3} 1" fill="none" stroke="${INK}" stroke-width="2"/></svg><div style="font-size:13px;font-weight:800;white-space:nowrap;margin-top:2px">${label}</div>`;
+   const box=(id,w)=>`<div id="${id}" style="width:${w}px;min-height:84px;border:2.5px dashed var(--pink);border-radius:14px;display:flex;gap:6px;justify-content:center;align-items:center;flex-wrap:wrap;padding:4px;background:#fff8fc"></div>`;
+   return `
+  <div id="sortArea" style="width:100%;display:flex;flex-direction:column;align-items:center;gap:6px">
+    <div id="topRow" style="display:flex;gap:8px;justify-content:center;align-items:center;min-height:72px">
+      <div class="sp" data-k="w">${pizza(68,true)}</div>
+      <div class="sp" data-k="w">${pizza(68,true)}</div>
+      <div class="sp" data-k="w">${pizza(68,true)}</div>
+      <div class="sp" data-k="f">${fracPz(2,68)}</div>
+    </div>
+    <div style="display:flex;align-items:flex-start;gap:24px">
+      <div style="display:flex;flex-direction:column;align-items:center;width:${W}px">${box('boxW',W)}${brace(W,'целая часть')}</div>
+      <div style="display:flex;flex-direction:column;align-items:center;width:${F}px">${box('boxF',F)}${brace(F,'дробная часть')}</div>
+    </div>
+    <div style="display:flex;gap:24px;align-items:center;justify-content:center">
+      <div style="width:${W}px;text-align:center;font-weight:700">Целых пирогов: <input id="inW" class="ib" inputmode="numeric" maxlength="2" autocomplete="off"></div>
+      <div style="width:${F}px;display:flex;flex-direction:column;align-items:center;font-weight:800;font-size:18px;line-height:1">
+        <input id="inN" class="ib" inputmode="numeric" maxlength="2" autocomplete="off" style="margin-bottom:3px">
+        <div style="width:56px;border-top:3px solid var(--ink)"></div>
+        <div style="margin-top:3px">5</div>
+      </div>
+    </div>
+    <div id="sortMsg" class="res" style="width:100%;max-width:520px">Сначала перетяните все пироги вниз.</div>
+    <button class="btn primary" id="chkBtn" type="button" onclick="sortCheck()">Проверить</button>
+  </div>`;
+ })(),
+ post:()=>{
+   sortStage=1;
+   if(!window._sortInstalled){ window._sortInstalled=true; installSort(); }
+ }},
+// 1 — теперь легко вычесть
+{k:'th',sec:'Теория · вычитание',title:'Теперь легко вычесть',
+ html:`<p>Дробные части: ${fr(7,5)} − ${fr(4,5)} = ${fr(3,5)}.</p>
+ <p>Целые: 2 − 1 = 1.</p>`,
+ draw:`<div class="big">${m(2,7,5)} − ${m(1,4,5)} = ${m(1,3,5)}</div>
+  <div class="lab">Было: 3 2/5</div>${mixPies(3,2,5,44)}
+  <div class="lab">Стало: 2 целых и 7 пятых</div>${mixPies(2,0,5,44)}<div style="display:flex;gap:4px;justify-content:center;align-items:center">${Array.from({length:7},()=>pzSlice(38)).join("")}</div>
+  <div class="lab">7/5 — это одна целая (5/5) и 2/5</div>${mixPies(1,2,5,44)}
+  <p style="text-align:center">Проверка: ${m(1,3,5)} + ${m(1,4,5)} = 2 ${fr(7,5)} = ${m(3,2,5)} ✓</p>`},
+// 5–9 — практика: занимаем единицу (ввод числа)
+...[
+ [[3,2,7],[1,5,7],[2,9,7],[1,4,7],'Единица = 7/7: 2/7 + 7/7 = 9/7.','Целые: 2 − 1 = 1. Дроби: 9/7 − 5/7 = 4/7.'],
+ [[4,1,3],[1,2,3],[3,4,3],[1,2,3],'Единица = 3/3: 1/3 + 3/3 = 4/3.','Целые: 3 − 2 = 1. Дроби: 4/3 − 2/3 = 2/3.'],
+ [[5,2,9],[3,7,9],[4,11,9],[1,4,9],'Единица = 9/9: 2/9 + 9/9 = 11/9.','Целые: 4 − 3 = 1. Дроби: 11/9 − 7/9 = 4/9.'],
+ [[7,1,5],[3,4,5],[6,6,5],[3,2,5],'Единица = 5/5: 1/5 + 5/5 = 6/5.','Целые: 6 − 3 = 3. Дроби: 6/5 − 4/5 = 2/5.'],
+ [[10,2,7],[6,5,7],[9,9,7],[3,4,7],'Единица = 7/7: 2/7 + 7/7 = 9/7.','Целые: 9 − 6 = 3. Дроби: 9/7 − 5/7 = 4/7.']
+].slice(0,4).map((p,i)=>({k:'tk',sec:`Практика · задание ${i+1} из 4`,title:'Занимаем единицу',
+  cond:`Вычислите: ${m(p[0][0],p[0][1],p[0][2])} − ${m(p[1][0],p[1][1],p[1][2])}`,
+  draw:drawPair(p[0],p[1]),
+  subs:[{label:'',text:'',qs:[
+    {q:'Займите единицу из целой части. Запишите уменьшаемое:',t:'mix',a:p[2],
+     line:`= ${m(p[2][0],p[2][1],p[2][2])} − ${m(p[1][0],p[1][1],p[1][2])}`,hint:p[4]},
+    {q:'Теперь вычтите целые и дроби отдельно:',t:'mix',a:p[3],
+     line:`= ${m(p[3][0],p[3][1],p[3][2])}`,hint:p[5]}
+  ]}]})),
+// 11 — 5.279
+{k:'tk',sec:'Учебник · п. 32',title:'5.279 · Найдите разность',
+ cond:'5.279. Найдите разность:',
+ subs:[
+  {label:'а)',text:`${m(5,2,7)} − ${m(2,5,7)}`,qs:[
+    {q:'Запишите уменьшаемое после займа:',t:'mix',a:[4,9,7],line:`= ${m(4,9,7)} − ${m(2,5,7)}`,hint:'Единица = 7/7: 2/7 + 7/7 = 9/7. Целая часть станет 4.'},
+    {q:'Вычтите:',t:'mix',a:[2,4,7],line:`= ${m(2,4,7)}`,hint:'Целые: 4 − 2 = 2. Дроби: 9/7 − 5/7 = 4/7.'}]},
+  {label:'б)',text:`${m(8,1,3)} − ${m(5,2,3)}`,qs:[
+    {q:'Запишите уменьшаемое после займа:',t:'mix',a:[7,4,3],line:`= ${m(7,4,3)} − ${m(5,2,3)}`,hint:'Единица = 3/3: 1/3 + 3/3 = 4/3.'},
+    {q:'Вычтите:',t:'mix',a:[2,2,3],line:`= ${m(2,2,3)}`,hint:'Целые: 7 − 5 = 2. Дроби: 4/3 − 2/3 = 2/3.'}]},
+  {label:'в)',text:`${m(9,2,5)} − ${m(3,4,5)}`,qs:[
+    {q:'Запишите уменьшаемое после займа:',t:'mix',a:[8,7,5],line:`= ${m(8,7,5)} − ${m(3,4,5)}`,hint:'Единица = 5/5: 2/5 + 5/5 = 7/5.'},
+    {q:'Вычтите:',t:'mix',a:[5,3,5],line:`= ${m(5,3,5)}`,hint:'Целые: 8 − 3 = 5. Дроби: 7/5 − 4/5 = 3/5.'}]},
+  {label:'г)',text:`${m(6,1,9)} − ${m(4,5,9)}`,qs:[
+    {q:'Запишите уменьшаемое после займа:',t:'mix',a:[5,10,9],line:`= ${m(5,10,9)} − ${m(4,5,9)}`,hint:'Единица = 9/9: 1/9 + 9/9 = 10/9.'},
+    {q:'Вычтите:',t:'mix',a:[1,5,9],line:`= ${m(1,5,9)}`,hint:'Целые: 5 − 4 = 1. Дроби: 10/9 − 5/9 = 5/9.'}]}
+ ]},
+// пошаговая теория: сложение с переносом (как занимание единицы)
+{k:'pz', sec:'Теория · сложение', title:'Сложение с переносом',
+ cond:`Степан купил ${m(3,4,5)} вишнёвого пирога. К нему в гости пришёл лучший друг и принёс ещё ${m(1,3,5)} вишнёвого пирога. Сколько теперь у них вместе пирогов?`},
+// 12 — 5.280
+{k:'tk',sec:'Учебник · п. 32',title:'5.280 · Выполните сложение',
+ cond:'5.280. Выполните сложение:',
+ subs:[
+  {label:'а)',text:`${m(2,1,5)} + ${m(1,3,5)}`,qs:[
+    {q:'Сложите целые и дроби:',t:'mix',a:[3,4,5],line:`= ${m(3,4,5)}`,hint:'Целые: 2 + 1 = 3. Дроби: 1/5 + 3/5 = 4/5.'}]},
+  {label:'б)',text:`${m(4,2,7)} + ${m(3,6,7)}`,qs:[
+    {q:'Сложите целые и дроби:',t:'mix',a:[7,8,7],line:`= ${m(7,8,7)}`,hint:'Целые: 4 + 3 = 7. Дроби: 2/7 + 6/7 = 8/7 — это больше единицы.'},
+    {q:'Выделите целую часть из 8/7 и запишите ответ:',t:'mix',a:[8,1,7],line:`= ${m(8,1,7)}`,hint:'8/7 = 1 1/7. Прибавьте 1 к целым: 7 + 1 = 8.'}]},
+  {label:'в)',text:`${m(1,5,8)} + ${m(2,6,8)}`,qs:[
+    {q:'Сложите целые и дроби:',t:'mix',a:[3,11,8],line:`= ${m(3,11,8)}`,hint:'Целые: 1 + 2 = 3. Дроби: 5/8 + 6/8 = 11/8.'},
+    {q:'Выделите целую часть из 11/8 и запишите ответ:',t:'mix',a:[4,3,8],line:`= ${m(4,3,8)}`,hint:'11/8 = 1 3/8. Целые: 3 + 1 = 4.'}]},
+  {label:'г)',text:`${m(3,4,9)} + ${m(4,6,9)}`,qs:[
+    {q:'Сложите целые и дроби:',t:'mix',a:[7,10,9],line:`= ${m(7,10,9)}`,hint:'Целые: 3 + 4 = 7. Дроби: 4/9 + 6/9 = 10/9.'},
+    {q:'Выделите целую часть из 10/9 и запишите ответ:',t:'mix',a:[8,1,9],line:`= ${m(8,1,9)}`,hint:'10/9 = 1 1/9. Целые: 7 + 1 = 8.'}]}
+ ]},
+...[
+ [[2,3,5],[1,4,5],[3,7,5],[4,2,5],`Целые: 2 + 1 = 3. Дроби: ${fr(3,5)} + ${fr(4,5)} = ${fr(7,5)}.`,`${fr(7,5)} = 1 ${fr(2,5)}. Целые: 3 + 1 = 4.`],
+ [[3,5,7],[2,4,7],[5,9,7],[6,2,7],`Целые: 3 + 2 = 5. Дроби: ${fr(5,7)} + ${fr(4,7)} = ${fr(9,7)}.`,`${fr(9,7)} = 1 ${fr(2,7)}. Целые: 5 + 1 = 6.`],
+ [[2,4,9],[3,7,9],[5,11,9],[6,2,9],`Целые: 2 + 3 = 5. Дроби: ${fr(4,9)} + ${fr(7,9)} = ${fr(11,9)}.`,`${fr(11,9)} = 1 ${fr(2,9)}. Целые: 5 + 1 = 6.`],
+ [[3,5,8],[1,6,8],[4,11,8],[5,3,8],`Целые: 3 + 1 = 4. Дроби: ${fr(5,8)} + ${fr(6,8)} = ${fr(11,8)}.`,`${fr(11,8)} = 1 ${fr(3,8)}. Целые: 4 + 1 = 5.`]
+].map((p,i)=>({k:'tk',sec:`Практика · сложение ${i+1} из 4`,title:'Складываем с переносом',
+  cond:`Вычислите: ${m(p[0][0],p[0][1],p[0][2])} + ${m(p[1][0],p[1][1],p[1][2])}`,
+  draw:drawAdd(p[0],p[1]),
+  subs:[{label:'',text:'',qs:[
+    {q:'Сложите целые и дроби:',t:'mix',a:p[2],line:`= ${m(p[2][0],p[2][1],p[2][2])}`,hint:p[4]},
+    {q:'Выделите целую часть из дроби и запишите ответ:',t:'mix',a:p[3],line:`= ${m(p[3][0],p[3][1],p[3][2])}`,hint:p[5]}
+  ]}]})),
+
+// задачи с сюжетом (доп. примеры в конце урока)
+{k:'tk',sec:'Задача с сюжетом · вычитание',title:'Пекарня',
+ cond:`Пекарня испекла ${m(10,2,7)} кг вишнёвого пирога. Утром продали ${m(6,5,7)} кг. Сколько пирога осталось?`,
+ draw:drawPair([10,2,7],[6,5,7]),
+ subs:[{label:'',text:'',qs:[
+   {q:'Займите единицу из целых. Запишите уменьшаемое:',t:'mix',a:[9,9,7],line:`= ${m(9,9,7)} − ${m(6,5,7)}`,hint:`Единица = ${fr(7,7)}: ${fr(2,7)} + ${fr(7,7)} = ${fr(9,7)}. Целых станет 9.`},
+   {q:'Вычтите целые и дроби:',t:'mix',a:[3,4,7],line:`= ${m(3,4,7)} кг`,hint:`Целые: 9 − 6 = 3. Дроби: ${fr(9,7)} − ${fr(5,7)} = ${fr(4,7)}.`}
+ ]}]},
+{k:'tk',sec:'Задача с сюжетом · сложение',title:'Тесто',
+ cond:`Маша сделала ${m(1,4,7)} кг теста на пирог, а Коля добавил ещё ${m(2,6,7)} кг. Сколько теста стало?`,
+ draw:drawAdd([1,4,7],[2,6,7]),
+ subs:[{label:'',text:'',qs:[
+   {q:'Сложите целые и дроби:',t:'mix',a:[3,10,7],line:`= ${m(3,10,7)}`,hint:`Целые: 1 + 2 = 3. Дроби: ${fr(4,7)} + ${fr(6,7)} = ${fr(10,7)}.`},
+   {q:'Выделите целую часть из дроби и запишите ответ:',t:'mix',a:[4,3,7],line:`= ${m(4,3,7)} кг`,hint:`${fr(10,7)} = 1 ${fr(3,7)}. Целые: 3 + 1 = 4.`}
+ ]}]},
+{k:'tk',sec:'Задача с сюжетом · сложение',title:'Вишня',
+ cond:`В одной коробке ${m(2,5,9)} кг вишни, в другой ${m(4,6,9)} кг. Сколько вишни в двух коробках?`,
+ draw:drawAdd([2,5,9],[4,6,9]),
+ subs:[{label:'',text:'',qs:[
+   {q:'Сложите целые и дроби:',t:'mix',a:[6,11,9],line:`= ${m(6,11,9)}`,hint:`Целые: 2 + 4 = 6. Дроби: ${fr(5,9)} + ${fr(6,9)} = ${fr(11,9)}.`},
+   {q:'Выделите целую часть из дроби и запишите ответ:',t:'mix',a:[7,2,9],line:`= ${m(7,2,9)} кг`,hint:`${fr(11,9)} = 1 ${fr(2,9)}. Целые: 6 + 1 = 7.`}
+ ]}]},
+{k:'tk',sec:'Задача с сюжетом · сложение',title:'Компот',
+ cond:`Вика сварила ${m(1,5,8)} л компота, а Артём добавил ещё ${m(3,6,8)} л. Сколько компота стало?`,
+ draw:drawAdd([1,5,8],[3,6,8]),
+ subs:[{label:'',text:'',qs:[
+   {q:'Сложите целые и дроби:',t:'mix',a:[4,11,8],line:`= ${m(4,11,8)}`,hint:`Целые: 1 + 3 = 4. Дроби: ${fr(5,8)} + ${fr(6,8)} = ${fr(11,8)}.`},
+   {q:'Выделите целую часть из дроби и запишите ответ:',t:'mix',a:[5,3,8],line:`= ${m(5,3,8)} л`,hint:`${fr(11,8)} = 1 ${fr(3,8)}. Целые: 4 + 1 = 5.`}
+ ]}]},
+
+// 19 — финал
+{k:'th',sec:'Итог',title:'Что мы сегодня поняли',
+ html:`<p>• Дробь меньше вычитаемой → <b>занимаем единицу</b> и записываем её как дробь с тем же знаменателем.</p>
+ <p>• Дробь больше единицы → <b>выделяем целую часть</b> и переносим её в целые.</p>
+ <p>• Целые считаем отдельно, дроби — отдельно.</p>`,
+ draw:`<div class="big">${m(3,2,5)} − ${m(1,4,5)} = ${m(1,3,5)}</div><div class="big">${m(1,3,5)} + ${m(2,4,5)} = ${m(4,2,5)}</div>`}
+
+];
+
+// ---------- состояние ----------
+let idx=0, st=null, lastIdx=-1;
+function fresh(){return {sub:0,q:0,wrong:0,lines:[],done:false,hint:''};}
+
+function inputsFor(t){
+  if(t==='mix') return `<span class="ib-w"><input class="ib" data-i="0" inputmode="numeric" maxlength="2" aria-label="целая часть"></span>
+   <span class="ifr"><input class="ib f" data-i="1" inputmode="numeric" maxlength="2" aria-label="числитель"><input class="ib b" data-i="2" inputmode="numeric" maxlength="2" aria-label="знаменатель"></span>`;
+  return `<input class="ib" data-i="0" inputmode="numeric" maxlength="3">`;
+}
+function readVals(){
+  const ins=[...document.querySelectorAll('#right .ib')];
+  return ins.map(i=>i.value.trim()===''?NaN:parseInt(i.value,10));
+}
+function setVals(a){
+  document.querySelectorAll('#right .ib').forEach((el,i)=>el.value=a[i]);
+}
+
+function render(){
+  const it=ITEMS[idx];
+  if(lastIdx!==idx){ st=fresh(); lastIdx=idx; }
+  document.getElementById('bar').style.width=(idx/(ITEMS.length-1)*100)+'%';
+  document.getElementById('cnt').textContent=`${idx+1} / ${ITEMS.length}`;
+  document.getElementById('tag').textContent=ITEMS[idx].sec;
+  document.getElementById('nextBtn').disabled = (it.k==='tk' && !st.done) || idx===ITEMS.length-1;
+  const jump=document.getElementById('jump');
+  jump.innerHTML=ITEMS.map((x,i)=>`<option value="${i}" ${i===idx?'selected':''}>${i+1}. ${x.title.replace(/<[^>]+>/g,'')}</option>`).join('');
+  const L=document.getElementById('left'), R=document.getElementById('right');
+  if(it.k==='pz'){ pzRender(L,R); return; }
+  if(it.k==='th'){
+    L.innerHTML=`<div class="sec">${it.sec}</div><h2>${it.title}</h2>${it.html}`;
+    R.innerHTML=it.draw||'';
+    nextBtn.disabled=!!it.lock;
+    if(it.post) it.post();
+    L.scrollTop=0;
+    return;
+  }
+  // задание
+  const sub=it.subs[st.sub];
+  const subsHtml = (it.subs.length>1 || it.subs[0].label) ?
+     `<div class="subs">${it.subs.map((s,i)=>`<div class="sub ${i===st.sub&&!st.done?'on':''}"><b>${s.label}</b> ${s.text}</div>`).join('')}</div>` : '';
+  L.innerHTML=`<div class="sec">${it.sec}</div><h2>${it.title}</h2><div class="cond" style="font-size:${it.draw?16:(it.subs.length>3?15:17)}px;line-height:1.3">${it.cond}</div>${subsHtml}${it.draw||''}`;
+  let work=`<div class="tet">${st.lines.join('')}</div>`;
+  if(st.done){
+    work+=`<div class="ok">Готово ✓ Нажмите «Далее».</div>`;
+  }else{
+    const q=sub.qs[st.q];
+    work+=`<div class="ask">${q.q}</div>
+      <div class="ansrow" id="ans">${inputsFor(q.t)} <button class="btn" onclick="check()">Проверить</button></div>
+      <div class="hint" id="hint">${st.hint}</div>
+      ${st.wrong>=2?`<button class="btn g" onclick="reveal()">Показать решение</button>`:''}`;
+  }
+  R.innerHTML=work;
+  const first=R.querySelector('.ib'); if(first && !st.done) first.focus();
+  R.scrollTop=R.scrollHeight;
+}
+
+function lineHtml(sub,q,isFirst){
+  return `<div class="line">${isFirst && sub.label?`<b>${sub.label}</b> `:''}${q.line}</div>`;
+}
+function accept(q){
+  const it=ITEMS[idx], sub=it.subs[st.sub];
+  st.lines.push(lineHtml(sub,q,st.q===0));
+  st.wrong=0; st.hint='';
+  st.q++;
+  if(st.q>=sub.qs.length){ st.q=0; st.sub++; }
+  if(st.sub>=it.subs.length) st.done=true;
+  render();
+}
+function check(){
+  const it=ITEMS[idx];
+  if(it.k!=='tk'||st.done) return;
+  const sub=it.subs[st.sub], q=sub.qs[st.q];
+  const v=readVals();
+  const need=q.t==='mix'?3:1;
+  if(v.slice(0,need).some(Number.isNaN)){ st.hint='Заполните все окошки.'; document.getElementById('hint').textContent=st.hint; return; }
+  const ok=q.a.every((x,i)=>v[i]===x);
+  if(ok){ accept(q); return; }
+  st.wrong++;
+  const h=document.getElementById('hint');
+  h.innerHTML='✗ Пока не то. Подсказка: '+q.hint;
+  const ans=document.getElementById('ans');
+  if(ans){ ans.classList.remove('shake'); void ans.offsetWidth; ans.classList.add('shake'); }
+  if(st.wrong>=2 && !document.querySelector('#right .btn.g')){
+    const b=document.createElement('button'); b.className='btn g'; b.textContent='Показать решение'; b.onclick=reveal;
+    document.getElementById('right').appendChild(b);
+  }
+}
+function reveal(){
+  const it=ITEMS[idx];
+  if(it.k!=='tk'||st.done) return;
+  const q=it.subs[st.sub].qs[st.q];
+  setVals(q.t==='mix'?q.a:[q.a[0]]);
+  accept(q);
+}
+function go(d){
+  const n=idx+d;
+  if(n<0||n>=ITEMS.length) return;
+  if(ITEMS[idx].k==='tk' && !st.done && d>0) return;
+  if(ITEMS[idx].k==='pz' && !PZ.done && d>0) return;
+  idx=n; render();
+}
+function skip(){ if(idx<ITEMS.length-1){ idx++; render(); } }
+function goTo(i){ idx=i; render(); }
+
+// ---------- черновик ----------
+function togglePad(){ const p=document.getElementById('padBox'); p.style.display=p.style.display==='block'?'none':'block'; }
+let pcol=PK, drawing=false, lastX=0, lastY=0;
+function setPc(el,c){ pcol=c; document.querySelectorAll('.pc').forEach(b=>b.classList.remove('on')); el.classList.add('on'); }
+const cv=document.getElementById('cv'), cx=cv.getContext('2d');
+cx.lineCap='round'; cx.lineJoin='round'; cx.lineWidth=3;
+function pos(e){const r=cv.getBoundingClientRect(); return [(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height];}
+cv.onpointerdown=e=>{drawing=true; [lastX,lastY]=pos(e); cv.setPointerCapture(e.pointerId);};
+cv.onpointermove=e=>{ if(!drawing) return; const [x,y]=pos(e); cx.strokeStyle=pcol; cx.lineWidth=pcol===YL?8:3; cx.beginPath(); cx.moveTo(lastX,lastY); cx.lineTo(x,y); cx.stroke(); [lastX,lastY]=[x,y]; };
+cv.onpointerup=()=>drawing=false;
+function clearPad(){ cx.clearRect(0,0,cv.width,cv.height); }
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='Enter' && e.target.classList && e.target.classList.contains('ib')) check();
+});
+
+/* ---- сортировка пирогов: перетаскивание через делегирование ---- */
+let sortStage=1;
+function sortMsg(t){ const el=document.getElementById('sortMsg'); if(el) el.innerHTML=t; }
+function sortUpdate(){
+  const top=document.getElementById('topRow');
+  if(sortStage===1 && top && top.children.length===0)
+    sortMsg('Все пироги внизу. Теперь скажите: сколько целых в целой части и сколько пятых в дробной?');
+  if(sortStage===2) sortMsg('Пирог перенесён. Теперь ответьте: сколько целых осталось и сколько пятых в дробной части?');
+}
+function clearIn(){ document.getElementById('inW').value=''; document.getElementById('inN').value=''; }
+function sortCheck(){
+  const w=parseInt(document.getElementById('inW').value,10), n=parseInt(document.getElementById('inN').value,10);
+  const boxW=document.getElementById('boxW');
+  if(sortStage===1){
+    if(document.getElementById('topRow').children.length){ sortMsg('Сначала перетяните все пироги вниз.'); return; }
+    if(w===3 && n===2){
+      sortStage=2; clearIn();
+      sortMsg('Верно: целая часть — 3, дробная часть — 2/5. Теперь перетащите один пирог из целой части в дробную.');
+    } else sortMsg('Пока не то. Сколько целых пирогов в целой части? Сколько пятых в дробной?');
+    return;
+  }
+  if(sortStage===2){
+    if(boxW.children.length!==2){ sortMsg('Сначала перетащите один пирог из целой части в дробную.'); return; }
+    if(w===2 && n===7){
+      sortStage=3;
+      sortMsg(`Верно: в целой части 2, в дробной 7 пятых. Получилось ${m(2,7,5)}. Теперь легко вычесть.`);
+    } else sortMsg('Пока не то. Посчитайте ещё раз: сколько целых осталось и сколько пятых в дробной части?');
+  }
+}
+function installSort(){
+  document.addEventListener('pointerdown', e=>{
+    const src=e.target.closest && e.target.closest('.sp');
+    if(!src || !src.closest('#sortArea')) return;
+    const fromTop = src.parentElement.id==='topRow';
+    const fromW = src.parentElement.id==='boxW';
+    if(!((sortStage===1 && fromTop) || (sortStage===2 && fromW))) return;
+    e.preventDefault();
+    const r=src.getBoundingClientRect();
+    const g=src.cloneNode(true); g.classList.remove('sp'); g.style.pointerEvents='none';
+    g.style.cssText=`position:fixed;z-index:60;pointer-events:none;width:${r.width}px;height:${r.height}px;left:${r.left}px;top:${r.top}px;filter:drop-shadow(4px 6px 6px rgba(36,27,58,.35))`;
+    document.body.appendChild(g);
+    const ox=e.clientX-r.left, oy=e.clientY-r.top;
+    const mv=ev=>{ g.style.left=(ev.clientX-ox)+'px'; g.style.top=(ev.clientY-oy)+'px'; };
+    const up=()=>{
+      window.removeEventListener('pointermove',mv); window.removeEventListener('pointerup',up);
+      const a=g.getBoundingClientRect(); g.remove();
+      const cx=a.left+a.width/2, cy=a.top+a.height/2;
+      const hit=id=>{ const b=document.getElementById(id).getBoundingClientRect(); return cx>b.left&&cx<b.right&&cy>b.top&&cy<b.bottom; };
+      const kind=src.dataset.k;
+      let target=null;
+      if(sortStage===1 && fromTop){
+        if(kind==='w' && hit('boxW')) target='boxW';
+        else if(kind==='f' && hit('boxF')) target='boxF';
+      } else if(sortStage===2 && fromW){
+        if(hit('boxF')) target='boxF';
+      }
+      if(!target) return;
+      const box=document.getElementById(target);
+      const clone=src.cloneNode(true);
+      if(target==='boxF') clone.classList.remove('sp'); else clone.classList.add('sp');
+      src.remove(); box.appendChild(clone);
+      sortUpdate();
+    };
+    window.addEventListener('pointermove',mv); window.addEventListener('pointerup',up);
+  });
+}
+
+render();
+</script>
+</body>
+</html>

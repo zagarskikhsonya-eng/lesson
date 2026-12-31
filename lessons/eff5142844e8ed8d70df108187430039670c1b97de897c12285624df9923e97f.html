@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Домашка · работа над ошибками</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{ --ink:#241B3A; --pink:#FF4FA3; --pinkL:#FFD6EC; --yel:#FFD23F; --yelL:#FFF3B0; --ok:#1FA35B; --bad:#E5484D; --blue:#3B82F6; }
+*{ box-sizing:border-box; }
+html,body{ margin:0; height:100%; }
+body{ font-family:'Space Grotesk',system-ui,sans-serif; color:var(--ink);
+  background:linear-gradient(135deg,var(--pinkL) 0%,#FFE7C2 50%,var(--yelL) 100%); overflow:hidden; }
+.wrap{ max-width:1240px; margin:0 auto; height:100vh; max-height:720px; padding:10px 16px; display:flex; flex-direction:column; gap:8px; }
+header{ display:flex; align-items:center; gap:12px; }
+.avatar{ width:48px; height:48px; border-radius:50%; border:3px solid var(--ink); background:var(--pink); color:#fff;
+  display:flex; align-items:center; justify-content:center; font-weight:800; font-size:22px; overflow:hidden; flex:none; }
+.avatar img{ width:100%; height:100%; object-fit:cover; }
+header h1{ font-size:20px; margin:0; line-height:1.1; }
+.handle{ font-family:'JetBrains Mono',monospace; font-size:13px; color:var(--pink); font-weight:700; text-decoration:none; }
+.hdrRight{ margin-left:auto; display:flex; gap:8px; }
+.topbar{ display:flex; align-items:center; gap:10px; font-size:13px; font-weight:600; }
+.secTag{ background:var(--yel); border:2px solid var(--ink); border-radius:999px; padding:2px 10px; }
+.stepNo{ font-family:'JetBrains Mono',monospace; }
+.bar{ flex:1; height:10px; border:2px solid var(--ink); border-radius:999px; background:#fff; overflow:hidden; }
+.bar>div{ height:100%; width:0; background:linear-gradient(90deg,var(--pink),var(--yel)); transition:width .3s; }
+.btn{ font:inherit; font-weight:700; font-size:14px; border:2px solid var(--ink); background:#fff; border-radius:12px; padding:6px 12px; cursor:pointer; box-shadow:3px 3px 0 var(--ink); }
+.btn:active{ transform:translate(2px,2px); box-shadow:1px 1px 0 var(--ink); }
+.btn.primary{ background:var(--pink); color:#fff; }
+.btn.yel{ background:var(--yel); }
+.btn[disabled]{ opacity:.45; cursor:default; }
+.card{ flex:1; min-height:0; background:#fff; border:3px solid var(--ink); border-radius:20px; box-shadow:6px 6px 0 var(--ink); padding:16px 20px; display:flex; gap:20px; }
+.left{ flex:1.1; min-width:0; display:flex; flex-direction:column; gap:8px; overflow:hidden; }
+.right{ flex:1; min-width:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; }
+.right:empty{ display:none; }
+.tag{ align-self:flex-start; font-size:12px; font-weight:700; border:2px solid var(--ink); border-radius:999px; padding:1px 10px; }
+.tag.theory{ background:var(--yelL); } .tag.practice{ background:var(--pinkL); } .tag.task{ background:var(--yel); }
+.q{ font-size:20px; font-weight:700; line-height:1.25; }
+.txt{ font-size:15.5px; line-height:1.4; }
+.txt p{ margin:0 0 6px; }
+.formula{ font-family:'JetBrains Mono',monospace; font-weight:700; font-size:20px; background:var(--yelL); border:2px solid var(--ink); border-radius:12px; padding:6px 12px; display:inline-flex; align-items:center; gap:8px; align-self:flex-start; }
+.fr{ display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; line-height:1.1; margin:0 2px; }
+.fr>span{ white-space:nowrap; }
+.fr>span:first-child{ padding:0 4px 1px; }
+.fr>span:last-child{ border-top:2px solid currentColor; padding:1px 4px 0; width:100%; text-align:center; }
+.opts{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.opt{ font:inherit; font-size:17px; font-weight:600; text-align:left; border:2px solid var(--ink); background:#fff; border-radius:12px; padding:8px 12px; cursor:pointer; }
+.opt:hover{ background:var(--yelL); }
+.opt b{ display:inline-block; width:24px; color:var(--pink); }
+.opt.ok{ background:#D9F7E5; border-color:var(--ok); }
+.opt.no{ background:#FDE2E2; border-color:var(--bad); animation:shake .3s; }
+@keyframes shake{ 25%{transform:translateX(-5px)} 75%{transform:translateX(5px)} }
+.inRow{ display:flex; gap:8px; align-items:center; }
+.inp{ font:inherit; font-family:'JetBrains Mono',monospace; font-size:18px; font-weight:700; width:120px; border:none; border-bottom:3px solid var(--ink); background:var(--yelL); padding:3px 8px; border-radius:6px 6px 0 0; outline:none; }
+.inp.no{ border-color:var(--bad); background:#FDE2E2; animation:shake .3s; }
+.fb{ font-weight:700; min-height:20px; font-size:15px; }
+.fb.ok{ color:var(--ok); } .fb.no{ color:var(--bad); }
+.explain{ display:none; font-size:14.5px; line-height:1.35; background:#F4F0FF; border-left:5px solid var(--pink); border-radius:8px; padding:6px 10px; }
+.explain.show{ display:block; }
+.cond{ font-size:15.5px; line-height:1.35; background:var(--yelL); border:2px solid var(--ink); border-radius:12px; padding:8px 12px; }
+.lines{ display:flex; flex-direction:column; gap:5px; font-family:'JetBrains Mono',monospace; font-size:16px; }
+.line{ padding:4px 8px; border-radius:8px; }
+.line.cur{ background:#FFF8D6; border:2px dashed var(--ink); }
+.blank{ display:inline-block; min-width:44px; border-bottom:3px solid var(--ink); text-align:center; margin:0 3px; color:transparent; }
+.filled{ display:inline-block; min-width:30px; border-bottom:3px solid var(--ok); color:var(--ok); text-align:center; margin:0 3px; font-weight:700; }
+.line .inp{ width:90px; font-size:16px; padding:1px 6px; }
+.stepOpts{ display:flex; flex-wrap:wrap; gap:6px; margin-top:4px; }
+.stepOpts .opt{ font-size:14px; padding:4px 10px; }
+.hint{ font-size:13.5px; color:#6B5B95; }
+footer{ display:flex; gap:8px; align-items:center; }
+footer .sp{ flex:1; }
+.ctrl{ display:flex; flex-direction:column; gap:4px; width:100%; max-width:380px; font-size:14px; font-weight:600; }
+.ctrl label{ display:flex; align-items:center; gap:8px; }
+.ctrl input[type=range]{ flex:1; accent-color:var(--pink); }
+.figTxt{ font-family:'JetBrains Mono',monospace; font-weight:700; font-size:17px; text-align:center; }
+svg text{ font-family:'Space Grotesk',sans-serif; font-weight:700; }
+/* развилка */
+.flow{ display:flex; flex-direction:column; align-items:center; gap:6px; width:100%; }
+.fbox{ border:2px solid var(--ink); border-radius:12px; padding:5px 10px; background:var(--yelL); font-weight:700; font-size:14px; text-align:center; }
+.fbox.root{ background:var(--pink); color:#fff; }
+.frow{ display:flex; gap:6px; justify-content:center; flex-wrap:wrap; max-width:440px; }
+.frow .fbox{ background:#fff; font-size:13px; display:flex; flex-direction:column; align-items:center; gap:3px; min-width:92px; }
+.frow .fbox .fm{ font-family:'JetBrains Mono',monospace; font-size:14px; color:var(--pink); display:flex; align-items:center; white-space:nowrap; }
+.arrows{ font-size:18px; line-height:1; letter-spacing:40px; }
+/* меню */
+.menu{ position:fixed; inset:0; background:rgba(36,27,58,.45); display:none; align-items:center; justify-content:center; z-index:20; }
+.menu.show{ display:flex; }
+.menuBox{ background:#fff; border:3px solid var(--ink); border-radius:18px; width:min(820px,94vw); max-height:86vh; overflow:auto; padding:14px; }
+.menuHead{ display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
+.mItem{ display:block; width:100%; text-align:left; font:inherit; font-size:14px; border:none; background:none; padding:4px 8px; border-radius:8px; cursor:pointer; }
+.mItem:hover{ background:var(--yelL); }
+.mSec{ font-weight:800; margin:8px 0 2px; color:var(--pink); }
+/* черновик */
+.draft{ position:fixed; inset:0; z-index:30; display:none; flex-direction:column; background:#fff; }
+.draft.show{ display:flex; }
+.draftBar{ display:flex; gap:8px; align-items:center; padding:8px 12px; border-bottom:3px solid var(--ink); background:var(--yelL); }
+.dot{ width:30px; height:30px; border-radius:50%; border:3px solid #fff; outline:2px solid var(--ink); cursor:pointer; }
+.dot.on{ outline:4px solid var(--ink); }
+#pad{ flex:1; width:100%; touch-action:none; cursor:crosshair;
+  background-color:#fff;
+  background-image:linear-gradient(#cfe0f5 1px,transparent 1px),linear-gradient(90deg,#cfe0f5 1px,transparent 1px);
+  background-size:24px 24px; }
+.end{ font-size:30px; font-weight:800; }
+.repSum{ display:flex; flex-wrap:wrap; gap:6px 14px; font-size:15px; background:var(--yelL); border:2px solid var(--ink); border-radius:12px; padding:6px 12px; }
+.repGrid{ display:grid; grid-template-columns:1fr 1fr; gap:3px 10px; font-size:12.5px; }
+.repRow{ display:grid; grid-template-columns:20px 1fr auto; gap:4px; padding:2px 6px; border-radius:6px; align-items:center; }
+.repRow span:nth-child(2){ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.repRow.ok{ background:#D9F7E5; } .repRow.fix{ background:#FFF3B0; } .repRow.skip{ background:#FDE2E2; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="avatar" id="avatar">С</div>
+    <div>
+      <h1>Домашка ✨ Работа над ошибками: деление степеней</h1>
+      <a class="handle" href="https://t.me/SonyaMath" target="_blank">Соня · @SonyaMath</a>
+    </div>
+    <div class="hdrRight">
+      <button class="btn yel" id="draftBtn" type="button">✏️ Черновик</button>
+      <button class="btn" id="menuBtn" type="button">☰ Все задания</button>
+    </div>
+  </header>
+  <div class="topbar">
+    <span class="secTag" id="secTag"></span>
+    <span class="stepNo" id="stepNo"></span>
+    <div class="bar"><div id="bar"></div></div>
+  </div>
+  <div class="card" id="card">
+    <div class="left" id="left"></div>
+    <div class="right" id="right"></div>
+  </div>
+  <footer>
+    <button class="btn" id="prevBtn" type="button">← Назад</button>
+    <span class="sp"></span>
+    <button class="btn" id="skipBtn" type="button">Пропустить задание ⏭</button>
+    <button class="btn primary" id="nextBtn" type="button">Дальше →</button>
+  </footer>
+</div>
+
+<div class="menu" id="menu"><div class="menuBox">
+  <div class="menuHead"><b>Все задания</b><button class="btn" id="menuClose" type="button">✕ Закрыть</button></div>
+  <div id="menuList"></div>
+</div></div>
+
+<div class="draft" id="draft">
+  <div class="draftBar">
+    <b>Черновик</b>
+    <span class="dot on" data-c="#241B3A" style="background:#241B3A"></span>
+    <span class="dot" data-c="#FF4FA3" style="background:#FF4FA3"></span>
+    <span class="dot" data-c="#3B82F6" style="background:#3B82F6"></span>
+    <button class="btn" id="eraser" type="button">🧽 Ластик</button>
+    <button class="btn" id="clearPad" type="button">🗑 Очистить</button>
+    <span style="flex:1"></span>
+    <button class="btn primary" id="draftClose" type="button">✕ Закрыть черновик</button>
+  </div>
+  <canvas id="pad"></canvas>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const FR = (a,b) => `<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const SECTIONS = ['1 · Теория','2 · Интерактив','3 · Тренажёр','4 · Задания'];
+const GOOD = ['Верно! 🎉','Точно! ⭐','Отлично! 🔥','Так держать! ✨','Супер! 💪'];
+const LET = ['А','Б','В','Г'];
+const SUPS = ['⁰','¹','²','³','⁴','⁵','⁶','⁷','⁸','⁹'];
+const pw = (l,n) => n===0 ? '1' : n===1 ? l : l+SUPS[n];
+
+function svgWrap(w,h,inner){ return `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" style="max-width:100%">${inner}</svg>`; }
+
+const FIGS = {
+  // степень = произведение одинаковых множителей
+  powRule(el){
+    el.innerHTML=`<div class="flow">
+      <div class="fbox root">x⁵ : x² = ?</div><div class="arrows">↓</div>
+      <div class="fbox" style="font-family:'JetBrains Mono',monospace;font-size:17px">${FR('x · x · x · <s style="color:#FF4FA3">x · x</s>','<s style="color:#FF4FA3">x · x</s>')}</div><div class="arrows">↓</div>
+      <div class="fbox">Сокращаем две пары x — остаётся три x</div><div class="arrows">↓</div>
+      <div class="fbox root">x⁵ : x² = x³ &nbsp; (5 − 2 = 3)</div>
+    </div>`;
+  },
+  // развилка: сумма или разность квадратов
+  sumDiff(el){
+    el.innerHTML=`<div class="flow">
+      <div class="fbox root">Два квадрата. Какой знак между ними?</div>
+      <div class="arrows">↙ ↘</div>
+      <div class="frow">
+        <div class="fbox" style="background:#D9F7E5">«−» минус<span class="fm">a² − b² = (a − b)(a + b)</span><span>✅ раскладываем</span></div>
+        <div class="fbox" style="background:#FDE2E2">«+» плюс<span class="fm">a² + b²</span><span>❌ по формуле нельзя</span></div>
+      </div>
+      <div class="fbox" style="margin-top:6px">Числа тоже можно: 101² − 99² = (101 − 99)(101 + 99)</div>
+    </div>`;
+  },
+  // интерактив: сокращаем одинаковые буквы
+  cancel(el){
+    let n=5,m=2,c1=12,c2=4;
+    const draw=()=>{
+      if(m>n) m=n;
+      let g='';
+      const bw=44,gap=6,x0=(400-(n*(bw+gap)-gap))/2;
+      for(let i=0;i<n;i++){
+        const x=x0+i*(bw+gap), cut=i>=n-m;
+        g+=`<rect x="${x}" y="20" width="${bw}" height="44" rx="10" fill="${cut?'#fff':'#FFD6EC'}" stroke="#241B3A" stroke-width="2.5" ${cut?'stroke-dasharray="5 4"':''}/>`;
+        g+=`<text x="${x+bw/2}" y="49" font-size="20" text-anchor="middle" fill="${cut?'#bbb':'#241B3A'}">x</text>`;
+        if(cut) g+=`<line x1="${x+6}" y1="58" x2="${x+bw-6}" y2="26" stroke="#FF4FA3" stroke-width="3"/>`;
+      }
+      el.querySelector('.svgBox').innerHTML=svgWrap(400,80,g);
+      el.querySelector('.figTxt').innerHTML=`${c1}${pw('x',n)} : ${c2}${pw('x',m)} = <span style="color:#FF4FA3">${c1/c2}</span>${n-m?pw('x',n-m):''}<br><span style="font-size:14px">числа делим: ${c1} : ${c2} = ${c1/c2} · показатели вычитаем: ${n} − ${m} = ${n-m}</span>`;
+      el.querySelector('#cm').max=n; el.querySelector('#cm').value=m;
+    };
+    el.innerHTML=`<div class="svgBox"></div><div class="figTxt"></div><div class="ctrl">
+      <label>Степень делимого <input type="range" min="1" max="7" value="${n}" id="cn"></label>
+      <label>Степень делителя <input type="range" min="1" max="7" value="${m}" id="cm"></label>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">${[[12,4],[18,6],[10,5],[8,8]].map(p=>`<button class="btn" type="button" data-c="${p}" style="font-size:13px;padding:3px 8px">${p[0]} : ${p[1]}</button>`).join('')}</div></div>`;
+    el.querySelector('#cn').oninput=e=>{ n=+e.target.value; draw(); };
+    el.querySelector('#cm').oninput=e=>{ m=+e.target.value; draw(); };
+    el.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{ [c1,c2]=b.dataset.c.split(',').map(Number); draw(); });
+    draw();
+  }
+};
+
+const ITEMS = [
+// 1 · теория
+{sec:0,k:'th',title:'Деление степеней',fig:['powRule',{}],
+ html:`<p>Степень — это короткая запись умножения: x⁵ = x · x · x · x · x.</p>
+ <p>Когда делим степени с одинаковой буквой, одинаковые множители <b>сокращаются</b>. Поэтому показатели <b>вычитаем</b>:</p>
+ <div class="formula">xⁿ : xᵐ = xⁿ⁻ᵐ</div>
+ <p>У одночлена делим отдельно <b>числа</b> и отдельно <b>буквы</b>: 12x³ : 4x = 3x².</p>
+ <p>Если буква сократилась полностью (x² : x²), её просто не пишем.</p>`},
+{sec:0,k:'th',title:'Минус или плюс?',fig:['sumDiff',{}],
+ html:`<p>Формула работает только для <b>разности</b> квадратов — когда между ними <b>минус</b>.</p>
+ <div class="formula">a² − b² = (a − b)(a + b)</div>
+ <p>Сумма квадратов a² + b² по этой формуле <b>не раскладывается</b>.</p>
+ <p>С числами — тот же трюк: вместо возведения в квадрат считаем (разность) · (сумма).</p>`},
+// 2 · интерактив
+{sec:1,k:'th',tag:'🎛 Интерактив',title:'Интерактив: сокращаем иксы',fig:['cancel',{}],
+ html:`<p>Двигай ползунки: сколько x в делимом и сколько в делителе.</p>
+ <p>Зачёркнутые x — сократились. Сколько <b>розовых</b> осталось, такая и степень у ответа.</p>
+ <p>Нажимай кнопки с числами — коэффициенты тоже делятся.</p>`},
+// 3 · тренажёр
+{sec:2,k:'in',q:'x⁵ : x² = ? (степень можно писать цифрой: x3 = x³)',a:'x³',ex:'5 − 2 = 3, значит x³.'},
+{sec:2,k:'in',q:'a⁴ : a = ?',a:'a³',ex:'a = a¹, поэтому 4 − 1 = 3: a³.'},
+{sec:2,k:'in',q:'12x³ : 4x = ?',a:'3x²',ex:'12 : 4 = 3, x³ : x = x². Ответ 3x².'},
+{sec:2,k:'in',q:'10a²b : 5ab = ?',a:'2a',ex:'10 : 5 = 2, a² : a = a, b : b — сократилось. Ответ 2a.'},
+{sec:2,k:'ch',q:'9m⁴n² : 3m²n² = ?',opts:['3m²n','6m²','3m²','3m⁶n⁴'],c:2,ex:'9 : 3 = 3, m⁴ : m² = m², n² : n² — сократилось. Ответ 3m².'},
+// 4 · задания
+{sec:3,k:'st',title:'Задание 1',cond:'Вынесите общий множитель за скобки: 6x⁴ − 9x²',
+ steps:[
+  {pre:'Число: НОД(6; 9) =',a:'3'},
+  {pre:'Буква x в наименьшей степени:',opts:['x⁴','x','x²'],c:2},
+  {pre:'6x⁴ : 3x² =',a:'2x²'},
+  {pre:'9x² : 3x² =',a:'3'},
+  {pre:'Ответ: 3x²(2x² −',a:'3',post:')'}],
+ ex:'6x⁴ − 9x² = 3x²(2x² − 3). Проверка: 3x² · 2x² = 6x⁴ ✓'},
+{sec:3,k:'st',title:'Задание 2',cond:'Вынесите общий множитель за скобки: 20a³b − 15a²b²',
+ steps:[
+  {pre:'Число: НОД(20; 15) =',a:'5'},
+  {pre:'Буквы в наименьших степенях:',opts:['a³b²','a²b','ab'],c:1},
+  {pre:'20a³b : 5a²b =',a:'4a'},
+  {pre:'15a²b² : 5a²b =',a:'3b'}],
+ ex:'20a³b − 15a²b² = 5a²b(4a − 3b)'},
+{sec:3,k:'ch',q:'Какое выражение можно разложить по формуле разности квадратов?',opts:['x² + 36','49 + y²','a² + 2a','25 − m²'],c:3,ex:'25 − m² = 5² − m² = (5 − m)(5 + m). В остальных плюс — это не разность квадратов.'},
+{sec:3,k:'st',title:'Задание 3',cond:'Вычислите удобным способом: 102² − 98²',
+ steps:[
+  {pre:'102 − 98 =',a:'4'},
+  {pre:'102 + 98 =',a:'200'},
+  {pre:'102² − 98² = 4 · 200 =',a:'800'}],
+ ex:'Без возведения в квадрат: (102 − 98)(102 + 98) = 4 · 200 = 800.'},
+{sec:3,k:'end'}
+];
+
+/* ================= ДВИЖОК ================= */
+let idx=0;
+const T0=Date.now(); let END_T=0;
+function fallback(t,cb){ const a=document.createElement('textarea'); a.value=t; document.body.appendChild(a); a.select(); try{document.execCommand('copy');cb();}catch(e){} a.remove(); }
+function taskName(it){ return it.k==='st' ? it.title+' ('+it.cond.replace(/^[^:]*:\s*/,'')+')' : (it.q.length>55?it.q.slice(0,55)+'…':it.q); }
+function report(){
+  const rows=[]; let ok=0,fix=0,skip=0,n=0;
+  ITEMS.forEach((it,i)=>{ if(it.k==='th'||it.k==='end') return; n++;
+    const st=state[i]||{}; let r;
+    if(st.done&&!st.err){ ok++; r={icon:'✅',cls:'ok',note:'верно'}; }
+    else if(st.done){ fix++; r={icon:'🟡',cls:'fix',note:'ошибок: '+st.err}; }
+    else { skip++; r={icon:'⏭',cls:'skip',note:(st.err?'не решено, ошибок: '+st.err:'пропущено')}; }
+    r.name=n+'. '+taskName(it); rows.push(r); });
+  const min=Math.max(1,Math.round(((END_T||Date.now())-T0)/60000));
+  const text='Отчёт по домашке «Работа над ошибками: деление степеней»\n'+
+    `Верно с первого раза: ${ok} из ${n}\nВерно с ошибками: ${fix}\nПропущено: ${skip}\nВремя: ${min} мин\n\n`+
+    rows.map(r=>`${r.icon} ${r.name} — ${r.note}`).join('\n');
+  return {rows,ok,fix,skip,min,text};
+}
+const state={}; // idx -> {done, step}
+const CYR={'х':'x','а':'a','у':'y','с':'c','в':'b','м':'m','т':'m','п':'n','о':'o','к':'k','р':'p','е':'e'};
+const SUPD={'2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
+const norm=s=>String(s).trim().toLowerCase().replace(/\s+/g,'').replace(/[*·^]/g,'').replace(',','.')
+  .replace(/[хаусвмтпокре]/g,ch=>CYR[ch]).replace(/([a-z])(\d)/g,(m,l,d)=>l+(SUPD[d]||d));
+function good(){ return GOOD[Math.floor(Math.random()*GOOD.length)]; }
+
+function render(){
+  const it=ITEMS[idx], st=state[idx]||(state[idx]={done:false,step:0});
+  $('secTag').textContent=SECTIONS[it.sec];
+  $('stepNo').textContent=`${idx+1} / ${ITEMS.length}`;
+  $('bar').style.width=(idx/(ITEMS.length-1)*100)+'%';
+  $('prevBtn').disabled = idx===0;
+  const L=$('left'), R=$('right'); L.innerHTML=''; L.style.overflow=''; R.innerHTML='';
+  const isTask = it.k!=='th' && it.k!=='end';
+  $('skipBtn').style.visibility = isTask ? 'visible':'hidden';
+  $('nextBtn').disabled = isTask && !st.done;
+  $('nextBtn').style.visibility = it.k==='end' ? 'hidden':'visible';
+  if(it.fig){ const box=document.createElement('div'); box.style.width='100%'; box.style.display='flex'; box.style.flexDirection='column'; box.style.alignItems='center'; box.style.gap='6px'; R.appendChild(box); FIGS[it.fig[0]](box,it.fig[1]||{}); }
+
+  if(it.k==='th'){
+    L.innerHTML=`<span class="tag theory">${it.tag||'📘 Теория'}</span><div class="q">${it.title}</div><div class="txt">${it.html}</div>`;
+  } else if(it.k==='in'){
+    L.innerHTML=`<span class="tag practice">✍️ Впиши ответ</span><div class="q">${it.q}</div>
+      <div class="inRow"><input class="inp" id="ans" autocomplete="off" inputmode="text"><span>${it.unit||''}</span><button class="btn primary" id="chk" type="button">Проверить</button></div>
+      <div class="fb" id="fb"></div><div class="explain" id="ex">${it.ex}</div>`;
+    const inp=$('ans');
+    const check=()=>{ if(st.done) return; if(norm(inp.value)===norm(it.a)){ st.done=true; inp.disabled=true; $('fb').className='fb ok'; $('fb').textContent=good(); $('ex').classList.add('show'); $('nextBtn').disabled=false; }
+      else { st.err=(st.err||0)+1; $('fb').className='fb no'; $('fb').textContent='Почти! Попробуй ещё раз 🙂'; inp.classList.remove('no'); void inp.offsetWidth; inp.classList.add('no'); } };
+    $('chk').onclick=check; inp.onkeydown=e=>{ if(e.key==='Enter') check(); };
+    if(st.done){ inp.value=it.a; inp.disabled=true; $('fb').className='fb ok'; $('fb').textContent='Решено ✓'; $('ex').classList.add('show'); } else inp.focus();
+  } else if(it.k==='ch'){
+    L.innerHTML=`<span class="tag practice">👆 Выбери ответ</span><div class="q">${it.q}</div>
+      <div class="opts">${it.opts.map((o,i)=>`<button class="opt" data-i="${i}" type="button"><b>${LET[i]})</b>${o}</button>`).join('')}</div>
+      <div class="fb" id="fb"></div><div class="explain" id="ex">${it.ex}</div>`;
+    L.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+      if(st.done) return; const i=+b.dataset.i;
+      if(i===it.c){ st.done=true; b.classList.add('ok'); $('fb').className='fb ok'; $('fb').textContent=good(); $('ex').classList.add('show'); $('nextBtn').disabled=false; }
+      else { st.err=(st.err||0)+1; b.classList.remove('no'); void b.offsetWidth; b.classList.add('no'); $('fb').className='fb no'; $('fb').textContent='Не этот. Подумай ещё 🙂'; }
+    });
+    if(st.done){ L.querySelector(`.opt[data-i="${it.c}"]`).classList.add('ok'); $('fb').className='fb ok'; $('fb').textContent='Решено ✓'; $('ex').classList.add('show'); }
+  } else if(it.k==='st'){
+    L.innerHTML=`<span class="tag task">★ ${it.title}</span><div class="cond">${it.cond}</div>
+      <div><b>Решение:</b> <span class="hint">степень можно писать цифрой: x2 = x²</span></div><div class="lines" id="lines"></div><div class="fb" id="fb"></div><div class="explain" id="ex">${it.ex}</div>`;
+    drawSteps(it,st);
+  } else if(it.k==='end'){
+    if(!END_T) END_T=Date.now();
+    const RP=report();
+    L.style.overflow='auto';
+    L.innerHTML=`<div class="end" style="font-size:24px">Домашка готова! 🎉 Отчёт для Сони</div>
+      <div class="repSum"><span>✅ Верно с первого раза: <b>${RP.ok}</b></span><span>🟡 Верно с ошибками: <b>${RP.fix}</b></span><span>⏭ Пропущено: <b>${RP.skip}</b></span><span>⏱ Время: <b>${RP.min} мин</b></span></div>
+      <div class="repGrid">${RP.rows.map(r=>`<div class="repRow ${r.cls}"><span>${r.icon}</span><span>${r.name}</span><span>${r.note}</span></div>`).join('')}</div>
+      <div style="display:flex;gap:8px;align-items:center;margin-top:6px"><button class="btn primary" id="copyRep" type="button">📋 Скопировать отчёт</button><span class="hint" id="copyFb">Скопируй и отправь Соне в Telegram (или сделай скриншот)</span></div>`;
+    $('copyRep').onclick=()=>{ const t=RP.text; const done=()=>{$('copyFb').textContent='Скопировано ✓ Теперь вставь в чат с Соней';};
+      if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done,()=>fallback(t,done)); else fallback(t,done); };
+    $('bar').style.width='100%';
+  }
+}
+
+function drawSteps(it,st){
+  const box=$('lines'); box.innerHTML='';
+  it.steps.forEach((s,i)=>{
+    const d=document.createElement('div'); d.className='line'+(i===st.step&&!st.done?' cur':'');
+    const val = s.opts ? s.opts[s.c] : s.a;
+    if(i<st.step || st.done){ d.innerHTML=`${s.pre} <span class="filled">${val}</span> ${s.post||''}`; }
+    else if(i===st.step){
+      if(s.opts){ d.innerHTML=`${s.pre} <span class="blank">___</span><div class="stepOpts">${s.opts.map((o,j)=>`<button class="opt" type="button" data-j="${j}">${o}</button>`).join('')}</div>`; }
+      else { d.innerHTML=`${s.pre} <input class="inp" id="sIn" autocomplete="off" inputmode="text"> ${s.post||''} <button class="btn primary" id="sChk" type="button" style="padding:3px 10px;font-size:13px">OK</button>`; }
+    } else { d.innerHTML=`${s.pre} <span class="blank">___</span> ${s.post||''}`; d.style.opacity='.45'; }
+    box.appendChild(d);
+  });
+  if(st.done){ $('fb').className='fb ok'; $('fb').textContent='Решено ✓'; $('ex').classList.add('show'); return; }
+  const s=it.steps[st.step];
+  const ok=()=>{ st.step++; if(st.step>=it.steps.length){ st.done=true; $('nextBtn').disabled=false; $('fb').className='fb ok'; $('fb').textContent=good(); } else { $('fb').textContent=''; } drawSteps(it,st); };
+  const bad=(el)=>{ st.err=(st.err||0)+1; el.classList.remove('no'); void el.offsetWidth; el.classList.add('no'); $('fb').className='fb no'; $('fb').textContent='Почти! Проверь этот шаг ещё раз 🙂'; };
+  if(s.opts){ box.querySelectorAll('.stepOpts .opt').forEach(b=>b.onclick=()=>{ +b.dataset.j===s.c ? ok() : bad(b); }); }
+  else { const inp=$('sIn'); const chk=()=>{ norm(inp.value)===norm(s.a) ? ok() : bad(inp); }; $('sChk').onclick=chk; inp.onkeydown=e=>{ if(e.key==='Enter') chk(); }; inp.focus(); }
+}
+
+$('nextBtn').onclick=()=>{ if(idx<ITEMS.length-1){ idx++; render(); } };
+$('prevBtn').onclick=()=>{ if(idx>0){ idx--; render(); } };
+$('skipBtn').onclick=()=>{ const st=state[idx]; if(st&&!st.done) st.skipped=true; if(idx<ITEMS.length-1){ idx++; render(); } };
+// меню
+$('menuBtn').onclick=()=>{
+  let h='', last=-1;
+  ITEMS.forEach((it,i)=>{ if(it.sec!==last){ h+=`<div class="mSec">${SECTIONS[it.sec]}</div>`; last=it.sec; }
+    const name = it.k==='th' ? '📘 '+it.title : it.k==='st' ? '★ '+it.title : it.k==='end' ? '🎉 Итог' : '✍️ '+(it.q.length>70?it.q.slice(0,70)+'…':it.q);
+    const mark = state[i]&&state[i].done ? ' ✅' : '';
+    h+=`<button class="mItem" type="button" data-i="${i}">${i+1}. ${name}${mark}</button>`; });
+  $('menuList').innerHTML=h;
+  $('menuList').querySelectorAll('.mItem').forEach(b=>b.onclick=()=>{ idx=+b.dataset.i; $('menu').classList.remove('show'); render(); });
+  $('menu').classList.add('show');
+};
+$('menuClose').onclick=()=>$('menu').classList.remove('show');
+
+// черновик в клетку
+const pad=$('pad'), ctx=pad.getContext('2d'); let color='#241B3A', erasing=false, drawing=false, last=null;
+function sizePad(){ const r=pad.getBoundingClientRect(); const img = pad.width? ctx.getImageData(0,0,pad.width,pad.height):null; pad.width=r.width; pad.height=r.height; if(img) ctx.putImageData(img,0,0); }
+$('draftBtn').onclick=()=>{ $('draft').classList.add('show'); sizePad(); };
+$('draftClose').onclick=()=>$('draft').classList.remove('show');
+document.querySelectorAll('.dot').forEach(d=>d.onclick=()=>{ document.querySelectorAll('.dot').forEach(x=>x.classList.remove('on')); d.classList.add('on'); color=d.dataset.c; erasing=false; $('eraser').classList.remove('yel'); });
+$('eraser').onclick=()=>{ erasing=!erasing; $('eraser').classList.toggle('yel',erasing); };
+$('clearPad').onclick=()=>ctx.clearRect(0,0,pad.width,pad.height);
+const pos=e=>{ const r=pad.getBoundingClientRect(); return [e.clientX-r.left,e.clientY-r.top]; };
+pad.onpointerdown=e=>{ drawing=true; last=pos(e); pad.setPointerCapture(e.pointerId); };
+pad.onpointermove=e=>{ if(!drawing) return; const p=pos(e); ctx.lineCap='round'; ctx.lineJoin='round';
+  ctx.globalCompositeOperation = erasing?'destination-out':'source-over'; ctx.strokeStyle=color; ctx.lineWidth=erasing?22:3;
+  ctx.beginPath(); ctx.moveTo(last[0],last[1]); ctx.lineTo(p[0],p[1]); ctx.stroke(); last=p; };
+pad.onpointerup=()=>{ drawing=false; };
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ $('draft').classList.remove('show'); $('menu').classList.remove('show'); } });
+
+render();
+</script>
+</body>
+</html>

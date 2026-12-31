@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Сложный процентный рост (6 класс, §2 п.4)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{ --pink:#FF3EA5; --pink-deep:#E01E85; --yellow:#FFE24B; --yellow-deep:#FFC629; --yelL:#FFF6C2; --pinkL:#FFE3F2; --cream:#FFF3F8; --ink:#241B3A; --ink-soft:#7A6E8C; --good:#2FAE64; --good-bg:#E4F8EB; --bad:#FF5D5D; --bad-bg:#FFEAEA; --teal:#22B8A8; --purple:#8C6BFF; }
+*{ box-sizing:border-box; }
+html,body{ margin:0; height:100%; }
+body{ font-family:'Space Grotesk',sans-serif; color:var(--ink); overflow:hidden; min-height:100vh;
+  background: radial-gradient(circle at 8% 4%, rgba(255,226,75,.55) 0, transparent 40%), radial-gradient(circle at 96% 8%, rgba(140,107,255,.28) 0, transparent 40%), radial-gradient(circle at 88% 96%, rgba(34,184,168,.25) 0, transparent 42%), linear-gradient(135deg,#FFE3F2 0%,#FFF3F8 100%); }
+.wrap{ max-width:1240px; margin:0 auto; height:100vh; max-height:720px; padding:10px 16px; display:flex; flex-direction:column; gap:8px; }
+header{ display:flex; align-items:center; gap:12px; }
+.avatar{ width:48px; height:48px; border-radius:50%; border:3px solid var(--pink-deep); background:var(--yellow); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:22px; box-shadow:0 2px 0 rgba(36,27,58,.15); flex:none; }
+header h1{ font-size:18px; margin:0 0 3px; font-weight:800; line-height:1.1; }
+.handle{ display:inline-block; font-size:12px; font-weight:700; color:#fff; background:var(--pink); padding:2px 10px; border-radius:20px; text-decoration:none; border:1.5px solid var(--ink); }
+.hdrRight{ margin-left:auto; display:flex; gap:8px; }
+.topbar{ display:flex; align-items:center; gap:10px; font-size:12.5px; font-weight:700; }
+.secTag{ font-size:12.5px; font-weight:800; background:var(--yellow); padding:4px 12px; border-radius:20px; border:2px solid var(--ink); white-space:nowrap; }
+.stepNo{ font-family:'JetBrains Mono',monospace; color:var(--ink-soft); white-space:nowrap; }
+.bar{ flex:1; height:12px; border:2px solid var(--ink); border-radius:10px; background:#fff; overflow:hidden; }
+.bar>div{ height:100%; width:0; background:linear-gradient(90deg,var(--pink),var(--yellow-deep)); transition:width .3s; }
+.btn{ font:inherit; font-weight:800; font-size:14px; border:2.5px solid var(--ink); background:#fff; border-radius:14px; padding:7px 13px; cursor:pointer; box-shadow:3px 3px 0 rgba(36,27,58,.2); color:var(--ink); }
+.btn:active{ transform:translate(2px,2px); box-shadow:1px 1px 0 rgba(36,27,58,.2); }
+.btn.primary{ background:var(--pink); color:#fff; }
+.btn.yel{ background:var(--yellow); }
+.btn[disabled]{ opacity:.45; cursor:default; }
+.card{ flex:1; min-height:0; background:#fff; border:3px solid var(--ink); border-radius:22px; box-shadow:6px 6px 0 rgba(36,27,58,.2); padding:16px 20px; display:flex; gap:20px; }
+.left{ flex:1.1; min-width:0; display:flex; flex-direction:column; gap:8px; overflow:auto; }
+.right{ flex:1; min-width:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; overflow:auto; }
+.right:empty{ display:none; }
+.tag{ align-self:flex-start; font-size:12px; font-weight:800; color:var(--ink); border:2px solid var(--ink); border-radius:999px; padding:1px 10px; }
+.tag.theory{ background:var(--yelL); } .tag.practice{ background:var(--pinkL); } .tag.task{ background:var(--yellow); }
+.q{ font-size:19px; font-weight:700; line-height:1.3; }
+.txt{ font-size:15.5px; line-height:1.4; }
+.txt p{ margin:0 0 6px; }
+.formula{ font-family:'JetBrains Mono',monospace; font-weight:700; font-size:19px; background:var(--yelL); border:2px dashed var(--ink); border-radius:13px; padding:6px 12px; display:inline-flex; align-items:center; gap:8px; align-self:flex-start; }
+.fr{ display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; line-height:1.1; margin:0 2px; }
+.fr>span{ white-space:nowrap; }
+.fr>span:first-child{ padding:0 4px 1px; }
+.fr>span:last-child{ border-top:2px solid currentColor; padding:1px 4px 0; width:100%; text-align:center; }
+.opts{ display:grid; grid-template-columns:1fr 1fr; gap:9px; }
+.opt{ font:inherit; font-size:16px; font-weight:700; text-align:left; border:2.5px solid var(--ink); background:#fff; border-radius:14px; padding:8px 12px; cursor:pointer; box-shadow:3px 3px 0 rgba(36,27,58,.15); color:var(--ink); }
+.opt:hover{ background:var(--cream); }
+.opt b{ display:inline-flex; align-items:center; justify-content:center; width:26px; height:24px; margin-right:8px; border-radius:8px; color:#fff; background:var(--pink); font-size:12px; vertical-align:middle; }
+.opt.ok{ background:var(--good-bg); border-color:var(--good); }
+.opt.no{ background:var(--bad-bg); border-color:var(--bad); animation:shake .3s; }
+@keyframes shake{ 25%{transform:translateX(-5px)} 75%{transform:translateX(5px)} }
+.inRow{ display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+.inp{ font:inherit; font-family:'JetBrains Mono',monospace; font-size:18px; font-weight:700; width:130px; border:2.5px solid var(--ink); border-radius:13px; background:var(--cream); padding:7px 10px; outline:none; }
+.inp:focus{ border-color:var(--pink); }
+.inp.no{ border-color:var(--bad); background:var(--bad-bg); animation:shake .3s; }
+.fb{ font-weight:800; min-height:20px; font-size:15px; }
+.fb.ok{ color:var(--good); } .fb.no{ color:var(--bad); }
+.explain{ display:none; font-size:14.5px; line-height:1.4; background:var(--cream); border:2px solid var(--ink); border-left:6px solid var(--pink); border-radius:12px; padding:7px 11px; }
+.explain.show{ display:block; }
+.cond{ font-size:15.5px; line-height:1.4; background:var(--cream); border:2px dashed var(--ink); border-radius:14px; padding:9px 12px; }
+.lines{ display:flex; flex-direction:column; gap:6px; font-family:'JetBrains Mono',monospace; font-size:16px; background:#fffdf7; border:2px solid var(--ink); border-radius:14px; padding:10px 12px; width:100%; }
+.line{ padding:4px 8px; border-radius:9px; }
+.line.cur{ background:var(--yelL); border:2px dashed var(--ink); }
+.blank{ display:inline-block; min-width:44px; border-bottom:3px solid var(--ink); text-align:center; margin:0 3px; color:transparent; }
+.hint{ font-size:13.5px; color:var(--ink-soft); }
+footer{ display:flex; gap:8px; align-items:center; }
+footer .sp{ flex:1; }
+.ctrl{ display:flex; flex-direction:column; gap:4px; width:100%; max-width:380px; font-size:14px; font-weight:700; }
+.ctrl label{ display:flex; align-items:center; gap:8px; }
+.ctrl input[type=range]{ flex:1; accent-color:var(--pink); }
+svg text{ font-family:'Space Grotesk',sans-serif; font-weight:700; }
+.chips{ display:flex; gap:8px; flex-wrap:wrap; }
+.menu{ position:fixed; inset:0; background:rgba(36,27,58,.45); display:none; align-items:center; justify-content:center; z-index:20; }
+.menu.show{ display:flex; }
+.menuBox{ background:#fff; border:3px solid var(--ink); border-radius:22px; width:min(820px,94vw); max-height:86vh; overflow:auto; padding:14px; box-shadow:6px 6px 0 rgba(36,27,58,.2); }
+.menuHead{ display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
+.mItem{ display:block; width:100%; text-align:left; font:inherit; font-size:14px; border:none; background:none; padding:4px 8px; border-radius:9px; cursor:pointer; }
+.mItem:hover{ background:var(--yelL); }
+.draft{ position:fixed; left:0; right:0; bottom:0; height:42vh; min-height:220px; z-index:30; display:none; flex-direction:column; background:#fff; border-top:3px solid var(--ink); box-shadow:0 -6px 18px rgba(36,27,58,.18); }
+.draft.show{ display:flex; }
+.draftBar{ display:flex; gap:8px; align-items:center; padding:6px 12px; border-bottom:2px solid var(--ink); background:var(--yellow); font-weight:800; font-size:14px; }
+.draftBar .btn{ font-size:13px; padding:4px 11px; border-radius:999px; box-shadow:none; border-width:2px; }
+.dot{ width:28px; height:28px; border-radius:50%; border:3px solid #fff; outline:2px solid var(--ink); cursor:pointer; }
+.dot.on{ outline:4px solid var(--ink); }
+#pad{ flex:1; min-height:0; width:100%; touch-action:none; cursor:crosshair; background-color:#fff;
+  background-image:linear-gradient(rgba(34,184,168,.3) 1px,transparent 1px),linear-gradient(90deg,rgba(34,184,168,.3) 1px,transparent 1px);
+  background-size:24px 24px; }
+.end{ font-size:30px; font-weight:800; }
+.graph{ width:100%; max-width:420px; }
+.res{ font-weight:800; font-size:15px; background:var(--yelL); border:2px solid var(--ink); border-radius:12px; padding:6px 10px; }
+.steps{ display:flex; flex-direction:column; gap:6px; align-items:center; font-weight:700; }
+.stepbox{ border:2px solid var(--ink); border-radius:12px; padding:6px 12px; background:#fff; font-family:'JetBrains Mono',monospace; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="avatar" title="Соня">S</div>
+    <div>
+      <h1>Сложный процентный рост 📈</h1>
+      <a class="handle" href="https://t.me/SonyaMath" target="_blank">@SonyaMath</a>
+    </div>
+    <div class="hdrRight">
+      <button class="btn yel" id="draftBtn" type="button">✏️ Черновик</button>
+      <button class="btn" id="menuBtn" type="button">☰ Все задания</button>
+    </div>
+  </header>
+  <div class="topbar">
+    <span class="secTag" id="secTag"></span>
+    <span class="stepNo" id="stepNo"></span>
+    <div class="bar"><div id="bar"></div></div>
+  </div>
+  <div class="card" id="card">
+    <div class="left" id="left"></div>
+    <div class="right" id="right"></div>
+  </div>
+  <footer>
+    <span class="sp"></span>
+    <button class="btn" id="skipBtn" type="button">Пропустить задание ⏭</button>
+    <button class="btn primary" id="nextBtn" type="button" hidden>Дальше →</button>
+  </footer>
+</div>
+
+<div class="menu" id="menu">
+  <div class="menuBox">
+    <div class="menuHead"><b style="font-size:18px">Все задания</b><button class="btn" id="menuClose" type="button">Закрыть</button></div>
+    <div id="menuList"></div>
+  </div>
+</div>
+
+<div class="draft" id="draft">
+  <div class="draftBar">
+    <span>✏️ Черновик (клетчатая бумага)</span>
+    <span class="dot on" data-c="#FF3EA5" style="background:#FF3EA5"></span>
+    <span class="dot" data-c="#FFE24B" style="background:#FFE24B"></span>
+    <span class="dot" data-c="#241B3A" style="background:#241B3A"></span>
+    <span style="flex:1"></span>
+    <button class="btn" id="clearPad" type="button">Стереть</button>
+    <button class="btn" id="closeDraft" type="button">Закрыть ✕</button>
+  </div>
+  <canvas id="pad"></canvas>
+</div>
+
+<script>
+/* ============ ДАННЫЕ УРОКА (строго §2 п.4, стр. 105–110 учебника) ============
+   th   — теория
+   game — мини-игра
+   st   — задание по шагам: k:'c' — выбор ответа (c — номер верного), k:'n' — число
+*/
+const ITEMS = [
+{t:'th', tag:'theory', h:'Проценты на проценты', viz:'mult', body:`
+  <p>Банк может присоединять проценты к вкладу. Тогда в конце следующего года проценты начисляются
+     уже на <b>новую, увеличенную</b> сумму. Такие проценты называют <b>сложными</b>.</p>
+  <p><b>Пример из учебника:</b> вклад 1000 р. под 10% годовых.</p>
+  <p>Через 1 год: 1000 + 100 = 1100 р. (это 1000 · 1,1)</p>
+  <p>Через 2 года: 1100 + 110 = 1210 р. (это 1100 · 1,1)</p>
+  <p>Через 3 года: 1210 + 121 = 1331 р. (это 1210 · 1,1)</p>
+  <p class="hint">Справа можно посмотреть множитель для других процентов.</p>`},
+
+{t:'th', tag:'theory', h:'Формула сложного роста', viz:'chart', body:`
+  <div class="formula">S<sub>n</sub> = (1 + <span class="fr"><span>p</span><span>100</span></span>)<sup>n</sup> · S</div>
+  <p><b>S</b> — начальная сумма, <b>p</b> — процент в год, <b>n</b> — число лет, <b>S<sub>n</sub></b> — сумма через n лет.</p>
+  <p>Степень n показывает, сколько раз сумма умножается на множитель (1 + p/100).</p>
+  <p><b>Задача 1 из учебника:</b> 2000 р. под 10% на 4 года: 2000 · 1,1⁴ = 2928,2 р.</p>
+  <p class="hint">Справа: ползунки ставки и срока.</p>`},
+
+{t:'th', tag:'theory', h:'Главное правило сложного роста', viz:null, body:`
+  <p>Процент считают <b>от суммы последнего начисления</b>, а не от начальной суммы.</p>
+  <p>Если величина <b>уменьшается</b> на определённый процент, в формуле ставят <b>минус</b>:
+     множитель тогда (1 − p/100). Например, снижение на 20% даёт множитель 0,8.</p>
+  <p><b>Задача 2 из учебника:</b> банк начисляет 8% годовых, вклад 5000 р., срок 5 лет.
+     Простые проценты дают 7000 р., сложные — 5000 · 1,08⁵ ≈ 7346,64 р.</p>`},
+
+{t:'game', tag:'practice', h:'Мини-игра «Выбери выражение»', rounds:[
+  {q:'2000 р. под 5% годовых на 4 года', o:['2000 · 1,05 · 4','2000 · 1,05⁴','2000 · 1,5⁴','2000 · 0,95⁴'], a:1},
+  {q:'Сумма уменьшается на 20% в год, 3 года, начальная сумма 2000 р.', o:['2000 · 1,2³','2000 · 0,2³','2000 · 0,8³','2000 · 0,8 · 3'], a:2},
+  {q:'10 000 р. под 10% годовых на 3 года', o:['10 000 + 10 000 · 0,1 · 3','10 000 · 1,3','10 000 · 1,1³','10 000 · 0,9³'], a:2},
+  {q:'Население 900 тыс. растёт на 2% в год, 3 года', o:['900 · 1,02 · 3','900 · 1,2³','900 · 0,98³','900 · 1,02³'], a:3},
+  {q:'Цены растут на 30% каждый месяц, 4 месяца', o:['1,3 · 4','1,03⁴','1,3⁴','0,7⁴'], a:2},
+  {q:'5000 р. под 8% годовых на 2 года', o:['5000 · 1,16','5000 · 0,92²','5000 · 1,8²','5000 · 1,08²'], a:3}
+]},
+
+{t:'st', tag:'task', src:'Учебник, № 462', title:'Срочный вклад на 3 года', cond:'Какая сумма будет на срочном вкладе через 3 года, если на него положили 2000 р. под 5% годовых?', steps:[
+  {k:'c', q:'Какой множитель соответствует росту на 5% за год?', opts:['0,95','1,5','1,05','5'], c:2, line:'Рост на 5% → множитель 1,05'},
+  {k:'c', q:'Сколько раз умножаем на этот множитель?', opts:['1 раз','5 раз','2 раза','3 раза'], c:3, line:'За 3 года умножаем 3 раза: 1,05³'},
+  {k:'n', q:'Сумма через 3 года, р.', a:2315.25, tol:0.01, line:'2000 · 1,05³ = 2315,25 р.', hint:'1,05 · 1,05 · 1,05, потом умножь на 2000.'}
+]},
+
+{t:'st', tag:'task', src:'Учебник, № 463', title:'Какой вклад выгоднее', cond:'Первый срочный вклад — 8000 р. под 10% годовых, второй — 7500 р. под 20% годовых. Через 3 года на каком вкладе сумма будет больше и на сколько?', steps:[
+  {k:'n', q:'Сумма на первом вкладе через 3 года, р.', a:10648, tol:0.01, line:'8000 · 1,1³ = 10 648 р.'},
+  {k:'n', q:'Сумма на втором вкладе через 3 года, р.', a:12960, tol:0.01, line:'7500 · 1,2³ = 12 960 р.'},
+  {k:'c', q:'На каком вкладе сумма больше?', opts:['На первом','На втором'], c:1, line:'Больше на втором вкладе'},
+  {k:'n', q:'На сколько рублей больше?', a:2312, tol:0.01, line:'12 960 − 10 648 = 2312 р.'}
+]},
+
+{t:'st', tag:'task', src:'Учебник, № 464', title:'Какой вклад нужно положить', cond:'Какой капитал надо вложить в паевой инвестиционный фонд под 20% годовых (срочный вклад), чтобы через 3 года получить с процентами 100 000 р.? Ответ округли до тысяч.', steps:[
+  {k:'c', q:'Какой множитель за год при росте 20%?', opts:['0,8','2','1,02','1,2'], c:3, line:'Множитель за год: 1,2'},
+  {k:'n', q:'Чему равно 1,2³?', a:1.728, tol:0.0005, line:'1,2³ = 1,728'},
+  {k:'n', q:'Начальная сумма S = 100 000 : 1,728. Округли до тысяч, р.', a:58000, tol:0.5, line:'S ≈ 57 870 → 58 000 р.', hint:'Сначала раздели 100 000 на 1,728, потом округли до тысяч.'}
+]},
+
+{t:'st', tag:'task', src:'Учебник, № 465', title:'Простые и сложные проценты', cond:'Начальный вклад клиента банка — 25 000 р., ставка — 8% годовых. Каким станет вклад через 2 года, если а) банк начисляет простые проценты; б) банк начисляет сложные проценты?', steps:[
+  {k:'n', q:'а) Простые проценты: сумма через 2 года, р.', a:29000, tol:0.01, line:'а) 25 000 + 25 000 · 0,08 · 2 = 29 000 р.'},
+  {k:'n', q:'б) Сложные проценты: сумма через 2 года, р.', a:29160, tol:0.01, line:'б) 25 000 · 1,08² = 29 160 р.'},
+  {k:'c', q:'Какой вариант выгоднее вкладчику?', opts:['а) простые','б) сложные'], c:1, line:'Выгоднее б): сложные дают больше'}
+]},
+
+{t:'st', tag:'task', src:'Учебник, № 466', title:'Инфляция', cond:'В 1993 году инфляция составляла 30% в месяц: цены каждый месяц увеличивались на 30% от последнего значения. На сколько процентов возросли цены за 4 месяца? Во сколько раз они увеличились? Ответ округли до целых.', steps:[
+  {k:'n', q:'Чему равно 1,3⁴?', a:2.8561, tol:0.0005, line:'1,3⁴ = 2,8561'},
+  {k:'n', q:'Во сколько раз выросли цены? (до целых)', a:3, tol:0.5, line:'2,8561 ≈ 3 раза'},
+  {k:'n', q:'На сколько процентов выросли цены? (до целых)', a:186, tol:0.5, line:'(2,8561 − 1) · 100% ≈ 186%', hint:'Вычти 1 из 2,8561 и переведи в проценты.'}
+]},
+
+{t:'st', tag:'task', src:'Учебник, № 467', title:'Товарооборот снижается', cond:'За последние 3 года товарооборот фирмы снижался ежегодно на 20% от товарооборота предыдущего года. На сколько всего процентов снизился товарооборот за эти 3 года?', steps:[
+  {k:'c', q:'Какой множитель при снижении на 20%?', opts:['1,2','0,2','0,8','0,08'], c:2, line:'Снижение на 20% → множитель 0,8'},
+  {k:'n', q:'Чему равно 0,8³?', a:0.512, tol:0.0005, line:'0,8³ = 0,512'},
+  {k:'n', q:'На сколько процентов снизился товарооборот? (до целых)', a:49, tol:0.5, line:'1 − 0,512 = 0,488 → 48,8% ≈ 49%', hint:'Осталось 0,512 от начального, значит снизился на 1 − 0,512.'}
+]},
+
+{t:'st', tag:'task', src:'Учебник, № 468', title:'Вклады на 3, 6 и 12 месяцев', cond:'Банк выплачивает доход по годовым ставкам: 3 месяца — 4%, 6 месяцев — 8,5%, 12 месяцев — 18%. 1) Какую сумму банк выплатит по вкладу 2000 р. при договоре на а) 3 месяца; б) 6 месяцев; в) 12 месяцев? 2) Сколько процентов годового дохода получится, если каждые 3 месяца весь доход вкладывать опять на 3 месяца? Ответ округли до сотых.', steps:[
+  {k:'c', q:'Какую часть года составляют 3 месяца?', opts:['одна треть','одна вторая','одна двенадцатая','одна четвёртая'], c:3, line:'3 месяца — четверть года, это 0,25 года'},
+  {k:'n', q:'а) Сумма на 3 месяца, р.', a:2020, tol:0.01, line:'а) 2000 · (1 + 0,04 · 0,25) = 2020 р.'},
+  {k:'n', q:'б) Сумма на 6 месяцев, р.', a:2085, tol:0.01, line:'б) 2000 · (1 + 0,085 · 0,5) = 2085 р.'},
+  {k:'n', q:'в) Сумма на 12 месяцев, р.', a:2360, tol:0.01, line:'в) 2000 · (1 + 0,18) = 2360 р.'},
+  {k:'n', q:'Чему равно 1,01⁴? (за квартал доход 1%, всего 4 квартала)', a:1.0406, tol:0.00005, line:'1,01⁴ ≈ 1,0406', hint:'4% годовых за 4 квартала — это по 1% за квартал.'},
+  {k:'n', q:'Сколько процентов годового дохода получится? (до сотых)', a:4.06, tol:0.005, line:'(1,0406 − 1) · 100% = 4,06%'}
+]},
+
+{t:'end'}
+];
+
+/* ============ СОСТОЯНИЕ ============ */
+let idx = 0, stepI = 0, lines = [], done = [], skipped = [], gi = 0, gScore = 0, gAnswered = false;
+const $ = s => document.getElementById(s);
+const L = $('left'), R = $('right'), nextBtn = $('nextBtn'), skipBtn = $('skipBtn');
+const MAXI = ITEMS.length - 1;
+const LET = ['А','Б','В','Г'];
+
+function fmt(x){ return (Math.round(x*100)/100).toLocaleString('ru-RU'); }
+function tagHtml(t){ return `<span class="tag ${t}">${t==='theory'?'Теория':t==='practice'?'Игра':'Задание'}</span>`; }
+
+function go(i){ idx = i; stepI = 0; lines = []; gi = 0; gScore = 0; gAnswered = false; render(); }
+
+function render(){
+  const it = ITEMS[idx];
+  $('secTag').textContent = it.t === 'end' ? 'Итог' : it.t === 'th' ? 'Теория' : it.t === 'game' ? 'Игра' : 'Задание';
+  $('stepNo').textContent = it.t === 'end' ? '' : `${idx+1} / ${MAXI}`;
+  $('bar').style.width = (idx/MAXI*100) + '%';
+  nextBtn.hidden = true;
+  skipBtn.hidden = !(it.t === 'st' || it.t === 'game');
+  R.style.display = '';
+  if (it.t === 'th') renderTh(it);
+  else if (it.t === 'game') renderGame(it);
+  else if (it.t === 'st') renderSt(it);
+  else renderEnd();
+}
+
+/* ---------- ТЕОРИЯ ---------- */
+function renderTh(it){
+  L.innerHTML = `${tagHtml('theory')}<div class="q">${it.h}</div><div class="txt">${it.body}</div>`;
+  R.innerHTML = '';
+  if (it.viz === 'mult') initMult(); else if (it.viz === 'chart') initChart(); else R.style.display = 'none';
+  nextBtn.hidden = false; nextBtn.textContent = 'Дальше →';
+  nextBtn.onclick = () => go(idx+1);
+}
+
+function initMult(){
+  R.innerHTML = `<div class="chips"></div><div class="res" id="mres">Выбери процент</div>`;
+  const chips = [[5,'+5%'],[10,'+10%'],[20,'+20%'],[-10,'−10%']];
+  R.querySelector('.chips').innerHTML = chips.map(([p,t])=>`<button class="btn" data-p="${p}">${t}</button>`).join('');
+  R.querySelectorAll('[data-p]').forEach(b => b.onclick = () => {
+    const p = +b.dataset.p, m = (1 + p/100).toFixed(2).replace('.', ',');
+    $('mres').innerHTML = `Множитель: ${m}<br>Пример: 1000 · ${m} = ${fmt(1000*(1+p/100))} р.`;
+  });
+}
+
+function initChart(){
+  R.innerHTML = `
+    <div class="ctrl">
+      <label>Ставка: <b id="pv">10</b>%<input type="range" id="pr" min="1" max="20" value="10"></label>
+      <label>Лет: <b id="nv">3</b><input type="range" id="nr" min="1" max="10" value="3"></label>
+    </div>
+    <svg id="svg" class="graph" viewBox="0 0 360 200"></svg>
+    <div class="res" id="cres"></div>`;
+  $('pr').oninput = $('nr').oninput = drawChart;
+  drawChart();
+}
+
+function drawChart(){
+  const p = +$('pr').value, n = +$('nr').value;
+  $('pv').textContent = p; $('nv').textContent = n;
+  const S = 1000, W = 360, H = 200, Lx = 44, B = 26, T = 10, Rx = 12;
+  const comp = t => S*Math.pow(1 + p/100, t);
+  const ymax = Math.ceil(comp(10)/100)*100;
+  const X = t => Lx + (W-Lx-Rx)*t/10, Y = v => H-B - (H-B-T)*v/ymax;
+  let pts = [];
+  for (let t = 0; t <= 10; t++) pts.push(X(t)+','+Y(comp(t)));
+  let s = `<line x1="${Lx}" y1="${H-B}" x2="${W-Rx}" y2="${H-B}" stroke="#241B3A" stroke-width="2"/>`;
+  s += `<line x1="${Lx}" y1="${T}" x2="${Lx}" y2="${H-B}" stroke="#241B3A" stroke-width="2"/>`;
+  for (let t = 0; t <= 10; t += 2) s += `<text x="${X(t)}" y="${H-8}" font-size="11" text-anchor="middle">${t}</text>`;
+  s += `<text x="${W-Rx}" y="${H-8}" font-size="11" text-anchor="end">лет</text>`;
+  s += `<text x="${Lx-4}" y="${Y(ymax)+4}" font-size="10" text-anchor="end">${ymax}</text>`;
+  s += `<polyline points="${pts.join(' ')}" fill="none" stroke="#FF3EA5" stroke-width="3"/>`;
+  s += `<line x1="${X(n)}" y1="${T}" x2="${X(n)}" y2="${H-B}" stroke="#FFC629" stroke-width="2" stroke-dasharray="4 3"/>`;
+  s += `<circle cx="${X(n)}" cy="${Y(comp(n))}" r="5" fill="#FF3EA5" stroke="#241B3A" stroke-width="2"/>`;
+  $('svg').innerHTML = s;
+  $('cres').innerHTML = `Через ${n} ${n===1?'год':(n<5?'года':'лет')}: <b>${fmt(comp(n))} р.</b> (из 1000 р.)`;
+}
+
+/* ---------- МИНИ-ИГРА ---------- */
+function renderGame(it){
+  if (gi >= it.rounds.length){
+    L.innerHTML = `${tagHtml('practice')}<div class="q">Игра окончена!</div><div class="txt">Правильных ответов: <b>${gScore} из ${it.rounds.length}</b>.<br><span class="hint">Запомни: множитель (1 + p/100), n стоит в степени.</span></div>`;
+    R.style.display = 'none';
+    nextBtn.hidden = false; nextBtn.textContent = 'Дальше →'; nextBtn.onclick = () => go(idx+1);
+    return;
+  }
+  const r = it.rounds[gi];
+  L.innerHTML = `${tagHtml('practice')}<div class="q">Раунд ${gi+1} из ${it.rounds.length} · верно: ${gScore}</div>
+    <div class="cond" style="font-size:17px">${r.q}</div>
+    <div class="opts" id="gopts">${r.o.map((t,i)=>`<button class="opt" data-i="${i}"><b>${LET[i]}</b>${t}</button>`).join('')}</div>
+    <div class="fb" id="gfb"></div>`;
+  R.style.display = 'none';
+  L.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+    if (gAnswered) return;
+    const i = +b.dataset.i;
+    if (i === r.a){ gScore++; b.classList.add('ok'); $('gfb').className='fb ok'; $('gfb').textContent='Верно!'; }
+    else { b.classList.add('no'); L.querySelectorAll('.opt')[r.a].classList.add('ok'); $('gfb').className='fb no'; $('gfb').textContent='Не совсем, верный вариант подсвечен.'; }
+    gAnswered = true;
+    nextBtn.hidden = false; nextBtn.textContent = gi+1 < it.rounds.length ? 'Дальше →' : 'Итог →';
+    nextBtn.onclick = () => { gi++; gAnswered = false; renderGame(it); };
+  });
+  nextBtn.hidden = true;
+}
+
+/* ---------- ЗАДАНИЕ ПО ШАГАМ ---------- */
+function renderSt(it){
+  const finished = stepI >= it.steps.length;
+  const st = it.steps[stepI];
+  L.innerHTML = `${tagHtml('task')}<div class="hint">${it.src}</div><div class="q">${it.title}</div><div class="cond">${it.cond}</div><div id="stepBox"></div><div class="fb" id="fb"></div><div class="explain" id="explain"></div>`;
+  const doneLines = lines.map(l => `<div class="line">${l}</div>`).join('');
+  const cur = finished ? '' : `<div class="line cur"><span class="blank" style="min-width:200px">.</span></div>`;
+  R.style.display = '';
+  R.innerHTML = `<div class="lines"><div class="hint">Тетрадь</div>${doneLines}${cur}</div>`;
+  const box = $('stepBox');
+  if (finished){
+    box.innerHTML = `<div class="q" style="color:var(--good)">Задание решено!</div>`;
+    skipBtn.hidden = true;
+    nextBtn.hidden = false; nextBtn.textContent = 'Дальше →';
+    nextBtn.onclick = () => { done.push(idx); go(idx+1); };
+    return;
+  }
+  const stepLbl = `<div class="hint">Шаг ${stepI+1} из ${it.steps.length}</div>`;
+  if (st.k === 'c'){
+    box.innerHTML = `${stepLbl}<div class="q" style="font-size:16px;margin:6px 0">${st.q}</div><div class="opts">${st.opts.map((t,i)=>`<button class="opt" data-i="${i}"><b>${LET[i]}</b>${t}</button>`).join('')}</div>`;
+    box.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+      if (+b.dataset.i === st.c){ lines.push(st.line); stepI++; render(); }
+      else { b.classList.add('no'); $('fb').className='fb no'; $('fb').textContent='Не то. Подумай ещё.'; }
+    });
+  } else {
+    box.innerHTML = `${stepLbl}<div class="q" style="font-size:16px;margin:6px 0">${st.q}</div>
+      <div class="inRow"><input class="inp" id="sIn" inputmode="decimal" autocomplete="off" placeholder="число"><button class="btn primary" id="sChk" type="button">Проверить</button>${st.hint?'<button class="btn" id="hintBtn" type="button">Подсказка</button>':''}</div>`;
+    const check = () => {
+      const v = parseFloat($('sIn').value.replace(/\s/g,'').replace(',', '.'));
+      if (!isNaN(v) && Math.abs(v - st.a) <= st.tol){ lines.push(st.line); stepI++; render(); }
+      else { $('sIn').classList.add('no'); $('fb').className='fb no'; $('fb').textContent='Пока не сходится. Проверь вычисления.'; setTimeout(()=>{ const i=$('sIn'); if(i) i.classList.remove('no'); },300); }
+    };
+    $('sChk').onclick = check;
+    $('sIn').onkeydown = e => { if (e.key === 'Enter') check(); };
+    if (st.hint) $('hintBtn').onclick = () => { $('explain').textContent = st.hint; $('explain').classList.add('show'); };
+    setTimeout(()=>{ const i=$('sIn'); if(i) i.focus(); }, 50);
+  }
+}
+
+/* ---------- КОНЕЦ ---------- */
+function renderEnd(){
+  L.innerHTML = `${tagHtml('theory')}<div class="end">Урок пройден! 🎉</div>
+    <div class="txt">Решено заданий: <b>${done.length}</b>. Пропущено: <b>${skipped.length}</b>.</div>
+    <div class="formula" style="font-size:16px">S<sub>n</sub> = (1 + p/100)<sup>n</sup> · S</div>
+    <div class="txt">Главное: сложный рост считают от последней суммы, n стоит в степени.</div>`;
+  R.innerHTML = `<button class="btn primary" id="again" type="button">Пройти заново</button>`;
+  $('again').onclick = () => { done = []; skipped = []; go(0); };
+  skipBtn.hidden = true; nextBtn.hidden = true;
+}
+
+/* ---------- ОБЩИЕ КНОПКИ ---------- */
+skipBtn.onclick = () => { skipped.push(idx); go(idx+1); };
+
+function buildMenu(){
+  let h = '';
+  ITEMS.forEach((it,i) => {
+    if (it.t === 'end') return;
+    const label = it.t === 'st' ? `${it.src}. ${it.title}` : it.h;
+    h += `<button class="mItem" data-i="${i}">${i+1}. ${label}</button>`;
+  });
+  $('menuList').innerHTML = h;
+  $('menuList').querySelectorAll('[data-i]').forEach(b => b.onclick = () => { $('menu').classList.remove('show'); go(+b.dataset.i); });
+}
+buildMenu();
+$('menuBtn').onclick = () => $('menu').classList.add('show');
+$('menuClose').onclick = () => $('menu').classList.remove('show');
+$('menu').onclick = e => { if (e.target.id === 'menu') $('menu').classList.remove('show'); };
+
+/* черновик */
+$('draftBtn').onclick = () => { $('draft').classList.add('show'); sizePad(); };
+$('closeDraft').onclick = () => $('draft').classList.remove('show');
+let penColor = '#FF3EA5', drawing = false;
+document.querySelectorAll('.dot').forEach(d => d.onclick = () => {
+  document.querySelectorAll('.dot').forEach(x => x.classList.remove('on'));
+  d.classList.add('on'); penColor = d.dataset.c;
+});
+const pad = $('pad'), pctx = pad.getContext('2d');
+function sizePad(){
+  const keep = pad.width ? pad.toDataURL() : null;
+  const r = pad.getBoundingClientRect();
+  pad.width = r.width; pad.height = r.height;
+  if (keep){ const im = new Image(); im.onload = () => pctx.drawImage(im,0,0); im.src = keep; }
+}
+window.addEventListener('resize', () => { if ($('draft').classList.contains('show')) sizePad(); });
+$('clearPad').onclick = () => pctx.clearRect(0,0,pad.width,pad.height);
+const pPos = e => { const r = pad.getBoundingClientRect(); return [e.clientX-r.left, e.clientY-r.top]; };
+pad.addEventListener('pointerdown', e => { drawing = true; const [x,y] = pPos(e); pctx.beginPath(); pctx.moveTo(x,y); });
+pad.addEventListener('pointermove', e => { if (!drawing) return; const [x,y] = pPos(e); pctx.lineCap='round'; pctx.lineJoin='round'; pctx.lineWidth = penColor==='#FFE24B' ? 10 : 3; pctx.strokeStyle = penColor; pctx.lineTo(x,y); pctx.stroke(); });
+['pointerup','pointerleave'].forEach(ev => pad.addEventListener(ev, () => { drawing = false; }));
+
+render();
+</script>
+</body>
+</html>

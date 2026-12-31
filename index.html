@@ -65,6 +65,7 @@ iframe#lesson{ position:absolute; inset:0; width:100%; height:100%; border:0; ba
 .lfile .n{ font-weight:800; color:var(--pink-deep); margin-right:5px; } .lfile .tag{ font-size:11px; font-weight:800; color:#fff; background:var(--ink-soft); border-radius:6px; padding:0 5px; margin-left:4px; }
 .libMsg{ padding:14px 8px; font-size:14px; line-height:1.45; } .libMsg .btn{ margin-top:10px; }
 .libFoot{ border-top:2px solid #eee; padding:7px 12px; font-size:12px; color:var(--ink-soft); display:flex; gap:8px; align-items:center; }
+.libTabs{ display:flex; gap:6px; padding:8px 10px 0; } .libTabs .btn.on{ background:var(--yellow); } .libTabs .btn{ flex:1; justify-content:center; }
 .libFoot a{ color:var(--pink-deep); cursor:pointer; text-decoration:underline; }
 .recent{ margin:4px 0 6px; } .recent b{ font-size:12px; color:var(--ink-soft); padding:0 8px; }
 .hide{ display:none !important; }
@@ -101,6 +102,7 @@ iframe#lesson{ position:absolute; inset:0; width:100%; height:100%; border:0; ba
     </div>
     <div class="lib" id="lib">
       <div class="libHead"><b>📚 Мои уроки</b><span class="sp"></span><button class="btn small" id="libRefresh" type="button" title="Обновить список">🔄</button><button class="btn small" id="libClose" type="button">✕</button></div>
+      <div class="libTabs"><button class="btn small" id="libSrcCloud" type="button" title="Все уроки, которые лежат на сайте доски: открываются с любого компьютера">☁️ Все уроки</button><button class="btn small" id="libSrcPc" type="button" title="Папка «Уроки» на этом компьютере">💻 Папка на компьютере</button></div>
       <input id="libSearch" placeholder="Поиск: класс, тема, номер…" autocomplete="off">
       <div id="libBody"></div>
       <div class="libFoot"><span id="libInfo"></span><span class="sp"></span><a id="libChange">сменить папку</a></div>
@@ -368,7 +370,8 @@ function loadFile(file){ if(!file) return; if(!/\.html?$/i.test(file.name)&&file
 
 
 /* ================== Библиотека: все уроки из папки «Уроки» ================== */
-const LIB={ files:[], root:null, cur:null, name:'' };
+const LIB={ files:[], root:null, cur:null, name:'', src:'cloud', loaded:null, cloud:null };
+try{ LIB.src=localStorage.getItem('sm-lib-src')==='pc'?'pc':'cloud'; }catch(e){}
 function idb(){ return new Promise((res,rej)=>{ const r=indexedDB.open('sm-lib',1); r.onupgradeneeded=()=>r.result.createObjectStore('kv'); r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); }); }
 async function kvGet(k){ try{ const db=await idb(); return await new Promise(res=>{ const t=db.transaction('kv').objectStore('kv').get(k); t.onsuccess=()=>res(t.result); t.onerror=()=>res(null); }); }catch(e){ return null; } }
 async function kvSet(k,v){ try{ const db=await idb(); await new Promise(res=>{ const t=db.transaction('kv','readwrite').objectStore('kv').put(v,k); t.onsuccess=res; t.onerror=res; }); }catch(e){} }
@@ -380,15 +383,25 @@ async function scanDir(dir,path){ const out=[];
   return out; }
 const natKey=s=>s.toLowerCase().replace(/\d+/g,d=>d.padStart(6,'0'));
 const clsNum=s=>{ const m=s.match(/^(\d+)/); return m?+m[1]:999; };
-function setFiles(list,name){ LIB.files=list.sort((a,b)=>natKey(a.path.join('/'))<natKey(b.path.join('/'))?-1:1); LIB.name=name||LIB.name;
-  $('libInfo').textContent='Папка «'+LIB.name+'» · уроков: '+list.length; renderLib(); }
+function setFiles(list,name,cloud){ LIB.loaded=cloud?'cloud':'pc'; LIB.files=cloud?list:list.sort((a,b)=>natKey(a.path.join('/'))<natKey(b.path.join('/'))?-1:1); if(!cloud) LIB.name=name||LIB.name;
+  $('libInfo').textContent=cloud?'Все уроки на сайте доски · уроков: '+list.length:'Папка «'+LIB.name+'» · уроков: '+list.length; renderLib(); }
+/* ☁️ каталог всех уроков, которые лежат на сайте (lessons/<sha256>.html): работает на любом компьютере */
+async function loadCloud(force){ if(LIB.cloud&&!force){ setFiles(LIB.cloud,'',true); return; }
+  libMsg('Загружаю список уроков… ☁️');
+  try{ const r=await fetch('catalog.json',{cache:'no-store'}); if(!r.ok) throw new Error('HTTP '+r.status); const cat=await r.json();
+    LIB.cloud=cat.filter(x=>x&&/^[0-9a-f]{64}$/.test(x.h)&&Array.isArray(x.g)).map(x=>({path:[...x.g,String(x.n).replace(/\//g,'∕')+'.html'],h:x.h,
+      get:async()=>{ const q=await fetch('lessons/'+x.h+'.html',{cache:'no-store'}); if(!q.ok) throw new Error('HTTP '+q.status); return new File([await q.text()],x.n+'.html',{type:'text/html'}); }}));
+    if(LIB.src==='cloud') setFiles(LIB.cloud,'',true);
+  }catch(e){ if(LIB.src==='cloud') libMsg('Не получилось загрузить список уроков ('+esc(String(e.message||e))+'). Проверь интернет и нажми 🔄.'); } }
+function setSrc(src){ LIB.src=src; try{ localStorage.setItem('sm-lib-src',src); }catch(e){} $('libSrcCloud').classList.toggle('on',src==='cloud'); $('libSrcPc').classList.toggle('on',src==='pc'); $('libChange').classList.toggle('hide',src==='cloud'); }
 function libMsg(html,btnTxt,fn){ $('libBody').innerHTML='<div class="libMsg">'+html+(btnTxt?'<br><button class="btn pink" id="libAct" type="button">'+btnTxt+'</button>':'')+'</div>'; if(btnTxt) $('libAct').onclick=fn; }
-async function loadRoot(h){ libMsg('Читаю папку «'+h.name+'»… 📖'); try{ setFiles(await scanDir(h,[]),h.name); }catch(e){ libMsg('Не получилось прочитать папку: '+e.message,'📁 Выбрать папку «Уроки»',pickRoot); } }
+async function loadRoot(h){ if(LIB.src!=='pc') return; libMsg('Читаю папку «'+h.name+'»… 📖'); try{ setFiles(await scanDir(h,[]),h.name); }catch(e){ libMsg('Не получилось прочитать папку: '+e.message,'📁 Выбрать папку «Уроки»',pickRoot); } }
 async function pickRoot(){
   if(window.showDirectoryPicker){ try{ const h=await showDirectoryPicker({id:'sm-uroki',mode:'read'}); await kvSet('root',h); LIB.root=h; loadRoot(h); }catch(e){} }
   else $('dirInp').click(); }
-async function libOpen(){ $('lib').classList.add('show'); $('libSearch').focus({preventScroll:true});
-  if(LIB.files.length){ renderLib(); return; }
+async function libOpen(){ $('lib').classList.add('show'); $('libSearch').focus({preventScroll:true}); setSrc(LIB.src);
+  if(LIB.src==='cloud') return loadCloud();
+  if(LIB.files.length&&LIB.loaded==='pc'){ renderLib(); return; }
   if(!window.showDirectoryPicker){ libMsg('Выбери папку <b>«Уроки»</b> на компьютере — здесь появятся все уроки по классам и темам.<br><small>В этом браузере папку нужно выбирать заново после перезагрузки страницы. В Chrome она запоминается.</small>','📁 Выбрать папку «Уроки»',pickRoot); return; }
   const h=LIB.root||await kvGet('root');
   if(!h){ libMsg('Один раз выбери папку <b>«Уроки»</b> на компьютере (Рабочий стол → Уроки). Chrome её запомнит, и здесь всегда будут все твои уроки по классам и темам.<br><small>Уроки не выкладываются в интернет: страница только читает их у тебя на компьютере.</small>','📁 Выбрать папку «Уроки»',pickRoot); return; }
@@ -404,7 +417,7 @@ function fileBtn(f,i,full){ const n=f.path[f.path.length-1].replace(/\.html?$/i,
   const key=f.path.join('/'); return '<button class="lfile'+(key===LIB.cur?' cur':'')+'" type="button" data-i="'+i+'" title="'+esc(key)+'">'+(full?'<small style="color:var(--ink-soft)">'+esc(f.path.slice(0,-1).join(' · '))+'</small><br>':'')+t+'</button>'; }
 function renderLib(){ const q=$('libSearch').value.trim().toLowerCase(); const words=q.split(/\s+/).filter(Boolean);
   const list=LIB.files.map((f,i)=>({f,i})).filter(({f})=>words.every(w=>f.path.join(' ').toLowerCase().replace(/\.html?/,'').includes(w)));
-  if(!LIB.files.length){ libMsg('В папке «'+esc(LIB.name)+'» не нашлось уроков. Проверь, что выбрана папка «Уроки».','📁 Выбрать другую папку',pickRoot); return; }
+  if(!LIB.files.length){ if(LIB.loaded==='cloud'){ libMsg('Список уроков на сайте пуст.'); return; } libMsg('В папке «'+esc(LIB.name)+'» не нашлось уроков. Проверь, что выбрана папка «Уроки».','📁 Выбрать другую папку',pickRoot); return; }
   let h='';
   if(!q){ const rec=recent().map(k=>LIB.files.findIndex(f=>f.path.join('/')===k)).filter(i=>i>=0).slice(0,5);
     if(rec.length) h+='<div class="recent"><b>НЕДАВНИЕ</b>'+rec.map(i=>fileBtn(LIB.files[i],i,true)).join('')+'</div>'; }
@@ -412,7 +425,7 @@ function renderLib(){ const q=$('libSearch').value.trim().toLowerCase(); const w
   const tree={};
   list.forEach(({f,i})=>{ const dirs=f.path.length>1?f.path.slice(0,-1):['Другое']; let node=tree; dirs.forEach(d=>{ node[d]=node[d]||{}; node=node[d]; }); (node.__f=node.__f||[]).push({f,i}); });
   const op=openState(); const count=n=>(n.__f||[]).length+Object.keys(n).filter(k=>k!=='__f').reduce((s,k)=>s+count(n[k]),0);
-  const draw=(node,depth,key)=>{ let out=''; const ks=Object.keys(node).filter(k=>k!=='__f').sort((a,b)=>depth===0?(clsNum(a)-clsNum(b)||natKey(a).localeCompare(natKey(b))):natKey(a).localeCompare(natKey(b)));
+  const draw=(node,depth,key)=>{ let out=''; const ks0=Object.keys(node).filter(k=>k!=='__f'); const ks=LIB.loaded==='cloud'?ks0:ks0.sort((a,b)=>depth===0?(clsNum(a)-clsNum(b)||natKey(a).localeCompare(natKey(b))):natKey(a).localeCompare(natKey(b)));
     (node.__f||[]).forEach(({f,i})=>out+=fileBtn(f,i));
     ks.forEach(k=>{ const kk=key+'/'+k; const isOpen=q||op.has(kk)||(LIB.cur&&LIB.cur.startsWith(kk.slice(1)+'/'));
       out+='<details class="lg c'+Math.min(depth+1,3)+'" data-k="'+esc(kk)+'"'+(isOpen?' open':'')+'><summary>'+esc(k)+'<span class="cnt">'+count(node[k])+'</span></summary><div class="in">'+draw(node[k],depth+1,kk)+'</div></details>'; });
@@ -428,7 +441,9 @@ function initLib(){ try{ LIB.cur=localStorage.getItem('sm-lib-cur'); }catch(e){}
   $('libBtn').onclick=()=>{ if($('lib').classList.contains('show')) $('lib').classList.remove('show'); else libOpen(); };
   $('hostLib').onclick=libOpen; $('libClose').onclick=()=>$('lib').classList.remove('show');
   $('libSearch').oninput=renderLib; $('libSearch').onkeydown=e=>{ if(e.key==='Escape') $('lib').classList.remove('show'); if(e.key==='Enter'){ const b=$('libBody').querySelector('.lfile:not(.recent .lfile)')||$('libBody').querySelector('.lfile'); if(b) b.click(); } };
-  $('libRefresh').onclick=()=>{ if(LIB.root) loadRoot(LIB.root); else libOpen(); };
+  $('libRefresh').onclick=()=>{ if(LIB.src==='cloud') loadCloud(true); else if(LIB.root) loadRoot(LIB.root); else libOpen(); };
+  $('libSrcCloud').onclick=()=>{ setSrc('cloud'); loadCloud(); };
+  $('libSrcPc').onclick=()=>{ setSrc('pc'); LIB.files=[]; LIB.loaded=null; libOpen(); };
   $('libChange').onclick=pickRoot;
   $('dirInp').onchange=e=>{ const fs=[...e.target.files]; if(!fs.length) return; const top=(fs[0].webkitRelativePath||'').split('/')[0];
     setFiles(fs.filter(x=>/\.html?$/i.test(x.name)).map(x=>({path:x.webkitRelativePath.split('/').slice(1),get:async()=>x})).filter(x=>x.path.length&&!SKIP_TOP.test(x.path.length>1?x.path[0]:'')&&!/^(Карта уроков|index\.html)/i.test(x.path[x.path.length-1])),top); e.target.value=''; };

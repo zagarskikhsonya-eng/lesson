@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Четырёхугольники и площади (8 класс, итог)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{ --pink:#FF3EA5; --pink-deep:#E01E85; --yellow:#FFE24B; --yellow-deep:#FFC629; --yelL:#FFF6C2; --pinkL:#FFE3F2; --cream:#FFF3F8; --ink:#241B3A; --ink-soft:#7A6E8C; --good:#2FAE64; --good-bg:#E4F8EB; --bad:#FF5D5D; --bad-bg:#FFEAEA; --teal:#22B8A8; --purple:#8C6BFF; }
+*{ box-sizing:border-box; }
+html,body{ margin:0; height:100%; }
+body{ font-family:'Space Grotesk',sans-serif; color:var(--ink); overflow:hidden; min-height:100vh;
+  background: radial-gradient(circle at 8% 4%, rgba(255,226,75,.55) 0, transparent 40%), radial-gradient(circle at 96% 8%, rgba(140,107,255,.28) 0, transparent 40%), radial-gradient(circle at 88% 96%, rgba(34,184,168,.25) 0, transparent 42%), linear-gradient(135deg,#FFE3F2 0%,#FFF3F8 100%); }
+.wrap{ max-width:1240px; margin:0 auto; height:100vh; max-height:740px; padding:10px 16px; display:flex; flex-direction:column; gap:8px; }
+header{ display:flex; align-items:center; gap:12px; }
+.avatar{ width:48px; height:48px; border-radius:50%; border:3px solid var(--pink-deep); background:var(--yellow); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:22px; box-shadow:0 2px 0 rgba(36,27,58,.15); flex:none; }
+header h1{ font-size:18px; margin:0 0 3px; font-weight:800; line-height:1.1; }
+.handle{ display:inline-block; font-size:12px; font-weight:700; color:#fff; background:var(--pink); padding:2px 10px; border-radius:20px; text-decoration:none; border:1.5px solid var(--ink); }
+.hdrRight{ margin-left:auto; display:flex; gap:8px; }
+.topbar{ display:flex; align-items:center; gap:10px; font-size:12.5px; font-weight:700; }
+.secTag{ font-size:12.5px; font-weight:800; background:var(--yellow); padding:4px 12px; border-radius:20px; border:2px solid var(--ink); white-space:nowrap; }
+.stepNo{ font-family:'JetBrains Mono',monospace; color:var(--ink-soft); white-space:nowrap; }
+.bar{ flex:1; height:12px; border:2px solid var(--ink); border-radius:10px; background:#fff; overflow:hidden; }
+.bar>div{ height:100%; width:0; background:linear-gradient(90deg,var(--pink),var(--yellow-deep)); transition:width .3s; }
+.btn{ font:inherit; font-weight:800; font-size:14px; border:2.5px solid var(--ink); background:#fff; border-radius:14px; padding:7px 13px; cursor:pointer; box-shadow:3px 3px 0 rgba(36,27,58,.2); color:var(--ink); }
+.btn:active{ transform:translate(2px,2px); box-shadow:1px 1px 0 rgba(36,27,58,.2); }
+.btn:disabled{ opacity:.4; cursor:default; }
+.btn.primary{ background:var(--pink); color:#fff; }
+.btn.yel{ background:var(--yellow); }
+.card{ flex:1; min-height:0; background:#fff; border:3px solid var(--ink); border-radius:22px; box-shadow:6px 6px 0 rgba(36,27,58,.2); padding:14px 18px; display:flex; gap:18px; }
+.left{ flex:1.15; min-width:0; display:flex; flex-direction:column; gap:7px; overflow:auto; }
+.right{ flex:1; min-width:0; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; gap:6px; overflow:auto; }
+.tag{ align-self:flex-start; font-size:12px; font-weight:800; color:var(--ink); border:2px solid var(--ink); border-radius:999px; padding:1px 10px; }
+.tag.theory{ background:var(--yelL); } .tag.task{ background:var(--yellow); } .tag.warm{ background:var(--good-bg); } .tag.quiz{ background:var(--pinkL); }
+.q{ font-size:19px; font-weight:700; line-height:1.3; }
+.txt{ font-size:15px; line-height:1.45; }
+.txt p{ margin:0 0 6px; }
+.box{ border:2.5px solid var(--ink); border-radius:14px; padding:7px 11px; margin:5px 0; box-shadow:3px 3px 0 rgba(36,27,58,.15); }
+.box.pk{ background:var(--pinkL); border-left:8px solid var(--pink); }
+.box.yl{ background:var(--yelL); border-left:8px solid var(--yellow-deep); }
+.box.ok{ background:var(--good-bg); border-left:8px solid var(--good); }
+.box.pu{ background:#EEE8FF; border-left:8px solid var(--purple); }
+.box b.h{ display:block; font-size:15px; margin-bottom:2px; }
+.mk{ background:var(--yellow); padding:0 4px; border-radius:5px; }
+.mkp{ background:var(--pink); color:#fff; padding:0 4px; border-radius:5px; }
+.hint{ font-size:13.5px; color:var(--ink-soft); }
+.fr{ display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; line-height:1.1; margin:0 2px; }
+.fr>span{ white-space:nowrap; }
+.fr>span:first-child{ padding:0 4px 1px; }
+.fr>span:last-child{ border-top:2px solid currentColor; padding:1px 4px 0; width:100%; text-align:center; }
+.formula{ font-family:'JetBrains Mono',monospace; font-weight:700; font-size:17px; background:var(--yelL); border:2px dashed var(--ink); border-radius:13px; padding:6px 12px; display:inline-block; }
+.opts{ display:grid; grid-template-columns:1fr 1fr; gap:9px; }
+.opt{ font:inherit; font-size:16px; font-weight:700; text-align:left; border:2.5px solid var(--ink); background:#fff; border-radius:14px; padding:8px 12px; cursor:pointer; box-shadow:3px 3px 0 rgba(36,27,58,.15); color:var(--ink); }
+.opt:hover{ background:var(--cream); }
+.opt b{ display:inline-flex; align-items:center; justify-content:center; width:26px; height:24px; margin-right:8px; border-radius:8px; color:#fff; background:var(--pink); font-size:12px; vertical-align:middle; }
+.opt.no{ background:var(--bad-bg); border-color:var(--bad); animation:shake .3s; }
+@keyframes shake{ 25%{transform:translateX(-5px)} 75%{transform:translateX(5px)} }
+.inRow{ display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+.inp{ font:inherit; font-family:'JetBrains Mono',monospace; font-size:18px; font-weight:700; width:130px; border:2.5px solid var(--ink); border-radius:13px; background:var(--cream); padding:7px 10px; outline:none; }
+.inp:focus{ border-color:var(--pink); }
+.inp.no{ border-color:var(--bad); background:var(--bad-bg); animation:shake .3s; }
+.fb{ font-weight:800; min-height:20px; font-size:15px; }
+.fb.ok{ color:var(--good); } .fb.no{ color:var(--bad); }
+.explain{ display:none; font-size:14.5px; line-height:1.4; background:var(--cream); border:2px solid var(--ink); border-left:6px solid var(--pink); border-radius:12px; padding:7px 11px; }
+.explain.show{ display:block; }
+.cond{ font-size:15px; line-height:1.4; background:var(--cream); border:2px dashed var(--ink); border-radius:14px; padding:8px 12px; }
+.lines{ display:flex; flex-direction:column; gap:5px; font-family:'JetBrains Mono',monospace; font-size:15px; background:#fffdf7; border:2px solid var(--ink); border-radius:14px; padding:9px 11px; width:100%; }
+.line{ padding:3px 8px; border-radius:9px; }
+.line.cur{ background:var(--yelL); border:2px dashed var(--ink); }
+.blank{ display:inline-block; min-width:180px; border-bottom:3px solid var(--ink); }
+footer{ display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+footer .sp{ flex:1; }
+.graph{ width:100%; max-width:380px; }
+.capt{ font-size:12.5px; color:var(--ink-soft); text-align:center; }
+svg text{ font-family:'Space Grotesk',sans-serif; font-weight:700; }
+.menu{ position:fixed; inset:0; background:rgba(36,27,58,.45); display:none; align-items:center; justify-content:center; z-index:20; }
+.menu.show{ display:flex; }
+.menuBox{ background:#fff; border:3px solid var(--ink); border-radius:22px; width:min(820px,94vw); max-height:86vh; overflow:auto; padding:14px; box-shadow:6px 6px 0 rgba(36,27,58,.2); }
+.menuHead{ display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
+.mGroup{ font-weight:800; margin:8px 0 2px; color:var(--pink-deep); }
+.mItem{ display:block; width:100%; text-align:left; font:inherit; font-size:14px; border:none; background:none; padding:4px 8px; border-radius:9px; cursor:pointer; }
+.mItem:hover{ background:var(--yelL); }
+.mItem.cur{ background:var(--pinkL); font-weight:800; }
+.draft{ position:fixed; left:0; right:0; bottom:0; height:42vh; min-height:220px; z-index:30; display:none; flex-direction:column; background:#fff; border-top:3px solid var(--ink); box-shadow:0 -6px 18px rgba(36,27,58,.18); }
+.draft.show{ display:flex; }
+.draftBar{ display:flex; gap:8px; align-items:center; padding:6px 12px; border-bottom:2px solid var(--ink); background:var(--yellow); font-weight:800; font-size:14px; }
+.draftBar .btn{ font-size:13px; padding:4px 11px; border-radius:999px; box-shadow:none; border-width:2px; }
+.dot{ width:28px; height:28px; border-radius:50%; border:3px solid #fff; outline:2px solid var(--ink); cursor:pointer; display:inline-block; }
+.dot.on{ outline:4px solid var(--ink); }
+#pad{ flex:1; min-height:0; width:100%; touch-action:none; cursor:crosshair; background-color:#fff;
+  background-image:linear-gradient(rgba(34,184,168,.3) 1px,transparent 1px),linear-gradient(90deg,rgba(34,184,168,.3) 1px,transparent 1px);
+  background-size:24px 24px; }
+.end{ font-size:28px; font-weight:800; }
+.opt.on{background:var(--yelL);border-color:var(--pink-deep);box-shadow:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="avatar" title="Соня">S</div>
+    <div>
+      <h1>Четырёхугольники и площади 📐</h1>
+      <a class="handle" href="https://t.me/SonyaMath" target="_blank">@SonyaMath</a>
+    </div>
+    <div class="hdrRight">
+      <button class="btn yel" id="draftBtn" type="button">✏️ Черновик</button>
+      <button class="btn" id="menuBtn" type="button">☰ Все задания</button>
+    </div>
+  </header>
+  <div class="topbar">
+    <span class="secTag" id="secTag"></span>
+    <span class="stepNo" id="stepNo"></span>
+    <div class="bar"><div id="bar"></div></div>
+  </div>
+  <div class="card">
+    <div class="left" id="left"></div>
+    <div class="right" id="right"></div>
+  </div>
+  <footer>
+    <button class="btn" id="backBtn" type="button">← Назад</button>
+    <button class="btn" id="menuBtn2" type="button">☰ Все задания</button>
+    <span class="sp"></span>
+    <button class="btn" id="skipBtn" type="button">Пропустить задание ⏭</button>
+    <button class="btn primary" id="nextBtn" type="button" hidden>Дальше →</button>
+  </footer>
+</div>
+
+<div class="menu" id="menu"><div class="menuBox">
+  <div class="menuHead"><b style="font-size:18px">Все задания</b><button class="btn" id="menuClose" type="button">Закрыть</button></div>
+  <div id="menuList"></div>
+</div></div>
+
+<div class="draft" id="draft">
+  <div class="draftBar">
+    <span>✏️ Черновик (клетчатая бумага)</span>
+    <span class="dot on" data-c="#FF3EA5" style="background:#FF3EA5"></span>
+    <span class="dot" data-c="#FFE24B" style="background:#FFE24B"></span>
+    <span class="dot" data-c="#241B3A" style="background:#241B3A"></span>
+    <span style="flex:1"></span>
+    <button class="btn" id="clearPad" type="button">Стереть</button>
+    <button class="btn" id="closeDraft" type="button">Закрыть ✕</button>
+  </div>
+  <canvas id="pad"></canvas>
+</div>
+
+<script>
+/* ================= ХЕЛПЕРЫ ДЛЯ РИСУНКОВ ================= */
+const S  = inner => `<svg class="graph" viewBox="0 0 320 220">${inner}</svg>`;
+const P  = (pts,f='#FFE3F2') => `<polygon points="${pts.map(p=>p.join(',')).join(' ')}" fill="${f}" stroke="#241B3A" stroke-width="2.5" stroke-linejoin="round"/>`;
+const L  = (a,b,c='#241B3A',w=2.5,d='') => `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"${d?` stroke-dasharray="${d}"`:''}/>`;
+const T  = (p,t,c='#241B3A',s=15,dx=0,dy=0) => `<text x="${p[0]+dx}" y="${p[1]+dy}" font-size="${s}" text-anchor="middle" fill="${c}">${t}</text>`;
+const DT = (p,c='#241B3A') => `<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="${c}"/>`;
+const mid = (a,b) => [(a[0]+b[0])/2,(a[1]+b[1])/2];
+const TICK = (a,b,n=1,c='#241B3A') => { const m=mid(a,b), dx=b[0]-a[0], dy=b[1]-a[1], len=Math.hypot(dx,dy); const nx=-dy/len*7, ny=dx/len*7; let s=''; for(let i=0;i<n;i++){ const o=(i-(n-1)/2)*6; const cx=m[0]+dx/len*o, cy=m[1]+dy/len*o; s+=L([cx-nx,cy-ny],[cx+nx,cy+ny],c,2.5); } return s; };
+const VL = (pts,names,s=16) => { const cx=pts.reduce((a,p)=>a+p[0],0)/pts.length, cy=pts.reduce((a,p)=>a+p[1],0)/pts.length; return pts.map((p,i)=>{ const dx=p[0]-cx, dy=p[1]-cy, l=Math.hypot(dx,dy)||1; return T([p[0]+dx/l*16,p[1]+dy/l*16+5],names[i],'#241B3A',s); }).join(''); };
+
+/* фигуры */
+const Q_PAR = {A:[40,170],B:[120,60],C:[280,60],D:[200,170]};
+const par = () => [Q_PAR.A,Q_PAR.B,Q_PAR.C,Q_PAR.D];
+const O_PAR = [160,115];
+
+function vQuad(){ const A=[40,170],B=[120,50],C=[260,60],D=[290,170]; return S(P([A,B,C,D],'#FFF6C2')+VL([A,B,C,D],['A','B','C','D'])+T([165,120],'∠A+∠B+∠C+∠D = 360°','#E01E85',14)); }
+function vPar(){ const [A,B,C,D]=par(); return S(P([A,B,C,D],'#FFE3F2')+L(A,B,'#FF3EA5',5)+L(C,D,'#FF3EA5',5)+L(B,C,'#FFC629',5)+L(D,A,'#FFC629',5)+VL([A,B,C,D],['A','B','C','D'])); }
+function vProps(){ const [A,B,C,D]=par(); return S(P([A,B,C,D],'#FFE3F2')+L(A,C,'#8C6BFF',2.5,'6 4')+L(B,D,'#8C6BFF',2.5,'6 4')+DT(O_PAR,'#8C6BFF')+T([O_PAR[0]+10,O_PAR[1]-8],'O','#8C6BFF',15)+TICK(A,B,1)+TICK(C,D,1)+TICK(B,C,2,'#E01E85')+TICK(D,A,2,'#E01E85')+VL([A,B,C,D],['A','B','C','D'])); }
+function vSign1(){ const [A,B,C,D]=par(); return S(P([A,B,C,D],'#FFE3F2')+L(A,B,'#FF3EA5',5)+L(C,D,'#FF3EA5',5)+TICK(A,B,1,'#E01E85')+TICK(C,D,1,'#E01E85')+VL([A,B,C,D],['A','B','C','D'])+T([160,215],'AB = CD и AB ∥ CD','#E01E85',13)); }
+function vSign2(){ const [A,B,C,D]=par(); return S(P([A,B,C,D],'#FFE3F2')+L(A,C,'#8C6BFF',2.5,'6 4')+L(B,D,'#8C6BFF',2.5,'6 4')+DT(O_PAR,'#8C6BFF')+VL([A,B,C,D],['A','B','C','D'])+T([160,215],'диагонали делятся пополам','#8C6BFF',13)); }
+function vTrap(){ const A=[30,180],D2=[290,180],B=[90,50],C=[230,50]; return S(P([A,B,C,D2],'#EEE8FF')+L(B,C,'#FF3EA5',5)+L(A,D2,'#FF3EA5',5)+VL([A,B,C,D2],['A','B','C','D'])+T([160,205],'BC ∥ AD — основания','#E01E85',13)); }
+function vMid(){ const A=[30,180],D2=[290,180],B=[90,50],C=[230,50]; const M=mid(A,B),N=mid(C,D2); return S(P([A,B,C,D2],'#EEE8FF')+L(B,C,'#FF3EA5',5)+L(A,D2,'#FF3EA5',5)+L(M,N,'#2FAE64',3,'6 4')+DT(M,'#2FAE64')+DT(N,'#2FAE64')+VL([A,B,C,D2],['A','B','C','D'])+T([M[0]-14,M[1]+5],'M','#2FAE64',15)+T([N[0]+14,N[1]+5],'N','#2FAE64',15)+T([160,105],'MN — полусумма оснований','#2FAE64',13)); }
+function vRect(){ const A=[50,170],B=[50,50],C=[270,50],D=[270,170],O=[160,110]; return S(P([A,B,C,D],'#E4F8EB')+L(A,C,'#8C6BFF',2.5,'6 4')+L(B,D,'#8C6BFF',2.5,'6 4')+DT(O,'#8C6BFF')+T([O[0]+12,O[1]-8],'O','#8C6BFF',15)+VL([A,B,C,D],['A','B','C','D'])+T([160,205],'диагонали равны','#2FAE64',13)); }
+function vRhomb(){ const A=[40,115],B=[160,30],C=[280,115],D=[160,200],O=[160,115]; return S(P([A,B,C,D],'#FFF6C2')+L(A,C,'#8C6BFF',2.5)+L(B,D,'#8C6BFF',2.5)+L(A,B,'#FF3EA5',5)+L(B,C,'#FF3EA5',5)+L(C,D,'#FF3EA5',5)+L(D,A,'#FF3EA5',5)+DT(O,'#8C6BFF')+T([O[0]+12,O[1]-8],'O','#8C6BFF',15)+VL([A,B,C,D],['A','B','C','D'])+T([160,215],'диагонали ⊥ и делят углы пополам','#8C6BFF',12)); }
+function vSquare(){ const A=[90,50],B=[90,170],C=[210,170],D=[210,50],O=[150,110]; return S(P([A,B,C,D],'#E4F8EB')+L(A,C,'#8C6BFF',2.5)+L(B,D,'#8C6BFF',2.5)+DT(O,'#8C6BFF')+VL([A,B,C,D],['A','B','C','D'])+T([150,205],'все стороны равны, все углы 90°','#2FAE64',12)); }
+function vSym(){ const O=[160,110],A=[90,60],A2=[230,160]; return S(L(A,A2,'#8C6BFF',2.5,'6 4')+DT(A,'#FF3EA5')+DT(A2,'#FF3EA5')+DT(O,'#241B3A')+T([A[0],A[1]-10],'A','#241B3A',16)+T([A2[0],A2[1]+20],"A′",'#241B3A',16)+T([O[0]+12,O[1]-8],'O','#241B3A',16)+T([160,205],'OA = OA′, точки на одной прямой через O','#8C6BFF',12)); }
+function vAreaRect(){ let g=''; for(let x=0;x<=6;x++) g+=L([60+x*30,65],[60+x*30,155],'#7FD8CD',1.2); for(let y=0;y<=3;y++) g+=L([60,65+y*30],[240,65+y*30],'#7FD8CD',1.2); return S(g+`<rect x="60" y="65" width="180" height="90" fill="rgba(255,62,165,.18)" stroke="#241B3A" stroke-width="2.5"/>`+T([150,180],'a','#E01E85',18)+T([265,112],'b','#E01E85',18)+T([150,50],'1 клетка = 1 кв. ед.','#7A6E8C',12)); }
+function vAreaPar(){ const [A,B,C,D]=par(); const H=[120,170]; return S(P([A,B,C,D],'#FFF6C2')+L(B,H,'#E01E85',2.5,'6 4')+L([H[0]-8,H[1]],[H[0]-8,H[1]-8],'#241B3A',1.5)+L([H[0]-8,H[1]-8],[H[0],H[1]-8],'#241B3A',1.5)+VL([A,B,C,D],['A','B','C','D'])+T([150,190],'a','#E01E85',16)+T([140,120],'h','#E01E85',16)); }
+function vAreaTri(){ const A=[40,170],B=[120,40],C=[250,170],H=[120,170]; return S(P([A,B,C],'#FFF6C2')+L(B,H,'#E01E85',2.5,'6 4')+L([H[0]-8,H[1]],[H[0]-8,H[1]-8],'#241B3A',1.5)+L([H[0]-8,H[1]-8],[H[0],H[1]-8],'#241B3A',1.5)+VL([A,B,C],['A','B','C'])+T([150,195],'a','#E01E85',16)+T([135,110],'h','#E01E85',16)); }
+function vAreaTrap(){ const A=[30,180],D2=[290,180],B=[90,50],C=[230,50],H=[90,180]; return S(P([A,B,C,D2],'#EEE8FF')+L(B,H,'#E01E85',2.5,'6 4')+VL([A,B,C,D2],['A','B','C','D'])+T([160,200],'основания a = AD, b = BC','#E01E85',12)+T([78,120],'h','#E01E85',16)); }
+
+function vTrapH(){ const A=[30,180],D2=[290,180],B=[108,50],C=[212,50],H=[108,180],K=[212,180]; return S(P([A,B,C,D2],'#EEE8FF')+L(B,H,'#E01E85',2.5,'6 4')+L(C,K,'#E01E85',2.5,'6 4')+L([H[0],H[1]-10],[H[0]+10,H[1]-10],'#241B3A',1.5)+L([H[0]+10,H[1]-10],[H[0]+10,H[1]],'#241B3A',1.5)+L([K[0],K[1]-10],[K[0]-10,K[1]-10],'#241B3A',1.5)+L([K[0]-10,K[1]-10],[K[0]-10,K[1]],'#241B3A',1.5)+DT(H,'#E01E85')+DT(K,'#E01E85')+T([H[0],H[1]+16],'H','#E01E85',14)+T([K[0],K[1]+16],'K','#E01E85',14)+VL([A,B,C,D2],['A','B','C','D'])+T([160,100],'BH ⊥ AD, CK ⊥ AD','#E01E85',13)); }
+
+/* ============ УРОК ============
+   th  — теория (svg — функция рисунка)
+   st  — задание. steps: k:'c' выбор (c — верный индекс), k:'n' число (a, tol)
+   block — раздел: 'Теория', 'Проверь себя', 'Разминка', 'Контрольная'
+*/
+const ITEMS = [
+/* ---------- ТЕОРИЯ ---------- */
+{t:'th', block:'Теория', h:'§ 46–47. Четырёхугольник', svg:vQuad, body:`
+  <p>Фигура из четырёх точек (вершин), соединённых отрезками (сторонами), где никакие три вершины не лежат на одной прямой и стороны не пересекаются.</p>
+  <div class="box yl"><b class="h">Главное правило</b>Сумма углов выпуклого четырёхугольника равна <b>360°</b>.</div>
+  <p>Четырёхугольник делится диагональю на два треугольника, поэтому сумма углов: 180° + 180° = 360°.</p>`},
+
+{t:'th', block:'Теория', h:'§ 48. Параллелограмм: определение', svg:vPar, body:`
+  <p><b>Параллелограмм</b> — четырёхугольник, у которого <span class="mk">противоположные стороны попарно параллельны</span>.</p>
+  <div class="box pk"><b class="h">Запись</b>ABCD — параллелограмм, если AB ∥ CD и BC ∥ AD.</div>
+  <p>Розовые стороны AB и CD параллельны. Жёлтые BC и AD тоже параллельны.</p>`},
+
+{t:'th', block:'Теория', h:'§ 48. Параллелограмм: свойства', svg:vProps, body:`
+  <div class="box ok"><b class="h">Свойства параллелограмма</b>
+  1) противоположные стороны равны: AB = CD, BC = AD;<br>
+  2) противоположные углы равны: ∠A = ∠C, ∠B = ∠D;<br>
+  3) соседние углы в сумме дают 180°: ∠A + ∠B = 180°;<br>
+  4) диагонали точкой пересечения O делятся пополам: AO = OC, BO = OD.</div>
+  <p class="hint">Метки на рисунке: одинаковые штрихи — равные стороны, фиолетовые линии — диагонали.</p>`},
+
+{t:'th', block:'Теория', h:'§ 49. Признаки параллелограмма (1)', svg:vSign1, body:`
+  <p>Четырёхугольник является параллелограммом, если выполняется <b>любой</b> из признаков:</p>
+  <div class="box pk"><b class="h">Признак 1</b>Две стороны равны и параллельны. Например, AB = CD и AB ∥ CD.</div>
+  <div class="box yl"><b class="h">Признак 2</b>Противоположные стороны попарно равны: AB = CD и BC = AD.</div>
+  <p class="hint">На рисунке справа показан признак 1: штрихи отмечают равные стороны.</p>`},
+
+{t:'th', block:'Теория', h:'§ 49. Признаки параллелограмма (2)', svg:vSign2, body:`
+  <div class="box ok"><b class="h">Признак 3</b>Противоположные углы попарно равны.</div>
+  <div class="box pu"><b class="h">Признак 4</b>Диагонали точкой пересечения делятся пополам: AO = OC и BO = OD.</div>
+  <p>Если выполнено хотя бы одно из условий 1–4, четырёхугольник — параллелограмм. Признаки удобно использовать, когда по условию известны только стороны или только диагонали.</p>`},
+
+{t:'th', block:'Теория', h:'§ 50. Трапеция', svg:vTrap, body:`
+  <p><b>Трапеция</b> — четырёхугольник, у которого <span class="mk">две стороны параллельны</span>, а две другие — нет.</p>
+  <div class="box pk"><b class="h">Элементы</b>BC и AD — <b>основания</b> (параллельны), AB и CD — <b>боковые стороны</b>.</div>
+  <div class="box yl"><b class="h">Виды</b>Равнобедренная — боковые стороны равны (AB = CD). Прямоугольная — одна боковая сторона перпендикулярна основаниям (есть угол 90°).</div>`},
+
+{t:'th', block:'Теория', h:'§ 50. Средняя линия трапеции', svg:vMid, body:`
+  <p><b>Средняя линия</b> трапеции — отрезок, соединяющий середины боковых сторон (на рисунке MN).</p>
+  <div class="box ok"><b class="h">Свойство</b>Средняя линия параллельна основаниям и равна их полусумме:<br>
+  <span class="formula">MN = <span class="fr"><span>BC + AD</span><span>2</span></span></span></div>
+  <p class="hint">Если MN = 12, а BC = 8, то AD = 2·12 − 8 = 16.</p>`},
+
+{t:'th', block:'Теория', h:'§ 51. Прямоугольник', svg:vRect, body:`
+  <p><b>Прямоугольник</b> — параллелограмм, у которого все углы прямые (90°).</p>
+  <div class="box ok"><b class="h">Особое свойство</b>Диагонали прямоугольника <b>равны</b>: AC = BD. Так как они ещё делятся пополам, AO = OB = OC = OD.</div>
+  <div class="box pk"><b class="h">Признаки</b>Параллелограмм с углом 90° — прямоугольник. Параллелограмм с равными диагоналями — прямоугольник.</div>`},
+
+{t:'th', block:'Теория', h:'§ 52. Ромб', svg:vRhomb, body:`
+  <p><b>Ромб</b> — параллелограмм, у которого все стороны равны.</p>
+  <div class="box yl"><b class="h">Свойства</b>Диагонали ромба перпендикулярны (AC ⊥ BD) и делят его углы пополам.</div>
+  <div class="box pk"><b class="h">Признак</b>Параллелограмм с перпендикулярными диагоналями — ромб.</div>`},
+
+{t:'th', block:'Теория', h:'§ 52. Квадрат', svg:vSquare, body:`
+  <p><b>Квадрат</b> — прямоугольник с равными сторонами, и одновременно ромб с прямыми углами.</p>
+  <div class="box ok"><b class="h">Всё сразу</b>Все стороны равны, все углы по 90°, диагонали равны и перпендикулярны, точкой O делятся пополам.</div>`},
+
+{t:'th', block:'Теория', h:'§ 54–56. Площадь: квадрат и прямоугольник', svg:vAreaRect, body:`
+  <p>Площадь — число, показывающее, сколько единичных квадратов помещается внутрь фигуры. Равные фигуры имеют равные площади.</p>
+  <div class="box ok"><b class="h">Прямоугольник</b><span class="formula">S = a · b</span></div>
+  <div class="box yl"><b class="h">Квадрат</b><span class="formula">S = a²</span> (сторона в квадрате)</div>`},
+
+{t:'th', block:'Теория', h:'§ 57. Площадь параллелограмма', svg:vAreaPar, body:`
+  <p>Высота <b>h</b> — перпендикуляр из вершины на противоположную сторону (или её продолжение).</p>
+  <div class="box pk"><b class="h">Формула</b><span class="formula">S = a · h</span>, где a — сторона, h — высота к ней.</div>
+  <p class="hint">Важно: высота не равна боковой стороне, если параллелограмм «наклонён».</p>`},
+
+{t:'th', block:'Теория', h:'§ 58. Площадь треугольника', svg:vAreaTri, body:`
+  <p>Треугольник — половина параллелограмма с тем же основанием и высотой.</p>
+  <div class="box ok"><b class="h">Формула</b><span class="formula">S = <span class="fr"><span>1</span><span>2</span></span> · a · h</span></div>
+  <p class="hint">Высота треугольника проводится из вершины к прямой, содержащей противоположную сторону.</p>`},
+
+{t:'th', block:'Теория', h:'§ 59. Площадь трапеции', svg:vAreaTrap, body:`
+  <p>Трапецию можно разбить на треугольники или выразить через среднюю линию.</p>
+  <div class="box yl"><b class="h">Формула</b><span class="formula">S = <span class="fr"><span>1</span><span>2</span></span> · (a + b) · h</span>, где a и b — основания, h — высота.</div>
+  <p>Так как средняя линия m = <span class="fr"><span>a + b</span><span>2</span></span>, то также <span class="formula">S = m · h</span>.</p>`},
+
+/* ---------- ПРОВЕРЬ СЕБЯ (после теории) ---------- */
+{t:'st', block:'Проверь себя', src:'После теории', title:'Сумма углов', cond:'Сколько градусов составляет сумма углов выпуклого четырёхугольника?', svg:vQuad, steps:[
+  {k:'c', q:'Выбери ответ', opts:['180°','270°','360°','540°'], c:2, line:'Сумма углов = 360°', hint:'Четырёхугольник делится диагональю на два треугольника.'}
+]},
+{t:'st', block:'Проверь себя', src:'После теории', title:'Периметр параллелограмма', cond:'В параллелограмме одна сторона 7 см, соседняя 4 см. Найдите периметр.', svg:vPar, steps:[
+  {k:'n', q:'Сумма двух соседних сторон = ? см', a:11, tol:0.01, line:'7 + 4 = 11 см', hint:'Соседние стороны — это 7 см и 4 см.'},
+  {k:'n', q:'Противоположные стороны равны. Периметр = ? см', a:22, tol:0.01, line:'P = 2 · 11 = 22 см', hint:'Периметр — сумма всех четырёх сторон.'}
+]},
+{t:'st', block:'Проверь себя', src:'После теории', title:'Противоположные углы', cond:'В параллелограмме ∠A = 70°.', svg:vProps, steps:[
+  {k:'c', q:'Чему равен противоположный угол C?', opts:['110°','70°','20°','140°'], c:1, line:'∠C = ∠A = 70°', hint:'Противоположные углы параллелограмма равны.'}
+]},
+{t:'st', block:'Проверь себя', src:'После теории', title:'Соседний угол', cond:'В параллелограмме ∠B = 110°.', svg:vProps, steps:[
+  {k:'c', q:'Чему в сумме равны соседние углы параллелограмма?', opts:['90°','180°','270°','360°'], c:1, line:'Соседние углы в сумме 180°', hint:'Соседние углы лежат на одной стороне параллелограмма.'},
+  {k:'n', q:'Чему равен угол A?', a:70, tol:0.01, line:'∠A = 180° − 110° = 70°', hint:'∠A + ∠B = 180°.'}
+]},
+{t:'st', block:'Проверь себя', src:'После теории', title:'Средняя линия', cond:'Основания трапеции равны 6 см и 10 см. Найдите среднюю линию MN.', svg:vMid, steps:[
+  {k:'c', q:'Что такое средняя линия трапеции?', opts:['отрезок, соединяющий середины боковых сторон','отрезок, соединяющий вершины оснований','высота трапеции','диагональ трапеции'], c:0, line:'Средняя линия соединяет середины боковых сторон'},
+  {k:'c', q:'Как находится средняя линия?', opts:['полусумма оснований','произведение оснований','разность оснований','сумма боковых сторон'], c:0, line:'MN = (a + b) : 2', hint:'Полусумма — сумма, делённая на 2.'},
+  {k:'n', q:'Сумма оснований 6 + 10 = ? см', a:16, tol:0.01, line:'6 + 10 = 16 см'},
+  {k:'n', q:'MN = ? см', a:8, tol:0.01, line:'MN = 8 см', hint:'Полусумма оснований.'}
+]},
+{t:'st', block:'Проверь себя', src:'После теории', title:'Свойства диагоналей прямоугольника', cond:'Какие свойства есть у диагоналей прямоугольника? Выберите все верные.', svg:vRect, steps:[
+  {k:'m', q:'Отметьте все верные свойства', opts:['они равны','они перпендикулярны','точкой пересечения делятся пополам','они делят углы пополам'], cs:[0,2], line:'Диагонали прямоугольника равны и делятся точкой пересечения пополам', hint:'Подумайте, что верно для любого прямоугольника.'}
+]},
+{t:'st', block:'Проверь себя', src:'После теории', title:'Площадь прямоугольника', cond:'Стороны прямоугольника 5 см и 7 см. Найдите площадь.', svg:vAreaRect, steps:[
+  {k:'c', q:'Какая формула площади прямоугольника?', opts:['S = a · b','S = 2 · (a + b)','S = a : b','S = a²'], c:0, line:'S = a · b'},
+  {k:'n', q:'S = ? см²', a:35, tol:0.01, line:'S = 35 см²', hint:'Перемножьте стороны 5 и 7.'}
+]},
+{t:'st', block:'Проверь себя', src:'После теории', title:'Площадь треугольника', cond:'Основание треугольника 6 см, высота, проведённая к нему, 5 см. Найдите площадь.', svg:vAreaTri, steps:[
+  {k:'c', q:'Какая формула площади треугольника?', opts:['S = a · h','S = ½ · a · h','S = a + h','S = a² · h'], c:1, line:'S = ½ · a · h'},
+  {k:'n', q:'S = ? см²', a:15, tol:0.01, line:'S = 15 см²', hint:'Половина от произведения 6 и 5.'}
+]},
+
+/* ---------- РАЗМИНКА ---------- */
+{t:'st', block:'Разминка', src:'Разминка', title:'Диагонали ромба', cond:'Какими свойствами обладают диагонали ромба? Выберите все верные.', svg:vRhomb, steps:[
+  {k:'m', q:'Отметьте все верные свойства', opts:['перпендикулярны','точкой пересечения делятся пополам','делят углы пополам','равны','делятся в отношении 1 : 2'], cs:[0,1,2], line:'Диагонали ромба перпендикулярны, делятся пополам и делят углы пополам', hint:'Ромб — параллелограмм, у него тоже есть эти свойства.'}
+]},
+{t:'st', block:'Разминка', src:'Разминка', title:'Периметр', cond:'Стороны параллелограмма 3 см и 5 см. Найдите периметр.', svg:vPar, steps:[
+  {k:'n', q:'Сумма двух соседних сторон = ? см', a:8, tol:0.01, line:'3 + 5 = 8 см'},
+  {k:'n', q:'Периметр = ? см', a:16, tol:0.01, line:'P = 2 · 8 = 16 см', hint:'Противоположные стороны равны.'}
+]},
+{t:'st', block:'Разминка', src:'Разминка', title:'Квадрат', cond:'Какая фигура называется квадратом?', svg:vSquare, steps:[
+  {k:'c', q:'Выбери ответ', opts:['трапеция','прямоугольник с равными сторонами','параллелограмм без углов','ромб с тремя углами'], c:1, line:'Квадрат — прямоугольник с равными сторонами'}
+]},
+{t:'st', block:'Разминка', src:'Разминка', title:'Средняя линия', cond:'Средняя линия трапеции 7 см, одно основание 9 см. Найдите второе основание.', svg:vMid, steps:[
+  {k:'n', q:'Сумма оснований = 2 · средняя линия = ? см', a:14, tol:0.01, line:'a + b = 14 см', hint:'MN = (a + b) : 2.'},
+  {k:'n', q:'Второе основание = ? см', a:5, tol:0.01, line:'14 − 9 = 5 см', hint:'Из суммы вычтите известное основание.'}
+]},
+{t:'st', block:'Разминка', src:'Разминка', title:'Диагонали параллелограмма', cond:'Диагонали параллелограмма пересекаются в точке O. Известно AC = 12 см.', svg:vProps, steps:[
+  {k:'c', q:'Как относятся AO и OC?', opts:['равны','перпендикулярны','параллельны','AO больше OC в 2 раза'], c:0, line:'AO = OC', hint:'Диагонали точкой пересечения делятся пополам.'},
+  {k:'n', q:'AO = ? см', a:6, tol:0.01, line:'AO = 12 : 2 = 6 см', hint:'AO — половина AC.'}
+]},
+{t:'st', block:'Разминка', src:'Разминка', title:'Признаки параллелограмма', cond:'Какие признаки параллелограмма верны? Выберите все верные.', svg:vSign1, steps:[
+  {k:'m', q:'Отметьте все верные признаки', opts:['противоположные стороны попарно равны','противоположные стороны попарно параллельны','диагонали точкой пересечения делятся пополам','диагонали равны','все углы прямые','три стороны равны'], cs:[0,1,2], line:'Верные признаки отмечены', hint:'Проверьте каждое утверждение по свойствам параллелограмма.'}
+]},
+
+/* ---------- КОНТРОЛЬНАЯ ---------- */
+{t:'st', block:'Контрольная', src:'Задача 1', title:'Периметр треугольника в прямоугольнике', cond:'Диагонали прямоугольника ABCD пересекаются в точке O. AC = 10 см, AB = 6 см. Найдите периметр треугольника AOB.', svg:vRect, steps:[
+  {k:'n', q:'AO = ? см', a:5, tol:0.01, line:'AO = 5 см', hint:'Диагонали прямоугольника равны и точкой пересечения делятся пополам.'},
+  {k:'n', q:'OB = ? см', a:5, tol:0.01, line:'OB = 5 см', hint:'BD = AC, а OB — половина BD.'},
+  {k:'c', q:'Из каких сторон состоит периметр треугольника AOB?', opts:['AO + OB + AB','AB + BC','AO + AD','2 · AB'], c:0, line:'P = AO + OB + AB'},
+  {k:'n', q:'Периметр треугольника AOB = ? см', a:16, tol:0.01, line:'P = 5 + 5 + 6 = 16 см', hint:'Сложите три стороны.'}
+]},
+{t:'st', block:'Контрольная', src:'Задача 2', title:'Стороны параллелограмма', cond:'Одна сторона параллелограмма в 3 раза больше другой. Периметр равен 32 см. Найдите стороны.', svg:vPar, steps:[
+  {k:'c', q:'Из каких сторон состоит периметр? Выберите сумму.', opts:['x + x + 3x + 3x','x + 3x','2x + 3x','x + 3x + 3x'], c:0, line:'P = x + 3x + x + 3x'},
+  {k:'n', q:'Сложите подобные слагаемые: P = ? · x', a:8, tol:0.01, line:'P = 8x'},
+  {k:'n', q:'Решите уравнение 8x = 32. x = ? см', a:4, tol:0.01, line:'x = 4 см', hint:'Разделите 32 на 8.'},
+  {k:'n', q:'Меньшая сторона = ? см', a:4, tol:0.01, line:'Меньшая сторона 4 см'},
+  {k:'n', q:'Во сколько раз большая сторона больше меньшей?', a:3, tol:0.01, line:'Большая в 3 раза больше'},
+  {k:'c', q:'Что делаем, чтобы найти большую сторону?', opts:['складываем','умножаем','вычитаем','делим'], c:1, line:'Большая = меньшая · 3'},
+  {k:'n', q:'Большая сторона = ? см', a:12, tol:0.01, line:'Стороны: 4 см и 12 см', hint:'4 · 3'}
+]},
+{t:'st', block:'Контрольная', src:'Задача 3', title:'Углы треугольника в ромбе', cond:'Дан ромб ABCD, ∠ABC = 140°. O — точка пересечения диагоналей. Найдите углы треугольника COD.', svg:vRhomb, steps:[
+  {k:'c', q:'Какой угол равен ∠ABC?', opts:['∠ADC','∠BAD','∠BCD','∠ABD'], c:0, line:'∠ADC = ∠ABC = 140°'},
+  {k:'c', q:'Какое свойство диагонали BD помогает найти ∠ODC?', opts:['делит угол ADC пополам','равна стороне ромба','делит сторону AD пополам','образует прямой угол со стороной'], c:0, line:'BD делит ∠ADC пополам'},
+  {k:'n', q:'∠ODC = ? °', a:70, tol:0.01, line:'∠ODC = 70°', hint:'Половина угла ADC.'},
+  {k:'c', q:'Чему равен ∠DOC?', opts:['90°','70°','20°','140°'], c:0, line:'∠DOC = 90°', hint:'Диагонали ромба перпендикулярны.'},
+  {k:'n', q:'∠OCD = ? °', a:20, tol:0.01, line:'∠OCD = 180° − 90° − 70° = 20°', hint:'Сумма углов треугольника 180°.'}
+]},
+{t:'st', block:'Контрольная', src:'Задача 4', title:'Основание трапеции', cond:'В трапеции ABCD средняя линия MN = 12 см, основание BC = 8 см. Найдите основание AD.', svg:vMid, steps:[
+  {k:'c', q:'Что такое средняя линия трапеции?', opts:['отрезок, соединяющий середины боковых сторон','отрезок, соединяющий вершины оснований','высота трапеции','диагональ трапеции'], c:0, line:'Отрезок, соединяющий середины боковых сторон'},
+  {k:'c', q:'Как находится средняя линия?', opts:['полусумма оснований','произведение оснований','разность оснований','сумма боковых сторон'], c:0, line:'MN = (BC + AD) : 2'},
+  {k:'n', q:'Чему равна сумма оснований BC + AD?', a:24, tol:0.01, line:'BC + AD = 24 см', hint:'MN = (BC + AD) : 2. Умножьте MN на 2.'},
+  {k:'n', q:'AD = ? см', a:16, tol:0.01, line:'AD = 16 см', hint:'Из суммы оснований вычтите BC.'}
+]},
+{t:'st', block:'Контрольная', src:'Задача 5', title:'Периметр равнобедренной трапеции', cond:'Равнобедренная трапеция ABCD: основание AD = 10 см, BC = 4 см, ∠A = 60°. Найдите периметр.', svg:vTrapH, steps:[
+  {k:'c', q:'Что такое равнобедренная трапеция? Что у неё равно?', opts:['боковые стороны равны','основания равны','диагонали перпендикулярны','все углы равны'], c:0, line:'AB = CD'},
+  {k:'n', q:'Перпендикуляр BH опущен на AD. Чему равен отрезок AH?', a:3, tol:0.01, line:'AH = 3 см', hint:'AD − BC — это два одинаковых выступа. Разделите на 2.'},
+  {k:'c', q:'В треугольнике ABH угол A = 60°, угол H = 90°. Чему равен угол B?', opts:['30°','45°','60°','90°'], c:0, line:'∠ABH = 30°', hint:'Сумма углов треугольника 180°.'},
+  {k:'n', q:'Катет AH лежит против угла 30°. Гипотенуза AB = ? см', a:6, tol:0.01, line:'AB = 6 см', hint:'Катет против 30° равен половине гипотенузы.'},
+  {k:'n', q:'Сумма оснований AD + BC = ? см', a:14, tol:0.01, line:'AD + BC = 14 см'},
+  {k:'n', q:'Сумма боковых сторон AB + CD = ? см', a:12, tol:0.01, line:'AB + CD = 12 см', hint:'Боковые стороны равны.'},
+  {k:'n', q:'Периметр = ? см', a:26, tol:0.01, line:'P = 14 + 12 = 26 см'}
+]},
+{t:'st', block:'Контрольная', src:'Задача 6', title:'Ромб со стороной и высотой', cond:'Сторона ромба равна 5 см, высота, проведённая к ней, равна 4 см. Найдите площадь и периметр ромба.', svg:vAreaPar, steps:[
+  {k:'c', q:'Какой ещё фигурой является ромб?', opts:['трапеция','параллелограмм','прямоугольник','квадрат'], c:1, line:'Ромб — параллелограмм'},
+  {k:'c', q:'По какой формуле площадь параллелограмма?', opts:['S = a · h','S = a + h','S = ½ · a · h','S = a²'], c:0, line:'S = a · h'},
+  {k:'n', q:'S = ? см²', a:20, tol:0.01, line:'S = 20 см²', hint:'a = 5, h = 4.'},
+  {k:'c', q:'Как найти периметр ромба?', opts:['сложить все его стороны','умножить сторону на 2','сложить две стороны','умножить высоту на 4'], c:0, line:'P = сумма всех сторон'},
+  {k:'n', q:'P = ? см', a:20, tol:0.01, line:'P = 20 см', hint:'Все стороны ромба равны.'}
+]},
+{t:'st', block:'Контрольная', src:'Задача 7', title:'Площадь параллелограмма с углом 30°', cond:'В параллелограмме ABCD стороны AB = 6 см, AD = 9 см, ∠A = 30°. Найдите площадь.', svg:vAreaPar, steps:[
+  {k:'c', q:'Какая формула площади параллелограмма?', opts:['S = a · h','S = ½ · a · h','S = a + b','S = a²'], c:0, line:'S = a · h'},
+  {k:'c', q:'Какую сторону берём за основание?', opts:['AB','AD','BH','AH'], c:1, line:'Основание AD'},
+  {k:'c', q:'Какой треугольник поможет найти высоту BH?', opts:['ABH','ABC','ACD','BCD'], c:0, line:'Треугольник ABH — прямоугольный'},
+  {k:'c', q:'Какой катет лежит против угла 30°?', opts:['AH','BH','AB','AD'], c:1, line:'BH лежит против угла 30°'},
+  {k:'c', q:'Катет против угла 30° равен...', opts:['половине гипотенузы','половине AD','двум AB','самой гипотенузе'], c:0, line:'BH = AB : 2'},
+  {k:'n', q:'BH = ? см', a:3, tol:0.01, line:'BH = 3 см', hint:'AB = 6, половина от неё.'},
+  {k:'n', q:'S = ? см²', a:27, tol:0.01, line:'S = 27 см²', hint:'S = AD · BH'}
+]},
+{t:'st', block:'Контрольная', src:'Задача 8', title:'Площадь трапеции', cond:'Основания трапеции 6 см и 10 см, высота 4 см. Найдите площадь.', svg:vAreaTrap, steps:[
+  {k:'c', q:'Какая формула площади трапеции?', opts:['S = ½ · (a + b) · h','S = a · b','S = ½ · a · h','S = (a + b) · h'], c:0, line:'S = ½ · (a + b) · h'},
+  {k:'n', q:'Сумма оснований a + b = ? см', a:16, tol:0.01, line:'a + b = 16 см', hint:'Сложите 6 и 10.'},
+  {k:'n', q:'S = ? см²', a:32, tol:0.01, line:'S = 32 см²', hint:'Половина от 16 · 4.'}
+]},
+{t:'st', block:'Контрольная', src:'Задача 9', title:'Площадь треугольника', cond:'Основание треугольника 8 см, высота, проведённая к нему, 5 см. Какова площадь?', svg:vAreaTri, steps:[
+  {k:'c', q:'Выбери формулу', opts:['S = a + h','S = ½ · a · h','S = a · h²','S = 2 · a · h'], c:1, line:'S = ½ · a · h'},
+  {k:'n', q:'Произведение основания на высоту = ? см²', a:40, tol:0.01, line:'8 · 5 = 40 см²'},
+  {k:'n', q:'S = ? см²', a:20, tol:0.01, line:'S = 20 см²', hint:'Возьмите половину от 40.'}
+]},
+{t:'st', block:'Контрольная', src:'Задача 10', title:'Сторона ромба по периметру', cond:'Периметр ромба равен 36 см. Найдите его сторону.', svg:vRhomb, steps:[
+  {k:'c', q:'Сколько сторон у ромба и какие они?', opts:['4 равные','2 равные','3 равные','все разные'], c:0, line:'У ромба 4 равные стороны'},
+  {k:'n', q:'Сторона ромба = ? см', a:9, tol:0.01, line:'a = 36 : 4 = 9 см', hint:'Периметр делится на 4 равные стороны.'}
+]},
+{t:'st', block:'Контрольная', src:'Задача 11', title:'Какой это четырёхугольник?', cond:'В четырёхугольнике ABCD AB = CD и AB ∥ CD. Что это за четырёхугольник?', svg:vSign1, steps:[
+  {k:'c', q:'Какие стороны равны и параллельны?', opts:['AB и CD','AB и BC','BC и AD','AD и CD'], c:0, line:'AB = CD и AB ∥ CD'},
+  {k:'c', q:'Какой это четырёхугольник?', opts:['трапеция','параллелограмм','ромб','прямоугольник'], c:1, line:'Параллелограмм'},
+  {k:'c', q:'По какому признаку?', opts:['две стороны равны и параллельны','диагонали равны','углы 90°','три равные стороны'], c:0, line:'Признак 1: две стороны равны и параллельны'}
+]},
+{t:'st', block:'Контрольная', src:'Задача 12', title:'Биссектриса в параллелограмме', cond:'Биссектриса угла A параллелограмма ABCD пересекает сторону BC в точке K. BK = 4 см, KC = 6 см. Найдите периметр параллелограмма.', svg:vPar, steps:[
+  {k:'c', q:'Какой треугольник получился: ABK?', opts:['равнобедренный','равносторонний','прямоугольный','тупоугольный'], c:0, line:'Треугольник ABK равнобедренный', hint:'Посмотрите на углы при основании AK.'},
+  {k:'c', q:'Почему ∠BAK = ∠AKB?', opts:['накрест лежащие углы при AD ∥ BC','AB = CD','BK = KC','все углы по 90°'], c:0, line:'∠BAK = ∠AKB (накрест лежащие)'},
+  {k:'n', q:'AB = ? см', a:4, tol:0.01, line:'AB = BK = 4 см', hint:'В равнобедренном треугольнике боковые стороны равны.'},
+  {k:'n', q:'BC = ? см', a:10, tol:0.01, line:'BC = BK + KC = 10 см', hint:'Точка K делит BC на два отрезка.'},
+  {k:'n', q:'Периметр = ? см', a:28, tol:0.01, line:'P = 2 · (4 + 10) = 28 см', hint:'Сложите соседние стороны и удвойте.'}
+]},
+
+{t:'end'}
+];
+
+/* ============ СОСТОЯНИЕ ============ */
+let idx = 0, stepI = 0, lines = [], done = [], skipped = [];
+const $ = s => document.getElementById(s);
+const L_ = $('left'), R_ = $('right'), nextBtn = $('nextBtn'), skipBtn = $('skipBtn'), backBtn = $('backBtn');
+const MAXI = ITEMS.length - 1;
+const LET = ['А','Б','В','Г'];
+function fmt(x){ return (Math.round(x*100)/100).toLocaleString('ru-RU'); }
+function tagCls(b){ return b==='Теория'?'theory':b==='Проверь себя'?'quiz':b==='Разминка'?'warm':'task'; }
+function go(i){ if (i<0 || i>MAXI) return; idx = i; stepI = 0; lines = []; wrongN = 0; render(); }
+
+function render(){
+  const it = ITEMS[idx];
+  $('secTag').textContent = it.t==='end' ? 'Итог' : it.block;
+  $('stepNo').textContent = it.t==='end' ? '' : `${idx+1} / ${MAXI}`;
+  $('bar').style.width = (idx/MAXI*100) + '%';
+  nextBtn.hidden = true;
+  backBtn.disabled = idx === 0;
+  skipBtn.hidden = it.t !== 'st';
+  if (it.t === 'th') renderTh(it);
+  else if (it.t === 'st') renderSt(it);
+  else renderEnd();
+}
+
+/* ---------- ТЕОРИЯ ---------- */
+function renderTh(it){
+  L_.innerHTML = `<span class="tag theory">Теория</span><div class="q">${it.h}</div><div class="txt">${it.body}</div>`;
+  R_.innerHTML = it.svg();
+  nextBtn.hidden = false; nextBtn.textContent = 'Дальше →';
+  nextBtn.onclick = () => go(idx+1);
+}
+
+/* ---------- ЗАДАНИЕ ---------- */
+let wrongN = 0;
+function renderSt(it){
+  const finished = stepI >= it.steps.length;
+  const st = it.steps[stepI];
+  const picture = it.svg ? it.svg() : '';
+  L_.innerHTML = `<span class="tag ${tagCls(it.block)}">${it.block}</span><div class="hint">${it.src}</div><div class="q">${it.title}</div><div class="cond">${it.cond}</div><div id="stepBox"></div><div class="fb" id="fb"></div><div class="explain" id="explain"></div>`;
+  const doneLines = lines.map(l => `<div class="line">${l}</div>`).join('');
+  const cur = finished ? '' : `<div class="line cur"><span class="blank">&nbsp;</span></div>`;
+  R_.innerHTML = `${picture}<div class="lines"><div class="hint">Тетрадь</div>${doneLines}${cur}</div>`;
+  const box = $('stepBox');
+  if (finished){
+    box.innerHTML = `<div class="q" style="color:var(--good)">Готово!</div>`;
+    skipBtn.hidden = true;
+    nextBtn.hidden = false; nextBtn.textContent = 'Дальше →';
+    nextBtn.onclick = () => { if(!done.includes(idx)) done.push(idx); go(idx+1); };
+    return;
+  }
+  const stepLbl = it.steps.length>1 ? `<div class="hint">Шаг ${stepI+1} из ${it.steps.length}</div>` : '';
+  const next = () => { stepI++; wrongN = 0; render(); };
+  const addHint = () => {
+    if (!st.hint || wrongN < 1 || $('hintBtn')) return;
+    const b = document.createElement('button');
+    b.className = 'btn'; b.id = 'hintBtn'; b.type = 'button'; b.textContent = 'Подсказка';
+    b.onclick = () => { $('explain').textContent = st.hint; $('explain').classList.add('show'); };
+    box.appendChild(b);
+  };
+  const wrong = msg => { wrongN++; $('fb').className='fb no'; $('fb').textContent = msg; addHint(); };
+
+  if (st.k === 'c'){
+    box.innerHTML = `${stepLbl}<div class="q" style="font-size:16px;margin:6px 0">${st.q}</div><div class="opts">${st.opts.map((t,i)=>`<button class="opt" data-i="${i}"><b>${LET[i]}</b>${t}</button>`).join('')}</div>`;
+    box.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+      if (+b.dataset.i === st.c){ lines.push(st.line); next(); }
+      else { b.classList.add('no'); wrong('Не то. Подумай ещё.'); }
+    });
+  } else if (st.k === 'm'){
+    const sel = new Set();
+    box.innerHTML = `${stepLbl}<div class="q" style="font-size:16px;margin:6px 0">${st.q}</div><div class="opts">${st.opts.map((t,i)=>`<button class="opt" data-i="${i}"><b>${LET[i]}</b>${t}</button>`).join('')}</div><div class="inRow"><button class="btn primary" id="mChk" type="button">Проверить</button></div>`;
+    box.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+      const i = +b.dataset.i;
+      if (sel.has(i)){ sel.delete(i); b.classList.remove('on'); } else { sel.add(i); b.classList.add('on'); }
+    });
+    $('mChk').onclick = () => {
+      const ok = sel.size === st.cs.length && st.cs.every(i => sel.has(i));
+      if (ok){ lines.push(st.line); next(); }
+      else wrong('Не все верные варианты. Проверь ещё раз.');
+    };
+  } else {
+    box.innerHTML = `${stepLbl}<div class="q" style="font-size:16px;margin:6px 0">${st.q}</div>
+      <div class="inRow"><input class="inp" id="sIn" inputmode="decimal" autocomplete="off" placeholder="число"><button class="btn primary" id="sChk" type="button">Проверить</button></div>`;
+    const check = () => {
+      const v = parseFloat($('sIn').value.replace(/\s/g,'').replace(',', '.'));
+      if (!isNaN(v) && Math.abs(v - st.a) <= st.tol){ lines.push(st.line); next(); }
+      else {
+        $('sIn').classList.add('no');
+        wrong('Пока не сходится. Проверь вычисления.');
+        setTimeout(()=>{ const i=$('sIn'); if(i) i.classList.remove('no'); },300);
+      }
+    };
+    $('sChk').onclick = check;
+    $('sIn').onkeydown = e => { if (e.key === 'Enter') check(); };
+    setTimeout(()=>{ const i=$('sIn'); if(i) i.focus(); }, 50);
+  }
+}
+
+/* ---------- КОНЕЦ ---------- */
+function renderEnd(){
+  L_.innerHTML = `<span class="tag theory">Итог</span><div class="end">Глава пройдена! 🎉</div>
+    <div class="txt">Решено заданий: <b>${done.length}</b>. Пропущено: <b>${skipped.length}</b>.</div>
+    <div class="formula">P = 2·(a + b) · S = a·h · S = <span class="fr"><span>1</span><span>2</span></span>·(a + b)·h</div>`;
+  R_.innerHTML = `<button class="btn primary" id="again" type="button">Пройти заново</button>`;
+  $('again').onclick = () => { done = []; skipped = []; go(0); };
+  skipBtn.hidden = true; nextBtn.hidden = true;
+}
+
+/* ---------- ОБЩИЕ КНОПКИ ---------- */
+skipBtn.onclick = () => { skipped.push(idx); go(idx+1); };
+backBtn.onclick = () => go(idx-1);
+function buildMenu(){
+  let h = '', group = '';
+  ITEMS.forEach((it,i) => {
+    if (it.t === 'end') return;
+    if (it.block !== group){ group = it.block; h += `<div class="mGroup">${group}</div>`; }
+    const label = it.t === 'st' ? it.title : it.h;
+    const mark = done.includes(i) ? ' ✓' : skipped.includes(i) ? ' ⏭' : '';
+    h += `<button class="mItem${i===idx?' cur':''}" data-i="${i}">${i+1}. ${label}${mark}</button>`;
+  });
+  $('menuList').innerHTML = h;
+  $('menuList').querySelectorAll('[data-i]').forEach(b => b.onclick = () => { $('menu').classList.remove('show'); go(+b.dataset.i); });
+}
+function openMenu(){ buildMenu(); $('menu').classList.add('show'); }
+$('menuBtn').onclick = openMenu;
+$('menuBtn2').onclick = openMenu;
+$('menuClose').onclick = () => $('menu').classList.remove('show');
+$('menu').onclick = e => { if (e.target.id === 'menu') $('menu').classList.remove('show'); };
+
+/* черновик */
+$('draftBtn').onclick = () => { $('draft').classList.add('show'); sizePad(); };
+$('closeDraft').onclick = () => $('draft').classList.remove('show');
+let penColor = '#FF3EA5', drawing = false;
+document.querySelectorAll('.dot').forEach(d => d.onclick = () => {
+  document.querySelectorAll('.dot').forEach(x => x.classList.remove('on'));
+  d.classList.add('on'); penColor = d.dataset.c;
+});
+const pad = $('pad'), pctx = pad.getContext('2d');
+function sizePad(){
+  const keep = pad.width ? pad.toDataURL() : null;
+  const r = pad.getBoundingClientRect();
+  pad.width = r.width; pad.height = r.height;
+  if (keep){ const im = new Image(); im.onload = () => pctx.drawImage(im,0,0); im.src = keep; }
+}
+window.addEventListener('resize', () => { if ($('draft').classList.contains('show')) sizePad(); });
+$('clearPad').onclick = () => pctx.clearRect(0,0,pad.width,pad.height);
+const pPos = e => { const r = pad.getBoundingClientRect(); return [e.clientX-r.left, e.clientY-r.top]; };
+pad.addEventListener('pointerdown', e => { drawing = true; const [x,y] = pPos(e); pctx.beginPath(); pctx.moveTo(x,y); });
+pad.addEventListener('pointermove', e => { if (!drawing) return; const [x,y] = pPos(e); pctx.lineCap='round'; pctx.lineJoin='round'; pctx.lineWidth = penColor==='#FFE24B' ? 10 : 3; pctx.strokeStyle = penColor; pctx.lineTo(x,y); pctx.stroke(); });
+['pointerup','pointerleave'].forEach(ev => pad.addEventListener(ev, () => { drawing = false; }));
+
+render();
+</script>
+</body>
+</html>

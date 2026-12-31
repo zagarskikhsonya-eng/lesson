@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Площади четырёхугольников · урок</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{ --ink:#241B3A; --pink:#FF4FA3; --pinkL:#FFD6EC; --yel:#FFD23F; --yelL:#FFF3B0; --ok:#1FA35B; --bad:#E5484D; --blue:#3B82F6; }
+*{ box-sizing:border-box; }
+html,body{ margin:0; height:100%; }
+body{ font-family:'Space Grotesk',system-ui,sans-serif; color:var(--ink);
+  background:linear-gradient(135deg,var(--pinkL) 0%,#FFE7C2 50%,var(--yelL) 100%); overflow:hidden; }
+.wrap{ max-width:1240px; margin:0 auto; height:100vh; max-height:720px; padding:10px 16px; display:flex; flex-direction:column; gap:8px; }
+header{ display:flex; align-items:center; gap:12px; }
+.avatar{ width:48px; height:48px; border-radius:50%; border:3px solid var(--ink); background:var(--pink); color:#fff;
+  display:flex; align-items:center; justify-content:center; font-weight:800; font-size:22px; overflow:hidden; flex:none; }
+.avatar img{ width:100%; height:100%; object-fit:cover; }
+header h1{ font-size:20px; margin:0; line-height:1.1; }
+.handle{ font-family:'JetBrains Mono',monospace; font-size:13px; color:var(--pink); font-weight:700; text-decoration:none; }
+.hdrRight{ margin-left:auto; display:flex; gap:8px; }
+.topbar{ display:flex; align-items:center; gap:10px; font-size:13px; font-weight:600; }
+.secTag{ background:var(--yel); border:2px solid var(--ink); border-radius:999px; padding:2px 10px; }
+.stepNo{ font-family:'JetBrains Mono',monospace; }
+.bar{ flex:1; height:10px; border:2px solid var(--ink); border-radius:999px; background:#fff; overflow:hidden; }
+.bar>div{ height:100%; width:0; background:linear-gradient(90deg,var(--pink),var(--yel)); transition:width .3s; }
+.btn{ font:inherit; font-weight:700; font-size:14px; border:2px solid var(--ink); background:#fff; border-radius:12px; padding:6px 12px; cursor:pointer; box-shadow:3px 3px 0 var(--ink); }
+.btn:active{ transform:translate(2px,2px); box-shadow:1px 1px 0 var(--ink); }
+.btn.primary{ background:var(--pink); color:#fff; }
+.btn.yel{ background:var(--yel); }
+.btn[disabled]{ opacity:.45; cursor:default; }
+.card{ flex:1; min-height:0; background:#fff; border:3px solid var(--ink); border-radius:20px; box-shadow:6px 6px 0 var(--ink); padding:16px 20px; display:flex; gap:20px; }
+.left{ flex:1.1; min-width:0; display:flex; flex-direction:column; gap:8px; overflow:hidden; }
+.right{ flex:1; min-width:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; }
+.right:empty{ display:none; }
+.tag{ align-self:flex-start; font-size:12px; font-weight:700; border:2px solid var(--ink); border-radius:999px; padding:1px 10px; }
+.tag.theory{ background:var(--yelL); } .tag.practice{ background:var(--pinkL); } .tag.task{ background:var(--yel); }
+.q{ font-size:20px; font-weight:700; line-height:1.25; }
+.txt{ font-size:15.5px; line-height:1.4; }
+.txt p{ margin:0 0 6px; }
+.formula{ font-family:'JetBrains Mono',monospace; font-weight:700; font-size:20px; background:var(--yelL); border:2px solid var(--ink); border-radius:12px; padding:6px 12px; display:inline-flex; align-items:center; gap:8px; align-self:flex-start; }
+.fr{ display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; line-height:1.1; margin:0 2px; }
+.fr>span{ white-space:nowrap; }
+.fr>span:first-child{ padding:0 4px 1px; }
+.fr>span:last-child{ border-top:2px solid currentColor; padding:1px 4px 0; width:100%; text-align:center; }
+.opts{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.opt{ font:inherit; font-size:17px; font-weight:600; text-align:left; border:2px solid var(--ink); background:#fff; border-radius:12px; padding:8px 12px; cursor:pointer; }
+.opt:hover{ background:var(--yelL); }
+.opt b{ display:inline-block; width:24px; color:var(--pink); }
+.opt.ok{ background:#D9F7E5; border-color:var(--ok); }
+.opt.no{ background:#FDE2E2; border-color:var(--bad); animation:shake .3s; }
+@keyframes shake{ 25%{transform:translateX(-5px)} 75%{transform:translateX(5px)} }
+.inRow{ display:flex; gap:8px; align-items:center; }
+.inp{ font:inherit; font-family:'JetBrains Mono',monospace; font-size:18px; font-weight:700; width:120px; border:none; border-bottom:3px solid var(--ink); background:var(--yelL); padding:3px 8px; border-radius:6px 6px 0 0; outline:none; }
+.inp.no{ border-color:var(--bad); background:#FDE2E2; animation:shake .3s; }
+.fb{ font-weight:700; min-height:20px; font-size:15px; }
+.fb.ok{ color:var(--ok); } .fb.no{ color:var(--bad); }
+.explain{ display:none; font-size:14.5px; line-height:1.35; background:#F4F0FF; border-left:5px solid var(--pink); border-radius:8px; padding:6px 10px; }
+.explain.show{ display:block; }
+.cond{ font-size:15.5px; line-height:1.35; background:var(--yelL); border:2px solid var(--ink); border-radius:12px; padding:8px 12px; }
+.lines{ display:flex; flex-direction:column; gap:5px; font-family:'JetBrains Mono',monospace; font-size:16px; }
+.line{ padding:4px 8px; border-radius:8px; }
+.line.cur{ background:#FFF8D6; border:2px dashed var(--ink); }
+.blank{ display:inline-block; min-width:44px; border-bottom:3px solid var(--ink); text-align:center; margin:0 3px; color:transparent; }
+.filled{ display:inline-block; min-width:30px; border-bottom:3px solid var(--ok); color:var(--ok); text-align:center; margin:0 3px; font-weight:700; }
+.line .inp{ width:90px; font-size:16px; padding:1px 6px; }
+.stepOpts{ display:flex; flex-wrap:wrap; gap:6px; margin-top:4px; }
+.stepOpts .opt{ font-size:14px; padding:4px 10px; }
+.hint{ font-size:13.5px; color:#6B5B95; }
+footer{ display:flex; gap:8px; align-items:center; }
+footer .sp{ flex:1; }
+.ctrl{ display:flex; flex-direction:column; gap:4px; width:100%; max-width:380px; font-size:14px; font-weight:600; }
+.ctrl label{ display:flex; align-items:center; gap:8px; }
+.ctrl input[type=range]{ flex:1; accent-color:var(--pink); }
+.figTxt{ font-family:'JetBrains Mono',monospace; font-weight:700; font-size:17px; text-align:center; }
+svg text{ font-family:'Space Grotesk',sans-serif; font-weight:700; }
+/* развилка */
+.flow{ display:flex; flex-direction:column; align-items:center; gap:6px; width:100%; }
+.fbox{ border:2px solid var(--ink); border-radius:12px; padding:5px 10px; background:var(--yelL); font-weight:700; font-size:14px; text-align:center; }
+.fbox.root{ background:var(--pink); color:#fff; }
+.frow{ display:flex; gap:6px; justify-content:center; flex-wrap:wrap; max-width:440px; }
+.frow .fbox{ background:#fff; font-size:13px; display:flex; flex-direction:column; align-items:center; gap:3px; min-width:92px; }
+.frow .fbox .fm{ font-family:'JetBrains Mono',monospace; font-size:14px; color:var(--pink); display:flex; align-items:center; white-space:nowrap; }
+.arrows{ font-size:18px; line-height:1; letter-spacing:40px; }
+/* меню */
+.menu{ position:fixed; inset:0; background:rgba(36,27,58,.45); display:none; align-items:center; justify-content:center; z-index:20; }
+.menu.show{ display:flex; }
+.menuBox{ background:#fff; border:3px solid var(--ink); border-radius:18px; width:min(820px,94vw); max-height:86vh; overflow:auto; padding:14px; }
+.menuHead{ display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
+.mItem{ display:block; width:100%; text-align:left; font:inherit; font-size:14px; border:none; background:none; padding:4px 8px; border-radius:8px; cursor:pointer; }
+.mItem:hover{ background:var(--yelL); }
+.mSec{ font-weight:800; margin:8px 0 2px; color:var(--pink); }
+/* черновик */
+.draft{ position:fixed; inset:0; z-index:30; display:none; flex-direction:column; background:#fff; }
+.draft.show{ display:flex; }
+.draftBar{ display:flex; gap:8px; align-items:center; padding:8px 12px; border-bottom:3px solid var(--ink); background:var(--yelL); }
+.dot{ width:30px; height:30px; border-radius:50%; border:3px solid #fff; outline:2px solid var(--ink); cursor:pointer; }
+.dot.on{ outline:4px solid var(--ink); }
+#pad{ flex:1; width:100%; touch-action:none; cursor:crosshair;
+  background-color:#fff;
+  background-image:linear-gradient(#cfe0f5 1px,transparent 1px),linear-gradient(90deg,#cfe0f5 1px,transparent 1px);
+  background-size:24px 24px; }
+.end{ font-size:30px; font-weight:800; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="avatar" id="avatar">С</div>
+    <div>
+      <h1>Площади четырёхугольников ✨</h1>
+      <a class="handle" href="https://t.me/SonyaMath" target="_blank">Соня · @SonyaMath</a>
+    </div>
+    <div class="hdrRight">
+      <button class="btn yel" id="draftBtn" type="button">✏️ Черновик</button>
+      <button class="btn" id="menuBtn" type="button">☰ Все задания</button>
+    </div>
+  </header>
+  <div class="topbar">
+    <span class="secTag" id="secTag"></span>
+    <span class="stepNo" id="stepNo"></span>
+    <div class="bar"><div id="bar"></div></div>
+  </div>
+  <div class="card" id="card">
+    <div class="left" id="left"></div>
+    <div class="right" id="right"></div>
+  </div>
+  <footer>
+    <button class="btn" id="prevBtn" type="button">← Назад</button>
+    <span class="sp"></span>
+    <button class="btn" id="skipBtn" type="button">Пропустить задание ⏭</button>
+    <button class="btn primary" id="nextBtn" type="button">Дальше →</button>
+  </footer>
+</div>
+
+<div class="menu" id="menu"><div class="menuBox">
+  <div class="menuHead"><b>Все задания</b><button class="btn" id="menuClose" type="button">✕ Закрыть</button></div>
+  <div id="menuList"></div>
+</div></div>
+
+<div class="draft" id="draft">
+  <div class="draftBar">
+    <b>Черновик</b>
+    <span class="dot on" data-c="#241B3A" style="background:#241B3A"></span>
+    <span class="dot" data-c="#FF4FA3" style="background:#FF4FA3"></span>
+    <span class="dot" data-c="#3B82F6" style="background:#3B82F6"></span>
+    <button class="btn" id="eraser" type="button">🧽 Ластик</button>
+    <button class="btn" id="clearPad" type="button">🗑 Очистить</button>
+    <span style="flex:1"></span>
+    <button class="btn primary" id="draftClose" type="button">✕ Закрыть черновик</button>
+  </div>
+  <canvas id="pad"></canvas>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const FR = (a,b) => `<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const SECTIONS = ['1 · Что такое площадь','2 · Квадрат','3 · Прямоугольник','4 · Параллелограмм','5 · Ромб','6 · Трапеция','7 · Шпаргалка','8 · Полезные факты','9 · Задачи'];
+const GOOD = ['Верно! 🎉','Точно! ⭐','Отлично! 🔥','Так держать! ✨','Супер! 💪'];
+const LET = ['А','Б','В','Г'];
+
+/* ================= РИСУНКИ ================= */
+const NS='http://www.w3.org/2000/svg';
+function svgWrap(w,h,inner){ return `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" style="max-width:100%">${inner}</svg>`; }
+function T(x,y,s,o={}){ return `<text x="${x}" y="${y}" font-size="${o.fs||16}" fill="${o.fill||'#241B3A'}" text-anchor="${o.a||'middle'}">${s}</text>`; }
+function L(x1,y1,x2,y2,o={}){ return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${o.c||'#241B3A'}" stroke-width="${o.w||3}" ${o.d?`stroke-dasharray="${o.d}"`:''} stroke-linecap="round"/>`; }
+function P(pts,o={}){ return `<polygon points="${pts.map(p=>p.join(',')).join(' ')}" fill="${o.f||'none'}" stroke="${o.c||'#241B3A'}" stroke-width="${o.w||3}" stroke-linejoin="round" ${o.op?`fill-opacity="${o.op}"`:''}/>`; }
+function rightMark(x,y,dx,dy,s=12){ return `<polyline points="${x+dx*s},${y} ${x+dx*s},${y+dy*s} ${x},${y+dy*s}" fill="none" stroke="#241B3A" stroke-width="2"/>`; }
+
+const FIGS = {
+  // клетчатая сетка: площадь = число квадратиков
+  grid(el,o){
+    let w=o.w, h=o.h;
+    const draw=()=>{
+      const u=Math.min(300/w,210/h,44), W=380, H=250;
+      const x0=(W-w*u)/2, y0=(H-h*u)/2;
+      let s='';
+      for(let i=0;i<w;i++) for(let j=0;j<h;j++)
+        s+=`<rect x="${x0+i*u}" y="${y0+j*u}" width="${u}" height="${u}" fill="${(i+j)%2?'#FFD6EC':'#FFF3B0'}" stroke="#241B3A" stroke-width="1"/>`;
+      s+=`<rect x="${x0}" y="${y0}" width="${w*u}" height="${h*u}" fill="none" stroke="#241B3A" stroke-width="3"/>`;
+      if(o.labels!==false){
+        s+=T(x0+w*u/2,y0+h*u+22,o.square?`a = ${w}`:`a = ${w}`);
+        if(!o.square) s+=T(x0-16,y0+h*u/2+5,`b = ${h}`,{a:'end'});
+      }
+      el.querySelector('.svgBox').innerHTML=svgWrap(W,H+10,s);
+      if(o.labels!==false) el.querySelector('.figTxt').innerHTML = o.square ? `S = a · a = ${w} · ${w} = ${w*w} кв. ед.` : `S = a · b = ${w} · ${h} = ${w*h} кв. ед.`;
+    };
+    el.innerHTML=`<div class="svgBox"></div><div class="figTxt"></div>`+(o.interactive?`<div class="ctrl">
+      <label>${o.square?'Сторона a':'Длина a'} <input type="range" min="1" max="8" value="${w}" id="gw"></label>
+      ${o.square?'':`<label>Ширина b <input type="range" min="1" max="5" value="${h}" id="gh"></label>`}</div>`:'');
+    if(o.interactive){
+      el.querySelector('#gw').oninput=e=>{ w=+e.target.value; if(o.square) h=w; draw(); };
+      if(!o.square) el.querySelector('#gh').oninput=e=>{ h=+e.target.value; draw(); };
+    }
+    draw();
+  },
+  // параллелограмм: отрезаем треугольник и переносим → прямоугольник
+  para(el,o){
+    const a=6,h=3,s=2,u=38,x0=30,y0=200; let t=0;
+    const X=x=>x0+x*u, Y=y=>y0-y*u;
+    const draw=()=>{
+      const dx=t*a;
+      let g='';
+      g+=P([[X(s),Y(0)],[X(a),Y(0)],[X(a+s),Y(h)],[X(s),Y(h)]],{f:'#FFD6EC'});
+      g+=P([[X(0+dx),Y(0)],[X(s+dx),Y(0)],[X(s+dx),Y(h)]],{f:'#FFD23F'});
+      if(t<0.02) g+=P([[X(0),Y(0)],[X(a),Y(0)],[X(a+s),Y(h)],[X(s),Y(h)]],{});
+      g+=L(X(s),Y(0),X(s),Y(h),{d:'6 5',c:'#FF4FA3'});
+      g+=rightMark(X(s),Y(0),1,-1);
+      g+=T(X(s)-14,Y(h/2)+5,'h',{fill:'#FF4FA3'});
+      g+=T(X(a/2),Y(0)+24,'a');
+      el.querySelector('.svgBox').innerHTML=svgWrap(380,235,g);
+      el.querySelector('.figTxt').innerHTML = t>0.97 ? 'Получился прямоугольник a × h → S = a · h' : 'Двигай ползунок: переносим жёлтый треугольник';
+    };
+    el.innerHTML=`<div class="svgBox"></div><div class="figTxt"></div>`+(o.interactive?`<div class="ctrl"><label>Перенос треугольника <input type="range" min="0" max="100" value="0" id="pt"></label></div>`:'');
+    if(o.interactive) el.querySelector('#pt').oninput=e=>{ t=e.target.value/100; draw(); };
+    if(o.done) t=1;
+    draw();
+  },
+  // параллелограмм с подписями
+  paraLab(el,o){
+    const u=o.u||32, a=o.a||7, h=o.h||3, s=o.s||2.5, x0=30, y0=190;
+    const X=x=>x0+x*u, Y=y=>y0-y*u;
+    let g=P([[X(0),Y(0)],[X(a),Y(0)],[X(a+s),Y(h)],[X(s),Y(h)]],{f:'#FFD6EC'});
+    g+=L(X(s),Y(0),X(s),Y(h),{d:'6 5',c:'#FF4FA3'})+rightMark(X(s),Y(0),1,-1);
+    g+=T(X(a/2)+20,Y(0)+24,o.base||'a')+T(X(s)-14,Y(h/2)+5,o.hl||'h',{fill:'#FF4FA3'});
+    if(o.side) g+=T(X(s/2)-22,Y(h/2)+5,o.side);
+    el.innerHTML=svgWrap(400,225,g);
+  },
+  // ромб и диагонали
+  rhomb(el,o){
+    let d1=o.d1||8,d2=o.d2||6;
+    const draw=()=>{
+      const u=20,cx=200,cy=120;
+      let g=`<rect x="${cx-d1*u/2}" y="${cy-d2*u/2}" width="${d1*u}" height="${d2*u}" fill="#FFF3B0" stroke="#241B3A" stroke-width="2" stroke-dasharray="6 5"/>`;
+      g+=P([[cx-d1*u/2,cy],[cx,cy-d2*u/2],[cx+d1*u/2,cy],[cx,cy+d2*u/2]],{f:'#FFD6EC'});
+      g+=L(cx-d1*u/2,cy,cx+d1*u/2,cy,{d:'6 5',c:'#FF4FA3',w:2})+L(cx,cy-d2*u/2,cx,cy+d2*u/2,{d:'6 5',c:'#3B82F6',w:2});
+      g+=T(cx+d1*u/4,cy-6,`d₁ = ${d1}`,{fill:'#FF4FA3',fs:14})+T(cx+30,cy-d2*u/4,`d₂ = ${d2}`,{fill:'#3B82F6',fs:14,a:'start'});
+      el.querySelector('.svgBox').innerHTML=svgWrap(400,245,g);
+      el.querySelector('.figTxt').innerHTML=`Ромб — ровно половина жёлтого прямоугольника<br>S = ${FR('d₁ · d₂','2')} = ${FR(`${d1} · ${d2}`,'2')} = ${d1*d2/2}`;
+    };
+    el.innerHTML=`<div class="svgBox"></div><div class="figTxt"></div>`+(o.interactive?`<div class="ctrl"><label>Диагональ d₁ <input type="range" min="2" max="16" step="2" value="${d1}" id="r1"></label><label>Диагональ d₂ <input type="range" min="2" max="10" step="2" value="${d2}" id="r2"></label></div>`:'');
+    if(o.interactive){ el.querySelector('#r1').oninput=e=>{d1=+e.target.value;draw();}; el.querySelector('#r2').oninput=e=>{d2=+e.target.value;draw();}; }
+    draw();
+  },
+  // трапеция + перевёрнутая копия
+  trap(el,o){
+    const a=7,b=3,h=3,p=1.2,u=27,x0=20,y0=170; let on=false;
+    const X=x=>x0+x*u, Y=y=>y0-y*u;
+    const draw=()=>{
+      let g=P([[X(0),Y(0)],[X(a),Y(0)],[X(p+b),Y(h)],[X(p),Y(h)]],{f:'#FFD6EC'});
+      if(on) g+=P([[X(p+b),Y(h)],[X(a),Y(0)],[X(a+b),Y(0)],[X(a+p+b),Y(h)]],{f:'#FFD23F'});
+      g+=L(X(p),Y(0),X(p),Y(h),{d:'6 5',c:'#FF4FA3'})+rightMark(X(p),Y(0),1,-1);
+      g+=T(X(a/2),Y(0)+22,'a')+T(X(p+b/2),Y(h)-8,'b')+T(X(p)-12,Y(h/2)+5,'h',{fill:'#FF4FA3'});
+      if(on){ g+=T(X(a+b/2),Y(0)+22,'b',{fill:'#9A6B00'})+T(X(a+p+b/2),Y(h)-8,'a',{fill:'#9A6B00'}); }
+      el.querySelector('.svgBox').innerHTML=svgWrap(400,205,g);
+      el.querySelector('.figTxt').innerHTML = on ? `Две трапеции = параллелограмм с основанием a + b<br>Одна трапеция — половина: S = ${FR('a + b','2')} · h` : 'Нажми кнопку — приставим такую же трапецию';
+    };
+    el.innerHTML=`<div class="svgBox"></div><div class="figTxt"></div>`+(o.interactive?`<button class="btn yel" type="button" id="tb">🔄 Приставить перевёрнутую копию</button>`:'');
+    if(o.interactive) el.querySelector('#tb').onclick=()=>{ on=!on; draw(); };
+    draw();
+  },
+  trapLab(el,o){
+    const u=o.u||24,a=o.a,b=o.b,h=o.h,p=o.p||2,x0=30,y0=180;
+    const X=x=>x0+x*u, Y=y=>y0-y*u;
+    let g=P([[X(0),Y(0)],[X(a),Y(0)],[X(p+b),Y(h)],[X(p),Y(h)]],{f:'#FFD6EC'});
+    g+=L(X(p),Y(0),X(p),Y(h),{d:'6 5',c:'#FF4FA3'})+rightMark(X(p),Y(0),1,-1);
+    g+=T(X(a/2),Y(0)+22,a)+T(X(p+b/2),Y(h)-8,b)+T(X(p)-14,Y(h/2)+5,h,{fill:'#FF4FA3'});
+    el.innerHTML=svgWrap(400,210,g);
+  },
+  // прямоугольник с подписями сторон
+  rect(el,o){
+    const W=o.w||240,H=o.h||130,x0=(400-W)/2,y0=30;
+    let g=`<rect x="${x0}" y="${y0}" width="${W}" height="${H}" fill="#FFD6EC" stroke="#241B3A" stroke-width="3"/>`;
+    g+=T(x0,y0-8,'B')+T(x0+W,y0-8,'C')+T(x0-12,y0+H+6,'A')+T(x0+W+12,y0+H+6,'D');
+    g+=T(x0+W/2,y0-8,o.top||'',{fill:'#FF4FA3'})+T(x0+W+14,y0+H/2+5,o.right||'',{a:'start',fill:'#3B82F6'});
+    if(o.inside) g+=T(x0+W/2,y0+H/2+6,o.inside,{fs:18});
+    el.innerHTML=svgWrap(400,H+60,g);
+  },
+  // биссектриса угла прямоугольника
+  bis(el,o){
+    const bh=o.bh, hc=o.hc, u=Math.min(300/(bh+hc), 150/bh), x0=50, y0=30;
+    const W=(bh+hc)*u, Hh=bh*u;
+    const B=[x0,y0], C=[x0+W,y0], A=[x0,y0+Hh], D=[x0+W,y0+Hh], Hp=[x0+bh*u,y0];
+    let g=P([A,B,C,D],{f:'#fff'});
+    g+=P([A,B,Hp],{f:'#FFD23F'});
+    g+=L(A[0],A[1],Hp[0],Hp[1],{c:'#FF4FA3'});
+    g+=rightMark(B[0],B[1],1,1);
+    g+=T(B[0]-10,B[1]-6,'B')+T(C[0]+10,C[1]-6,'C')+T(A[0]-12,A[1]+8,'A')+T(D[0]+12,D[1]+8,'D')+T(Hp[0],Hp[1]-8,'H',{fill:'#FF4FA3'});
+    if(o.lab!==false){
+      g+=T((B[0]+Hp[0])/2,y0+20,o.bhL||bh,{fs:15})+T((Hp[0]+C[0])/2,y0+20,o.hcL||hc,{fs:15});
+    }
+    g+=T(A[0]+26,A[1]-8,'45°',{fs:13,fill:'#FF4FA3'})+T(A[0]+14,A[1]-28,'45°',{fs:13,fill:'#FF4FA3'});
+    if(o.abL) g+=T(A[0]-20,(A[1]+B[1])/2+5,o.abL,{a:'end',fill:'#3B82F6'});
+    el.innerHTML=svgWrap(420,Hh+70,g);
+  },
+  // два случая биссектрисы
+  bisCases(el){
+    const one=(ox,bh,hc,title,s)=>{
+      const u=16,B=[ox,40],W=(bh+hc)*u,Hh=bh*u,A=[ox,40+Hh],Hp=[ox+bh*u,40];
+      let g=P([A,B,[ox+W,40],[ox+W,40+Hh]],{f:'#fff',w:2.5})+P([A,B,Hp],{f:'#FFD23F',w:2.5})+L(A[0],A[1],Hp[0],Hp[1],{c:'#FF4FA3',w:2.5});
+      g+=T(ox+W/2,22,title,{fs:13})+T((B[0]+Hp[0])/2,56,bh,{fs:13})+T((Hp[0]+ox+W)/2,56,hc,{fs:13})+T(ox+W/2,40+Hh+22,s,{fs:13,fill:'#FF4FA3'});
+      return g;
+    };
+    el.innerHTML=svgWrap(420,170, one(20,2,6,'Случай 1: BH = 2','AB = 2')+one(240,6,2,'Случай 2: BH = 6','AB = 6'));
+  },
+  // угол 30° → высота = половина стороны
+  t30(el,o){
+    const a=o.a||8, b=o.b||10, u=o.u||22, x0=40, y0=150, h=a/2, s=a*Math.cos(Math.PI/6);
+    const X=x=>x0+x*u, Y=y=>y0-y*u;
+    let g='';
+    if(o.shape==='tri'){
+      g+=P([[X(0),Y(0)],[X(s),Y(0)],[X(s),Y(h)]],{f:'#FFD6EC'})+rightMark(X(s),Y(0),-1,-1);
+      g+=T(X(s/2),Y(0)+22,'')+T(X(s/2)-18,Y(h/2)-6,o.hyp||'гипотенуза')+T(X(s)+10,Y(h/2)+5,o.cat||'катет',{a:'start',fill:'#FF4FA3'});
+      g+=T(X(0)+38,Y(0)-6,'30°',{fs:14,fill:'#FF4FA3'});
+      el.innerHTML=svgWrap(400,190,g); return;
+    }
+    g+=P([[X(0),Y(0)],[X(b),Y(0)],[X(b+s),Y(h)],[X(s),Y(h)]],{f:'#FFF3B0'});
+    g+=P([[X(0),Y(0)],[X(s),Y(0)],[X(s),Y(h)]],{f:'#FFD6EC'});
+    g+=L(X(s),Y(0),X(s),Y(h),{d:'6 5',c:'#FF4FA3'})+rightMark(X(s),Y(0),1,-1);
+    g+=T(X(0)+38,Y(0)-6,'30°',{fs:14,fill:'#FF4FA3'});
+    g+=T(X(s/2)-16,Y(h/2)-4,o.aL||a,{fs:15})+T(X(s)+8,Y(h/2)+5,'h',{a:'start',fill:'#FF4FA3'})+T(X(b/2)+20,Y(0)+22,o.bL||b,{fs:15});
+    if(o.topAngle) g+=T(X(s)+28,Y(h)+18,o.topAngle,{fs:13});
+    el.innerHTML=svgWrap(420,185,g);
+  },
+  // развилка: какая формула площади
+  formulas(el){
+    el.innerHTML=`<div class="flow">
+      <div class="fbox root">Какой четырёхугольник?</div>
+      <div class="arrows">↙ ↓ ↘</div>
+      <div class="frow">
+        <div class="fbox">Квадрат<span class="fm">S = a²</span></div>
+        <div class="fbox">Прямоугольник<span class="fm">S = a · b</span></div>
+        <div class="fbox">Параллелограмм<span class="fm">S = a · h</span></div>
+        <div class="fbox">Ромб<span class="fm">S = a · h</span><span class="fm">S = ${FR('d₁ · d₂','2')}</span></div>
+        <div class="fbox">Трапеция<span class="fm">S = ${FR('a + b','2')} · h</span></div>
+      </div>
+      <div class="fbox" style="margin-top:6px">h — высота: <b>перпендикуляр</b> к стороне a, а не боковая сторона!</div>
+    </div>`;
+  },
+  // развилка: биссектриса
+  bisFlow(el){
+    el.innerHTML=`<div class="flow">
+      <div class="fbox root">Биссектриса угла прямоугольника</div><div class="arrows">↓</div>
+      <div class="fbox">Делит прямой угол пополам: 90° : 2 = 45°</div><div class="arrows">↓</div>
+      <div class="fbox">∠AHB = ∠HAD = 45° (накрест лежащие при BC ∥ AD)</div><div class="arrows">↓</div>
+      <div class="fbox">△ABH — равнобедренный</div><div class="arrows">↓</div>
+      <div class="fbox root">AB = BH</div>
+    </div>`;
+  }
+};
+
+/* ================= УРОК ================= */
+const ITEMS = [
+// 1 · что такое площадь
+{sec:0,k:'th',title:'Что такое площадь',fig:['grid',{w:4,h:3,interactive:true}],
+ html:`<p><b>Площадь</b> — это сколько места занимает фигура на плоскости.</p>
+ <p>Меряем её <b>квадратиками</b>. Квадрат со стороной 1 см — это <b>1 см²</b> (квадратный сантиметр).</p>
+ <p>Площадь = <b>сколько таких квадратиков помещается</b> в фигуру.</p>
+ <p>Подвигай ползунки: квадратиков в ряду × число рядов = все квадратики.</p>`},
+{sec:0,k:'in',q:'Сколько квадратиков 1 × 1 в этом прямоугольнике? Это и есть его площадь.',fig:['grid',{w:5,h:2,labels:false}],a:10,unit:'кв. ед.',ex:'В ряду 5 квадратиков, рядов 2: 5 · 2 = 10.'},
+
+// 2 · квадрат
+{sec:1,k:'th',title:'Площадь квадрата',fig:['grid',{w:3,h:3,interactive:true,square:true}],
+ html:`<p>У квадрата все стороны равны: a.</p>
+ <p>В ряду a квадратиков, и рядов тоже a. Значит:</p>
+ <div class="formula">S = a · a = a²</div>
+ <p>Пример: сторона 5 см → S = 5 · 5 = <b>25 см²</b>.</p>`},
+{sec:1,k:'in',q:'Сторона квадрата 6 см. Найдите его площадь (в см²).',a:36,unit:'см²',ex:'S = a² = 6 · 6 = 36 см².'},
+{sec:1,k:'ch',q:'Площадь квадрата 49 см². Чему равна его сторона?',opts:['24,5 см','7 см','49 см','14 см'],c:1,ex:'Ищем число, которое при умножении на себя даёт 49: 7 · 7 = 49. Значит a = 7 см.'},
+
+// 3 · прямоугольник
+{sec:2,k:'th',title:'Площадь прямоугольника',fig:['grid',{w:5,h:3,interactive:true}],
+ html:`<p>У прямоугольника две разные стороны: <b>длина a</b> и <b>ширина b</b>.</p>
+ <p>В ряду a квадратиков, рядов b:</p>
+ <div class="formula">S = a · b</div>
+ <p>Квадрат — это прямоугольник, у которого a = b.</p>
+ <p>⚠️ Стороны должны быть в <b>одних единицах</b> (обе в см или обе в м).</p>`},
+{sec:2,k:'ch',q:'Стороны прямоугольника 8 см и 5 см. Чему равна площадь?',opts:['13 см²','26 см²','40 см²','45 см²'],c:2,ex:'S = a · b = 8 · 5 = 40 см². (13 — это сумма сторон, 26 — периметр.)'},
+{sec:2,k:'in',q:'Площадь прямоугольника 48 см², одна сторона 6 см. Найдите другую сторону (в см).',fig:['rect',{top:'6 см',right:'?',inside:'S = 48 см²'}],a:8,unit:'см',ex:'S = a · b → b = S : a = 48 : 6 = 8 см.'},
+
+// 4 · параллелограмм
+{sec:3,k:'th',title:'Площадь параллелограмма',fig:['para',{interactive:true}],
+ html:`<p><b>Высота h</b> — это перпендикуляр, опущенный на сторону a (основание).</p>
+ <p>Отрежем треугольник слева и перенесём его направо — получится <b>прямоугольник</b> со сторонами a и h. Площадь не изменилась!</p>
+ <div class="formula">S = a · h</div>
+ <p>Основание умножаем на <b>высоту</b>, а не на боковую сторону.</p>`},
+{sec:3,k:'ch',q:'Основание параллелограмма 10 см, боковая сторона 5 см, высота к основанию 4 см. Площадь?',fig:['paraLab',{base:'10',hl:'4',side:'5'}],opts:['50 см²','20 см²','40 см²','14 см²'],c:2,ex:'S = a · h = 10 · 4 = 40 см². Боковая сторона 5 здесь не нужна — это ловушка.'},
+
+// 5 · ромб
+{sec:4,k:'th',title:'Площадь ромба',fig:['rhomb',{interactive:true,d1:8,d2:6}],
+ html:`<p><b>Ромб</b> — параллелограмм, у которого все стороны равны. Поэтому можно считать как параллелограмм:</p>
+ <div class="formula">S = a · h</div>
+ <p>Ещё есть формула через <b>диагонали</b>: ромб — это ровно половина прямоугольника со сторонами d₁ и d₂.</p>
+ <div class="formula">S = ${FR('d₁ · d₂','2')}</div>`},
+{sec:4,k:'in',q:'Диагонали ромба 6 см и 8 см. Найдите его площадь (в см²).',fig:['rhomb',{d1:6,d2:8}],a:24,unit:'см²',ex:'S = (6 · 8) : 2 = 48 : 2 = 24 см².'},
+
+// 6 · трапеция
+{sec:5,k:'th',title:'Площадь трапеции',fig:['trap',{interactive:true}],
+ html:`<p>У трапеции две параллельные стороны — <b>основания a и b</b>. h — расстояние между ними (высота).</p>
+ <p>Приставим такую же трапецию вверх ногами — получится параллелограмм с основанием <b>a + b</b>. Его площадь (a + b) · h, а наша трапеция — половина:</p>
+ <div class="formula">S = ${FR('a + b','2')} · h</div>
+ <p>Проще говоря: <b>полусумма оснований × высота</b>.</p>`},
+{sec:5,k:'ch',q:'Основания трапеции 9 см и 5 см, высота 4 см. Найдите площадь.',fig:['trapLab',{a:9,b:5,h:4,u:30,p:2}],opts:['56 см²','28 см²','18 см²','36 см²'],c:1,ex:'(9 + 5) : 2 = 7, затем 7 · 4 = 28 см².'},
+
+// 7 · шпаргалка
+{sec:6,k:'th',title:'Шпаргалка: какую формулу брать',fig:['formulas',{}],
+ html:`<p>Смотрим, <b>какая фигура</b>, и выбираем формулу.</p>
+ <p>Квадрат и ромб — частные случаи: квадрат — это прямоугольник, ромб — параллелограмм.</p>
+ <p>Если в задаче дана <b>боковая сторона и угол</b>, а высоты нет — высоту находим сами (смотри следующие карточки).</p>`},
+
+// 8 · полезные факты
+{sec:7,k:'th',title:'Угол 30° → катет = половина гипотенузы',fig:['t30',{shape:'tri',a:8,u:24,hyp:'c',cat:'c : 2'}],
+ html:`<p>В прямоугольном треугольнике катет, который лежит <b>напротив угла 30°</b>, равен <b>половине гипотенузы</b>.</p>
+ <div class="formula">катет = гипотенуза : 2</div>
+ <p>Это помогает найти высоту параллелограмма и ромба, если дан угол 30° (или 150°).</p>`},
+{sec:7,k:'in',q:'В прямоугольном треугольнике гипотенуза 8 см, один из острых углов 30°. Найдите катет, лежащий напротив этого угла (в см).',fig:['t30',{shape:'tri',a:8,u:24,hyp:'8',cat:'?'}],a:4,unit:'см',ex:'Катет против угла 30° = 8 : 2 = 4 см.'},
+{sec:7,k:'th',title:'Высота параллелограмма с углом 30°',fig:['t30',{a:8,b:10,u:18,aL:'a',bL:'b'}],
+ html:`<p>Опустим высоту h из верхней вершины. Получится прямоугольный треугольник (розовый).</p>
+ <p>В нём боковая сторона a — гипотенуза, а h лежит <b>напротив угла 30°</b>. Значит:</p>
+ <div class="formula">h = a : 2 &nbsp;→&nbsp; S = b · h</div>
+ <p>Если дан угол 150° — острый угол равен 180° − 150° = 30°.</p>`},
+{sec:7,k:'th',title:'Биссектриса угла прямоугольника',fig:['bis',{bh:4,hc:3,lab:false}],
+ html:`<p>Биссектриса AH делит прямой угол A пополам: <b>по 45°</b>.</p>
+ <p>BC ∥ AD, поэтому ∠AHB = ∠HAD = 45° (накрест лежащие).</p>
+ <p>В треугольнике ABH два угла по 45° → он <b>равнобедренный</b>:</p>
+ <div class="formula">AB = BH</div>`},
+{sec:7,k:'th',title:'Развилка: как работает биссектриса',fig:['bisFlow',{}],
+ html:`<p>Запоминаем цепочку целиком: из неё в задачах сразу получаем вторую сторону прямоугольника.</p>
+ <p>Отрезок от вершины B до точки H равен стороне AB.</p>`},
+{sec:7,k:'ch',q:'Биссектриса AH угла A прямоугольника ABCD делит сторону BC на отрезки BH = 3 и HC = 5. Чему равна сторона AB?',fig:['bis',{bh:3,hc:5}],opts:['5','8','3','2'],c:2,ex:'△ABH равнобедренный, поэтому AB = BH = 3.'},
+{sec:7,k:'th',title:'Стороны через уравнение',fig:['rect',{top:'x + 4',right:'x',inside:'S = 21'}],
+ html:`<p>Если одна сторона «на 4 больше» другой — обозначаем меньшую через <b>x</b>, большую через <b>x + 4</b>.</p>
+ <p>Записываем площадь: <b>x · (x + 4) = 21</b>.</p>
+ <p>Подбираем: ищем два числа с произведением 21, которые отличаются на 4. Это 3 и 7 → x = 3.</p>`},
+{sec:7,k:'ch',q:'Решите подбором: x · (x + 2) = 24. Чему равен x (x > 0)?',opts:['6','4','3','12'],c:1,ex:'4 · (4 + 2) = 4 · 6 = 24. Значит x = 4.'},
+
+// 9 · задачи
+{sec:8,k:'st',title:'Задача 1',fig:['rect',{top:'x + 4',right:'x',inside:'S = 21 см²'}],
+ cond:'Площадь прямоугольника ABCD равна 21 см². Одна его сторона на 4 см больше другой. Найдите стороны прямоугольника.',
+ steps:[
+  {pre:'Пусть BC = x, тогда AB = x +',a:4,post:''},
+  {pre:'S = AB · BC, значит x · (x + 4) =',a:21,post:''},
+  {pre:'21 = 3 · 7, значит x =',a:3,post:'см'},
+  {pre:'AB = 3 + 4 =',a:7,post:'см'}],
+ ex:'Ответ: стороны 3 см и 7 см. Проверка: 3 · 7 = 21 ✓'},
+{sec:8,k:'st',title:'Задача 2',fig:['bis',{bh:5,hc:6}],
+ cond:'В прямоугольнике ABCD биссектриса AH угла A делит сторону BC на отрезки BH = 5 см и HC = 6 см. Найдите площадь прямоугольника.',
+ steps:[
+  {pre:'∠BAH = 90° : 2 =',a:45,post:'°'},
+  {pre:'∠AHB = ∠HAD, потому что это углы',opts:['вертикальные','смежные','накрест лежащие'],c:2},
+  {pre:'△ABH — равнобедренный, AB = BH =',a:5,post:'см'},
+  {pre:'BC = BH + HC = 5 + 6 =',a:11,post:'см'},
+  {pre:'S = AB · BC = 5 · 11 =',a:55,post:'см²'}],
+ ex:'Ответ: 55 см². Главное — заметить, что биссектриса отсекает равнобедренный треугольник.'},
+{sec:8,k:'st',title:'Задача 3',fig:['rect',{top:'2x',right:'x',inside:'S = 32 см²'}],
+ cond:'Площадь прямоугольника 32 см². Одна сторона в 2 раза больше другой. Найдите стороны.',
+ steps:[
+  {pre:'Пусть меньшая сторона x, тогда большая',a:2,post:'· x'},
+  {pre:'x · 2x = 32, значит x² =',a:16,post:''},
+  {pre:'x =',a:4,post:'см'},
+  {pre:'Большая сторона = 2 · 4 =',a:8,post:'см'}],
+ ex:'Ответ: 4 см и 8 см. Проверка: 4 · 8 = 32 ✓'},
+{sec:8,k:'st',title:'Задача 4',fig:['bis',{bh:4,hc:3,bhL:'4',hcL:'3'}],
+ cond:'Биссектриса угла A прямоугольника ABCD пересекает сторону BC в точке H, BH = 4 см, HC = 3 см. Найдите площадь прямоугольника.',
+ steps:[
+  {pre:'AB = BH =',a:4,post:'см'},
+  {pre:'BC = 4 + 3 =',a:7,post:'см'},
+  {pre:'S = 4 · 7 =',a:28,post:'см²'}],
+ ex:'Ответ: 28 см².'},
+{sec:8,k:'st',title:'Задача 5 ★',fig:['bisCases',{}],
+ cond:'Биссектриса угла A прямоугольника ABCD делит сторону BC на отрезки 2 см и 6 см. Найдите площадь прямоугольника. (Подумай: какой отрезок ближе к вершине B?)',
+ steps:[
+  {pre:'BC = 2 + 6 =',a:8,post:'см'},
+  {pre:'Случай 1: BH = 2 → AB =',a:2,post:'см'},
+  {pre:'S₁ = 2 · 8 =',a:16,post:'см²'},
+  {pre:'Случай 2: BH = 6 → AB =',a:6,post:'см'},
+  {pre:'S₂ = 6 · 8 =',a:48,post:'см²'}],
+ ex:'Ответ: 16 см² или 48 см². Условие не говорит, какой отрезок у вершины B, поэтому два случая.'},
+{sec:8,k:'st',title:'Задача 6',fig:['t30',{a:6,b:10,u:20,aL:'6',bL:'10'}],
+ cond:'Стороны параллелограмма 10 см и 6 см, а угол между ними 30°. Найдите площадь параллелограмма.',
+ steps:[
+  {pre:'Высота к стороне 10 лежит против угла 30°: h = 6 : 2 =',a:3,post:'см'},
+  {pre:'S = a · h = 10 · 3 =',a:30,post:'см²'}],
+ ex:'Ответ: 30 см².'},
+{sec:8,k:'st',title:'Задача 7',fig:['t30',{a:8,b:8,u:17,aL:'8',bL:'8',topAngle:'150°'}],
+ cond:'Сторона ромба 8 см, а один из его углов равен 150°. Найдите площадь ромба.',
+ steps:[
+  {pre:'Острый угол ромба = 180° − 150° =',a:30,post:'°'},
+  {pre:'Высота против угла 30°: h = 8 : 2 =',a:4,post:'см'},
+  {pre:'S = a · h = 8 · 4 =',a:32,post:'см²'}],
+ ex:'Ответ: 32 см².'},
+{sec:8,k:'st',title:'Задача 8',fig:['trapLab',{a:10,b:6,h:5,u:26,p:2}],
+ cond:'Основания трапеции 6 см и 10 см, высота 5 см. Найдите площадь трапеции.',
+ steps:[
+  {pre:'Сумма оснований: 6 + 10 =',a:16,post:'см'},
+  {pre:'Полусумма: 16 : 2 =',a:8,post:'см'},
+  {pre:'S = 8 · 5 =',a:40,post:'см²'}],
+ ex:'Ответ: 40 см².'},
+{sec:8,k:'st',title:'Задача 9',fig:['rect',{top:'9 см',right:'4 см',w:270,h:120}],
+ cond:'Стороны прямоугольника 4 см и 9 см. Найдите сторону квадрата, площадь которого равна площади этого прямоугольника.',
+ steps:[
+  {pre:'S прямоугольника = 4 · 9 =',a:36,post:'см²'},
+  {pre:'a² = 36, значит a =',a:6,post:'см'}],
+ ex:'Ответ: 6 см.'},
+{sec:8,k:'st',title:'Задача 10',fig:['rect',{top:'6 см',right:'?',inside:'P = 20 см'}],
+ cond:'Периметр прямоугольника 20 см, одна сторона 6 см. Найдите площадь прямоугольника.',
+ steps:[
+  {pre:'Сумма двух соседних сторон: 20 : 2 =',a:10,post:'см'},
+  {pre:'Вторая сторона: 10 − 6 =',a:4,post:'см'},
+  {pre:'S = 6 · 4 =',a:24,post:'см²'}],
+ ex:'Ответ: 24 см².'},
+{sec:8,k:'end'}
+];
+
+/* ================= ДВИЖОК ================= */
+let idx=0;
+const state={}; // idx -> {done, step}
+const norm=s=>String(s).trim().replace(/\s+/g,'').replace(',','.').replace(/(см²|см|°|кв\.ед\.)$/,'');
+function good(){ return GOOD[Math.floor(Math.random()*GOOD.length)]; }
+
+function render(){
+  const it=ITEMS[idx], st=state[idx]||(state[idx]={done:false,step:0});
+  $('secTag').textContent=SECTIONS[it.sec];
+  $('stepNo').textContent=`${idx+1} / ${ITEMS.length}`;
+  $('bar').style.width=(idx/(ITEMS.length-1)*100)+'%';
+  $('prevBtn').disabled = idx===0;
+  const L=$('left'), R=$('right'); L.innerHTML=''; R.innerHTML='';
+  const isTask = it.k!=='th' && it.k!=='end';
+  $('skipBtn').style.visibility = isTask ? 'visible':'hidden';
+  $('nextBtn').disabled = isTask && !st.done;
+  $('nextBtn').style.visibility = it.k==='end' ? 'hidden':'visible';
+  if(it.fig){ const box=document.createElement('div'); box.style.width='100%'; box.style.display='flex'; box.style.flexDirection='column'; box.style.alignItems='center'; box.style.gap='6px'; R.appendChild(box); FIGS[it.fig[0]](box,it.fig[1]||{}); }
+
+  if(it.k==='th'){
+    L.innerHTML=`<span class="tag theory">📘 Теория</span><div class="q">${it.title}</div><div class="txt">${it.html}</div>`;
+  } else if(it.k==='in'){
+    L.innerHTML=`<span class="tag practice">✍️ Впиши ответ</span><div class="q">${it.q}</div>
+      <div class="inRow"><input class="inp" id="ans" autocomplete="off" inputmode="decimal"><span>${it.unit||''}</span><button class="btn primary" id="chk" type="button">Проверить</button></div>
+      <div class="fb" id="fb"></div><div class="explain" id="ex">${it.ex}</div>`;
+    const inp=$('ans');
+    const check=()=>{ if(st.done) return; if(norm(inp.value)===String(it.a)){ st.done=true; inp.disabled=true; $('fb').className='fb ok'; $('fb').textContent=good(); $('ex').classList.add('show'); $('nextBtn').disabled=false; }
+      else { $('fb').className='fb no'; $('fb').textContent='Почти! Попробуй ещё раз 🙂'; inp.classList.remove('no'); void inp.offsetWidth; inp.classList.add('no'); } };
+    $('chk').onclick=check; inp.onkeydown=e=>{ if(e.key==='Enter') check(); };
+    if(st.done){ inp.value=it.a; inp.disabled=true; $('fb').className='fb ok'; $('fb').textContent='Решено ✓'; $('ex').classList.add('show'); } else inp.focus();
+  } else if(it.k==='ch'){
+    L.innerHTML=`<span class="tag practice">👆 Выбери ответ</span><div class="q">${it.q}</div>
+      <div class="opts">${it.opts.map((o,i)=>`<button class="opt" data-i="${i}" type="button"><b>${LET[i]})</b>${o}</button>`).join('')}</div>
+      <div class="fb" id="fb"></div><div class="explain" id="ex">${it.ex}</div>`;
+    L.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+      if(st.done) return; const i=+b.dataset.i;
+      if(i===it.c){ st.done=true; b.classList.add('ok'); $('fb').className='fb ok'; $('fb').textContent=good(); $('ex').classList.add('show'); $('nextBtn').disabled=false; }
+      else { b.classList.remove('no'); void b.offsetWidth; b.classList.add('no'); $('fb').className='fb no'; $('fb').textContent='Не этот. Подумай ещё 🙂'; }
+    });
+    if(st.done){ L.querySelector(`.opt[data-i="${it.c}"]`).classList.add('ok'); $('fb').className='fb ok'; $('fb').textContent='Решено ✓'; $('ex').classList.add('show'); }
+  } else if(it.k==='st'){
+    L.innerHTML=`<span class="tag task">★ ${it.title}</span><div class="cond">${it.cond}</div>
+      <div><b>Решение:</b></div><div class="lines" id="lines"></div><div class="fb" id="fb"></div><div class="explain" id="ex">${it.ex}</div>`;
+    drawSteps(it,st);
+  } else if(it.k==='end'){
+    L.innerHTML=`<div class="end">Урок пройден! 🎉</div><div class="txt">
+      <p>Сегодня разобрали площади квадрата, прямоугольника, параллелограмма, ромба и трапеции, угол 30° и биссектрису угла прямоугольника.</p>
+      <p>Главное:</p><div class="formula">S = a · b · · · S = a · h · · · S = ${FR('a + b','2')} · h</div>
+      <p style="margin-top:8px">Можно вернуться к любому заданию через «☰ Все задания».</p></div>`;
+    $('bar').style.width='100%';
+  }
+}
+
+function drawSteps(it,st){
+  const box=$('lines'); box.innerHTML='';
+  it.steps.forEach((s,i)=>{
+    const d=document.createElement('div'); d.className='line'+(i===st.step&&!st.done?' cur':'');
+    const val = s.opts ? s.opts[s.c] : s.a;
+    if(i<st.step || st.done){ d.innerHTML=`${s.pre} <span class="filled">${val}</span> ${s.post||''}`; }
+    else if(i===st.step){
+      if(s.opts){ d.innerHTML=`${s.pre} <span class="blank">___</span><div class="stepOpts">${s.opts.map((o,j)=>`<button class="opt" type="button" data-j="${j}">${o}</button>`).join('')}</div>`; }
+      else { d.innerHTML=`${s.pre} <input class="inp" id="sIn" autocomplete="off" inputmode="decimal"> ${s.post||''} <button class="btn primary" id="sChk" type="button" style="padding:3px 10px;font-size:13px">OK</button>`; }
+    } else { d.innerHTML=`${s.pre} <span class="blank">___</span> ${s.post||''}`; d.style.opacity='.45'; }
+    box.appendChild(d);
+  });
+  if(st.done){ $('fb').className='fb ok'; $('fb').textContent='Решено ✓'; $('ex').classList.add('show'); return; }
+  const s=it.steps[st.step];
+  const ok=()=>{ st.step++; if(st.step>=it.steps.length){ st.done=true; $('nextBtn').disabled=false; $('fb').className='fb ok'; $('fb').textContent=good(); } else { $('fb').textContent=''; } drawSteps(it,st); };
+  const bad=(el)=>{ el.classList.remove('no'); void el.offsetWidth; el.classList.add('no'); $('fb').className='fb no'; $('fb').textContent='Почти! Проверь этот шаг ещё раз 🙂'; };
+  if(s.opts){ box.querySelectorAll('.stepOpts .opt').forEach(b=>b.onclick=()=>{ +b.dataset.j===s.c ? ok() : bad(b); }); }
+  else { const inp=$('sIn'); const chk=()=>{ norm(inp.value)===String(s.a) ? ok() : bad(inp); }; $('sChk').onclick=chk; inp.onkeydown=e=>{ if(e.key==='Enter') chk(); }; inp.focus(); }
+}
+
+$('nextBtn').onclick=()=>{ if(idx<ITEMS.length-1){ idx++; render(); } };
+$('prevBtn').onclick=()=>{ if(idx>0){ idx--; render(); } };
+$('skipBtn').onclick=()=>{ if(idx<ITEMS.length-1){ idx++; render(); } };
+// меню
+$('menuBtn').onclick=()=>{
+  let h='', last=-1;
+  ITEMS.forEach((it,i)=>{ if(it.sec!==last){ h+=`<div class="mSec">${SECTIONS[it.sec]}</div>`; last=it.sec; }
+    const name = it.k==='th' ? '📘 '+it.title : it.k==='st' ? '★ '+it.title : it.k==='end' ? '🎉 Итог' : '✍️ '+(it.q.length>70?it.q.slice(0,70)+'…':it.q);
+    const mark = state[i]&&state[i].done ? ' ✅' : '';
+    h+=`<button class="mItem" type="button" data-i="${i}">${i+1}. ${name}${mark}</button>`; });
+  $('menuList').innerHTML=h;
+  $('menuList').querySelectorAll('.mItem').forEach(b=>b.onclick=()=>{ idx=+b.dataset.i; $('menu').classList.remove('show'); render(); });
+  $('menu').classList.add('show');
+};
+$('menuClose').onclick=()=>$('menu').classList.remove('show');
+
+// черновик в клетку
+const pad=$('pad'), ctx=pad.getContext('2d'); let color='#241B3A', erasing=false, drawing=false, last=null;
+function sizePad(){ const r=pad.getBoundingClientRect(); const img = pad.width? ctx.getImageData(0,0,pad.width,pad.height):null; pad.width=r.width; pad.height=r.height; if(img) ctx.putImageData(img,0,0); }
+$('draftBtn').onclick=()=>{ $('draft').classList.add('show'); sizePad(); };
+$('draftClose').onclick=()=>$('draft').classList.remove('show');
+document.querySelectorAll('.dot').forEach(d=>d.onclick=()=>{ document.querySelectorAll('.dot').forEach(x=>x.classList.remove('on')); d.classList.add('on'); color=d.dataset.c; erasing=false; $('eraser').classList.remove('yel'); });
+$('eraser').onclick=()=>{ erasing=!erasing; $('eraser').classList.toggle('yel',erasing); };
+$('clearPad').onclick=()=>ctx.clearRect(0,0,pad.width,pad.height);
+const pos=e=>{ const r=pad.getBoundingClientRect(); return [e.clientX-r.left,e.clientY-r.top]; };
+pad.onpointerdown=e=>{ drawing=true; last=pos(e); pad.setPointerCapture(e.pointerId); };
+pad.onpointermove=e=>{ if(!drawing) return; const p=pos(e); ctx.lineCap='round'; ctx.lineJoin='round';
+  ctx.globalCompositeOperation = erasing?'destination-out':'source-over'; ctx.strokeStyle=color; ctx.lineWidth=erasing?22:3;
+  ctx.beginPath(); ctx.moveTo(last[0],last[1]); ctx.lineTo(p[0],p[1]); ctx.stroke(); last=p; };
+pad.onpointerup=()=>{ drawing=false; };
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ $('draft').classList.remove('show'); $('menu').classList.remove('show'); } });
+
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Степень с целым показателем (пп. 47–48)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{ --pink:#FF3EA5; --pink-deep:#E01E85; --yellow:#FFE24B; --yellow-deep:#FFC629; --yelL:#FFF6C2; --pinkL:#FFE3F2; --cream:#FFF3F8; --ink:#241B3A; --ink-soft:#7A6E8C; --good:#2FAE64; --good-bg:#E4F8EB; --bad:#FF5D5D; --bad-bg:#FFEAEA; --teal:#22B8A8; --purple:#8C6BFF; }
+*{ box-sizing:border-box; }
+html,body{ margin:0; height:100%; }
+body{ font-family:'Space Grotesk',sans-serif; color:var(--ink); overflow:hidden; min-height:100vh;
+  background: radial-gradient(circle at 8% 4%, rgba(255,226,75,.55) 0, transparent 40%), radial-gradient(circle at 96% 8%, rgba(140,107,255,.28) 0, transparent 40%), radial-gradient(circle at 88% 96%, rgba(34,184,168,.25) 0, transparent 42%), linear-gradient(135deg,#FFE3F2 0%,#FFF3F8 100%); }
+.wrap{ max-width:1240px; margin:0 auto; height:100vh; max-height:720px; padding:10px 16px; display:flex; flex-direction:column; gap:8px; }
+header{ display:flex; align-items:center; gap:12px; }
+.avatar{ width:48px; height:48px; border-radius:50%; border:3px solid var(--pink-deep); object-fit:cover; box-shadow:0 2px 0 rgba(36,27,58,.15); flex:none; }
+header h1{ font-size:18px; margin:0 0 3px; font-weight:800; line-height:1.1; }
+.handle{ display:inline-block; font-size:12px; font-weight:700; color:#fff; background:var(--pink); padding:2px 10px; border-radius:20px; text-decoration:none; border:1.5px solid var(--ink); }
+.hdrRight{ margin-left:auto; display:flex; gap:8px; }
+.topbar{ display:flex; align-items:center; gap:10px; font-size:12.5px; font-weight:700; }
+.secTag{ font-size:12.5px; font-weight:800; background:var(--yellow); padding:4px 12px; border-radius:20px; border:2px solid var(--ink); white-space:nowrap; }
+.stepNo{ font-family:'JetBrains Mono',monospace; color:var(--ink-soft); white-space:nowrap; }
+.bar{ flex:1; height:12px; border:2px solid var(--ink); border-radius:10px; background:#fff; overflow:hidden; }
+.bar>div{ height:100%; width:0; background:linear-gradient(90deg,var(--pink),var(--yellow-deep)); transition:width .3s; }
+.btn{ font:inherit; font-weight:800; font-size:14px; border:2.5px solid var(--ink); background:#fff; border-radius:14px; padding:7px 13px; cursor:pointer; box-shadow:3px 3px 0 rgba(36,27,58,.2); color:var(--ink); }
+.btn:active{ transform:translate(2px,2px); box-shadow:1px 1px 0 rgba(36,27,58,.2); }
+.btn.primary{ background:var(--pink); color:#fff; }
+.btn.yel{ background:var(--yellow); }
+.btn[disabled]{ opacity:.45; cursor:default; }
+.card{ flex:1; min-height:0; background:#fff; border:3px solid var(--ink); border-radius:22px; box-shadow:6px 6px 0 rgba(36,27,58,.2); padding:16px 20px; display:flex; gap:20px; }
+.left{ flex:1.1; min-width:0; display:flex; flex-direction:column; gap:8px; overflow-y:auto; overflow-x:hidden; padding-right:6px; }
+.right{ flex:1; min-width:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; }
+.right:empty{ display:none; }
+.tag{ align-self:flex-start; font-size:12px; font-weight:800; color:var(--ink); border:2px solid var(--ink); border-radius:999px; padding:1px 10px; }
+.tag.theory{ background:var(--yelL); } .tag.practice{ background:var(--pinkL); } .tag.task{ background:var(--yellow); }
+.q{ font-size:19px; font-weight:700; line-height:1.3; }
+.txt{ font-size:15.5px; line-height:1.4; }
+.txt p{ margin:0 0 6px; }
+.formula{ font-family:'JetBrains Mono',monospace; font-weight:700; font-size:19px; background:var(--yelL); border:2px dashed var(--ink); border-radius:13px; padding:6px 12px; display:inline-flex; align-items:center; gap:8px; align-self:flex-start; }
+.fr{ display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; line-height:1.1; margin:0 2px; }
+.fr>span{ white-space:nowrap; }
+.fr>span:first-child{ padding:0 4px 1px; }
+.fr>span:last-child{ border-top:2px solid currentColor; padding:1px 4px 0; width:100%; text-align:center; }
+.opts{ display:grid; grid-template-columns:1fr 1fr; gap:9px; }
+.opt{ font:inherit; font-size:16px; font-weight:700; text-align:left; border:2.5px solid var(--ink); background:#fff; border-radius:14px; padding:8px 12px; cursor:pointer; box-shadow:3px 3px 0 rgba(36,27,58,.15); color:var(--ink); }
+.opt:hover{ background:var(--cream); }
+.opt b{ display:inline-flex; align-items:center; justify-content:center; width:26px; height:24px; margin-right:8px; border-radius:8px; color:#fff; background:var(--pink); font-size:12px; vertical-align:middle; }
+.opt.ok{ background:var(--good-bg); border-color:var(--good); }
+.opt.no{ background:var(--bad-bg); border-color:var(--bad); animation:shake .3s; }
+@keyframes shake{ 25%{transform:translateX(-5px)} 75%{transform:translateX(5px)} }
+.inRow{ display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+.inp{ font:inherit; font-family:'JetBrains Mono',monospace; font-size:18px; font-weight:700; width:130px; border:2.5px solid var(--ink); border-radius:13px; background:var(--cream); padding:7px 10px; outline:none; }
+.inp:focus{ border-color:var(--pink); }
+.inp.no{ border-color:var(--bad); background:var(--bad-bg); animation:shake .3s; }
+.fb{ font-weight:800; min-height:20px; font-size:15px; }
+.fb.ok{ color:var(--good); } .fb.no{ color:var(--bad); }
+.explain{ display:none; font-size:14.5px; line-height:1.4; background:var(--cream); border:2px solid var(--ink); border-left:6px solid var(--pink); border-radius:12px; padding:7px 11px; }
+.explain.show{ display:block; }
+.cond{ font-size:15.5px; line-height:1.4; background:var(--cream); border:2px dashed var(--ink); border-radius:14px; padding:9px 12px; }
+.lines{ display:flex; flex-direction:column; gap:6px; font-family:'JetBrains Mono',monospace; font-size:16px; background:#fffdf7; border:2px solid var(--ink); border-radius:14px; padding:10px 12px; }
+.line{ padding:4px 8px; border-radius:9px; }
+.line.cur{ background:var(--yelL); border:2px dashed var(--ink); }
+.blank{ display:inline-block; min-width:44px; border-bottom:3px solid var(--ink); text-align:center; margin:0 3px; color:transparent; }
+.filled{ display:inline-block; min-width:30px; border-bottom:3px solid var(--good); color:var(--good); text-align:center; margin:0 3px; font-weight:800; }
+.line .inp{ width:96px; font-size:16px; padding:2px 6px; }
+.stepOpts{ display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
+.stepOpts .opt{ font-size:14px; padding:4px 10px; }
+.hint{ font-size:13.5px; color:var(--ink-soft); }
+footer{ display:flex; gap:8px; align-items:center; }
+footer .sp{ flex:1; }
+.ctrl{ display:flex; flex-direction:column; gap:4px; width:100%; max-width:380px; font-size:14px; font-weight:700; }
+.ctrl label{ display:flex; align-items:center; gap:8px; }
+.ctrl input[type=range]{ flex:1; accent-color:var(--pink); }
+.figTxt{ font-family:'JetBrains Mono',monospace; font-weight:700; font-size:16px; text-align:center; }
+svg text{ font-family:'Space Grotesk',sans-serif; font-weight:700; }
+.flow{ display:flex; flex-direction:column; align-items:center; gap:6px; width:100%; }
+.fbox{ border:2px solid var(--ink); border-radius:12px; padding:5px 10px; background:var(--yelL); font-weight:700; font-size:14px; text-align:center; }
+.fbox.root{ background:var(--pink); color:#fff; }
+.frow{ display:flex; gap:6px; justify-content:center; flex-wrap:wrap; max-width:440px; }
+.frow .fbox{ background:#fff; font-size:13px; display:flex; flex-direction:column; align-items:center; gap:3px; min-width:92px; }
+.frow .fbox .fm{ font-family:'JetBrains Mono',monospace; font-size:14px; color:var(--pink-deep); display:flex; align-items:center; white-space:nowrap; }
+.arrows{ font-size:18px; line-height:1; letter-spacing:40px; }
+.menu{ position:fixed; inset:0; background:rgba(36,27,58,.45); display:none; align-items:center; justify-content:center; z-index:20; }
+.menu.show{ display:flex; }
+.menuBox{ background:#fff; border:3px solid var(--ink); border-radius:22px; width:min(820px,94vw); max-height:86vh; overflow:auto; padding:14px; box-shadow:6px 6px 0 rgba(36,27,58,.2); }
+.menuHead{ display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
+.mItem{ display:block; width:100%; text-align:left; font:inherit; font-size:14px; border:none; background:none; padding:4px 8px; border-radius:9px; cursor:pointer; }
+.mItem:hover{ background:var(--yelL); }
+.mSec{ font-weight:800; margin:8px 0 2px; color:var(--pink-deep); }
+.draft{ position:fixed; left:0; right:0; bottom:0; height:42vh; min-height:220px; z-index:30; display:none; flex-direction:column; background:#fff; border-top:3px solid var(--ink); box-shadow:0 -6px 18px rgba(36,27,58,.18); }
+.draft.show{ display:flex; }
+.draftBar{ display:flex; gap:8px; align-items:center; padding:6px 12px; border-bottom:2px solid var(--ink); background:var(--yellow); font-weight:800; font-size:14px; }
+.draftBar .btn{ font-size:13px; padding:4px 11px; border-radius:999px; box-shadow:none; border-width:2px; }
+.dot{ width:28px; height:28px; border-radius:50%; border:3px solid #fff; outline:2px solid var(--ink); cursor:pointer; }
+.dot.on{ outline:4px solid var(--ink); }
+#pad{ flex:1; min-height:0; width:100%; touch-action:none; cursor:crosshair; background-color:#fff;
+  background-image:linear-gradient(rgba(34,184,168,.3) 1px,transparent 1px),linear-gradient(90deg,rgba(34,184,168,.3) 1px,transparent 1px);
+  background-size:24px 24px; }
+.end{ font-size:30px; font-weight:800; }
+.sq{white-space:nowrap}.rb{border-top:2px solid currentColor;padding:0 2px 0 1px;}
+.rep{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:10px 12px;width:100%;font-size:14px;}
+.rstats{display:flex;gap:18px;font-weight:700;margin:6px 0;font-size:15px;}
+.rtab{width:100%;border-collapse:collapse;font-size:12px;}
+.rtab td{border-bottom:1px dashed rgba(36,27,58,.25);padding:1px 4px;line-height:1.2;vertical-align:top;}
+.rtab td.bad{color:var(--bad);font-weight:700;white-space:nowrap;} .rtab td.ok{color:var(--good);font-weight:700;white-space:nowrap;}
+.rIn{font:inherit;border:2px solid var(--ink);border-radius:10px;padding:3px 8px;width:220px;}
+.rrow{display:flex;gap:10px;align-items:center;margin:6px 0;flex-wrap:wrap;}
+.rrow label{display:flex;gap:8px;align-items:center;font-weight:700;}
+.opt.hint{background:var(--yelL);border-color:var(--ink);}
+.ov{text-decoration:overline;text-decoration-thickness:1.5px;}
+.rtab .skip{color:#8a6d00;font-weight:700}
+</style>
+<style>.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 3px}.fr>span:first-child{border-bottom:2px solid #111;padding:0 4px}.fr>span:last-child{padding:0 4px}</style><style>.mm{background:#ff2d95;color:#fff;border-radius:6px;padding:0 4px;font-weight:700}.nn{background:#ffd400;color:#111;border-radius:6px;padding:0 4px;font-weight:700}.nc{display:inline-block;border:3px solid #ffd400;background:#fff3a0;border-radius:50%;min-width:1.2em;text-align:center;padding:0 3px;color:#111;font-weight:700}.bigf{text-align:center;font-size:42px;margin:26px 0}.props li{margin:6px 0}</style><style>.cond .sub{display:block;padding:3px 8px;margin:2px 0;border-radius:10px;transition:background .2s}.cond .sub.cur{background:#fff3a0;outline:2px dashed #ff2d95}</style><style>.dense{display:block;font-size:17px;line-height:1.35;columns:2;column-gap:22px}.dense .sub{padding:0 6px;margin:0}.dense .fr{font-size:15px}</style></head>
+<body>
+<div class="wrap">
+  <header>
+    <img class="avatar" src="data:image/jpeg;base64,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" alt="Sonya">
+    <div>
+      <h1>Степень с целым показателем (пп. 47–48) 📘</h1>
+      <a class="handle" href="https://t.me/SonyaMath" target="_blank">@SonyaMath</a>
+    </div>
+    <div class="hdrRight">
+      <button class="btn yel" id="draftBtn" type="button">✏️ Черновик</button>
+      <button class="btn" id="menuBtn" type="button">☰ Все задания</button>
+    </div>
+  </header>
+  <div class="topbar">
+    <span class="secTag" id="secTag"></span>
+    <span class="stepNo" id="stepNo"></span>
+    <div class="bar"><div id="bar"></div></div>
+  </div>
+  <div class="card" id="card">
+    <div class="left" id="left"></div>
+    <div class="right" id="right"></div>
+  </div>
+  <footer>
+    <button class="btn" id="prevBtn" type="button">← Назад</button>
+    <span class="sp"></span>
+    <button class="btn" id="skipBtn" type="button">Пропустить задание ⏭</button>
+    <button class="btn primary" id="nextBtn" type="button">Дальше →</button>
+  </footer>
+</div>
+
+<div class="menu" id="menu"><div class="menuBox">
+  <div class="menuHead"><b>Все задания</b><button class="btn" id="menuClose" type="button">✕ Закрыть</button></div>
+  <div id="menuList"></div>
+</div></div>
+
+<div class="draft" id="draft">
+  <div class="draftBar">
+    <span>✏️ Черновик</span>
+    <span class="dot on" data-c="#241B3A" style="background:#241B3A"></span>
+    <span class="dot" data-c="#FF3EA5" style="background:#FF3EA5"></span>
+    <span class="dot" data-c="#22B8A8" style="background:#22B8A8"></span>
+    <button class="btn" id="eraser" type="button">🧽 Ластик</button>
+    <button class="btn" id="clearPad" type="button">🗑 Очистить</button>
+    <span style="flex:1"></span>
+    <button class="btn primary" id="draftClose" type="button">✕ Закрыть</button>
+  </div>
+  <canvas id="pad"></canvas>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const FR = (a,b) => `<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+/* ================= КАРТОЧКИ ================= */
+const SECTIONS = ["0 · Теория", "1 · § 47: задания 1172–1186", "2 · § 48: задания 1193–1210", "3 · Итог"];
+const GOOD = ['Верно! 🎉','Точно! ⭐','Отлично! 🔥','Так держать! ✨','Супер! 💪'];
+const LET = ['А','Б','В','Г'];
+const A = (q,opts,c,line) => ({auto:true,q,qopts:opts,qc:c,line});
+const T = (pre,a,post='') => ({pre,a:String(a),post});
+const ST = (sec,title,cond,steps,ex) => ({sec,k:'st',title,cond,steps,ex});
+const TH = (sec,title,html) => ({sec,k:'th',title,html});
+const ITEMS = [
+TH(0,"Степень с отрицательным показателем","<div class=\"bigf\">a<sup><span class=\"nc\">−n</span></sup> = (<span class=\"fr\"><span>1</span><span>a</span></span>)<sup><span class=\"nc\">n</span></sup></div>"),
+TH(0,"Почему 0 в степени с отрицательным показателем нельзя","<p>Степень с отрицательным показателем — это дробь с единицей в числителе. Если основание 0, в знаменателе окажется 0.</p><p>0<sup>−2</sup> = <span class=\"fr\"><span>1</span><span>0<sup>2</sup></span></span> = <span class=\"fr\"><span>1</span><span>0</span></span> — на ноль делить нельзя.</p><p>0<sup>−1</sup> = <span class=\"fr\"><span>1</span><span>0<sup>1</sup></span></span> = <span class=\"fr\"><span>1</span><span>0</span></span> — тоже нельзя.</p><p>Для сравнения: 0<sup>3</sup> = 0 — здесь всё в порядке, потому что показатель натуральный.</p>"),
+TH(0,"Свойства степени с целым показателем","<p>Для a ≠ 0, b ≠ 0 и любых целых <span class=\"mm\">m</span> и <span class=\"nn\">n</span>:</p><ol class=\"props\" style=\"font-size:21px;line-height:1.7\"><li>a<sup><span class=\"mm\">m</span></sup> · a<sup><span class=\"nn\">n</span></sup> = a<sup><span class=\"mm\">m</span>+<span class=\"nn\">n</span></sup></li><li>a<sup><span class=\"mm\">m</span></sup> : a<sup><span class=\"nn\">n</span></sup> = a<sup><span class=\"mm\">m</span>−<span class=\"nn\">n</span></sup></li><li>(a<sup><span class=\"mm\">m</span></sup>)<sup><span class=\"nn\">n</span></sup> = a<sup><span class=\"mm\">m</span><span class=\"nn\">n</span></sup></li><li>(ab)<sup><span class=\"nn\">n</span></sup> = a<sup><span class=\"nn\">n</span></sup> b<sup><span class=\"nn\">n</span></sup></li><li>(<span class=\"fr\"><span>a</span><span>b</span></span>)<sup><span class=\"nn\">n</span></sup> = <span class=\"fr\"><span>a<sup><span class=\"nn\">n</span></sup></span><span>b<sup><span class=\"nn\">n</span></sup></span></span></li></ol>"),
+ST(2,"1172 · дробь","1172. Замените степень дробью с числителем 1:<br>а) 10⁻⁶<br>б) 9⁻²<br>в) a⁻¹<br>г) x⁻²⁰<br>д) (ab)⁻³<br>е) (a+b)⁻⁴.",[A("а) 10⁻⁶ =",["<span class=\"fr\"><span>1</span><span>10⁶</span></span>","10⁶","−10⁶","<span class=\"fr\"><span>1</span><span>10⁻⁶</span></span>"],0,"10⁻⁶ = <span class=\"fr\"><span>1</span><span>10⁶</span></span>: минус в показателе переходит в знаменатель."),
+ A("б) 9⁻² =",["<span class=\"fr\"><span>1</span><span>9²</span></span>","9²","−9²","<span class=\"fr\"><span>1</span><span>9⁻²</span></span>"],0,"9⁻² = <span class=\"fr\"><span>1</span><span>9²</span></span>."),
+ A("в) a⁻¹ =",["<span class=\"fr\"><span>1</span><span>a</span></span>","a","−a","<span class=\"fr\"><span>−1</span><span>a</span></span>"],0,"a⁻¹ = <span class=\"fr\"><span>1</span><span>a</span></span>."),
+ A("г) x⁻²⁰ =",["<span class=\"fr\"><span>1</span><span>x²⁰</span></span>","x²⁰","−x²⁰","<span class=\"fr\"><span>1</span><span>x⁻²⁰</span></span>"],0,"x⁻²⁰ = <span class=\"fr\"><span>1</span><span>x²⁰</span></span>."),
+ A("д) (ab)⁻³ =",["<span class=\"fr\"><span>1</span><span>(ab)³</span></span>","(ab)³","−(ab)³","<span class=\"fr\"><span>1</span><span>(ab)⁻³</span></span>"],0,"(ab)⁻³ = <span class=\"fr\"><span>1</span><span>(ab)³</span></span>."),
+ A("е) (a+b)⁻⁴ =",["<span class=\"fr\"><span>1</span><span>(a+b)⁴</span></span>","(a+b)⁴","−(a+b)⁴","<span class=\"fr\"><span>1</span><span>(a+b)⁻⁴</span></span>"],0,"(a+b)⁻⁴ = <span class=\"fr\"><span>1</span><span>(a+b)⁴</span></span>.")],"Ответы: <span class=\"fr\"><span>1</span><span>10⁶</span></span>; <span class=\"fr\"><span>1</span><span>9²</span></span>; <span class=\"fr\"><span>1</span><span>a</span></span>; <span class=\"fr\"><span>1</span><span>x²⁰</span></span>; <span class=\"fr\"><span>1</span><span>(ab)³</span></span>; <span class=\"fr\"><span>1</span><span>(a+b)⁴</span></span>."),
+ST(2,"1173 · степень","1173. Замените дробь степенью с основанием и отрицательным показателем:<br>а) <span class=\"fr\"><span>1</span><span>10²</span></span><br>б) <span class=\"fr\"><span>1</span><span>6⁷</span></span><br>в) <span class=\"fr\"><span>1</span><span>x⁷</span></span><br>г) <span class=\"fr\"><span>1</span><span>y¹⁰</span></span><br>д) <span class=\"fr\"><span>1</span><span>7</span></span>.",[A("а) <span class=\"fr\"><span>1</span><span>10²</span></span> = 10<sup>…</sup>",["10<sup>−2</sup>","10<sup>2</sup>","10<sup>−1</sup>","−10<sup>2</sup>"],0,"<span class=\"fr\"><span>1</span><span>10²</span></span> = 10⁻²"),
+ A("б) <span class=\"fr\"><span>1</span><span>6⁷</span></span> = 6<sup>…</sup>",["6<sup>−7</sup>","6<sup>7</sup>","6<sup>−6</sup>","−6<sup>7</sup>"],0,"<span class=\"fr\"><span>1</span><span>6⁷</span></span> = 6⁻⁷"),
+ A("в) <span class=\"fr\"><span>1</span><span>x⁷</span></span> = x<sup>…</sup>",["x<sup>−7</sup>","x<sup>7</sup>","x<sup>−6</sup>","−x<sup>7</sup>"],0,"<span class=\"fr\"><span>1</span><span>x⁷</span></span> = x⁻⁷"),
+ A("г) <span class=\"fr\"><span>1</span><span>y¹⁰</span></span> = y<sup>…</sup>",["y<sup>−10</sup>","y<sup>10</sup>","y<sup>−9</sup>","−y<sup>10</sup>"],0,"<span class=\"fr\"><span>1</span><span>y¹⁰</span></span> = y⁻¹⁰"),
+ A("д) <span class=\"fr\"><span>1</span><span>7</span></span> = 7<sup>…</sup>",["7<sup>−1</sup>","7<sup>1</sup>","7<sup>−2</sup>","−7<sup>1</sup>"],0,"<span class=\"fr\"><span>1</span><span>7</span></span> = 7⁻¹")],"Ответы: 10⁻²; 6⁻⁷; x⁻⁷; y⁻¹⁰; 7⁻¹."),
+ST(2,"1174 · степень двойки и пятёрки","1174. Представьте числа в виде степени:<br>а) с основанием 2: 8, 4, 2, 1, <span class=\"fr\"><span>1</span><span>2</span></span>, <span class=\"fr\"><span>1</span><span>4</span></span>, <span class=\"fr\"><span>1</span><span>8</span></span><br>б) с основанием 5: <span class=\"fr\"><span>1</span><span>125</span></span>, <span class=\"fr\"><span>1</span><span>25</span></span>, <span class=\"fr\"><span>1</span><span>5</span></span>, 1, 5, 25, 125.",[A("а) 8 =",["2<sup>3</sup>","2<sup>-3</sup>","2<sup>4</sup>","2<sup>2</sup>"],0,"8 = 2³"),
+ A("а) 4 =",["2<sup>2</sup>","2<sup>-2</sup>","2<sup>3</sup>","2<sup>1</sup>"],0,"4 = 2²"),
+ A("а) 2 =",["2<sup>1</sup>","2<sup>-1</sup>","2<sup>2</sup>","2<sup>0</sup>"],0,"2 = 2¹"),
+ A("а) 1 =",["2<sup>0</sup>","2<sup>1</sup>","2<sup>-1</sup>","2<sup>3</sup>"],0,"1 = 2⁰"),
+ A("а) <span class=\"fr\"><span>1</span><span>2</span></span> =",["2<sup>−1</sup>","2<sup>1</sup>","2<sup>−2</sup>","2<sup>−3</sup>"],0,"<span class=\"fr\"><span>1</span><span>2</span></span> = 2⁻¹"),
+ A("а) <span class=\"fr\"><span>1</span><span>4</span></span> =",["2<sup>−2</sup>","2<sup>2</sup>","2<sup>−1</sup>","2<sup>−3</sup>"],0,"<span class=\"fr\"><span>1</span><span>4</span></span> = 2⁻²"),
+ A("а) <span class=\"fr\"><span>1</span><span>8</span></span> =",["2<sup>−3</sup>","2<sup>3</sup>","2<sup>−2</sup>","2<sup>−4</sup>"],0,"<span class=\"fr\"><span>1</span><span>8</span></span> = 2⁻³"),
+ A("б) <span class=\"fr\"><span>1</span><span>125</span></span> =",["5<sup>−3</sup>","5<sup>3</sup>","5<sup>−2</sup>","5<sup>−4</sup>"],0,"<span class=\"fr\"><span>1</span><span>125</span></span> = 5⁻³"),
+ A("б) <span class=\"fr\"><span>1</span><span>25</span></span> =",["5<sup>−2</sup>","5<sup>2</sup>","5<sup>−1</sup>","5<sup>−3</sup>"],0,"<span class=\"fr\"><span>1</span><span>25</span></span> = 5⁻²"),
+ A("б) <span class=\"fr\"><span>1</span><span>5</span></span> =",["5<sup>−1</sup>","5<sup>1</sup>","5<sup>−2</sup>","5<sup>−3</sup>"],0,"<span class=\"fr\"><span>1</span><span>5</span></span> = 5⁻¹"),
+ A("б) 1 =",["5<sup>0</sup>","5<sup>1</sup>","5<sup>−1</sup>","5<sup>2</sup>"],0,"1 = 5⁰"),
+ A("б) 5 =",["5<sup>1</sup>","5<sup>0</sup>","5<sup>2</sup>","5<sup>−1</sup>"],0,"5 = 5¹"),
+ A("б) 25 =",["5<sup>2</sup>","5<sup>1</sup>","5<sup>3</sup>","5<sup>−2</sup>"],0,"25 = 5²"),
+ A("б) 125 =",["5<sup>3</sup>","5<sup>2</sup>","5<sup>4</sup>","5<sup>−3</sup>"],0,"125 = 5³")],"а) 2³, 2², 2¹, 2⁰, 2⁻¹, 2⁻², 2⁻³. б) 5⁻³, 5⁻², 5⁻¹, 5⁰, 5¹, 5², 5³."),
+ST(2,"1175 · степень тройки и десятки","1175. Представьте числа:<br>а) <span class=\"fr\"><span>1</span><span>81</span></span>, <span class=\"fr\"><span>1</span><span>27</span></span>, <span class=\"fr\"><span>1</span><span>9</span></span>, <span class=\"fr\"><span>1</span><span>3</span></span>, 1, 3, 9, 27, 81 в виде степени с основанием 3<br>б) 100, 10, 1, 0,1, 0,01, 0,001, 0,0001 в виде степени с основанием 10.",[A("а) <span class=\"fr\"><span>1</span><span>81</span></span> =",["3<sup>−4</sup>","3<sup>4</sup>","3<sup>−3</sup>","3<sup>−5</sup>"],0,"<span class=\"fr\"><span>1</span><span>81</span></span> = 3⁻⁴"),
+ A("а) <span class=\"fr\"><span>1</span><span>27</span></span> =",["3<sup>−3</sup>","3<sup>3</sup>","3<sup>−2</sup>","3<sup>−4</sup>"],0,"<span class=\"fr\"><span>1</span><span>27</span></span> = 3⁻³"),
+ A("а) <span class=\"fr\"><span>1</span><span>9</span></span> =",["3<sup>−2</sup>","3<sup>2</sup>","3<sup>−1</sup>","3<sup>−3</sup>"],0,"<span class=\"fr\"><span>1</span><span>9</span></span> = 3⁻²"),
+ A("а) <span class=\"fr\"><span>1</span><span>3</span></span> =",["3<sup>−1</sup>","3<sup>1</sup>","3<sup>−2</sup>","3<sup>−3</sup>"],0,"<span class=\"fr\"><span>1</span><span>3</span></span> = 3⁻¹"),
+ A("а) 1 =",["3<sup>0</sup>","3<sup>1</sup>","3<sup>−1</sup>","3<sup>2</sup>"],0,"1 = 3⁰"),
+ A("а) 3 =",["3<sup>1</sup>","3<sup>0</sup>","3<sup>2</sup>","3<sup>−1</sup>"],0,"3 = 3¹"),
+ A("а) 9 =",["3<sup>2</sup>","3<sup>1</sup>","3<sup>3</sup>","3<sup>−2</sup>"],0,"9 = 3²"),
+ A("а) 27 =",["3<sup>3</sup>","3<sup>2</sup>","3<sup>4</sup>","3<sup>−3</sup>"],0,"27 = 3³"),
+ A("а) 81 =",["3<sup>4</sup>","3<sup>3</sup>","3<sup>5</sup>","3<sup>−4</sup>"],0,"81 = 3⁴"),
+ A("б) 100 =",["10<sup>2</sup>","10<sup>1</sup>","10<sup>3</sup>","10<sup>−2</sup>"],0,"100 = 10²"),
+ A("б) 10 =",["10<sup>1</sup>","10<sup>0</sup>","10<sup>2</sup>","10<sup>−1</sup>"],0,"10 = 10¹"),
+ A("б) 1 =",["10<sup>0</sup>","10<sup>1</sup>","10<sup>−1</sup>","10<sup>2</sup>"],0,"1 = 10⁰"),
+ A("б) 0,1 =",["10<sup>−1</sup>","10<sup>1</sup>","10<sup>−2</sup>","10<sup>−3</sup>"],0,"0,1 = 10⁻¹"),
+ A("б) 0,01 =",["10<sup>−2</sup>","10<sup>2</sup>","10<sup>−1</sup>","10<sup>−3</sup>"],0,"0,01 = 10⁻²"),
+ A("б) 0,001 =",["10<sup>−3</sup>","10<sup>3</sup>","10<sup>−2</sup>","10<sup>−4</sup>"],0,"0,001 = 10⁻³"),
+ A("б) 0,0001 =",["10<sup>−4</sup>","10<sup>4</sup>","10<sup>−3</sup>","10<sup>−5</sup>"],0,"0,0001 = 10⁻⁴")],"а) 3⁻⁴ … 3⁴. б) 10² … 10⁻⁴."),
+ST(2,"1176 · вычислите","1176. Вычислите по шагам. Выберите ответ кнопкой.<br>а) 4⁻² =<br>б) (−3)⁻³ =<br>в) (−1)⁻⁹ =<br>г) (−1)⁻²⁰ =<br>д) (<span class=\"fr\"><span>1</span><span>7</span></span>)⁻² =<br>е) (<span class=\"fr\"><span>−2</span><span>3</span></span>)⁻³ =<br>ж) (1 <span class=\"fr\"><span>1</span><span>2</span></span>)⁻⁵ =<br>з) (−2 <span class=\"fr\"><span>2</span><span>5</span></span>)⁻² =<br>и) 0,01⁻² =<br>к) 1,125⁻¹ =",[A("а) 4⁻² =",["<span class=\"fr\"><span>1</span><span>16</span></span>","16","−16","<span class=\"fr\"><span>−1</span><span>16</span></span>"],0,"4⁻² = <span class=\"fr\"><span>1</span><span>4²</span></span> = <span class=\"fr\"><span>1</span><span>16</span></span>"),
+ A("б) (−3)⁻³ =",["<span class=\"fr\"><span>−1</span><span>27</span></span>","<span class=\"fr\"><span>1</span><span>27</span></span>","−27","27"],0,"(−3)⁻³ = <span class=\"fr\"><span>1</span><span>(−3)³</span></span> = <span class=\"fr\"><span>1</span><span>−27</span></span> = <span class=\"fr\"><span>−1</span><span>27</span></span>"),
+ A("в) (−1)⁻⁹ =",["−1","1","9","−9"],0,"(−1)⁻⁹ = <span class=\"fr\"><span>1</span><span>(−1)⁹</span></span> = −1"),
+ A("г) (−1)⁻²⁰ =",["1","−1","20","−20"],0,"(−1)⁻²⁰ = <span class=\"fr\"><span>1</span><span>(−1)²⁰</span></span> = 1"),
+ A("д) (<span class=\"fr\"><span>1</span><span>7</span></span>)⁻² =",["49","<span class=\"fr\"><span>1</span><span>49</span></span>","7","−49"],0,"(<span class=\"fr\"><span>1</span><span>7</span></span>)⁻² = 7² = 49"),
+ A("е) (<span class=\"fr\"><span>−2</span><span>3</span></span>)⁻³ =",["<span class=\"fr\"><span>−27</span><span>8</span></span>","<span class=\"fr\"><span>−8</span><span>27</span></span>","<span class=\"fr\"><span>27</span><span>8</span></span>","<span class=\"fr\"><span>−3</span><span>8</span></span>"],0,"(<span class=\"fr\"><span>−2</span><span>3</span></span>)⁻³ = (<span class=\"fr\"><span>−3</span><span>2</span></span>)³ = <span class=\"fr\"><span>−27</span><span>8</span></span>"),
+ A("ж) (1 <span class=\"fr\"><span>1</span><span>2</span></span>)⁻⁵ =",["<span class=\"fr\"><span>32</span><span>243</span></span>","<span class=\"fr\"><span>243</span><span>32</span></span>","<span class=\"fr\"><span>−32</span><span>243</span></span>","<span class=\"fr\"><span>2</span><span>3</span></span>"],0,"(<span class=\"fr\"><span>3</span><span>2</span></span>)⁻⁵ = (<span class=\"fr\"><span>2</span><span>3</span></span>)⁵ = <span class=\"fr\"><span>32</span><span>243</span></span>"),
+ A("з) (−2 <span class=\"fr\"><span>2</span><span>5</span></span>)⁻² =",["<span class=\"fr\"><span>25</span><span>144</span></span>","<span class=\"fr\"><span>144</span><span>25</span></span>","<span class=\"fr\"><span>−25</span><span>144</span></span>","<span class=\"fr\"><span>5</span><span>12</span></span>"],0,"(<span class=\"fr\"><span>−12</span><span>5</span></span>)⁻² = (<span class=\"fr\"><span>5</span><span>12</span></span>)² = <span class=\"fr\"><span>25</span><span>144</span></span>"),
+ A("и) 0,01⁻² =",["10000","100","−10000","0,0001"],0,"0,01⁻² = 100² = 10000"),
+ A("к) 1,125⁻¹ =",["<span class=\"fr\"><span>8</span><span>9</span></span>","<span class=\"fr\"><span>9</span><span>8</span></span>","<span class=\"fr\"><span>−8</span><span>9</span></span>","1,125"],0,"1,125 = <span class=\"fr\"><span>9</span><span>8</span></span>, значит 1,125⁻¹ = <span class=\"fr\"><span>8</span><span>9</span></span>")],"Ответы: <span class=\"fr\"><span>1</span><span>16</span></span>; <span class=\"fr\"><span>−1</span><span>27</span></span>; −1; 1; 49; <span class=\"fr\"><span>−27</span><span>8</span></span>; <span class=\"fr\"><span>32</span><span>243</span></span>; <span class=\"fr\"><span>25</span><span>144</span></span>; 10000; <span class=\"fr\"><span>8</span><span>9</span></span>."),
+ST(2,"1177 · вычислите","1177. Найдите значение выражения по шагам:<br>а) −10⁻⁴<br>б) −0,2⁻³<br>в) (−0,8)⁻²<br>г) (−0,5)⁻⁵<br>д) −(−2)⁻³<br>е) −(−3)⁻².",[A("а) 10⁻⁴ =",["<span class=\"fr\"><span>1</span><span>10⁴</span></span>","10⁴","−10⁴","<span class=\"fr\"><span>−1</span><span>10⁴</span></span>"],0,"10⁻⁴ = <span class=\"fr\"><span>1</span><span>10⁴</span></span> (отрицательный показатель → дробь)"),
+ A("а) −10⁻⁴ =",["<span class=\"fr\"><span>−1</span><span>10000</span></span>","<span class=\"fr\"><span>1</span><span>10000</span></span>","−10000","10000"],0,"−10⁻⁴ = −<span class=\"fr\"><span>1</span><span>10⁴</span></span> = <span class=\"fr\"><span>−1</span><span>10000</span></span>"),
+ A("б) 0,2⁻³ =",["125","−125","0,008","−0,008"],0,"0,2 = <span class=\"fr\"><span>1</span><span>5</span></span>, значит 0,2⁻³ = 5³ = 125"),
+ A("б) −0,2⁻³ =",["−125","125","−0,008","0,008"],0,"−0,2⁻³ = −125"),
+ A("в) −0,8 =",["<span class=\"fr\"><span>−4</span><span>5</span></span>","<span class=\"fr\"><span>4</span><span>5</span></span>","<span class=\"fr\"><span>−5</span><span>4</span></span>","−0,8"],0,"−0,8 = <span class=\"fr\"><span>−4</span><span>5</span></span>"),
+ A("в) (−0,8)⁻² =",["<span class=\"fr\"><span>25</span><span>16</span></span>","<span class=\"fr\"><span>16</span><span>25</span></span>","<span class=\"fr\"><span>−25</span><span>16</span></span>","<span class=\"fr\"><span>−16</span><span>25</span></span>"],0,"(−0,8)⁻² = (<span class=\"fr\"><span>−5</span><span>4</span></span>)² = <span class=\"fr\"><span>25</span><span>16</span></span>"),
+ A("г) −0,5 =",["<span class=\"fr\"><span>−1</span><span>2</span></span>","<span class=\"fr\"><span>1</span><span>2</span></span>","−2","2"],0,"−0,5 = <span class=\"fr\"><span>−1</span><span>2</span></span>"),
+ A("г) (−0,5)⁻⁵ =",["−32","32","−10","10"],0,"(−0,5)⁻⁵ = (<span class=\"fr\"><span>−1</span><span>2</span></span>)⁻⁵ = (−2)⁵ = −32"),
+ A("д) (−2)⁻³ =",["<span class=\"fr\"><span>−1</span><span>8</span></span>","<span class=\"fr\"><span>1</span><span>8</span></span>","−8","8"],0,"(−2)⁻³ = <span class=\"fr\"><span>1</span><span>(−2)³</span></span> = <span class=\"fr\"><span>1</span><span>−8</span></span> = <span class=\"fr\"><span>−1</span><span>8</span></span>"),
+ A("д) −(−2)⁻³ =",["<span class=\"fr\"><span>1</span><span>8</span></span>","<span class=\"fr\"><span>−1</span><span>8</span></span>","−8","8"],0,"−(−2)⁻³ = −<span class=\"fr\"><span>−1</span><span>8</span></span> = <span class=\"fr\"><span>1</span><span>8</span></span>"),
+ A("е) (−3)⁻² =",["<span class=\"fr\"><span>1</span><span>9</span></span>","<span class=\"fr\"><span>−1</span><span>9</span></span>","−9","9"],0,"(−3)⁻² = <span class=\"fr\"><span>1</span><span>(−3)²</span></span> = <span class=\"fr\"><span>1</span><span>9</span></span>"),
+ A("е) −(−3)⁻² =",["<span class=\"fr\"><span>−1</span><span>9</span></span>","<span class=\"fr\"><span>1</span><span>9</span></span>","−9","9"],0,"−(−3)⁻² = −<span class=\"fr\"><span>1</span><span>9</span></span> = <span class=\"fr\"><span>−1</span><span>9</span></span>")],"Ответы: <span class=\"fr\"><span>−1</span><span>10000</span></span>; −125; <span class=\"fr\"><span>25</span><span>16</span></span>; −32; <span class=\"fr\"><span>1</span><span>8</span></span>; <span class=\"fr\"><span>−1</span><span>9</span></span>."),
+ST(2,"1178 · вычислите","1178. Вычислите по шагам:<br>а) (−4)⁻³<br>б) 2,5⁻¹<br>в) (<span class=\"fr\"><span>−3</span><span>4</span></span>)⁻²<br>г) (1 <span class=\"fr\"><span>1</span><span>3</span></span>)⁻³<br>д) −0,4⁻⁴<br>е) −(2 <span class=\"fr\"><span>1</span><span>2</span></span>)⁻².",[A("а) (−4)⁻³ =",["<span class=\"fr\"><span>−1</span><span>64</span></span>","<span class=\"fr\"><span>1</span><span>64</span></span>","−64","64"],0,"(−4)⁻³ = <span class=\"fr\"><span>1</span><span>(−4)³</span></span> = <span class=\"fr\"><span>−1</span><span>64</span></span>"),
+ A("б) 2,5⁻¹ =",["<span class=\"fr\"><span>2</span><span>5</span></span>","<span class=\"fr\"><span>5</span><span>2</span></span>","−2,5","2,5"],0,"2,5⁻¹ = <span class=\"fr\"><span>1</span><span>2,5</span></span> = <span class=\"fr\"><span>2</span><span>5</span></span>"),
+ A("в) (<span class=\"fr\"><span>−3</span><span>4</span></span>)⁻² =",["<span class=\"fr\"><span>16</span><span>9</span></span>","<span class=\"fr\"><span>9</span><span>16</span></span>","<span class=\"fr\"><span>−16</span><span>9</span></span>","<span class=\"fr\"><span>4</span><span>3</span></span>"],0,"(<span class=\"fr\"><span>−3</span><span>4</span></span>)⁻² = <span class=\"fr\"><span>16</span><span>9</span></span>"),
+ A("г) (1 <span class=\"fr\"><span>1</span><span>3</span></span>)⁻³ =",["<span class=\"fr\"><span>27</span><span>64</span></span>","<span class=\"fr\"><span>64</span><span>27</span></span>","<span class=\"fr\"><span>−27</span><span>64</span></span>","<span class=\"fr\"><span>9</span><span>16</span></span>"],0,"(<span class=\"fr\"><span>4</span><span>3</span></span>)⁻³ = <span class=\"fr\"><span>27</span><span>64</span></span>"),
+ A("д) −0,4⁻⁴ =",["<span class=\"fr\"><span>−625</span><span>16</span></span>","<span class=\"fr\"><span>16</span><span>625</span></span>","<span class=\"fr\"><span>625</span><span>16</span></span>","−625"],0,"−(<span class=\"fr\"><span>2</span><span>5</span></span>)⁻⁴ = −<span class=\"fr\"><span>625</span><span>16</span></span>"),
+ A("е) −(2 <span class=\"fr\"><span>1</span><span>2</span></span>)⁻² =",["<span class=\"fr\"><span>−4</span><span>25</span></span>","<span class=\"fr\"><span>25</span><span>4</span></span>","<span class=\"fr\"><span>4</span><span>25</span></span>","−4"],0,"−(<span class=\"fr\"><span>5</span><span>2</span></span>)⁻² = −<span class=\"fr\"><span>4</span><span>25</span></span>")],"Ответы: <span class=\"fr\"><span>−1</span><span>64</span></span>; <span class=\"fr\"><span>2</span><span>5</span></span>; <span class=\"fr\"><span>16</span><span>9</span></span>; <span class=\"fr\"><span>27</span><span>64</span></span>; <span class=\"fr\"><span>−625</span><span>16</span></span>; <span class=\"fr\"><span>−4</span><span>25</span></span>."),
+ST(2,"1179 · знак степени","1179. Сравните с нулём значение степени. Выберите знак кнопкой.<br>а) 9⁻⁵<br>б) 2,6⁻⁴<br>в) (−7,1)⁻⁶<br>г) (−3,9)⁻³",[A("а) 9⁻⁵",["+","−"],0,"9⁻⁵ > 0: степень положительного числа положительна."),
+ A("б) 2,6⁻⁴",["+","−"],0,"2,6⁻⁴ > 0: степень положительного числа положительна."),
+ A("в) (−7,1)⁻⁶",["+","−"],0,"(−7,1)⁻⁶ > 0: показатель чётный, знак минуса уходит."),
+ A("г) (−3,9)⁻³",["+","−"],1,"(−3,9)⁻³ < 0: показатель нечётный, минус сохраняется.")],"Ответы: +, +, +, −."),
+ST(2,"1180 · верно ли","1180. Верно ли утверждение? Выберите кнопкой.<br>а) Если a > 0 и n — целое, то aⁿ > 0.<br>б) Если a < 0 и n — чётное отрицательное, то aⁿ > 0.<br>в) Если a < 0 и n — нечётное отрицательное, то aⁿ < 0.",[A("а) Если a > 0 и n — целое, то aⁿ > 0.",["Верно","Неверно"],0,"Верно: положительное число в любой целой степени положительно."),
+ A("б) Если a < 0 и n — чётное отрицательное, то aⁿ > 0.",["Верно","Неверно"],0,"Верно: чётная степень отрицательного числа положительна."),
+ A("в) Если a < 0 и n — нечётное отрицательное, то aⁿ < 0.",["Верно","Неверно"],0,"Верно: нечётная степень отрицательного числа отрицательна.")],"Ответы: а) верно; б) верно; в) верно."),
+ST(2,"1181 · значение xᵖ","1181. Найдите значение выражения xᵖ по шагам:<br>а) x = −7, p = −2: xᵖ = (−7)⁻²<br>б) x = 8, p = −1: xᵖ = 8⁻¹<br>в) x = 2, p = −6: xᵖ = 2⁻⁶<br>г) x = −9, p = 0: xᵖ = (−9)⁰.",[A("а) (−7)⁻² =",["<span class=\"fr\"><span>1</span><span>49</span></span>","<span class=\"fr\"><span>−1</span><span>49</span></span>","−49","49"],0,"(−7)⁻² = <span class=\"fr\"><span>1</span><span>(−7)²</span></span> = <span class=\"fr\"><span>1</span><span>49</span></span>"),
+ A("б) 8⁻¹ =",["<span class=\"fr\"><span>1</span><span>8</span></span>","8","<span class=\"fr\"><span>−1</span><span>8</span></span>","−8"],0,"8⁻¹ = <span class=\"fr\"><span>1</span><span>8</span></span>"),
+ A("в) 2⁻⁶ =",["<span class=\"fr\"><span>1</span><span>64</span></span>","64","<span class=\"fr\"><span>−1</span><span>64</span></span>","6"],0,"2⁻⁶ = <span class=\"fr\"><span>1</span><span>2⁶</span></span> = <span class=\"fr\"><span>1</span><span>64</span></span>"),
+ A("г) (−9)⁰ =",["1","−1","0","9"],0,"(−9)⁰ = 1")],"Ответы: <span class=\"fr\"><span>1</span><span>49</span></span>; <span class=\"fr\"><span>1</span><span>8</span></span>; <span class=\"fr\"><span>1</span><span>64</span></span>; 1."),
+ST(2,"1182 · значение −xᵖ","1182. Какое значение принимает выражение −xᵖ по шагам:<br>а) x = −1, p = −2<br>б) x = 0,5, p = −2<br>в) x = 2, p = −1<br>г) x = 0,5, p = −5?",[A("а) −(−1)⁻² =",["−1","1","0","−2"],0,"−(−1)⁻² = −1"),
+ A("б) −(0,5)⁻² =",["−4","4","<span class=\"fr\"><span>−1</span><span>4</span></span>","−2"],0,"−(0,5)⁻² = −4"),
+ A("в) −2⁻¹ =",["<span class=\"fr\"><span>−1</span><span>2</span></span>","<span class=\"fr\"><span>1</span><span>2</span></span>","−2","2"],0,"−2⁻¹ = <span class=\"fr\"><span>−1</span><span>2</span></span>"),
+ A("г) −(0,5)⁻⁵ =",["−32","32","−5","<span class=\"fr\"><span>−1</span><span>32</span></span>"],0,"−(0,5)⁻⁵ = −32")],"Ответы: −1; −4; <span class=\"fr\"><span>−1</span><span>2</span></span>; −32."),
+ST(2,"1184 · вычислите","1184. Найдите значение выражения по шагам:<br>а) 8·4⁻³<br>б) −2·10⁻⁵<br>в) 18·(−9)⁻¹<br>г) 10·(<span class=\"fr\"><span>−1</span><span>5</span></span>)⁰<br>д) 3⁻² + 4⁻¹<br>е) 2⁻³ − (−2)⁻⁴<br>ж) 0,5⁻² + (<span class=\"fr\"><span>1</span><span>3</span></span>)⁻¹<br>з) 0,3⁰ + 0,1⁻⁴.",[A("а) 4⁻³ = ?",["<span class=\"fr\"><span>1</span><span>64</span></span>","64","−64","<span class=\"fr\"><span>1</span><span>12</span></span>"],0,"4⁻³ = <span class=\"fr\"><span>1</span><span>64</span></span>"),A("а) 8 · <span class=\"fr\"><span>1</span><span>64</span></span> = ?",["<span class=\"fr\"><span>1</span><span>8</span></span>","8","64","<span class=\"fr\"><span>1</span><span>64</span></span>"],0,"8·<span class=\"fr\"><span>1</span><span>64</span></span> = <span class=\"fr\"><span>1</span><span>8</span></span>"),A("б) 10⁻⁵ = ?",["<span class=\"fr\"><span>1</span><span>10<sup>5</sup></span></span>","10<sup>5</sup>","−10<sup>5</sup>","10<sup>-5</sup>"],0,"10⁻⁵ = <span class=\"fr\"><span>1</span><span>10<sup>5</sup></span></span>"),A("б) −2 · <span class=\"fr\"><span>1</span><span>10<sup>5</sup></span></span> = ?",["−0,00002","0,00002","−0,0002","−20000"],0,"−2 · <span class=\"fr\"><span>1</span><span>10<sup>5</sup></span></span> = −0,00002"),A("в) (−9)⁻¹ = ?",["<span class=\"fr\"><span>−1</span><span>9</span></span>","<span class=\"fr\"><span>1</span><span>9</span></span>","−9","9"],0,"(−9)⁻¹ = <span class=\"fr\"><span>−1</span><span>9</span></span>"),A("в) 18 · (<span class=\"fr\"><span>−1</span><span>9</span></span>) = ?",["−2","2","−9","9"],0,"18 · (<span class=\"fr\"><span>−1</span><span>9</span></span>) = −2"),A("г) (−1/5)⁰ = ?",["1","0","−1","<span class=\"fr\"><span>−1</span><span>5</span></span>"],0,"Любое число, кроме 0, в степени 0 равно 1"),A("г) 10 · 1 = ?",["10","−10","0","1"],0,"10 · 1 = 10"),A("д) 3⁻² = ?",["<span class=\"fr\"><span>1</span><span>9</span></span>","−9","9","<span class=\"fr\"><span>1</span><span>6</span></span>"],0,"3⁻² = <span class=\"fr\"><span>1</span><span>9</span></span>"),A("д) 4⁻¹ = ?",["<span class=\"fr\"><span>1</span><span>4</span></span>","−4","4","<span class=\"fr\"><span>1</span><span>3</span></span>"],0,"4⁻¹ = <span class=\"fr\"><span>1</span><span>4</span></span>"),A("д) <span class=\"fr\"><span>1</span><span>9</span></span> + <span class=\"fr\"><span>1</span><span>4</span></span> = ?",["<span class=\"fr\"><span>13</span><span>36</span></span>","<span class=\"fr\"><span>7</span><span>12</span></span>","<span class=\"fr\"><span>1</span><span>7</span></span>","<span class=\"fr\"><span>13</span><span>12</span></span>"],0,"<span class=\"fr\"><span>1</span><span>9</span></span> + <span class=\"fr\"><span>1</span><span>4</span></span> = <span class=\"fr\"><span>13</span><span>36</span></span>"),A("е) 2⁻³ = ?",["<span class=\"fr\"><span>1</span><span>8</span></span>","−8","8","<span class=\"fr\"><span>1</span><span>6</span></span>"],0,"2⁻³ = <span class=\"fr\"><span>1</span><span>8</span></span>"),A("е) (−2)⁻⁴ = ?",["<span class=\"fr\"><span>1</span><span>16</span></span>","−16","16","<span class=\"fr\"><span>−1</span><span>16</span></span>"],0,"(−2)⁻⁴ = <span class=\"fr\"><span>1</span><span>16</span></span>"),A("е) <span class=\"fr\"><span>1</span><span>8</span></span> − <span class=\"fr\"><span>1</span><span>16</span></span> = ?",["<span class=\"fr\"><span>1</span><span>16</span></span>","<span class=\"fr\"><span>3</span><span>16</span></span>","<span class=\"fr\"><span>−1</span><span>16</span></span>","0"],0,"<span class=\"fr\"><span>2</span><span>16</span></span> − <span class=\"fr\"><span>1</span><span>16</span></span> = <span class=\"fr\"><span>1</span><span>16</span></span>"),A("ж) 0,5⁻² = ?",["4","−4","<span class=\"fr\"><span>1</span><span>4</span></span>","2"],0,"0,5⁻² = 2² = 4"),A("ж) (1/3)⁻¹ = ?",["3","−3","<span class=\"fr\"><span>1</span><span>3</span></span>","9"],0,"(1/3)⁻¹ = 3"),A("ж) 4 + 3 = ?",["7","6","8","−7"],0,"4 + 3 = 7"),A("з) 0,3⁰ = ?",["1","0","0,3","−1"],0,"0,3⁰ = 1"),A("з) 0,1⁻⁴ = ?",["10000","1000","−10000","0,0001"],0,"0,1⁻⁴ = 10⁴ = 10000"),A("з) 1 + 10000 = ?",["10001","10000","1001","10002"],0,"1 + 10000 = 10001")],"Ответы: <span class=\"fr\"><span>1</span><span>8</span></span>; −0,00002; −2; 10; <span class=\"fr\"><span>13</span><span>36</span></span>; <span class=\"fr\"><span>1</span><span>16</span></span>; 7; 10001."),
+ST(2,"1185 · вычислите","1185. Вычислите по шагам:<br>а) 6·12⁻¹<br>б) −4·8⁻²<br>в) 6⁻¹ − 3⁻²<br>г) 1,3⁰ − 1,3⁻¹<br>д) 12 − (<span class=\"fr\"><span>1</span><span>6</span></span>)⁻¹<br>е) 25 + 0,1⁻².",[A("а) 12⁻¹ = ?",["<span class=\"fr\"><span>1</span><span>12</span></span>","−12","12","<span class=\"fr\"><span>−1</span><span>12</span></span>"],0,"12⁻¹ = <span class=\"fr\"><span>1</span><span>12</span></span>"),A("а) 6 · <span class=\"fr\"><span>1</span><span>12</span></span> = ?",["<span class=\"fr\"><span>1</span><span>2</span></span>","2","<span class=\"fr\"><span>1</span><span>6</span></span>","12"],0,"6 · <span class=\"fr\"><span>1</span><span>12</span></span> = <span class=\"fr\"><span>1</span><span>2</span></span>"),A("б) 8⁻² = ?",["<span class=\"fr\"><span>1</span><span>64</span></span>","<span class=\"fr\"><span>1</span><span>16</span></span>","−64","64"],0,"8⁻² = <span class=\"fr\"><span>1</span><span>64</span></span>"),A("б) −4 · <span class=\"fr\"><span>1</span><span>64</span></span> = ?",["<span class=\"fr\"><span>−1</span><span>16</span></span>","<span class=\"fr\"><span>1</span><span>16</span></span>","<span class=\"fr\"><span>−1</span><span>4</span></span>","−4"],0,"−4 · <span class=\"fr\"><span>1</span><span>64</span></span> = <span class=\"fr\"><span>−1</span><span>16</span></span>"),A("в) 6⁻¹ = ?",["<span class=\"fr\"><span>1</span><span>6</span></span>","−6","6","<span class=\"fr\"><span>−1</span><span>6</span></span>"],0,"6⁻¹ = <span class=\"fr\"><span>1</span><span>6</span></span>"),A("в) 3⁻² = ?",["<span class=\"fr\"><span>1</span><span>9</span></span>","−9","9","<span class=\"fr\"><span>−1</span><span>9</span></span>"],0,"3⁻² = <span class=\"fr\"><span>1</span><span>9</span></span>"),A("в) <span class=\"fr\"><span>1</span><span>6</span></span> − <span class=\"fr\"><span>1</span><span>9</span></span> = ?",["<span class=\"fr\"><span>1</span><span>18</span></span>","<span class=\"fr\"><span>5</span><span>18</span></span>","<span class=\"fr\"><span>1</span><span>3</span></span>","<span class=\"fr\"><span>−1</span><span>18</span></span>"],0,"<span class=\"fr\"><span>3</span><span>18</span></span> − <span class=\"fr\"><span>2</span><span>18</span></span> = <span class=\"fr\"><span>1</span><span>18</span></span>"),A("г) 1,3⁰ = ?",["1","0","1,3","0,3"],0,"Любое число в степени 0 равно 1: 1,3⁰ = 1"),A("г) 1,3⁻¹ = ?",["<span class=\"fr\"><span>10</span><span>13</span></span>","<span class=\"fr\"><span>13</span><span>10</span></span>","<span class=\"fr\"><span>−10</span><span>13</span></span>","<span class=\"fr\"><span>1</span><span>13</span></span>"],0,"1,3⁻¹ = <span class=\"fr\"><span>10</span><span>13</span></span>"),A("г) 1 − <span class=\"fr\"><span>10</span><span>13</span></span> = ?",["<span class=\"fr\"><span>3</span><span>13</span></span>","<span class=\"fr\"><span>10</span><span>13</span></span>","<span class=\"fr\"><span>13</span><span>3</span></span>","<span class=\"fr\"><span>−3</span><span>13</span></span>"],0,"1 − <span class=\"fr\"><span>10</span><span>13</span></span> = <span class=\"fr\"><span>3</span><span>13</span></span>"),A("д) (<span class=\"fr\"><span>1</span><span>6</span></span>)⁻¹ = ?",["6","−6","<span class=\"fr\"><span>1</span><span>6</span></span>","36"],0,"(<span class=\"fr\"><span>1</span><span>6</span></span>)⁻¹ = 6"),A("д) 12 − 6 = ?",["6","18","−6","1"],0,"12 − 6 = 6"),A("е) 0,1⁻² = ?",["100","10","−100","<span class=\"fr\"><span>1</span><span>100</span></span>"],0,"0,1⁻² = 10² = 100"),A("е) 25 + 100 = ?",["125","100","75","−125"],0,"25 + 100 = 125")],"Ответы: <span class=\"fr\"><span>1</span><span>2</span></span>; <span class=\"fr\"><span>−1</span><span>16</span></span>; <span class=\"fr\"><span>1</span><span>18</span></span>; <span class=\"fr\"><span>3</span><span>13</span></span>; 6; 125."),
+ST(2,"1186 · без отрицательных степеней","1186. Представьте выражение дробью без степеней с отрицательным показателем:<br>а) 3x⁻⁵<br>б) x⁻⁴y⁻⁷<br>в) 5ab⁻⁷<br>г) 5(ab)⁻⁷<br>д) x⁻¹c⁻³<br>е) −9yz⁻⁸<br>ж) 2(x+y)⁻⁴<br>з) 10x⁻¹(x−y)⁻³.",[A("а) 3x⁻⁵ =",["<span class=\"fr\"><span>3</span><span>x⁵</span></span>","<span class=\"fr\"><span>x⁵</span><span>3</span></span>","<span class=\"fr\"><span>−3</span><span>x⁵</span></span>","3x⁵"],0,"3x⁻⁵ = <span class=\"fr\"><span>3</span><span>x⁵</span></span>"),
+ A("б) x⁻⁴y⁻⁷ =",["<span class=\"fr\"><span>1</span><span>x⁴y⁷</span></span>","<span class=\"fr\"><span>1</span><span>x⁷y⁴</span></span>","<span class=\"fr\"><span>−1</span><span>x⁴y⁷</span></span>","x⁴y⁷"],0,"x⁻⁴y⁻⁷ = <span class=\"fr\"><span>1</span><span>x⁴y⁷</span></span>"),
+ A("в) 5ab⁻⁷ =",["<span class=\"fr\"><span>5a</span><span>b⁷</span></span>","<span class=\"fr\"><span>5</span><span>ab⁷</span></span>","<span class=\"fr\"><span>b⁷</span><span>5a</span></span>","<span class=\"fr\"><span>−5a</span><span>b⁷</span></span>"],0,"5ab⁻⁷ = <span class=\"fr\"><span>5a</span><span>b⁷</span></span>"),
+ A("г) 5(ab)⁻⁷ =",["<span class=\"fr\"><span>5</span><span>(ab)⁷</span></span>","<span class=\"fr\"><span>5</span><span>a⁷b</span></span>","<span class=\"fr\"><span>5b</span><span>a⁷</span></span>","<span class=\"fr\"><span>−5</span><span>(ab)⁷</span></span>"],0,"5(ab)⁻⁷ = <span class=\"fr\"><span>5</span><span>(ab)⁷</span></span>"),
+ A("д) x⁻¹c⁻³ =",["<span class=\"fr\"><span>1</span><span>xc³</span></span>","<span class=\"fr\"><span>1</span><span>x³c</span></span>","<span class=\"fr\"><span>−1</span><span>xc³</span></span>","<span class=\"fr\"><span>c³</span><span>x</span></span>"],0,"x⁻¹c⁻³ = <span class=\"fr\"><span>1</span><span>xc³</span></span>"),
+ A("е) −9yz⁻⁸ =",["<span class=\"fr\"><span>−9y</span><span>z⁸</span></span>","<span class=\"fr\"><span>9y</span><span>z⁸</span></span>","<span class=\"fr\"><span>−9</span><span>yz⁸</span></span>","<span class=\"fr\"><span>−9</span><span>z⁸</span></span>"],0,"−9yz⁻⁸ = <span class=\"fr\"><span>−9y</span><span>z⁸</span></span>"),
+ A("ж) 2(x+y)⁻⁴ =",["<span class=\"fr\"><span>2</span><span>(x+y)⁴</span></span>","<span class=\"fr\"><span>2</span><span>(x−y)⁴</span></span>","<span class=\"fr\"><span>4</span><span>(x+y)</span></span>","<span class=\"fr\"><span>−2</span><span>(x+y)⁴</span></span>"],0,"2(x+y)⁻⁴ = <span class=\"fr\"><span>2</span><span>(x+y)⁴</span></span>"),
+ A("з) 10x⁻¹(x−y)⁻³ =",["<span class=\"fr\"><span>10</span><span>x(x−y)³</span></span>","<span class=\"fr\"><span>10</span><span>x³(x−y)</span></span>","<span class=\"fr\"><span>−10</span><span>x(x−y)³</span></span>","<span class=\"fr\"><span>10</span><span>x(x+y)³</span></span>"],0,"10x⁻¹(x−y)⁻³ = <span class=\"fr\"><span>10</span><span>x(x−y)³</span></span>")],"Ответы: <span class=\"fr\"><span>3</span><span>x⁵</span></span>; <span class=\"fr\"><span>1</span><span>x⁴y⁷</span></span>; <span class=\"fr\"><span>5a</span><span>b⁷</span></span>; <span class=\"fr\"><span>5</span><span>(ab)⁷</span></span>; <span class=\"fr\"><span>1</span><span>xc³</span></span>; <span class=\"fr\"><span>−9y</span><span>z⁸</span></span>; <span class=\"fr\"><span>2</span><span>(x+y)⁴</span></span>; <span class=\"fr\"><span>10</span><span>x(x−y)³</span></span>."),
+ST(3,"1193 · вычислите","1193. Найдите значение выражения по шагам:<br>а) 3⁻⁴·3⁶<br>б) 2⁴·2⁻³<br>в) 10⁸·10⁻⁵·10⁻⁶<br>г) 2¹⁰:2¹²<br>д) 5⁻³:5⁻³<br>е) 3⁻⁴:3<br>ж) (2⁻⁴)⁻¹<br>з) (5²)⁻²·5³<br>и) 3⁻⁴·(3⁻²)⁻⁴.",[A("а) 3⁻⁴·3⁶ =",["9","3","<span class=\"fr\"><span>1</span><span>9</span></span>","27"],0,"3⁻⁴·3⁶ = 3² = 9"),
+ A("б) 2⁴·2⁻³ =",["2","<span class=\"fr\"><span>1</span><span>2</span></span>","8","16"],0,"2⁴·2⁻³ = 2¹ = 2"),
+ A("в) 10⁸·10⁻⁵·10⁻⁶ =",["10<sup>−3</sup>","10<sup>3</sup>","10<sup>−2</sup>","10<sup>−4</sup>"],0,"10⁸·10⁻⁵·10⁻⁶ = 10<sup>8−5−6</sup> = 10<sup>−3</sup>"),
+ A("г) 2¹⁰:2¹² =",["2<sup>−2</sup>","2<sup>2</sup>","2<sup>−1</sup>","2<sup>11</sup>"],0,"2¹⁰:2¹² = 2<sup>10−12</sup> = 2<sup>−2</sup>"),
+ A("д) 5⁻³:5⁻³ =",["1","0","5","5⁻⁶"],0,"5⁻³:5⁻³ = 5⁰ = 1"),
+ A("е) 3⁻⁴:3 =",["3<sup>−5</sup>","3<sup>−4</sup>","3<sup>5</sup>","3<sup>−3</sup>"],0,"3⁻⁴:3 = 3<sup>−4−1</sup> = 3<sup>−5</sup>"),
+ A("ж) (2⁻⁴)⁻¹ =",["16","<span class=\"fr\"><span>1</span><span>16</span></span>","−16","8"],0,"(2⁻⁴)⁻¹ = 2⁴ = 16"),
+ A("з) (5²)⁻²·5³ =",["5<sup>−1</sup>","5<sup>1</sup>","5<sup>−4</sup>","5<sup>4</sup>"],0,"5<sup>−4</sup>·5³ = 5<sup>−1</sup>"),
+ A("и) 3⁻⁴·(3⁻²)⁻⁴ =",["81","<span class=\"fr\"><span>1</span><span>81</span></span>","−81","27"],0,"3⁻⁴·3⁸ = 3⁴ = 81")],"Ответы: 9; 2; 10⁻³; 2⁻²; 1; 3⁻⁵; 16; 5⁻¹; 81."),
+ST(3,"1194 · вычислите","1194. Вычислите по шагам:<br>а) 5⁻¹⁵·5¹⁶<br>в) 4⁻⁸:4⁻⁹<br>д) (2⁻²)⁻³<br>е) (0,1⁻³)⁻¹.",[A("а) 5⁻¹⁵·5¹⁶ =",["5","<span class=\"fr\"><span>1</span><span>5</span></span>","5<sup>−31</sup>","25"],0,"5<sup>−15+16</sup> = 5"),
+ A("в) 4⁻⁸:4⁻⁹ =",["4","<span class=\"fr\"><span>1</span><span>4</span></span>","4<sup>−17</sup>","16"],0,"4<sup>−8+9</sup> = 4"),
+ A("д) (2⁻²)⁻³ =",["64","<span class=\"fr\"><span>1</span><span>64</span></span>","2<sup>−5</sup>","−64"],0,"2<sup>−2·(−3)</sup> = 2⁶ = 64"),
+ A("е) (0,1⁻³)⁻¹ =",["0,001","1000","−0,001","0,01"],0,"(0,1⁻³)⁻¹ = 0,1³ = 0,001")],"Ответы: 5; 4; 64; 0,001."),
+ST(3,"1197 · вычислите","1197. Вычислите по шагам:<br>а) (<span class=\"fr\"><span>1</span><span>3</span></span>)⁻³<br>в) 0,01⁻²<br>д) 0,002⁻¹.",[A("а) (<span class=\"fr\"><span>1</span><span>3</span></span>)⁻³ =",["27","<span class=\"fr\"><span>1</span><span>27</span></span>","−27","9"],0,"(<span class=\"fr\"><span>1</span><span>3</span></span>)⁻³ = 3³ = 27"),
+ A("в) 0,01⁻² =",["10000","100","−10000","0,0001"],0,"0,01⁻² = 100² = 10000"),
+ A("д) 0,002⁻¹ =",["500","0,002","−500","50"],0,"0,002⁻¹ = 1 : 0,002 = 500")],"Ответы: 27; 10000; 500."),
+ST(3,"1198 · степень с основанием 3","1198. Представьте выражение степенью с основанием 3 по шагам:<br>а) 27·3⁻⁴<br>б) (3⁻¹)⁵·81²<br>в) 9⁻²:3⁻⁶<br>г) 81³:(9⁻²)⁻³.",[A("а) 27·3⁻⁴ = 3<sup>3−4</sup> =",["3<sup>−1</sup>","3<sup>1</sup>","3<sup>−4</sup>","3<sup>−3</sup>"],0,"27·3⁻⁴ = 3<sup>−1</sup>"),
+ A("б) (3⁻¹)⁵·81² = 3<sup>−5+8</sup> =",["3<sup>3</sup>","3<sup>−3</sup>","3<sup>5</sup>","3<sup>2</sup>"],0,"(3⁻¹)⁵·3⁸ = 3<sup>3</sup>"),
+ A("в) 9⁻²:3⁻⁶ = 3<sup>−4+6</sup> =",["3<sup>2</sup>","3<sup>−2</sup>","3<sup>4</sup>","3<sup>−4</sup>"],0,"9⁻²:3⁻⁶ = 3<sup>2</sup>"),
+ A("г) 81³:(9⁻²)⁻³ = 3<sup>12−12</sup> =",["3<sup>0</sup>","3<sup>1</sup>","3<sup>−1</sup>","3<sup>12</sup>"],0,"81³ = 3¹², (9⁻²)⁻³ = 3¹², значит 3⁰ = 1")],"Ответы: 3⁻¹; 3³; 3²; 3⁰."),
+ST(3,"1199 · степень с основанием 2","1199. Представьте выражение степенью с основанием 2 по шагам:<br>б) 32·(2⁻⁴)²<br>в) 8⁻¹·4³<br>г) 4⁵·16⁻².",[A("б) 32·(2⁻⁴)² = 2<sup>5−8</sup> =",["2<sup>−3</sup>","2<sup>3</sup>","2<sup>−2</sup>","2<sup>5</sup>"],0,"32·2⁻⁸ = 2<sup>−3</sup>"),
+ A("в) 8⁻¹·4³ = 2<sup>−3+6</sup> =",["2<sup>3</sup>","2<sup>−3</sup>","2<sup>6</sup>","2<sup>2</sup>"],0,"2⁻³·2⁶ = 2<sup>3</sup>"),
+ A("г) 4⁵·16⁻² = 2<sup>10−8</sup> =",["2<sup>2</sup>","2<sup>−2</sup>","2<sup>8</sup>","2<sup>3</sup>"],0,"2¹⁰·2⁻⁸ = 2<sup>2</sup>")],"Ответы: 2⁻³; 2³; 2²."),
+ST(3,"1200 · степень от m","1200. Представьте выражение с целым m степенью с основанием 5 по шагам:<br>а) 5ᵐ·5ᵐ⁺¹·5¹⁻ᵐ<br>б) (5ᵐ)²·(5⁻³)ᵐ<br>в) 625:5⁴ᵐ⁻².",[A("а) 5ᵐ·5ᵐ⁺¹·5¹⁻ᵐ = 5<sup>…</sup> =",["5<sup>m+2</sup>","5<sup>m+1</sup>","5<sup>2m</sup>","5<sup>1−m</sup>"],0,"m + m + 1 + 1 − m = m + 2"),
+ A("б) (5ᵐ)²·(5⁻³)ᵐ = 5<sup>…</sup> =",["5<sup>−m</sup>","5<sup>m</sup>","5<sup>2m</sup>","5<sup>−3m</sup>"],0,"2m − 3m = −m"),
+ A("в) 625:5⁴ᵐ⁻² = 5<sup>…</sup> =",["5<sup>6−4m</sup>","5<sup>4m−6</sup>","5<sup>4m+2</sup>","5<sup>2−4m</sup>"],0,"625 = 5⁴, 4 − (4m − 2) = 6 − 4m")],"Ответы: 5<sup>m+2</sup>; 5<sup>−m</sup>; 5<sup>6−4m</sup>."),
+ST(3,"1201 · вычислите","1201. Вычислите по шагам:<br>а) 8⁻²·4³<br>б) 9⁻⁶·27⁵<br>в) 100:10⁻³<br>г) 125⁻⁴:25⁻⁵.",[A("а) 8⁻² = ?",["<span class=\"fr\"><span>1</span><span>64</span></span>","64","−64","<span class=\"fr\"><span>1</span><span>8</span></span>"],0,"8⁻² = <span class=\"fr\"><span>1</span><span>64</span></span>"),A("а) 4³ = ?",["64","12","16","4"],0,"4³ = 64"),A("а) <span class=\"fr\"><span>1</span><span>64</span></span> · 64 = ?",["1","2","<span class=\"fr\"><span>1</span><span>64</span></span>","64"],0,"<span class=\"fr\"><span>1</span><span>64</span></span> · 64 = 1"),A("б) 9⁻⁶ = 3^?",["3<sup>−12</sup>","3<sup>12</sup>","3<sup>−6</sup>","3<sup>6</sup>"],0,"9⁻⁶ = (3²)⁻⁶ = 3⁻¹²"),A("б) 27⁵ = 3^?",["3<sup>15</sup>","3<sup>10</sup>","3<sup>5</sup>","3<sup>20</sup>"],0,"27⁵ = (3³)⁵ = 3¹⁵"),A("б) 3⁻¹² · 3¹⁵ = 3^?",["3<sup>3</sup>","3<sup>−3</sup>","3<sup>27</sup>","3<sup>1</sup>"],0,"3⁻¹² · 3¹⁵ = 3³"),A("б) 3³ = ?",["27","9","81","<span class=\"fr\"><span>1</span><span>27</span></span>"],0,"3³ = 27"),A("в) 100 : 10⁻³ = 100 · 10^?",["10<sup>3</sup>","10<sup>−3</sup>","10<sup>6</sup>","10<sup>−6</sup>"],0,"Деление на степень = умножение на степень с противоположным знаком: 100 · 10³"),A("в) 100 · 10³ = ?",["100000","1000","10<sup>−5</sup>","10<sup>−3</sup>"],0,"100 · 10³ = 100000"),A("г) 125⁻⁴ = 5^?",["5<sup>−12</sup>","5<sup>12</sup>","5<sup>−8</sup>","5<sup>8</sup>"],0,"125⁻⁴ = (5³)⁻⁴ = 5⁻¹²"),A("г) 25⁻⁵ = 5^?",["5<sup>−10</sup>","5<sup>10</sup>","5<sup>−5</sup>","5<sup>5</sup>"],0,"25⁻⁵ = (5²)⁻⁵ = 5⁻¹⁰"),A("г) 5⁻¹² : 5⁻¹⁰ = 5^?",["5<sup>−2</sup>","5<sup>2</sup>","5<sup>−1</sup>","5<sup>−11</sup>"],0,"5⁻¹² : 5⁻¹⁰ = 5⁻²"),A("г) 5⁻² = ?",["<span class=\"fr\"><span>1</span><span>25</span></span>","25","5","<span class=\"fr\"><span>−1</span><span>25</span></span>"],0,"5⁻² = <span class=\"fr\"><span>1</span><span>25</span></span>")],"Ответы: 1; 27; 100000; <span class=\"fr\"><span>1</span><span>25</span></span>."),
+ST(3,"1202 · вычислите","1202. Найдите значение выражения по шагам:<br>а) 125⁻¹·25²<br>б) 16⁻³·4⁶<br>в) (6²)⁶:6¹⁴<br>г) 12⁰:(12⁻¹)²<br>д) (2³)⁵·(2⁻⁶)² : 4²<br>е) (3⁻²)³·9⁴ : (3³)².",[A("а) 125⁻¹ = 5^?",["5<sup>−3</sup>","5<sup>3</sup>","5<sup>−2</sup>","5<sup>2</sup>"],0,"125⁻¹ = (5³)⁻¹ = 5⁻³"),A("а) 25² = 5^?",["5<sup>4</sup>","5<sup>2</sup>","5<sup>−4</sup>","5<sup>6</sup>"],0,"25² = (5²)² = 5⁴"),A("а) 5⁻³ · 5⁴ = 5^?",["5<sup>1</sup>","5<sup>−1</sup>","5<sup>7</sup>","5<sup>2</sup>"],0,"5⁻³ · 5⁴ = 5¹ = 5"),A("б) 16⁻³ = 4^?",["4<sup>−6</sup>","4<sup>6</sup>","4<sup>−3</sup>","4<sup>3</sup>"],0,"16⁻³ = (4²)⁻³ = 4⁻⁶"),A("б) 4⁻⁶ · 4⁶ = 4^?",["4<sup>0</sup>","4<sup>12</sup>","4<sup>−12</sup>","4<sup>−6</sup>"],0,"4⁻⁶ · 4⁶ = 4⁰"),A("б) 4⁰ = ?",["1","4","0","<span class=\"fr\"><span>1</span><span>4</span></span>"],0,"4⁰ = 1"),A("в) (6²)⁶ = 6^?",["6<sup>12</sup>","6<sup>8</sup>","6<sup>20</sup>","6<sup>6</sup>"],0,"(6²)⁶ = 6¹²"),A("в) 6¹² : 6¹⁴ = 6^?",["6<sup>−2</sup>","6<sup>2</sup>","6<sup>−1</sup>","6<sup>26</sup>"],0,"6¹² : 6¹⁴ = 6⁻²"),A("в) 6⁻² = ?",["<span class=\"fr\"><span>1</span><span>36</span></span>","36","<span class=\"fr\"><span>−1</span><span>36</span></span>","<span class=\"fr\"><span>1</span><span>6</span></span>"],0,"6⁻² = <span class=\"fr\"><span>1</span><span>36</span></span>"),A("г) 12⁰ = ?",["1","0","12","−1"],0,"12⁰ = 1"),A("г) (12⁻¹)² = 12^?",["12<sup>−2</sup>","12<sup>2</sup>","12<sup>−1</sup>","12<sup>1</sup>"],0,"(12⁻¹)² = 12⁻²"),A("г) 1 : 12⁻² = ?",["144","<span class=\"fr\"><span>1</span><span>144</span></span>","12","−144"],0,"1 : 12⁻² = 1 · 12² = 144"),A("д) (2³)⁵ = 2^?",["2<sup>15</sup>","2<sup>8</sup>","2<sup>20</sup>","2<sup>-15</sup>"],0,"(2³)⁵ = 2¹⁵"),A("д) (2⁻⁶)² = 2^?",["2<sup>−12</sup>","2<sup>12</sup>","2<sup>−8</sup>","2<sup>4</sup>"],0,"(2⁻⁶)² = 2⁻¹²"),A("д) 4² = 2^?",["2<sup>4</sup>","2<sup>2</sup>","2<sup>8</sup>","2<sup>−4</sup>"],0,"4² = 2⁴"),A("д) 2¹⁵ · 2⁻¹² : 2⁴ = 2^?",["2<sup>−1</sup>","2<sup>1</sup>","2<sup>−2</sup>","2<sup>2</sup>"],0,"2¹⁵ · 2⁻¹² : 2⁴ = 2⁻¹"),A("д) 2⁻¹ = ?",["<span class=\"fr\"><span>1</span><span>2</span></span>","2","−2","<span class=\"fr\"><span>−1</span><span>2</span></span>"],0,"2⁻¹ = <span class=\"fr\"><span>1</span><span>2</span></span>"),A("е) (3⁻²)³ = 3^?",["3<sup>−6</sup>","3<sup>6</sup>","3<sup>−5</sup>","3<sup>5</sup>"],0,"(3⁻²)³ = 3⁻⁶"),A("е) 9⁴ = 3^?",["3<sup>8</sup>","3<sup>4</sup>","3<sup>12</sup>","3<sup>6</sup>"],0,"9⁴ = (3²)⁴ = 3⁸"),A("е) (3³)² = 3^?",["3<sup>6</sup>","3<sup>5</sup>","3<sup>9</sup>","3<sup>8</sup>"],0,"(3³)² = 3⁶"),A("е) 3⁻⁶ · 3⁸ : 3⁶ = 3^?",["3<sup>−4</sup>","3<sup>4</sup>","3<sup>−8</sup>","3<sup>0</sup>"],0,"3⁻⁶ · 3⁸ : 3⁶ = 3⁻⁴"),A("е) 3⁻⁴ = ?",["<span class=\"fr\"><span>1</span><span>81</span></span>","81","<span class=\"fr\"><span>−1</span><span>81</span></span>","<span class=\"fr\"><span>1</span><span>27</span></span>"],0,"3⁻⁴ = <span class=\"fr\"><span>1</span><span>81</span></span>")],"Ответы: 5; 1; <span class=\"fr\"><span>1</span><span>36</span></span>; 144; <span class=\"fr\"><span>1</span><span>2</span></span>; <span class=\"fr\"><span>1</span><span>81</span></span>."),
+ST(3,"1205 · степень a¹²","1205. Представьте a¹² (a ≠<br>0) степенью по шагам:<br>а) с основанием a⁴<br>б) с основанием a⁻⁶.",[A("а) a¹² = (a⁴)<sup>…</sup>",["3","4","2","6"],0,"a¹² = (a⁴)³"),
+ A("б) a¹² = (a⁻⁶)<sup>…</sup>",["−2","2","−6","6"],0,"a¹² = (a⁻⁶)⁻²")],"Ответы: (a⁴)³; (a⁻⁶)⁻²."),
+ST(3,"1206 · частное степеней","1206. Представьте частное степенью с основанием x по шагам:<br>а) x¹⁰:x¹²<br>б) x⁰:x⁻⁵<br>в) xⁿ⁻¹:x⁻⁸<br>г) x⁶:xⁿ⁺².",[A("а) x¹⁰:x¹² =",["x<sup>−2</sup>","x<sup>2</sup>","x<sup>22</sup>","x<sup>−22</sup>"],0,"x<sup>10−12</sup> = x<sup>−2</sup>"),
+ A("б) x⁰:x⁻⁵ =",["x<sup>5</sup>","x<sup>−5</sup>","x<sup>0</sup>","x<sup>-1</sup>"],0,"x<sup>0+5</sup> = x<sup>5</sup>"),
+ A("в) xⁿ⁻¹:x⁻⁸ =",["x<sup>n+7</sup>","x<sup>n−7</sup>","x<sup>n−9</sup>","x<sup>7−n</sup>"],0,"x<sup>n−1+8</sup> = x<sup>n+7</sup>"),
+ A("г) x⁶:xⁿ⁺² =",["x<sup>4−n</sup>","x<sup>n+4</sup>","x<sup>6−n</sup>","x<sup>n−4</sup>"],0,"x<sup>6−n−2</sup> = x<sup>4−n</sup>")],"Ответы: x⁻²; x⁵; xⁿ⁺⁷; x⁴⁻ⁿ."),
+ST(3,"1207 · упростите","1207. Упростите выражение по шагам:<br>а) 1,5ab⁻³·6a⁻²b<br>б) (<span class=\"fr\"><span>3</span><span>4</span></span>)m⁻²n⁴·8m³n⁻²<br>в) 0,6c²d⁴·c⁻²d⁻⁴<br>г) 3,2x⁻¹y⁻⁵·xy⁵ : 8.",[A("а) 1,5ab⁻³·6a⁻²b =",["9a⁻¹b⁻²","6a⁻¹b⁻²","9ab⁻²","9a⁻¹b²"],0,"1,5·6 = 9; a·a⁻² = a⁻¹; b⁻³·b = b⁻²"),
+ A("б) (<span class=\"fr\"><span>3</span><span>4</span></span>)m⁻²n⁴·8m³n⁻² =",["6mn²","6m⁻¹n²","6mn⁻²","8mn²"],0,"(<span class=\"fr\"><span>3</span><span>4</span></span>)·8 = 6; m⁻²·m³ = m; n⁴·n⁻² = n²"),
+ A("в) 0,6c²d⁴·c⁻²d⁻⁴ =",["0,6","0,6c⁴","6","1,2"],0,"0,6; c²·c⁻² = 1; d⁴·d⁻⁴ = 1"),
+ A("г) 3,2x⁻¹y⁻⁵·xy⁵ : 8 =",["0,4","4","0,04","0,4x"],0,"3,2 : 8 = 0,4; x⁻¹·x = 1; y⁻⁵·y⁵ = 1")],"Ответы: 9a⁻¹b⁻²; 6mn²; 0,6; 0,4."),
+ST(3,"1208 · значение","1208. Найдите значение выражения 0,2a⁻²b⁴·5a³b⁻³ при a = −0,125, b = 8. Считаем по этапам.",[A("Числа: 0,2 · 5 =",["1","0,1","10","2"],0,"0,2 · 5 = 1"),
+ A("Степень a: a⁻² · a³ =",["a","a⁻¹","a⁵","1"],0,"a⁻² · a³ = a"),
+ A("Степень b: b⁴ · b⁻³ =",["b","b⁻¹","b⁷","1"],0,"b⁴ · b⁻³ = b"),
+ A("Получилось ab. Подставляем a = −0,125, b = 8: ab =",["−1","1","−8","8"],0,"−0,125 · 8 = −1")],"Ответ: −1 (выражение равно ab)."),
+ST(3,"1209 · значение","1209. Упростите выражение и найдите его значение при x = −0,2, y = 0,7. Считаем по этапам.",[A("Числа: 1,6 · 5 =",["8","6,5","80","1,65"],0,"1,6 · 5 = 8"),
+ A("Степень x: x⁻¹ · x³ =",["x²","x⁻²","x⁴","x"],0,"x⁻¹ · x³ = x²"),
+ A("Степень y: y¹² · y⁻¹¹ =",["y","y²","y⁻¹","y²³"],0,"y¹² · y⁻¹¹ = y"),
+ A("Получилось 8x²y. Подставляем: 8x²y =",["0,224","−0,224","0,56","2,24"],0,"8 · 0,04 · 0,7 = 0,224")],"Ответ: 0,224."),
+ST(3,"1210 · произведение степеней","1210. Представьте степень в виде произведения по шагам:<br>а) (a⁻¹b⁻¹)⁻²<br>б) (x³y⁻¹)²<br>г) (−2m⁵n⁻³)²<br>е) (−0,5x⁻³y⁴)³.",[A("а) (a⁻¹b⁻¹)⁻² =",["a²b²","a⁻²b⁻²","a²b⁻²","a⁻²b²"],0,"a⁻¹ в степени −2 = a²; b⁻¹ в степени −2 = b²"),
+ A("б) (x³y⁻¹)² =",["x⁶y⁻²","x⁶y²","x⁵y⁻²","x⁹y⁻²"],0,"x<sup>3·2</sup> = x⁶; y<sup>−1·2</sup> = y⁻²"),
+ A("г) (−2m⁵n⁻³)² =",["4m¹⁰n⁻⁶","−4m¹⁰n⁻⁶","2m¹⁰n⁻⁶","4m⁷n⁻⁵"],0,"(−2)² = 4; m<sup>5·2</sup> = m¹⁰; n<sup>−3·2</sup> = n⁻⁶"),
+ A("е) (−0,5x⁻³y⁴)³ =",["−0,125x⁻⁹y¹²","0,125x⁻⁹y¹²","−0,5x⁻⁹y¹²","−0,125x⁻³y¹²"],0,"(−0,5)³ = −0,125; x<sup>−9</sup>; y¹²")],"Ответы: a²b²; x⁶y⁻²; 4m¹⁰n⁻⁶; −0,125x⁻⁹y¹²."),
+{sec:3,k:'end'}
+];
+
+let idx=0;
+const errLog={}; const T0=Date.now(); let endAt=null;
+const state={}; // idx -> {done, step}
+const norm=s=>String(s).trim().replace(/\s+/g,'').replace(/[·*]/g,'').replace(/−/g,'-').replace(/,/g,'.').toLowerCase();
+function good(){ return GOOD[Math.floor(Math.random()*GOOD.length)]; }
+
+function fmtT(ms){ const sec=Math.round(ms/1000), m=Math.floor(sec/60), r=sec%60; return m+' мин '+String(r).padStart(2,'0')+' с'; }
+const skippedSet={};
+function taskRows(){ return ITEMS.map((x,i)=>({x,i})).filter(o=>o.x.k==='st'||o.x.k==='ch'||o.x.k==='in'); }
+function taskTitle(x){ return x.title || (x.q||'').replace(/<[^>]+>/g,'').slice(0,60); }
+function reportText(name){
+  const rows=taskRows(); const total=rows.reduce((a,o)=>a+(errLog[o.i]||0),0);
+  let t=`Урок: Степень с целым показателем (пп. 47–48)\nУченица: ${name||'—'}\nВремя: ${fmtT((endAt||Date.now())-T0)}\nОшибок всего: ${total}\n`;
+  rows.forEach((o,k)=>{ const e=errLog[o.i]||0; t+=`${k+1}. ${taskTitle(o.x)} — ${skippedSet[o.i]?'пропущено':(e?'с ошибками: '+e:'без ошибок')}\n`; });
+  return t;
+}
+function reportHTML(){
+  const rows=taskRows(); const total=rows.reduce((a,o)=>a+(errLog[o.i]||0),0);
+  const half=Math.ceil(rows.length/2);
+  const trs=rows.map((o,k)=>{ const e=errLog[o.i]||0; return `<tr><td>${k+1}</td><td>${taskTitle(o.x)}</td><td class="${skippedSet[o.i]?'skip':(e?'bad':'ok')}">${skippedSet[o.i]?'пропущено ⏭':(e?'с ошибками: '+e:'без ошибок ✓')}</td></tr>`; });
+  return {
+    left: `<div class="end">Урок пройден! 🎉</div>
+      <div class="rep">
+        <div class="rrow"><label>Имя: <input id="rName" class="rIn" placeholder="напишите имя"></label></div>
+        <div class="rstats"><span>⏱ Время: ${fmtT((endAt||Date.now())-T0)}</span><span>✅ Без ошибок: ${rows.filter(o=>!skippedSet[o.i]&&!errLog[o.i]).length}</span><span>❌ С ошибками: ${rows.filter(o=>!skippedSet[o.i]&&errLog[o.i]).length}</span><span>⏭ Пропущено: ${rows.filter(o=>skippedSet[o.i]).length}</span><span>Ошибок всего: ${total}</span></div>
+        <div class="rrow"><button class="btn primary" id="rCopy" type="button">📋 Скопировать отчёт</button><span id="rMsg" class="fb"></span></div>
+        <div class="hint">Скопируйте отчёт и отправьте его, или сделайте скриншот этого экрана.</div>
+      </div>`,
+    right: `<div style="display:flex;gap:10px;width:100%"><table class="rtab" style="flex:1">${trs.slice(0,half).join('')}</table><table class="rtab" style="flex:1">${trs.slice(half).join('')}</table></div>`
+  };
+}
+function copyFallback(txt,done){ const ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');}catch(e){} ta.remove(); done(); }
+function wireReport(){
+  const cp=$('rCopy'); if(!cp) return;
+  cp.onclick=()=>{ const txt=reportText($('rName').value.trim());
+    const done=()=>{ $('rMsg').className='fb ok'; $('rMsg').textContent='Скопировано ✓'; };
+    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done,()=>copyFallback(txt,done)); } else copyFallback(txt,done); };
+}
+function render(){
+  const it=ITEMS[idx], st=state[idx]||(state[idx]={done:false,step:0});
+  $('secTag').textContent=SECTIONS[it.sec];
+  $('stepNo').textContent=`${idx+1} / ${ITEMS.length}`;
+  $('bar').style.width=(idx/(ITEMS.length-1)*100)+'%';
+  $('prevBtn').disabled = idx===0;
+  const L=$('left'), R=$('right'); L.innerHTML=''; R.innerHTML='';
+  const isTask = it.k!=='th' && it.k!=='end';
+  $('skipBtn').style.visibility = isTask ? 'visible':'hidden';
+  $('nextBtn').disabled = isTask && !st.done;
+  $('nextBtn').style.visibility = it.k==='end' ? 'hidden':'visible';
+  if(it.pzfig){ const pb=document.createElement('div'); pb.id='pzFig'; pb.style.width='100%'; R.appendChild(pb); }
+  if(it.fig){ const box=document.createElement('div'); box.style.width='100%'; box.style.display='flex'; box.style.flexDirection='column'; box.style.alignItems='center'; box.style.gap='6px'; R.appendChild(box); FIGS[it.fig[0]](box,it.fig[1]||{}); }
+
+  if(it.viz) it.viz(R);
+  if(it.k==='th'){
+    L.innerHTML=`<span class="tag theory">📘 Теория</span><div class="q">${it.title}</div><div class="txt">${it.html}</div>`;
+  } else if(it.k==='in'){
+    L.innerHTML=`<span class="tag practice">✍️ Впиши ответ</span><div class="q">${it.q}</div>
+      <div class="inRow"><input class="inp" id="ans" autocomplete="off" inputmode="decimal"><span>${it.unit||''}</span><button class="btn primary" id="chk" type="button">Проверить</button></div>
+      <div class="fb" id="fb"></div><div class="explain" id="ex">${it.ex}</div>`;
+    const inp=$('ans');
+    const check=()=>{ if(st.done) return; if(norm(inp.value)===norm(String(it.a))){ st.done=true; inp.disabled=true; $('fb').className='fb ok'; $('fb').textContent=good(); $('ex').classList.add('show'); $('nextBtn').disabled=false; }
+      else { errLog[idx]=(errLog[idx]||0)+1; $('fb').className='fb no'; $('fb').textContent='Почти! Попробуй ещё раз 🙂'; inp.classList.remove('no'); void inp.offsetWidth; inp.classList.add('no'); } };
+    $('chk').onclick=check; inp.onkeydown=e=>{ if(e.key==='Enter') check(); };
+    if(st.done){ inp.value=it.a; inp.disabled=true; $('fb').className='fb ok'; $('fb').textContent='Решено ✓'; $('ex').classList.add('show'); } else inp.focus();
+  } else if(it.k==='ch'){
+    L.innerHTML=`<span class="tag practice">👆 Выбери ответ</span><div class="q">${it.q}</div>
+      <div class="opts">${it.opts.map((o,i)=>`<button class="opt" data-i="${i}" type="button"><b>${LET[i]})</b>${o}</button>`).join('')}</div>
+      <div class="fb" id="fb"></div><div class="explain" id="ex">${it.ex}</div>`;
+    L.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+      if(st.done) return; const i=+b.dataset.i;
+      if(i===it.c){ st.done=true; b.classList.add('ok'); $('fb').className='fb ok'; $('fb').textContent=good(); $('ex').classList.add('show'); $('nextBtn').disabled=false; }
+      else { errLog[idx]=(errLog[idx]||0)+1; b.classList.remove('no'); void b.offsetWidth; b.classList.add('no'); $('fb').className='fb no'; $('fb').textContent='Не этот. Подумай ещё 🙂'; }
+    });
+    if(st.done){ L.querySelector(`.opt[data-i="${it.c}"]`).classList.add('ok'); $('fb').className='fb ok'; $('fb').textContent='Решено ✓'; $('ex').classList.add('show'); }
+  } else if(it.k==='st'||it.k==='pz'){
+    L.innerHTML=`<span class="tag task">★ ${it.title}</span><div class="cond">${it.cond}</div>
+      <div><b>Решение:</b></div><div class="lines" id="lines"></div><div class="fb" id="fb"></div><div class="explain" id="ex">${it.ex}</div>`;
+    drawSteps(it,st); markSub(it,st);
+  } else if(it.k==='end'){
+    if(endAt===null) endAt=Date.now();
+    const _rh=reportHTML(); L.innerHTML=_rh.left; R.innerHTML=_rh.right;
+    $('bar').style.width='100%';
+    wireReport();
+  }
+}
+
+function shuffleStep(s){ const order=s.qopts.map((_,i)=>i).sort(()=>Math.random()-.5); const right=s.qopts[s.qc]; s.qopts=order.map(i=>s.qopts[i]); s.qc=s.qopts.indexOf(right); }
+ITEMS.forEach(it=>{ if(it.k==='st') it.steps.forEach(s=>{ if(s.auto) shuffleStep(s); }); });
+subify();
+function drawSteps(it,st){ markSub(it,st);
+  st.qok = st.qok || {}; st.wrong = st.wrong || {};
+  const box=$('lines'); box.innerHTML='';
+  const add=(html,cls)=>{ const d=document.createElement('div'); d.className='line'+(cls?' '+cls:''); d.innerHTML=html; box.appendChild(d); return d; };
+  const bad=(el,i)=>{ errLog[idx]=(errLog[idx]||0)+1; st.wrong[i]=(st.wrong[i]||0)+1; el.classList.remove('no'); void el.offsetWidth; el.classList.add('no');
+    $('fb').className='fb no';
+    $('fb').textContent = st.wrong[i]>=2 ? 'Подсказка: выберите вариант, который отмечен подсказкой ↓' : 'Попробуй ещё раз 🙂';
+    if(st.wrong[i]>=2){ const s=it.steps[i]; box.querySelectorAll('.stepOpts .opt').forEach(b=>{ if(+b.dataset.q===s.qc) b.classList.add('hint'); }); } };
+  const ok=()=>{ st.step++; if(st.step>=it.steps.length){ st.done=true; $('nextBtn').disabled=false; $('fb').className='fb ok'; $('fb').textContent=good(); } else { $('fb').textContent=''; } drawSteps(it,st); };
+  it.steps.forEach((s,i)=>{
+    if(i>st.step && !st.done) return;
+    const cur=(i===st.step && !st.done);
+    if(s.auto){
+      if(cur) add(`<b>${s.q}</b><div class="stepOpts">${s.qopts.map((o,j)=>`<button class="opt" type="button" data-q="${j}">${o}</button>`).join('')}</div>`,'cur');
+      else add(s.line);
+      return;
+    }
+    const val = s.opts ? s.opts[s.c] : s.a;
+    if(s.q){
+      if(i<st.step || st.done || st.qok[i]) add(`<span style="opacity:.7">${s.q}</span> <span class="filled" style="min-width:0">${s.qopts[s.qc]}</span>`);
+      else { add(`<b>${s.q}</b><div class="stepOpts">${s.qopts.map((o,j)=>`<button class="opt" type="button" data-q="${j}">${o}</button>`).join('')}</div>`, 'cur'); if(cur) return; }
+    }
+    if(i<st.step || st.done){ add(`${s.pre} <span class="filled">${val}</span> ${s.post||''}`); }
+    else { add(`${s.pre} <input class="inp" id="sIn" autocomplete="off" inputmode="decimal"> ${s.post||''} <button class="btn primary" id="sChk" type="button" style="padding:3px 10px;font-size:13px">OK</button>`, 'cur'); }
+  });
+  if(st.done){ $('fb').className='fb ok'; $('fb').textContent='Решено ✓'; $('ex').classList.add('show'); return; }
+  const s=it.steps[st.step];
+  if(s.auto){
+    box.querySelectorAll('.stepOpts .opt').forEach(b=>b.onclick=()=>{
+      if(+b.dataset.q===s.qc) { $('fb').textContent=''; ok(); } else bad(b, st.step);
+    });
+    return;
+  }
+  if(s.q && !st.qok[st.step]){
+    box.querySelectorAll('.stepOpts .opt').forEach(b=>b.onclick=()=>{
+      if(+b.dataset.q===s.qc){ st.qok[st.step]=true; $('fb').textContent=''; drawSteps(it,st); }
+      else bad(b, st.step);
+    });
+  } else {
+    const inp=$('sIn'); const chk=()=>{ norm(inp.value)===norm(String(s.a)) ? ok() : bad(inp, st.step); };
+    $('sChk').onclick=chk; inp.onkeydown=e=>{ if(e.key==='Enter') chk(); }; inp.focus();
+  }
+}
+
+$('nextBtn').onclick=()=>{ if(idx<ITEMS.length-1){ skippedSet[idx]=true; idx++; render(); } };
+$('prevBtn').onclick=()=>{ if(idx>0){ idx--; render(); } };
+$('skipBtn').onclick=()=>{ if(idx<ITEMS.length-1){ idx++; render(); } };
+// меню
+$('menuBtn').onclick=()=>{
+  let h='', last=-1;
+  ITEMS.forEach((it,i)=>{ if(it.sec!==last){ h+=`<div class="mSec">${SECTIONS[it.sec]}</div>`; last=it.sec; }
+    const name = it.k==='th' ? '📘 '+it.title : (it.k==='st'||it.k==='pz') ? '★ '+it.title : it.k==='end' ? '🎉 Итог' : '✍️ '+(it.q.length>70?it.q.slice(0,70)+'…':it.q);
+    const mark = state[i]&&state[i].done ? ' ✅' : '';
+    h+=`<button class="mItem" type="button" data-i="${i}">${i+1}. ${name}${mark}</button>`; });
+  $('menuList').innerHTML=h;
+  $('menuList').querySelectorAll('.mItem').forEach(b=>b.onclick=()=>{ idx=+b.dataset.i; $('menu').classList.remove('show'); render(); });
+  $('menu').classList.add('show');
+};
+$('menuClose').onclick=()=>$('menu').classList.remove('show');
+
+// черновик в клетку
+const pad=$('pad'), ctx=pad.getContext('2d'); let color='#241B3A', erasing=false, drawing=false, last=null;
+function sizePad(){ const r=pad.getBoundingClientRect(); const img = pad.width? ctx.getImageData(0,0,pad.width,pad.height):null; pad.width=r.width; pad.height=r.height; if(img) ctx.putImageData(img,0,0); }
+$('draftBtn').onclick=()=>{ $('draft').classList.add('show'); sizePad(); };
+$('draftClose').onclick=()=>$('draft').classList.remove('show');
+document.querySelectorAll('.dot').forEach(d=>d.onclick=()=>{ document.querySelectorAll('.dot').forEach(x=>x.classList.remove('on')); d.classList.add('on'); color=d.dataset.c; erasing=false; $('eraser').classList.remove('yel'); });
+$('eraser').onclick=()=>{ erasing=!erasing; $('eraser').classList.toggle('yel',erasing); };
+$('clearPad').onclick=()=>ctx.clearRect(0,0,pad.width,pad.height);
+const pos=e=>{ const r=pad.getBoundingClientRect(); return [e.clientX-r.left,e.clientY-r.top]; };
+pad.onpointerdown=e=>{ drawing=true; last=pos(e); pad.setPointerCapture(e.pointerId); };
+pad.onpointermove=e=>{ if(!drawing) return; const p=pos(e); ctx.lineCap='round'; ctx.lineJoin='round';
+  ctx.globalCompositeOperation = erasing?'destination-out':'source-over'; ctx.strokeStyle=color; ctx.lineWidth=erasing?22:3;
+  ctx.beginPath(); ctx.moveTo(last[0],last[1]); ctx.lineTo(p[0],p[1]); ctx.stroke(); last=p; };
+pad.onpointerup=()=>{ drawing=false; };
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ $('draft').classList.remove('show'); $('menu').classList.remove('show'); } });
+
+render();
+
+function subify(){
+  ITEMS.forEach(it=>{
+    if(it.k!=='st') return;
+    const parts=String(it.cond).split(/(?:<br>|\s)(?=[а-я]\)\s)/);
+    if(parts.length>1){
+      it.cond=parts.map((p,i)=>{ const m=/^([а-я]\))/.exec(p); return m?'<span class="sub" data-sub="'+m[1]+'">'+p+'</span>':p; }).join(''); if(parts.length>5) it.cond='<span class="dense">'+it.cond+'</span>';
+    }
+    let last=null;
+    it.steps.forEach(s=>{ const m=/^([а-я]\))/.exec(String(s.q||'')); if(m) last=m[1]; s.sub=last; });
+  });
+}
+function markSub(it,st){
+  const s=it.steps && it.steps[st.step];
+  const cur=(s && s.sub) || null;
+  document.querySelectorAll('.cond .sub').forEach(e=>e.classList.toggle('cur', !!cur && e.dataset.sub===cur));
+}
+
+</script>
+</body>
+</html>

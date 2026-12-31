@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Проценты — подготовка к КР № 3 · 6 класс</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{ --pink:#FF3EA5; --pink-deep:#E01E85; --yellow:#FFE24B; --yellow-deep:#FFC629; --yelL:#FFF6C2; --pinkL:#FFE3F2; --cream:#FFF3F8; --ink:#241B3A; --ink-soft:#7A6E8C; --good:#2FAE64; --good-bg:#E4F8EB; --bad:#FF5D5D; --bad-bg:#FFEAEA; --teal:#22B8A8; --purple:#8C6BFF; --pen:#1d3c8f; }
+*{ box-sizing:border-box; }
+html,body{ margin:0; height:100%; }
+body{ font-family:'Space Grotesk',sans-serif; color:var(--ink); overflow:hidden; min-height:100vh;
+  background: radial-gradient(circle at 8% 4%, rgba(255,226,75,.55) 0, transparent 40%), radial-gradient(circle at 96% 8%, rgba(140,107,255,.28) 0, transparent 40%), radial-gradient(circle at 88% 96%, rgba(34,184,168,.25) 0, transparent 42%), linear-gradient(135deg,#FFE3F2 0%,#FFF3F8 100%); }
+.shell{ max-width:1640px; margin:0 auto; height:100vh; max-height:820px; padding:10px 12px; display:flex; gap:12px; }
+.wrap{ flex:1; min-width:0; height:100%; display:flex; flex-direction:column; gap:8px; }
+header{ display:flex; align-items:center; gap:12px; }
+.avatar{ width:48px; height:48px; border-radius:50%; border:3px solid var(--pink-deep); object-fit:cover; box-shadow:0 2px 0 rgba(36,27,58,.15); flex:none; }
+header h1{ font-size:18px; margin:0 0 3px; font-weight:800; line-height:1.1; }
+.handle{ display:inline-block; font-size:12px; font-weight:700; color:#fff; background:var(--pink); padding:2px 10px; border-radius:20px; text-decoration:none; border:1.5px solid var(--ink); }
+.hdrRight{ margin-left:auto; display:flex; gap:8px; }
+.topbar{ display:flex; align-items:center; gap:10px; font-size:12.5px; font-weight:700; }
+.secTag{ font-size:12.5px; font-weight:800; background:var(--yellow); padding:4px 12px; border-radius:20px; border:2px solid var(--ink); white-space:nowrap; }
+.stepNo{ font-family:'JetBrains Mono',monospace; color:var(--ink-soft); white-space:nowrap; font-size:12.5px; }
+.bar{ flex:1; height:12px; border:2px solid var(--ink); border-radius:10px; background:#fff; overflow:hidden; }
+.bar>div{ height:100%; width:0; background:linear-gradient(90deg,var(--pink),var(--yellow-deep)); transition:width .3s; }
+.btn{ font:inherit; font-weight:800; font-size:14px; border:2.5px solid var(--ink); background:#fff; border-radius:14px; padding:7px 13px; cursor:pointer; box-shadow:3px 3px 0 rgba(36,27,58,.2); color:var(--ink); }
+.btn:active{ transform:translate(2px,2px); box-shadow:1px 1px 0 rgba(36,27,58,.2); }
+.btn.primary{ background:var(--pink); color:#fff; }
+.btn.yel{ background:var(--yellow); }
+.btn[disabled]{ opacity:.45; cursor:default; }
+.btn.mini{ font-size:12px; padding:2px 9px; border-width:2px; border-radius:9px; box-shadow:none; }
+.card{ flex:1; min-height:0; background:#fff; border:3px solid var(--ink); border-radius:22px; box-shadow:6px 6px 0 rgba(36,27,58,.2); padding:14px 16px; display:flex; gap:14px; }
+.left{ flex:1.5; min-width:0; display:flex; flex-direction:column; gap:8px; overflow:auto; }
+.right{ flex:1; min-width:0; display:flex; flex-direction:column; }
+.right:empty{ display:none; }
+.tag{ align-self:flex-start; display:inline-block; font-size:12px; font-weight:800; color:var(--ink); border:2px solid var(--ink); border-radius:999px; padding:1px 10px; }
+.tag.theory{ background:var(--yelL); } .tag.practice{ background:var(--pinkL); } .tag.task{ background:var(--yellow); }
+.q{ font-size:21px; font-weight:800; line-height:1.25; }
+.txt{ font-size:15.5px; line-height:1.42; }
+.txt p{ margin:0 0 7px; }
+.v{ color:var(--pink-deep); font-weight:700; background:var(--pinkL); border-radius:5px; padding:0 2px; }
+.rule{ background:var(--yelL); border:2px dashed var(--ink); border-radius:12px; padding:9px 12px; font-weight:700; font-size:17px; line-height:1.35; margin:4px 0 6px; }
+.facts{ margin:0; padding-left:20px; } .facts li{ margin-bottom:6px; }
+.demo{ display:flex; flex-direction:column; gap:8px; }
+.fr{ display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; line-height:1.05; margin:0 2px; font-size:.82em; }
+.fr>span{ padding:0 2px; } .fr>span:last-child{ border-top:1.6px solid currentColor; }
+.nl .fr{ font-size:.78em; line-height:.95; }
+.frIn{ display:inline-flex; flex-direction:column; align-items:center; gap:3px; } .frIn .inp{ width:70px; text-align:center; padding:2px 6px; } .frBar{ display:block; width:84px; height:3px; background:var(--ink); border-radius:2px; }
+.signs{ display:grid; grid-template-columns:repeat(3,1fr); gap:6px; }
+.signs>div{ background:#fff; border:2px solid var(--ink); border-radius:10px; padding:4px 8px; font-size:13px; line-height:1.25; }
+.signs b{ display:block; font-size:20px; color:var(--pink); }
+.signs i{ display:block; font-style:normal; font-weight:700; margin-top:2px; }
+/* математика */
+.mx sup{ font-size:.62em; }
+.rt{ display:inline-flex; align-items:baseline; white-space:nowrap; } .rt>.ri{ position:relative; top:-1em; margin-right:-.32em; font-size:.5em; } .rt>.rs{ font-size:1.25em; line-height:1; transform:scaleY(1.04); transform-origin:bottom; } .rt>.ov{ border-top:.065em solid currentColor; padding:.02em .1em 0; margin-left:-.04em; }
+sup .fr{ font-size:.95em; }
+.nc{ border:2.5px solid var(--yellow-deep); background:var(--yelL); border-radius:999px; padding:0 .18em; }
+.cm{ color:var(--pink-deep); font-weight:800; } .cn{ color:var(--teal); font-weight:800; }
+.big{ font-size:44px; font-weight:700; line-height:1.4; text-align:center; }
+.rcard{ background:var(--yelL); border:2px dashed var(--ink); border-radius:16px; padding:10px 14px; font-size:30px; font-weight:700; text-align:center; }
+.rnote{ display:flex; gap:10px; justify-content:center; flex-wrap:wrap; font-size:15px; font-weight:700; margin-top:6px; } .rnote>span{ border:2px solid var(--ink); border-radius:999px; padding:2px 10px; background:#fff; }
+.parts{ display:grid; grid-template-columns:repeat(var(--pc,3),auto); gap:4px 14px; justify-content:start; margin-top:6px; font-size:19px; }
+.parts>div{ padding:1px 8px; border-radius:8px; } .parts>div.cur{ background:var(--yellow); font-weight:700; } .parts>div.ok{ color:var(--good); }
+.cond{ font-size:16px !important; }
+/* перетаскивание */
+.drow{ border-radius:16px; padding:6px 12px; display:flex; align-items:center; gap:18px; justify-content:center; }
+.drow.cur{ background:var(--yelL); border:2px dashed var(--ink); padding:14px 12px; } .drow.done{ font-size:24px; color:var(--good); }
+.drow.cur{ font-size:64px; padding:18px 12px 10px; } .drow sup{ font-size:.66em; } .drow .rt>.ri{ font-size:.6em; top:-.75em; margin-right:-.15em; } .drow .tile, .drow .slot{ font-size:1em; } .drow .dfr{ gap:4px; }
+.drow .arr{ font-size:34px; color:var(--ink-soft); }
+.tile{ display:inline-block; min-width:1.1em; text-align:center; padding:0 .12em; border:3px solid var(--ink); border-radius:12px; background:var(--yellow); cursor:grab; touch-action:none; user-select:none; box-shadow:2px 2px 0 rgba(36,27,58,.2); line-height:1.15; }
+.tile.ghost{ background:#fff; border-style:dashed; color:var(--ink-soft); }
+.tile.used{ visibility:hidden; } .tile.sel{ outline:4px solid var(--pink); }
+.tile.fly{ position:fixed; z-index:50; pointer-events:none; cursor:grabbing; transform:translate(-50%,-50%) scale(1.08); }
+.slot{ display:inline-block; min-width:1.2em; min-height:1.1em; border:3px dashed var(--ink); border-radius:12px; background:#fff; vertical-align:middle; line-height:1.1; text-align:center; }
+.slot.hov{ background:var(--pinkL); border-color:var(--pink); } .slot.ok{ border:3px solid var(--good); background:var(--good-bg); } .slot.no{ border-color:var(--bad); background:var(--bad-bg); animation:shake .3s; }
+.dfr{ display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; gap:2px; } .dfr>i{ display:block; width:100%; min-width:1.6em; height:.09em; background:currentColor; border-radius:2px; }
+.dcap{ font-size:17px; font-weight:700; line-height:1.35; background:var(--yelL); border:2px dashed var(--ink); border-radius:12px; padding:8px 12px; min-height:46px; }
+.cheat{ display:grid; grid-template-columns:1fr 1fr; gap:8px; } .cheat>div{ background:var(--yelL); border:2px solid var(--ink); border-radius:12px; padding:8px 10px; font-size:15.5px; line-height:1.3; }
+.dsteps{ margin:0; padding-left:22px; font-size:15px; line-height:1.38; display:flex; flex-direction:column; gap:4px; }
+.dsteps li{ padding:3px 7px; border-radius:9px; color:var(--ink-soft); }
+.dsteps li.cur{ background:var(--yelL); border:2px dashed var(--ink); color:var(--ink); font-weight:600; }
+.inRow{ display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+.inp{ font:inherit; font-family:'JetBrains Mono',monospace; font-size:17px; font-weight:700; width:130px; border:2.5px solid var(--ink); border-radius:12px; background:#fff; padding:5px 10px; outline:none; }
+.inp:focus{ border-color:var(--pink); }
+.inp.no{ border-color:var(--bad); background:var(--bad-bg); animation:shake .3s; }
+@keyframes shake{ 25%{transform:translateX(-5px)} 75%{transform:translateX(5px)} }
+.cond{ font-size:14px; line-height:1.42; background:var(--cream); border:2px dashed var(--ink); border-radius:14px; padding:8px 11px; flex:none; }
+.spr{ font-size:13px; color:var(--ink-soft); margin-top:3px; font-family:'JetBrains Mono',monospace; }
+/* тетрадь */
+.nb{ flex:1; min-height:120px; overflow:auto; position:relative; border:2px solid var(--ink); border-radius:14px; background-color:#fff;
+  background-image:linear-gradient(90deg,transparent 33px,rgba(255,62,165,.55) 33px,rgba(255,62,165,.55) 35px,transparent 35px),linear-gradient(rgba(70,130,200,.17) 1px,transparent 1px),linear-gradient(90deg,rgba(70,130,200,.17) 1px,transparent 1px);
+  background-size:100% 100%,26px 26px,26px 26px; background-attachment:local;
+  padding:3px 10px 14px 42px; font-family:'Caveat','Segoe Print','Comic Sans MS',cursive; font-size:24px; line-height:26px; color:var(--pen); }
+.nl{ position:relative; padding:0 6px; border-radius:6px; min-height:26px; }
+.nl.h{ font-weight:700; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; }
+.nl.cur{ background:rgba(255,226,75,.55); }
+.nl.ok::before{ content:'✓'; position:absolute; left:-30px; top:0; font:800 15px 'Space Grotesk',sans-serif; color:var(--good); }
+.bk{ display:inline-block; min-width:44px; padding:0 4px; border-bottom:2px solid var(--pen); text-align:center; line-height:23px; }
+.bk.cur{ background:var(--yellow); border-radius:6px 6px 0 0; border-bottom:3px solid var(--pink-deep); color:var(--pink-deep); font-weight:700; }
+.bk.f{ color:var(--pink-deep); font-weight:700; border-bottom-color:transparent; }
+.wait{ color:#8b93a8; }
+.u{ text-decoration:underline; text-underline-offset:3px; }
+.cl{ margin:0; padding-left:26px; }
+/* панель ответа */
+.panel{ flex:none; border:2px solid var(--ink); border-radius:14px; background:var(--cream); padding:8px 10px; display:flex; flex-direction:column; gap:7px; }
+.say{ font-weight:700; font-size:15px; line-height:1.32; }
+.say.good{ color:var(--good); font-size:16px; }
+.small{ font-size:13.5px; color:var(--ink-soft); line-height:1.3; }
+.alt{ font-size:14px; line-height:1.35; }
+.chips{ display:flex; flex-wrap:wrap; gap:7px; }
+.chip{ font:inherit; font-weight:700; font-size:14.5px; line-height:1.25; border:2.5px solid var(--ink); background:#fff; border-radius:12px; padding:5px 11px; cursor:pointer; box-shadow:2px 2px 0 rgba(36,27,58,.18); color:var(--ink); text-align:left; }
+.chip:hover{ background:var(--yelL); }
+.chip.no{ background:var(--bad-bg); border-color:var(--bad); animation:shake .3s; }
+.cards .chip{ background:#fff; border-style:dashed; }
+.selRow{ font-size:14px; display:flex; gap:8px; align-items:center; }
+.hint2{ font-size:14px; line-height:1.35; color:#7a2a00; background:#FFF1D6; border-radius:10px; padding:5px 9px; }
+.hint2.good{ color:var(--good); background:var(--good-bg); }
+.hint2:empty{ display:none; }
+.qz{ border-radius:14px; padding:8px 11px; display:flex; flex-direction:column; gap:7px; }
+.qz.cur{ background:var(--yelL); border:2px dashed var(--ink); }
+.qz.done{ opacity:.85; }
+.qq{ font-weight:700; font-size:16px; line-height:1.3; }
+.qa{ color:var(--good); font-weight:700; }
+/* чертёж */
+.figbox{ flex:1; min-height:0; position:relative; border:2px solid var(--ink); border-radius:16px; background:#fffdf8; overflow:hidden; }
+.figbox canvas{ position:absolute; left:0; top:0; width:100%; height:calc(100% - 20px); touch-action:none; cursor:grab; }
+.figtools{ position:absolute; right:8px; top:8px; display:flex; gap:5px; }
+.figtools .btn{ padding:1px 9px; font-size:15px; box-shadow:none; border-width:2px; border-radius:10px; }
+.fighint{ position:absolute; left:0; right:0; bottom:3px; font-size:11.5px; color:var(--ink-soft); text-align:center; }
+/* чертежи */
+.figbox2{ flex:1; min-height:0; border:2px solid var(--ink); border-radius:16px; background:#fffdf8; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; padding:8px; overflow:auto; }
+.gfig{ user-select:none; touch-action:none; width:100%; max-height:100%; flex:1 1 auto; min-height:0; }
+.gfig .vl{ font:italic 700 20px 'Times New Roman',serif; text-anchor:middle; fill:var(--ink); }
+.gfig .sl{ font:700 15px 'Space Grotesk',sans-serif; text-anchor:middle; fill:#7a2a00; }
+.gfig .av{ font:700 13px 'Space Grotesk',sans-serif; text-anchor:middle; fill:var(--pink-deep); }
+.gfig .md{ font:700 15px 'Space Grotesk',sans-serif; text-anchor:middle; fill:var(--ink); }
+.gfig .hit{ cursor:pointer; } .gfig .hit:hover{ stroke:rgba(255,198,41,.45); }
+.fcap{ font-size:14px; font-weight:600; line-height:1.3; text-align:center; color:var(--ink-soft); flex:none; }
+.ctl{ display:flex; gap:14px; flex-wrap:wrap; justify-content:center; font-weight:700; font-size:15px; flex:none; }
+.ctl label{ display:flex; gap:6px; align-items:center; } .ctl input[type=range]{ width:150px; accent-color:var(--pink); }
+.vbox{ background:var(--yelL); border:2px dashed var(--ink); border-radius:12px; padding:6px 12px; font-size:17px; font-weight:600; text-align:center; line-height:1.5; flex:none; }
+.chip.okchip{ background:var(--good-bg); border-color:var(--good); }
+.cmp{ border-collapse:collapse; width:100%; font-size:14.5px; line-height:1.3; margin:4px 0 8px; } .cmp td,.cmp th{ border:2px solid var(--ink); padding:5px 8px; text-align:left; vertical-align:top; } .cmp th{ background:var(--yellow); }
+.inp.sm{ width:72px; } .rsg{ font-size:28px; font-weight:800; margin:0 -2px; }
+.sheet{ width:100%; max-width:440px; font-size:17px; line-height:1.45; }
+.sheet h4{ margin:0 0 6px; font-size:18px; color:var(--pink-deep); text-align:center; }
+.sheet .rw{ background:var(--yelL); border:2px dashed var(--ink); border-radius:12px; padding:6px 10px; margin:5px 0; font-weight:600; }
+.sheet .rw b{ color:var(--pink-deep); }
+.xpr{ font-size:30px; font-weight:700; text-align:center; line-height:1.6; padding:10px; }
+.xpr .fr{ font-size:.85em; }
+.hl{ background:var(--yellow); border-radius:6px; padding:0 3px; } .hl2{ background:#C9F1EC; border-radius:6px; padding:0 3px; }
+.ftab{ border-collapse:collapse; font-size:19px; margin:4px auto; } .ftab td{ border:1.5px solid var(--ink); padding:4px 10px; text-align:center; background:#fff; }
+.flow{ display:flex; flex-direction:column; gap:6px; width:100%; max-width:440px; font-size:16px; }
+.flow .st{ border:2px solid var(--ink); border-radius:12px; padding:6px 10px; background:#fff; font-weight:600; }
+.flow .st.on{ background:var(--yellow); } .flow .ar{ text-align:center; font-weight:800; color:var(--pink-deep); }
+.okc{ color:var(--good); } .noc{ color:var(--bad); }
+.plist{ display:flex; gap:8px; flex-wrap:wrap; font-size:20px; font-weight:800; } .plist>span{ border:3px solid; border-radius:12px; padding:2px 12px; background:#fff; }
+.plist .say{ flex-basis:100%; }
+.prow{ display:flex; align-items:center; justify-content:center; gap:16px; font-size:40px; font-weight:800; background:var(--yelL); border:2px dashed var(--ink); border-radius:16px; padding:10px; }
+.prow .dfr{ gap:6px; } .prow .dfr>i{ height:4px; min-width:2.4em; } .prow .fx{ color:var(--pink-deep); }
+.prow .slot{ min-width:2.4em; min-height:1.15em; font-size:1em; }
+.tiles{ display:flex; gap:14px; justify-content:center; font-size:30px; font-weight:800; }
+.tile{ padding:0 .25em; }
+.tile.fly{ font-size:30px; font-weight:800; }
+.donel{ font-size:20px; color:var(--good); display:flex; gap:22px; flex-wrap:wrap; }
+.gfig .hd{ cursor:grab; }
+.starsChip{ font-weight:800; font-size:16px; background:var(--yellow); border:2.5px solid var(--ink); border-radius:999px; padding:5px 14px; align-self:center; }
+.ctlB{ display:flex; gap:6px; flex-wrap:wrap; justify-content:center; flex:none; } .ctlB .btn{ font-size:15px; padding:3px 11px; box-shadow:none; border-width:2px; } .ctlB .btn.on{ background:var(--yellow); }
+.fcol{ display:flex; flex-direction:column; align-items:center; gap:8px; font-size:26px; font-weight:800; }
+.fcol .row{ display:flex; gap:8px; align-items:center; flex-wrap:wrap; justify-content:center; } .fcol .fbar{ width:100%; min-width:260px; height:4px; background:var(--ink); border:none; border-radius:2px; flex:none; }
+.pf{ font:inherit; font-size:24px; font-weight:800; min-width:44px; border:2.5px solid var(--ink); border-radius:12px; background:#fff; cursor:pointer; padding:2px 8px; color:var(--ink); }
+.pf:hover{ background:var(--yelL); } .pf.x{ text-decoration:line-through; text-decoration-color:var(--pink-deep); text-decoration-thickness:4px; opacity:.45; cursor:default; } .pf.no{ background:var(--bad-bg); border-color:var(--bad); animation:shake .3s; }
+.dotx{ color:var(--ink-soft); font-size:20px; }
+.mrow{ display:flex; gap:5px; align-items:center; flex-wrap:wrap; font-size:17px; font-weight:700; width:100%; } .mrow>b{ min-width:92px; font-size:15px; }
+.mc{ font:inherit; font-size:16px; font-weight:800; border:2px solid var(--ink); border-radius:9px; background:#fff; padding:2px 7px; cursor:pointer; color:var(--ink); }
+.mc:hover{ background:var(--yelL); } .mc.cm2{ background:#C9F1EC; } .mc.win{ background:var(--yellow); outline:3px solid var(--pink); } .mc.no{ background:var(--bad-bg); border-color:var(--bad); animation:shake .3s; }
+footer{ display:flex; gap:8px; align-items:center; }
+footer .sp{ flex:1; }
+.menu{ position:fixed; inset:0; background:rgba(36,27,58,.45); display:none; align-items:center; justify-content:center; z-index:20; }
+.menu.show{ display:flex; }
+.menuBox{ background:#fff; border:3px solid var(--ink); border-radius:22px; width:min(820px,94vw); max-height:86vh; overflow:auto; padding:14px; box-shadow:6px 6px 0 rgba(36,27,58,.2); }
+.menuHead{ display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
+.mItem{ display:block; width:100%; text-align:left; font:inherit; font-size:14px; border:none; background:none; padding:4px 8px; border-radius:9px; cursor:pointer; color:var(--ink); }
+.mItem:hover{ background:var(--yelL); }
+.mSec{ font-weight:800; margin:8px 0 2px; color:var(--pink-deep); }
+.draft{ width:300px; flex:none; display:flex; flex-direction:column; background:#fff; border:3px solid var(--ink); border-radius:22px; overflow:hidden; box-shadow:6px 6px 0 rgba(36,27,58,.2); }
+.draftBar{ display:flex; gap:7px; align-items:center; flex-wrap:wrap; padding:7px 10px; border-bottom:2px solid var(--ink); background:var(--yellow); font-weight:800; font-size:14px; }
+.draftBar .btn{ font-size:13px; padding:4px 11px; border-radius:999px; box-shadow:none; border-width:2px; }
+.dot{ width:28px; height:28px; border-radius:50%; border:3px solid #fff; outline:2px solid var(--ink); cursor:pointer; }
+.dot.on{ outline:4px solid var(--ink); }
+#pad{ flex:1; min-height:0; width:100%; touch-action:none; cursor:crosshair; background-color:#fff;
+  background-image:linear-gradient(rgba(34,184,168,.3) 1px,transparent 1px),linear-gradient(90deg,rgba(34,184,168,.3) 1px,transparent 1px); background-size:24px 24px; }
+.end{ font-size:30px; font-weight:800; }
+.rep{ background:#fff; border:2px solid var(--ink); border-radius:14px; padding:10px 12px; width:100%; font-size:14px; }
+.rstats{ display:flex; gap:18px; font-weight:700; margin:6px 0; font-size:15px; flex-wrap:wrap; }
+.rtab{ width:100%; border-collapse:collapse; font-size:13px; }
+.rtab td{ border-bottom:1px dashed rgba(36,27,58,.25); padding:2px 5px; }
+.rtab td.bad{ color:var(--bad); font-weight:700; } .rtab td.ok{ color:var(--good); font-weight:700; } .rtab td.skip{ color:#8a6d00; font-weight:700; }
+.rIn{ font:inherit; border:2px solid var(--ink); border-radius:10px; padding:3px 8px; width:220px; }
+.rrow{ display:flex; gap:10px; align-items:center; margin:6px 0; flex-wrap:wrap; }
+.rrow label{ display:flex; gap:8px; align-items:center; font-weight:700; }
+.hint{ font-size:13.5px; color:var(--ink-soft); }
+@media (max-width:1200px){ .draft{ width:230px; } .nb{ font-size:21px; line-height:24px; background-size:100% 100%,24px 24px,24px 24px; } .nl{ min-height:24px; } .chip{ font-size:13.5px; } .cond{ font-size:14px; } }
+@media (max-width:1000px){ body{ overflow:auto; } .shell{ flex-direction:column; max-height:none; height:auto; } .wrap{ height:auto; min-height:92vh; } .card{ flex-direction:column; } .right{ min-height:360px; } .draft{ width:auto; height:40vh; } }
+</style>
+</head>
+<body>
+<div class="shell">
+<div class="wrap">
+  <header>
+    <img class="avatar" src="data:image/jpeg;base64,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" alt="Sonya">
+    <div>
+      <h1>§ 2. Проценты · подготовка к КР № 3 · 6 класс · Дорофеев, Петерсон 💯</h1>
+      <a class="handle" href="https://t.me/SonyaMath" target="_blank">@SonyaMath</a>
+    </div>
+    <div class="hdrRight">
+      <button class="btn" id="menuBtn" type="button">☰ Все задания</button>
+    </div>
+  </header>
+  <div class="topbar">
+    <span class="secTag" id="secTag"></span>
+    <span class="stepNo" id="stepNo"></span>
+    <div class="bar"><div id="bar"></div></div>
+  </div>
+  <div class="card" id="card">
+    <div class="left" id="left"></div>
+    <div class="right" id="right"></div>
+  </div>
+  <footer>
+    <button class="btn" id="prevBtn" type="button">← Назад</button>
+    <span class="sp"></span>
+    <button class="btn" id="skipBtn" type="button">Пропустить задание ⏭</button>
+    <button class="btn primary" id="nextBtn" type="button">Дальше →</button>
+  </footer>
+</div>
+<aside class="draft" id="draft">
+  <div class="draftBar">
+    <span>✏️ Черновик</span>
+    <span class="dot on" data-c="#241B3A" style="background:#241B3A"></span>
+    <span class="dot" data-c="#FF3EA5" style="background:#FF3EA5"></span>
+    <span class="dot" data-c="#22B8A8" style="background:#22B8A8"></span>
+    <button class="btn" id="eraser" type="button" title="Ластик">🧽</button>
+    <button class="btn" id="clearPad" type="button">Очистить</button>
+  </div>
+  <canvas id="pad"></canvas>
+</aside>
+</div>
+
+<div class="menu" id="menu"><div class="menuBox">
+  <div class="menuHead"><b>Все задания</b><button class="btn" id="menuClose" type="button">✕ Закрыть</button></div>
+  <div id="menuList"></div>
+</div></div>
+
+<script>
+/* ================= ЧЕРТЕЖИ ================= */
+const INK='#241B3A', PINK='#FF3EA5', TEAL='#22B8A8', PUR='#8C6BFF', YEL='#FFC629';
+const ACOL=[PINK,TEAL,PUR];
+const r1=v=>Math.round(v*10)/10;
+const pt=p=>r1(p[0])+','+r1(p[1]);
+/* треугольник по сторонам: P0=(0,0), P1=(x,0), P2 сверху; |P0P1|=x, |P1P2|=y, |P2P0|=z */
+function triPts(x,y,z){ const a=(x*x+z*z-y*y)/(2*x), h=Math.sqrt(Math.max(0,z*z-a*a)); return [[0,0],[x,0],[a,-h]]; }
+/* масштаб, поворот, отражение, сдвиг левого верхнего угла в (x,y) */
+function place(P,o){ const s=o.s||1, r=(o.rot||0)*Math.PI/180;
+  let Q=P.map(([a,b])=>[o.flip?-a:a,b]).map(([a,b])=>[(a*Math.cos(r)-b*Math.sin(r))*s,(a*Math.sin(r)+b*Math.cos(r))*s]);
+  const mx=Math.min(...Q.map(p=>p[0])), my=Math.min(...Q.map(p=>p[1])); return Q.map(([a,b])=>[a-mx+(o.x||0),b-my+(o.y||0)]); }
+const cen=P=>[(P[0][0]+P[1][0]+P[2][0])/3,(P[0][1]+P[1][1]+P[2][1])/3];
+const unit=(a,b)=>{ const d=[b[0]-a[0],b[1]-a[1]], L=Math.hypot(d[0],d[1])||1; return [d[0]/L,d[1]/L]; };
+function lbl(p,t,c,d,cls){ d=d||17; const u=unit(c,p); return `<text x="${r1(p[0]+u[0]*d)}" y="${r1(p[1]+u[1]*d+7)}" class="${cls||'vl'}">${t}</text>`; }
+function sideLbl(a,b,t,c,col){ const m=[(a[0]+b[0])/2,(a[1]+b[1])/2]; let n=[-(b[1]-a[1]),b[0]-a[0]]; const L=Math.hypot(n[0],n[1]); n=[n[0]/L,n[1]/L];
+  if((m[0]-c[0])*n[0]+(m[1]-c[1])*n[1]<0) n=[-n[0],-n[1]];
+  return `<text x="${r1(m[0]+n[0]*17)}" y="${r1(m[1]+n[1]*17+6)}" class="sl"${col?` style="fill:${col}"`:''}>${t}</text>`; }
+function arcs(V,A,B,k,col){ let s=''; const a1=Math.atan2(A[1]-V[1],A[0]-V[0]), a2=Math.atan2(B[1]-V[1],B[0]-V[0]); let d=a2-a1;
+  while(d>Math.PI) d-=2*Math.PI; while(d<-Math.PI) d+=2*Math.PI;
+  for(let i=0;i<k;i++){ const r=20+i*6, p1=[V[0]+r*Math.cos(a1),V[1]+r*Math.sin(a1)], p2=[V[0]+r*Math.cos(a1+d),V[1]+r*Math.sin(a1+d)];
+    s+=`<path d="M${pt(p1)} A${r},${r} 0 0 ${d>0?1:0} ${pt(p2)}" fill="none" stroke="${col||ACOL[k-1]}" stroke-width="3"/>`; } return s; }
+function rightMark(H,A,B){ const u=unit(H,A), w=unit(H,B), s=10;
+  return `<polyline points="${pt([H[0]+w[0]*s,H[1]+w[1]*s])} ${pt([H[0]+w[0]*s+u[0]*s,H[1]+w[1]*s+u[1]*s])} ${pt([H[0]+u[0]*s,H[1]+u[1]*s])}" fill="none" stroke="${INK}" stroke-width="1.8"/>`; }
+/* o: {P, n:[имена], fill, lab:[P0P1,P1P2,P2P0], labCol, ang:[дуг у P0,P1,P2], av:[подписи углов], h:{v,name}, mid:'текст в центре'} */
+function T(o){ const P=o.P, c=cen(P); let s=`<polygon points="${P.map(pt).join(' ')}" fill="${o.fill||'#FFE3F2'}" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>`;
+  if(o.ang) o.ang.forEach((k,i)=>{ if(k) s+=arcs(P[i],P[(i+1)%3],P[(i+2)%3],k); });
+  if(o.av) o.av.forEach((t,i)=>{ if(t){ const u=unit(P[i],c); s+=`<text x="${r1(P[i][0]+u[0]*38)}" y="${r1(P[i][1]+u[1]*38+5)}" class="av">${t}</text>`; } });
+  if(o.h){ const v=o.h.v, A=P[v], B=P[(v+1)%3], C=P[(v+2)%3], d=[C[0]-B[0],C[1]-B[1]];
+    const t=((A[0]-B[0])*d[0]+(A[1]-B[1])*d[1])/(d[0]*d[0]+d[1]*d[1]), H=[B[0]+t*d[0],B[1]+t*d[1]];
+    s+=`<line x1="${r1(A[0])}" y1="${r1(A[1])}" x2="${r1(H[0])}" y2="${r1(H[1])}" stroke="${PINK}" stroke-width="2.5" stroke-dasharray="7 4"/>`+rightMark(H,A,Math.hypot(H[0]-B[0],H[1]-B[1])>2?B:C)+lbl(H,o.h.name,c,18); }
+  if(o.lab) [[0,1],[1,2],[2,0]].forEach(([i,j],k)=>{ if(o.lab[k]) s+=sideLbl(P[i],P[j],o.lab[k],c,o.labCol&&o.labCol[k]); });
+  if(o.mid) s+=`<text x="${r1(c[0])}" y="${r1(c[1]+6)}" class="md">${o.mid}</text>`;
+  o.n.forEach((nm,i)=>{ s+=lbl(P[i],nm,c); });
+  return s; }
+const SVG=(w,h,body)=>`<svg class="gfig" viewBox="0 0 ${w} ${h}">${body}</svg>`;
+const CAP=t=>`<div class="fcap">${t}</div>`;
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+const red=(p,q)=>{ const g=gcd(p,q); return [p/g,q/g]; };
+
+const LESSON='Гл. 2, § 2, п. 1–2: проценты — повторение, задачи для самопроверки и контрольная работа № 3 (6 класс, Дорофеев, Петерсон)';
+const SECTIONS=['Повторяем теорию','Задачи для самопроверки','КР № 3 · вариант 1 (тренировка)','КР № 3 · вариант 2 (пробная)','Итог'];
+
+/* ---------- помощники ---------- */
+const F=(a,b)=>'\\f{'+a+'}{'+b+'}';
+const SHEET=(title,rows)=>box=>{ box.innerHTML=`<div class="sheet"><h4>${title}</h4>${rows.map(r=>'<div class="rw">'+M(r)+'</div>').join('')}</div>`; };
+const fN=v=>String(Math.round(v*1000)/1000).replace('.',',');
+const SH1=SHEET('📌 Процент',['1% = '+F(1,100)+' = 0,01 части величины.','% → число: <b>делим на 100</b>. 35% = 0,35','число → %: <b>умножаем на 100</b>. 1,2 = 120%','50% = '+F(1,2)+', 25% = '+F(1,4)+', 75% = '+F(3,4)+', 20% = '+F(1,5)+', 10% = '+F(1,10)]);
+const SH2=SHEET('📌 Три типа задач',['100% — a (целое), &nbsp; p% — b (часть)','<b>Процент от числа:</b> b = a · '+F('p',100),'<b>Число по проценту:</b> a = b : '+F('p',100),'<b>Процентное отношение:</b> p = '+F('b','a')+' · 100%','«На сколько % больше/меньше» — разницу делим на то число, <b>с которым сравниваем</b>.']);
+const SH3=SHEET('📌 Составные задачи',['Увеличить на p% → умножить на (1 + '+F('p',100)+').','Уменьшить на p% → умножить на (1 − '+F('p',100)+').','Несколько изменений подряд — <b>перемножаем</b> множители, проценты не складываем!','«p% остатка» — считаем от остатка, а не от начального.','Концентрация = '+F('масса вещества','масса раствора')+' · 100%']);
+const SHE=SHEET('📌 Уравнение',['Делить на дробь = умножить на обратную: : '+F(3,4)+' = · '+F(4,3),'Неизвестное слагаемое = сумма − другое слагаемое.','Неизвестное уменьшаемое = разность + вычитаемое.','Неизвестный множитель = произведение : другой множитель.']);
+
+/* ================= ЖИВЫЕ ЧЕРТЕЖИ ================= */
+/* сетка 100 клеток */
+const GP=[[50,'половина'],[25,'четверть'],[75,'три четверти'],[20,'пятая часть'],[10,'десятая часть'],[1,'сотая часть']];
+function vizGrid(box,st){ if(st.p==null) st.p=25;
+  let g=''; for(let i=0;i<100;i++){ const x=6+(i%10)*20, y=6+Math.floor(i/10)*20; g+=`<rect x="${x}" y="${y}" width="18" height="18" rx="3" fill="${i<st.p?'#FFD84D':'#fff'}" stroke="${INK}" stroke-width="1"/>`; }
+  const nm=GP.find(q=>q[0]===st.p);
+  box.innerHTML=`<div class="ctlB">${GP.map(q=>`<button class="btn${q[0]===st.p?' on':''}" data-p="${q[0]}" type="button">${q[1]}</button>`).join('')}</div>
+   <svg class="gfig" viewBox="0 0 212 212" style="width:100%;max-height:205px">${g}</svg>
+   <div class="ctl"><label>закрашено клеток: <b>${st.p}</b> из 100 <input type="range" id="gs" min="0" max="100" value="${st.p}"></label></div>
+   <div class="vbox" style="font-size:22px">${M('<b>'+st.p+'%</b> = '+F(st.p,100)+' = <b>'+fN(st.p/100)+'</b>'+(nm?' — '+nm[1]:''))}</div>`;
+  box.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{ st.p=+b.dataset.p; vizGrid(box,st); });
+  $('gs').oninput=e=>{ st.p=+e.target.value; vizGrid(box,st); }; }
+
+/* в разах и на проценты */
+const TK=[0.2,0.25,0.5,0.75,1.5,2,3,4];
+function vizTimes(box,st){ if(st.ki==null) st.ki=6;
+  const k=TK[st.ki], W=60, sc=k>2?W:W*1.6, bar=(v,c,l)=>`<div style="display:flex;align-items:center;gap:8px;margin:6px 0"><div style="width:${Math.max(4,v*sc)}px;height:30px;background:${c};border:2px solid ${INK};border-radius:6px"></div><b>${l}</b></div>`;
+  const inc=k>1, d=Math.round(Math.abs(k-1)*100), inv=1/k;
+  const t=inc?'Увеличили <b>в '+fN(k)+' раза</b> — значит <b>на '+d+'%</b> (было 100%, стало '+Math.round(k*100)+'%).':'Уменьшили <b>на '+d+'%</b> (осталось '+Math.round(k*100)+'%)'+(Number.isInteger(inv)?' — это то же, что <b>в '+inv+' раза</b>.':'.');
+  box.innerHTML=`<div class="ctlB">${TK.map((v,i)=>`<button class="btn${i===st.ki?' on':''}" data-i="${i}" type="button">${v>1?'× '+fN(v):'стало '+Math.round(v*100)+'%'}</button>`).join('')}</div>
+   <div style="padding:8px 14px">${bar(1,'#D9F4F1','было: a — 100%')}${bar(k,inc?'#FFD84D':'#FFE3F2','стало: '+fN(k)+'a — '+Math.round(k*100)+'%')}</div>
+   <div class="vbox" style="font-size:18px">${M(t)}</div>
+   <div class="vbox" style="font-size:15px">${M('Ловушка: «в 3 раза больше» = «<b>на 200%</b> больше», а не на 300%!')}</div>`;
+  box.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{ st.ki=+b.dataset.i; vizTimes(box,st); }); }
+
+/* три типа задач */
+function vizThree(box,st){ if(st.u==null){ st.u='b'; st.a=45; st.p=20; }
+  const b=st.a*st.p/100, U=st.u, q=v=>`<b style="color:${PINK}">${v}</b>`;
+  const A=U==='a'?q('a = ?'):'a = '+st.a, B=U==='b'?q('b = ?'):'b = '+fN(b), P=U==='p'?q('p = ?'):'p = '+st.p+'%';
+  const sol={b:'b = '+st.a+' · '+fN(st.p/100)+' = <b>'+fN(b)+'</b>',a:'a = '+fN(b)+' : '+fN(st.p/100)+' = <b>'+st.a+'</b>',p:'p = '+F(fN(b),st.a)+' · 100% = <b>'+st.p+'%</b>'}[U];
+  const nm={b:'Процент от числа',a:'Число по его проценту',p:'Процентное отношение'}[U];
+  const w=Math.min(100,st.p);
+  box.innerHTML=`<div class="ctlB"><button class="btn${U==='b'?' on':''}" data-u="b" type="button">найти часть b</button><button class="btn${U==='a'?' on':''}" data-u="a" type="button">найти целое a</button><button class="btn${U==='p'?' on':''}" data-u="p" type="button">найти процент p</button></div>
+   <svg class="gfig" viewBox="0 0 320 110" style="width:100%;max-height:120px"><text x="160" y="16" class="md" style="font-size:14px">100% — ${U==='a'?'?':st.a}</text><rect x="10" y="26" width="300" height="30" rx="8" fill="#D9F4F1" stroke="${INK}" stroke-width="2"/><rect x="10" y="26" width="${3*w}" height="30" rx="8" fill="#FFD84D" stroke="${INK}" stroke-width="2"/><text x="${10+1.5*w}" y="80" class="md" style="font-size:14px">${U==='p'?'?':st.p}% — ${U==='b'?'?':fN(b)}</text></svg>
+   <div class="ctl"><label>a = <b>${st.a}</b> <input type="range" id="ta" min="10" max="200" step="5" value="${st.a}"></label><label>p = <b>${st.p}%</b> <input type="range" id="tp" min="5" max="150" step="5" value="${st.p}"></label></div>
+   <div class="vbox" style="font-size:17px">${M('<b>'+nm+'</b>: &nbsp; '+A+', &nbsp; '+B+', &nbsp; '+P)}</div>
+   <div class="vbox" style="font-size:20px">${M(sol)}</div>`;
+  box.querySelectorAll('[data-u]').forEach(x=>x.onclick=()=>{ st.u=x.dataset.u; vizThree(box,st); });
+  $('ta').oninput=e=>{ st.a=+e.target.value; vizThree(box,st); }; $('tp').oninput=e=>{ st.p=+e.target.value; vizThree(box,st); }; }
+
+/* на сколько % больше / меньше */
+function vizMore(box,st){ if(st.x==null){ st.x=30; st.y=50; st.m='l'; }
+  if(st.x>=st.y) st.x=st.y-1; const d=st.y-st.x, L=st.m==='l', base=L?st.y:st.x, r=d/base*100, sc=250/Math.max(st.y,1);
+  const bar=(v,c,l,hl)=>`<div style="display:flex;align-items:center;gap:8px;margin:5px 0"><div style="width:${v*sc}px;height:28px;background:${c};border:${hl?4:2}px solid ${hl?PINK:INK};border-radius:6px"></div><b>${l}</b></div>`;
+  box.innerHTML=`<div class="ctlB"><button class="btn${L?' on':''}" id="ml" type="button">на сколько % ${st.x} меньше ${st.y}?</button><button class="btn${!L?' on':''}" id="mb" type="button">на сколько % ${st.y} больше ${st.x}?</button></div>
+   <div style="padding:6px 14px">${bar(st.x,'#D9F4F1','A = '+st.x,!L)}${bar(st.y,'#FFE3F2','B = '+st.y,L)}</div>
+   <div class="ctl"><label>A = <b>${st.x}</b> <input type="range" id="mx" min="1" max="99" value="${st.x}"></label><label>B = <b>${st.y}</b> <input type="range" id="my" min="2" max="100" value="${st.y}"></label></div>
+   <div class="vbox" style="font-size:17px">${M('Разница: '+st.y+' − '+st.x+' = '+d+'. Сравниваем <b>с числом '+base+'</b> (розовая рамка) — оно 100%.')}</div>
+   <div class="vbox" style="font-size:20px">${M(F(d,base)+' · 100% '+(Number.isInteger(r*1000)?'=':'≈')+' <b>'+fN(Math.round(r*10)/10)+'%</b>')}</div>`;
+  $('ml').onclick=()=>{ st.m='l'; vizMore(box,st); }; $('mb').onclick=()=>{ st.m='b'; vizMore(box,st); };
+  $('mx').oninput=e=>{ st.x=+e.target.value; if(st.x>=st.y) st.y=st.x+1; vizMore(box,st); }; $('my').oninput=e=>{ st.y=+e.target.value; vizMore(box,st); }; }
+
+/* цепочка изменений */
+const CH=[[30,20,'цена: +30%, потом +20%'],[-30,-40,'взяли 30%, потом 40% остатка'],[10,-10,'+10%, потом −10%'],[-20,5,'−20%, потом +5%']];
+function vizChain(box,st){ if(st.c1==null){ st.c1=30; st.c2=20; }
+  const m1=1+st.c1/100, m2=1+st.c2/100, v1=100*m1, v2=v1*m2, tot=Math.round((m1*m2-1)*10000)/100;
+  const sg=v=>(v>0?'+':'')+v+'%', box3=(v,l)=>`<div style="display:inline-block;border:2px solid ${INK};border-radius:10px;padding:3px 8px;margin:2px;background:#fff;font-weight:800;font-size:18px">${fN(v)} р.<div class="small">${l}</div></div>`;
+  box.innerHTML=`<div class="ctlB">${CH.map((c,i)=>`<button class="btn${c[0]===st.c1&&c[1]===st.c2?' on':''}" data-i="${i}" type="button">${c[2]}</button>`).join('')}</div>
+   <div class="ctl"><label>1-е изменение: <b>${sg(st.c1)}</b> <input type="range" id="c1" min="-90" max="100" step="5" value="${st.c1}"></label><label>2-е изменение: <b>${sg(st.c2)}</b> <input type="range" id="c2" min="-90" max="100" step="5" value="${st.c2}"></label></div>
+   <div style="text-align:center">${box3(100,'было')} <b>→ × ${fN(m1)} →</b> ${box3(v1,'после 1-го')} <b>→ × ${fN(m2)} →</b> ${box3(v2,'после 2-го')}</div>
+   <div class="vbox" style="font-size:17px">${M(fN(m1)+' · '+fN(m2)+' = <b>'+fN(m1*m2)+'</b>. '+tot===0?'Ничего не изменилось.':'Итог: '+(tot>0?'увеличилось':'уменьшилось')+' на <b>'+fN(Math.abs(tot))+'%</b>'+(st.c1+st.c2!==tot?', а не на '+fN(Math.abs(st.c1+st.c2))+'%!':''))}</div>`;
+  box.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{ st.c1=CH[+b.dataset.i][0]; st.c2=CH[+b.dataset.i][1]; vizChain(box,st); });
+  $('c1').oninput=e=>{ st.c1=+e.target.value; vizChain(box,st); }; $('c2').oninput=e=>{ st.c2=+e.target.value; vizChain(box,st); }; }
+
+/* ================= ТЕСТ ================= */
+const QW=[
+ {q:'Цену подняли на 10%, а потом снизили на 10%. Цена…',o:['стала меньше, чем была','не изменилась','стала больше, чем была'],why:'1,1 · 0,9 = 0,99 — это 99% от начальной цены.',h:'Второй раз 10% считают уже от новой, большей цены.'},
+ {q:'Увеличить на 200% — это увеличить…',o:['в 3 раза','в 2 раза','в 200 раз'],why:'100% + 200% = 300%, то есть в 3 раза.',h:'Было 100%. Сколько процентов стало?'},
+ {q:'Сколько процентов составляет 15 от 60?',o:['25%','4%','45%'],why:F(15,60)+' · 100% = 25%.',h:'Делим первое число на второе и умножаем на 100.'},
+ {q:'30% числа равны 12. Чему равно число?',o:['40','3,6','36'],why:'12 : 0,3 = 40.',h:'Ищем целое по части — делим часть на 0,3.'},
+ {q:'В 200 г воды растворили 50 г соли. Какова концентрация раствора?',o:['20%','25%','50%'],why:'Раствор: 200 + 50 = 250 г. '+F(50,250)+' · 100% = 20%.',h:'Масса раствора — это вода <b>и</b> соль вместе.'}];
+
+[4,5,2,1,1].forEach((s,i)=>QW[i].seed=s);
+/* ================= ПУНКТЫ ================= */
+const one=(lb,e,t,b)=>({lb,e,L:[{t,b}]});
+const ITEMS=[
+{sec:0, k:'th', title:'Что такое процент',
+ html:`<div class="rule"><b>Процент</b> — это одна сотая часть величины: 1% = ${F(1,100)} = 0,01.</div>
+ <p>Вся величина — это 100%. «Хлопок 100%» — ткань целиком из хлопка.</p>
+ <p><b>% → число:</b> делим на 100. &nbsp; 58% = 0,58; &nbsp; 4,5% = 0,045; &nbsp; 200% = 2.</p>
+ <p><b>Число → %:</b> умножаем на 100. &nbsp; 0,58 = 58%; &nbsp; 1,2 = 120%.</p>
+ <p>Полезно помнить: половина — 50%, четверть — 25%, три четверти — 75%, пятая часть — 20%.</p>
+ <p>Справа подвигай ползунок.</p>`, viz:vizGrid},
+{sec:0, k:'th', title:'«В разах» и «на процентов»',
+ html:`<p>«Зарплату повысили на 50%» и «повысили в 1,5 раза» — это одно и то же.</p>
+ <div class="rule">Увеличить в 2 раза — на 100%; &nbsp; в 3 раза — на 200%; &nbsp; в 4 раза — на 300%.<br>Уменьшить в 2 раза — на 50%; &nbsp; в 5 раз — на 80%.</div>
+ <p>Секрет: смотри, сколько процентов <b>стало</b>. Было 100%, стало 300% — увеличили на 300% − 100% = 200%.</p>
+ <p>Справа выбирай, как изменили величину.</p>`, viz:vizTimes},
+{sec:0, k:'th', title:'Три типа задач на проценты',
+ html:`<p>Величину a берём за 100% («целое»), её часть b составляет p%.</p>
+ <div class="rule"><b>I. Процент от числа:</b> b = a · ${F('p',100)}. &nbsp; 20% от 45 = 45 · 0,2 = 9.<br>
+ <b>II. Число по проценту:</b> a = b : ${F('p',100)}. &nbsp; 8% длины — 2,4 см → 2,4 : 0,08 = 30 см.<br>
+ <b>III. Процентное отношение:</b> p = ${F('b','a')} · 100%. &nbsp; 9 г из 180 г → 5%.</div>
+ <p>Главный вопрос: <b>что неизвестно</b> — целое, часть или процент?</p>
+ <p>Справа выбери, что ищем, и подвигай числа.</p>`, viz:vizThree},
+{sec:0, k:'th', title:'На сколько процентов больше или меньше',
+ html:`<p>Это любимое задание контрольной (задание 3). Решаем в 2 шага:</p>
+ <div class="rule">1) Находим <b>разницу</b> чисел.<br>2) Делим разницу на то число, <b>с которым сравниваем</b> (оно 100%), и умножаем на 100.</div>
+ <p>«На сколько % 30 <b>меньше, чем 50</b>?» — сравниваем с 50: ${F(20,50)} · 100% = 40%.</p>
+ <p>«На сколько % 50 <b>больше, чем 30</b>?» — сравниваем с 30: ${F(20,30)} · 100% ≈ 66,7%.</p>
+ <p>Числа те же, а ответы разные! Справа проверь на своих числах.</p>`, viz:vizMore},
+{sec:0, k:'th', title:'Составные задачи',
+ html:`<div class="rule">Увеличить на 30% — умножить на 1,3. &nbsp; Уменьшить на 30% — умножить на 0,7.<br>Несколько изменений подряд — <b>перемножаем</b> множители.</div>
+ <p>Цена выросла на 30%, потом на 20%: 1,3 · 1,2 = 1,56 — выросла на <b>56%</b>, а не на 50%.</p>
+ <p>«Взяли 30%, потом 40% <b>остатка</b>» — второй раз считаем от остатка: 0,7 · 0,6 = 0,42, осталось 42%.</p>
+ <p><b>Концентрация</b> — сколько процентов вещество составляет от всего раствора: в 200 г воды 50 г соли → ${F(50,250)} · 100% = 20%.</p>
+ <p>Справа попробуй разные цепочки.</p>`, viz:vizChain},
+{sec:0, k:'quiz', title:'Разминка: ловушки', q:'Выбери ответ:', qs:QW, okText:'Ловушки обходишь!'},
+
+/* ---------- самопроверка ---------- */
+{sec:1, k:'task', no:'№ 488', short:'процент от числа, число по проценту', fig:SH2, pc:1, h:'Процент от числа — умножаем на дробь. Число по проценту — делим на дробь.',
+ cond:'1) Сколько составляют: а) 4% от 72 см; б) 125% от 64; в) 40% от x?<br>2) Найти число, если: а) 20% его составляют 2,8; б) 13'+F(1,3)+'% его составляют 12; в) 25% составляют x; г) 300% составляют y.<br>3) На сколько процентов 18 меньше, чем 72? На сколько процентов 72 больше, чем 18?',
+ parts:[one('1 а','4% от 72 см','□ см',[{n:2.88}]),one('1 б','125% от 64','□',[{n:80}]),one('1 в','40% от x','□',[{o:['0,4x','40x','0,04x'],seed:'a'}]),
+  one('2 а','20% числа — это 2,8','число: □',[{n:14}]),one('2 б','13'+F(1,3)+'% числа — это 12','число: □',[{n:90,h:'13'+F(1,3)+'% = '+F(40,3)+'% = '+F(40,300)+' = '+F(2,15)+'. Делим 12 на '+F(2,15)+'.'}]),
+  one('2 в','25% числа — это x','число: □',[{o:['4x','0,25x','25x'],seed:'b'}]),one('2 г','300% числа — это y','число: □',[{o:[F('y',3),'3y','300y'],seed:'c'}]),
+  {lb:'3', e:'18 и 72', L:[{t:'18 меньше 72 на □%', b:[{n:75,h:'Разница 54. Сравниваем с 72.'}]},{t:'72 больше 18 на □%', b:[{n:300,h:'Разница 54. Сравниваем с 18.'}]}]}]},
+{sec:1, k:'task', no:'№ 489', short:'часть от части', fig:SH1, pc:2, h:'Вся величина — 100%. Половина от 30% — это 30% : 2.',
+ cond:'Сколько процентов от заданной величины составляют: а) половина от её 30%; б) четверть от её 200%; в) пятая часть от трёх четвертей; г) 10% от её половины; д) половина от её четверти; е) 25% от её половины?',
+ parts:[['а','половина от 30%',15],['б','четверть от 200%',50],['в','пятая часть от трёх четвертей',15],['г','10% от половины',5],['д','половина от четверти',12.5],['е','25% от половины',12.5]].map(([lb,e,n])=>one(lb,e,'□%',[{n}]))},
+{sec:1, k:'task', no:'№ 490', short:'два изменения подряд', fig:SH3, pc:3, h:'Возьми начальную величину за 1 и умножай на множители: +5% → · 1,05.',
+ cond:'1) Доходы населения увеличились в первом квартале на 5%, а во втором — на 6%. Как и на сколько процентов увеличились доходы за два квартала?<br>2) Выпуск продукции в прошлом году снизился на 20%, а в текущем повысился на 5%. Как и на сколько процентов изменился выпуск за два года?',
+ parts:[{lb:'1', e:'+5%, потом +6%', L:[{t:'Было 1. После 1-го квартала: □', b:[{n:1.05}]},{t:'После 2-го квартала: □', b:[{n:1.113}]},{t:'Доходы □ на □%', b:[{o:['увеличились','уменьшились','не изменились'],seed:'d'},{n:11.3}]}]},
+  {lb:'2', e:'−20%, потом +5%', L:[{t:'Было 1. Через год: □', b:[{n:0.8}]},{t:'Ещё через год: □', b:[{n:0.84}]},{t:'Выпуск □ на □%', b:[{o:['уменьшился','увеличился','не изменился'],seed:'e'},{n:16}]}]}]},
+{sec:1, k:'task', no:'№ 491', short:'покрытие дороги', fig:SH2, pc:1, h:'Сначала найди, сколько километров составляют 40% от 600 км.',
+ cond:'Требуется заменить 40% покрытия дороги. Длина дороги составляет 600 км. В течение недели сменили покрытие на участке длиной 100 км. Сколько километров покрытия ещё осталось заменить?',
+ parts:[{lb:'1', e:'решение', L:[{t:'Всего нужно заменить: □ км', b:[{n:240}]},{t:'Осталось заменить: □ км', b:[{n:140}]}]}]},
+{sec:1, k:'task', no:'№ 492', short:'зарплата и доход', fig:SH2, pc:2, h:'Зарплата после повышения — это 140% старой. Ищем целое по части.',
+ cond:'1) После повышения зарплаты на 40% она составила 12 600 р. На сколько рублей повышена зарплата?<br>2) Магазин приобрёл товар за 9,6 млн р., а продал за 12 млн р. Найди процентное отношение дохода к себестоимости.',
+ parts:[{lb:'1', e:'зарплата', L:[{t:'Зарплата до повышения: □ р.', b:[{n:9000}]},{t:'Повышена на □ р.', b:[{n:3600}]}]},
+  {lb:'2', e:'доход', L:[{t:'Доход: □ млн р.', b:[{n:2.4}]},{t:'Доход составляет □% от себестоимости', b:[{n:25,h:'Себестоимость — 9,6 млн р. — это 100%.'}]}]}]},
+{sec:1, k:'task', no:'№ 493', short:'бензин в канистре', fig:SH3, pc:3, h:'Второй раз 20% считаем от остатка, а не от 15 л.',
+ cond:'В канистре было 15 л бензина. Из неё взяли сначала 30% бензина, а потом ещё 20% остатка. Сколько бензина осталось в канистре?',
+ parts:[{lb:'1', e:'решение', L:[{t:'Сначала взяли: □ л', b:[{n:4.5}]},{t:'Остаток: □ л', b:[{n:10.5}]},{t:'Потом взяли: □ л', b:[{n:2.1}]},{t:'Осталось: □ л', b:[{n:8.4}]}]}]},
+{sec:1, k:'task', no:'№ 494 🔥', short:'три района', fig:SH3, pc:2, h:'Пусть во втором районе x тыс. человек. На 20% больше — это x · 1,2.',
+ cond:'В городе три района. В первом районе живёт на 20% жителей больше, чем во втором, а в третьем — 50% от числа жителей первого. Сколько жителей в каждом районе города, если во всех трёх районах проживает 70 тыс. человек?',
+ parts:[{lb:'1', e:'решение', L:[{t:'Во втором x. В первом: □', b:[{o:['1,2x','0,2x','1,02x'],seed:'f'}]},{t:'В третьем: □', b:[{o:['0,6x','0,5x','1,7x'],seed:'g',h:'50% от 1,2x — это половина от 1,2x.'}]},{t:'Всего: □x = 70', b:[{n:2.8}]},{t:'1-й: □, 2-й: □, 3-й: □ тыс. чел.', b:[{n:30},{n:25},{n:15}]}]}]},
+{sec:1, k:'task', no:'№ 495', short:'концентрация', fig:SH3, pc:1, h:'Масса соли не меняется. Масса раствора = 150 + 350.',
+ cond:'К 150 граммам 30%-го солевого раствора добавили 350 г воды. Чему равна концентрация полученного солевого раствора?',
+ parts:[{lb:'1', e:'решение', L:[{t:'Соли в растворе: □ г', b:[{n:45}]},{t:'Масса нового раствора: □ г', b:[{n:500}]},{t:'Концентрация: □%', b:[{n:9}]}]}]},
+{sec:1, k:'task', no:'№ 496 (п. 3)', short:'пеня и квартплата', fig:SH2, pc:1, h:'Пеня — процент от квартплаты <b>за каждый день</b> просрочки.',
+ cond:'Это задача из п. 3 — в КР № 3 её нет, но потренироваться полезно.<br>1) Верно ли начислена пеня, если при квартплате 1500 р., величине пени 0,1% за день просрочки и просрочке на 24 дня сумма к оплате составила 1544 р.?<br>2) Вкладчик положил на беспроцентный счёт в банк 28 000 р. и написал поручение ежемесячно перечислять 5% от этой суммы за квартплату. Сколько денег останется на его счёте через 8 месяцев?',
+ parts:[{lb:'1', e:'пеня', L:[{t:'Пеня за 1 день: □ р.; &nbsp; за 24 дня: □ р.', b:[{n:1.5},{n:36}]},{t:'Нужно заплатить: □ р.', b:[{n:1536}]},{t:'Вывод: □', b:[{o:['начислено на 8 р. больше','начислено верно','начислено на 8 р. меньше'],seed:'h'}]}]},
+  {lb:'2', e:'вклад', L:[{t:'Каждый месяц: □ р.', b:[{n:1400}]},{t:'Через 8 месяцев останется: □ р.', b:[{n:16800}]}]}]},
+{sec:1, k:'task', no:'№ 497 (п. 3–4) 🔥', short:'простые и сложные проценты', fig:SH3, pc:1, h:'Простые — каждый год 8% от 5000 р. Сложные — каждый год умножаем на 1,08.',
+ cond:'Это задача из п. 3–4 — в КР № 3 её нет. Начальный вклад клиента банка составил 5000 р. Годовая процентная ставка банка 8%. Каким станет вклад через 3 года, если банк начисляет: а) простые проценты; б) сложные проценты?',
+ parts:[{lb:'а', e:'простые проценты', L:[{t:'Прибавка за год: □ р.', b:[{n:400}]},{t:'Через 3 года: □ р.', b:[{n:6200}]}]},
+  {lb:'б', e:'сложные проценты', L:[{t:'Через 1 год: □ р.; &nbsp; через 2 года: □ р.', b:[{n:5400},{n:5832}]},{t:'Через 3 года: □ р.', b:[{n:6298.56}]}]}]},
+
+/* ---------- КР № 3, вариант 1 ---------- */
+{sec:2, k:'task', no:'КР № 3 · В1 · зад. 1', short:'сколько составляют', fig:SH2, pc:1, h:'Процент переведи в дробь и умножь на число: 8% = 0,08.',
+ cond:'Сколько составляют: а) 8% от 42; б) 136% от 55; в) 95% от a?',
+ parts:[one('а','8% от 42','□',[{n:3.36}]),one('б','136% от 55','□',[{n:74.8}]),one('в','95% от a','□',[{o:['0,95a','95a','9,5a'],seed:'i'}])]},
+{sec:2, k:'task', no:'КР № 3 · В1 · зад. 2', short:'найди число', fig:SH2, pc:1, h:'Ищем целое по части: часть делим на дробь.',
+ cond:'Найди число, если: а) 40% его составляют 6,4; б) 15'+F(1,3)+'% его составляют 23; в) 600% составляют t.',
+ parts:[one('а','40% — это 6,4','□',[{n:16}]),one('б','15'+F(1,3)+'% — это 23','□',[{n:150,h:'15'+F(1,3)+'% = '+F(46,3)+'% = '+F(46,300)+' = '+F(23,150)+'.'}]),one('в','600% — это t','□',[{o:[F('t',6),'6t','0,6t'],seed:'j'}])]},
+{sec:2, k:'task', no:'КР № 3 · В1 · зад. 3', short:'на сколько % меньше / больше', fig:SH2, pc:1, h:'Делим разницу на число, с которым сравниваем.',
+ cond:'На сколько процентов 14 меньше, чем 56? На сколько процентов 56 больше, чем 14?',
+ parts:[{lb:'1', e:'14 и 56', L:[{t:'Разница: □', b:[{n:42}]},{t:'14 меньше 56 на □%', b:[{n:75}]},{t:'56 больше 14 на □%', b:[{n:300}]}]}]},
+{sec:2, k:'task', no:'КР № 3 · В1 · зад. 4', short:'цена клубники', fig:SH2, pc:1, h:'20% от 75 р. — это 75 · 0,2.',
+ cond:'Цена на клубнику составляла 75 р. Сначала она уменьшилась на 20%, а потом ещё на 8 р. Сколько рублей стала стоить клубника?',
+ parts:[{lb:'1', e:'решение', L:[{t:'Цена после снижения на 20%: □ р.', b:[{n:60}]},{t:'Цена после снижения на 8 р.: □ р.', b:[{n:52}]}]}]},
+{sec:2, k:'task', no:'КР № 3 · В1 · зад. 5', short:'мешок крупы', fig:SH3, pc:1, h:'Второй раз 40% считаем от остатка.',
+ cond:'В мешке было 50 кг крупы. Из него взяли сначала 30% крупы, а потом ещё 40% остатка. Сколько крупы осталось в мешке?',
+ parts:[{lb:'1', e:'решение', L:[{t:'Сначала взяли: □ кг; &nbsp; остаток: □ кг', b:[{n:15},{n:35}]},{t:'Потом взяли: □ кг; &nbsp; осталось: □ кг', b:[{n:14},{n:21}]}]}]},
+{sec:2, k:'task', no:'КР № 3 · В1 · зад. 6', short:'уравнение', fig:SHE, pc:1, h:'Иди «с конца»: сначала убери + 4,6, потом деление на '+F(3,4)+'.',
+ cond:'Реши уравнение: (5,4 − 8,4x) : '+F(3,4)+' + 4,6 = 9',
+ parts:[{lb:'1', e:'(5,4 − 8,4x) : '+F(3,4)+' + 4,6 = 9', L:[{t:'(5,4 − 8,4x) : '+F(3,4)+' = □', b:[{n:4.4}]},{t:'5,4 − 8,4x = □', b:[{n:3.3,h:'Неизвестное делимое: 4,4 · '+F(3,4)+'.'}]},{t:'8,4x = □', b:[{n:2.1}]},{t:'x = □', b:[{n:0.25}]}]}]},
+{sec:2, k:'task', no:'КР № 3 · В1 · зад. 7 🔥', short:'три изменения подряд', fig:SH3, pc:1, h:'Увеличить на 40% — умножить на 1,4; уменьшить на 80% — умножить на 0,2.',
+ cond:'Как изменится число, если его сначала увеличить на 40%, затем увеличить на 35%, а затем уменьшить на 80%?',
+ parts:[{lb:'1', e:'число x', L:[{t:'После +40%: □x', b:[{n:1.4}]},{t:'После +35%: □x', b:[{n:1.89}]},{t:'После −80%: □x', b:[{n:0.378}]},{t:'Число □ на □%', b:[{o:['уменьшится','увеличится','не изменится'],seed:'k'},{n:62.2}]}]}]},
+
+/* ---------- КР № 3, вариант 2 (пробная) ---------- */
+{sec:3, k:'task', no:'КР № 3 · В2 · зад. 1', short:'сколько составляют', fig:SH2, pc:1, h:'Процент переведи в дробь и умножь на число.',
+ cond:'Пробная контрольная: решай сам, как на уроке. Подсказка появится только после ошибки.<br>Сколько составляют: а) 6% от 54; б) 112% от 45; в) 75% от b?',
+ parts:[one('а','6% от 54','□',[{n:3.24}]),one('б','112% от 45','□',[{n:50.4}]),one('в','75% от b','□',[{o:['0,75b','75b','7,5b'],seed:'l'}])]},
+{sec:3, k:'task', no:'КР № 3 · В2 · зад. 2', short:'найди число', fig:SH2, pc:1, h:'Ищем целое по части: часть делим на дробь.',
+ cond:'Найди число, если: а) 70% его составляют 9,8; б) 7'+F(1,5)+'% его составляют 18; в) 400% составляют k.',
+ parts:[one('а','70% — это 9,8','□',[{n:14}]),one('б','7'+F(1,5)+'% — это 18','□',[{n:250,h:'7'+F(1,5)+'% = 7,2% = 0,072.'}]),one('в','400% — это k','□',[{o:[F('k',4),'4k','0,4k'],seed:'m'}])]},
+{sec:3, k:'task', no:'КР № 3 · В2 · зад. 3', short:'на сколько % меньше / больше', fig:SH2, pc:1, h:'Делим разницу на число, с которым сравниваем.',
+ cond:'На сколько процентов 19 меньше, чем 95? На сколько процентов 95 больше, чем 19?',
+ parts:[{lb:'1', e:'19 и 95', L:[{t:'19 меньше 95 на □%', b:[{n:80}]},{t:'95 больше 19 на □%', b:[{n:400}]}]}]},
+{sec:3, k:'task', no:'КР № 3 · В2 · зад. 4', short:'поле ячменя', fig:SH2, pc:1, h:'Сначала найди 45% от 80 га.',
+ cond:'Фермеры решили засеять ячменём 45% поля площадью 80 га. В первый день было засеяно 15 га. Какую площадь поля ещё осталось засеять ячменём?',
+ parts:[{lb:'1', e:'ответ', L:[{t:'Осталось засеять: □ га', b:[{n:21}]}]}]},
+{sec:3, k:'task', no:'КР № 3 · В2 · зад. 5', short:'бочка воды', fig:SH3, pc:1, h:'Второй раз 35% считаем от остатка.',
+ cond:'В бочке было 200 л воды. Из неё взяли сначала 60% воды, а потом ещё 35% остатка. Сколько воды осталось в бочке?',
+ parts:[{lb:'1', e:'ответ', L:[{t:'Осталось: □ л', b:[{n:52}]}]}]},
+{sec:3, k:'task', no:'КР № 3 · В2 · зад. 6', short:'уравнение', fig:SHE, pc:1, h:'Сначала: (0,8y + 3,2) : '+F(2,5)+' = 1,8 + 7,2.',
+ cond:'Реши уравнение: (0,8y + 3,2) : '+F(2,5)+' − 7,2 = 1,8',
+ parts:[{lb:'1', e:'(0,8y + 3,2) : '+F(2,5)+' − 7,2 = 1,8', L:[{t:'y = □', b:[{n:0.5}]}]}]},
+{sec:3, k:'task', no:'КР № 3 · В2 · зад. 7 🔥', short:'три изменения подряд', fig:SH3, pc:1, h:'Перемножь множители 1,55 · 1,6 · 0,8.',
+ cond:'Как изменится число, если его сначала увеличить на 55%, затем увеличить на 60%, а затем уменьшить на 20%?',
+ parts:[{lb:'1', e:'ответ', L:[{t:'Число □ на □%', b:[{o:['увеличится','уменьшится','не изменится'],seed:'n'},{n:98.4}]}]}]},
+
+{sec:4, k:'th', title:'Шпаргалка к контрольной',
+ html:`<div class="rule">1% = 0,01. &nbsp; % → число: <b>: 100</b>. &nbsp; Число → %: <b>· 100</b>.</div>
+ <p><b>Процент от числа:</b> 8% от 42 = 42 · 0,08.<br><b>Число по проценту:</b> 40% — это 6,4 → 6,4 : 0,4.<br><b>Сколько процентов:</b> ${F('b','a')} · 100%.</p>
+ <p><b>На сколько % больше/меньше:</b> разница : то, <b>с чем сравниваем</b> · 100%.</p>
+ <p><b>Подряд:</b> множители перемножаем (+40% → · 1,4; −80% → · 0,2). &nbsp; <b>«% остатка»</b> — от остатка.</p>
+ <p>Проверяй ответ на здравый смысл: часть не может быть больше целого, если процент меньше 100. Удачи на контрольной! 💪</p>`, viz:SH2},
+{sec:4, k:'end'}
+];
+function vizMoreFig(){ return box=>vizMore(box,stOf(idx)); }
+function vizChainFig(){ return box=>{ const s=stOf(idx); if(s.c1==null){ s.c1=40; s.c2=35; } vizChain(box,s); }; }
+
+/* ================= ОБЩЕЕ ================= */
+const $ = id => document.getElementById(id);
+const FRX = s => String(s).replace(/(\d+)\/(\d+)/g,'<span class="fr"><span>$1</span><span>$2</span></span>');
+const attr = s => String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;');
+function hash(s){ let h=2166136261; for(const c of s){ h^=c.charCodeAt(0); h=Math.imul(h,16777619); } return h>>>0; }
+function shuffle(arr,seed){ const a=arr.slice(); let x=hash(seed)||1; const rnd=()=>{ x^=x<<13; x>>>=0; x^=x>>>17; x^=x<<5; x>>>=0; return x/4294967296; };
+  for(let i=a.length-1;i>0;i--){ const j=Math.floor(rnd()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+
+/* Мини-разметка формул:  x^{1/2}  √{x}  √[3]{x^{2}}  \f{числ}{знам}  □ — пропуск */
+function M(s){ s=String(s); let i=0;
+  const root=(n,b)=>`<span class="rt">${n?`<sup class="ri">${n}</sup>`:''}<span class="rs">√</span><span class="ov">${b}</span></span>`;
+  function grp(){ if(s[i]==='{'){ i++; return parse(true); } return ''; }
+  function parse(inB){ let o='';
+    while(i<s.length){ const c=s[i];
+      if(c==='}'&&inB){ i++; return o; }
+      if(c==='^'&&s[i+1]==='{'){ i++; o+='<sup>'+grp()+'</sup>'; continue; }
+      if(c==='√'){ i++; let n=''; if(s[i]==='['){ const j=s.indexOf(']',i); n=s.slice(i+1,j); i=j+1; }
+        if(s[i]==='{') o+=root(n,grp()); else { let j=i; while(j<s.length&&/[0-9a-zA-Z,]/.test(s[j])) j++; o+=root(n,s.slice(i,j)); i=j; } continue; }
+      if(s.startsWith('\\f{',i)){ i+=2; const a=grp(); const b=grp(); o+=`<span class="fr"><span>${a}</span><span>${b}</span></span>`; continue; }
+      o+=c; i++; }
+    return o; }
+  return FRX(parse(false)); }
+const fmtNum = v => String(v).replace('-','−').replace('.',',');
+const fmtFr = ([p,q]) => q===1?fmtNum(p):(p<0?'−':'')+Math.abs(p)+'/'+q;
+const num = v => { v=String(v).trim().replace(/\s/g,'').replace(/−/g,'-').replace(/,/g,'.'); const m=v.match(/^(-?\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/); return m?(+m[1])/(+m[2]):(v===''?NaN:Number(v)); };
+
+/* ================= УРОК ================= */
+let idx=0; const S={}; let studentName='';
+const stOf=i=>S[i]||(S[i]={k:-1,bi:0,vals:{},errs:0,hu:false,done:false,skipped:false,ds:0,di:0,dz:{}});
+const GOOD=['Верно! 🎉','Точно! ✅','Отлично! 🔥','Так держать! ✨','Супер! 💪'];
+
+function render(){ const it=ITEMS[idx], st=stOf(idx);
+  $('secTag').textContent=SECTIONS[it.sec]; $('stepNo').textContent=(idx+1)+' / '+ITEMS.length; $('bar').style.width=(idx/(ITEMS.length-1)*100)+'%';
+  const L=$('left'), R=$('right'); L.innerHTML=''; R.innerHTML='';
+  if(it.k==='th') renderTh(it,st,L); else if(it.k==='pair') renderPair(it,st,L,R); else if(it.k==='prop') renderProp(it,st,L,R); else if(it.k==='quiz') renderQuiz(it,st,L,R); else if(it.k==='task') renderTask(it,st,L); else renderEnd(L);
+  if(it.fig){ R.innerHTML='<div class="figbox2" id="fig"></div>'; if(typeof it.fig==='function') it.fig($('fig'),st); else $('fig').innerHTML=it.fig; $('fig').querySelectorAll('.fcap').forEach(x=>x.innerHTML=M(x.innerHTML)); }
+  footer(); }
+const gated=it=>it.k==='task'||it.k==='pair'||it.k==='prop'||it.k==='quiz';
+function starCount(){ return ITEMS.reduce((s,it,i)=>s+(gated(it)&&S[i]&&S[i].done&&!S[i].hu?1:0),0); }
+function footer(){ const it=ITEMS[idx], st=stOf(idx); if($('stars')) $('stars').textContent='⭐ '+starCount();
+  $('prevBtn').style.visibility=idx>0?'visible':'hidden';
+  $('skipBtn').style.display=gated(it)&&!st.done?'':'none';
+  $('nextBtn').style.visibility=it.k==='end'?'hidden':'visible';
+  $('nextBtn').disabled=gated(it)&&!st.done; }
+$('nextBtn').onclick=()=>{ if(idx<ITEMS.length-1){ idx++; render(); } };
+$('prevBtn').onclick=()=>{ if(idx>0){ idx--; render(); } };
+$('skipBtn').onclick=()=>{ stOf(idx).skipped=true; if(idx<ITEMS.length-1){ idx++; render(); } };
+const NOPE='Не то 🙂 Попробуй ещё раз.'; let HG=()=>'';
+const HB=st=>'';
+function hintBtn(get){ HG=get; }
+const NOPEH=()=>'Не то 🙂 Попробуй ещё раз.<br>💡 '+HG();
+function setHint(t,ok){ const h=$('hint'); if(!h) return; h.innerHTML=M(t||''); h.className='hint2'+(ok?' good':''); }
+
+/* ---- теория ---- */
+function renderTh(it,st,L){
+  L.innerHTML=`<span class="tag theory">📘 ${it.tagT||'Теория'}</span><div class="q">${it.title}</div><div class="txt">${M(it.html)}</div>${it.demo?'<div class="demo" id="demo"></div>':''}`;
+  if(it.demo) drawDemo(it,st);
+  if(it.viz){ const R=$('right'); R.innerHTML='<div class="figbox2 viz" id="viz"></div>'; it.viz($('viz'),st); } }
+function drawDemo(it,st){ const n=it.demo.length;
+  $('demo').innerHTML=`<div class="big mx" id="dshow">${M(it.demo[Math.max(0,st.ds-1)].f)}</div><div class="dcap">${st.ds?M(it.demo[st.ds-1].cap):M(it.demo0||'Нажми — посчитаем по шагам.')}</div>
+   <div class="inRow"><button class="btn primary" id="dNext" type="button" ${st.ds>=n?'disabled':''}>${st.ds===0?'Показать ▶':'Следующий шаг ▶'}</button>${st.ds?'<button class="btn" id="dRe" type="button">↺ Сначала</button>':''}<span class="stepNo">шаг ${st.ds} из ${n}</span></div>`;
+  if(!st.ds) $('dshow').innerHTML=M(it.demoStart||it.demo[0].f);
+  if(it.vizRe&&$('viz')) it.viz($('viz'),st);
+  $('dNext').onclick=()=>{ if(st.ds<n){ st.ds++; drawDemo(it,st); } };
+  if($('dRe')) $('dRe').onclick=()=>{ st.ds=0; drawDemo(it,st); }; }
+
+/* ---- найди пары сходственных сторон ---- */
+function renderPair(it,st,L,R){ st.pr=st.pr||[];
+  L.innerHTML=`<span class="tag practice">🖐 Найди пары</span><div class="q">${it.title}</div><div class="txt">${M(it.html)}</div><div class="plist mx" id="plist"></div><div class="hint2" id="hint"></div>`;
+  R.innerHTML='<div class="figbox2" id="fig"></div>'; drawPair(it,st); }
+function drawPair(it,st){ const d=it.pd, all=d.s1.concat(d.s2);
+  const pi=id=>st.pr.findIndex(p=>p[0]===id||p[1]===id);
+  let s=d.base;
+  all.forEach(x=>{ const k=pi(x.id), sel=st.sel===x.id; if(k>=0||sel) s+=`<line x1="${r1(x.a[0])}" y1="${r1(x.a[1])}" x2="${r1(x.b[0])}" y2="${r1(x.b[1])}" stroke="${k>=0?ACOL[k]:YEL}" stroke-width="7" stroke-linecap="round"/>`; });
+  s+=d.top||'';
+  all.forEach(x=>{ s+=`<line class="hit" data-id="${x.id}" x1="${r1(x.a[0])}" y1="${r1(x.a[1])}" x2="${r1(x.b[0])}" y2="${r1(x.b[1])}" stroke="transparent" stroke-width="24" stroke-linecap="round"/>`; });
+  $('fig').innerHTML=SVG(d.w,d.h,s)+'<div class="fcap">Нажми на сторону в одном треугольнике, потом — на её пару в другом.</div>';
+  $('plist').innerHTML=st.pr.map((p,i)=>`<span style="border-color:${ACOL[i]}">${p[0]} ↔ ${p[1]}</span>`).join('')+(st.done?`<div class="say good">✓ Все три пары найдены! ${st.errs?'Ошибок: '+st.errs+'.':'Без ошибок! 🔥'} ${M(it.after||'')}</div>`:'');
+  if(st.done) return;
+  $('fig').querySelectorAll('.hit').forEach(h=>h.onclick=()=>{ const id=h.dataset.id; if(pi(id)>=0) return;
+    const in1=x=>d.s1.some(y=>y.id===x);
+    if(!st.sel||in1(st.sel)===in1(id)){ st.sel=id; setHint(''); drawPair(it,st); return; }
+    const a=in1(st.sel)?st.sel:id, b=in1(st.sel)?id:st.sel;
+    if(d.ans[a]===b){ st.pr.push([a,b]); st.sel=null; if(st.pr.length===d.s1.length) st.done=true; drawPair(it,st); footer(); setHint(st.done?'':GOOD[st.pr.length%GOOD.length],true); }
+    else { st.errs++; const sa=st.sel; st.sel=null; drawPair(it,st); setHint(`Сторона <b>${a}</b> лежит против угла <b>${d.opp[a]}</b>. Найди в другом треугольнике угол с таким же числом дужек — пара для ${a} лежит против него.`); } }); }
+
+/* ---- собери пропорцию (перетаскивание) ---- */
+const PH=['Внизу под кусочком — боковая сторона, к которой он <b>прилегает</b> (у них общий конец).','Справа сверху — <b>второй кусочек</b> основания.','Внизу — боковая сторона, к которой прилегает <b>второй кусочек</b>.'];
+function renderProp(it,st,L,R){ st.di=st.di||0; if(!Array.isArray(st.dz)) st.dz=[];
+  const d=it.its[Math.min(st.di,it.its.length-1)];
+  const box=(i)=>st.dz[i]!=null?`<span class="slot ok">${st.dz[i]}</span>`:`<span class="slot" data-slot="${i}">&nbsp;</span>`;
+  let h=`<span class="tag practice">🖐 ${it.title}</span><div class="txt">${M(it.sub)}</div><div class="small">${it.its.length>1?'Чертёж '+(Math.min(st.di,it.its.length-1)+1)+' из '+it.its.length+'. ':''}${M(d.say||'')}</div>`;
+  if(!st.done){ h+=`<div class="prow"><span class="dfr"><span class="fx">${d.first}</span><i></i>${box(0)}</span><span>=</span><span class="dfr">${box(1)}<i></i>${box(2)}</span></div>
+    <div class="tiles">${shuffle(d.tiles,it.title+st.di).map(t=>`<span class="tile" data-v="${t}">${t}</span>`).join('')}</div>
+    <div class="small">Тащи отрезок мышкой в пустую клетку или нажми отрезок, потом клетку.</div>`; }
+  h+=`<div class="donel">${it.its.slice(0,st.di).map(x=>`<div>✓ ${M(`\f{${x.first}}{${x.ans[0]}} = \f{${x.ans[1]}}{${x.ans[2]}}`)}</div>`).join('')}</div>`;
+  if(st.done) h+=`<div class="say good">✓ Все пропорции собраны! ${st.errs?'Ошибок: '+st.errs+'.':'Без ошибок! 🔥'}</div>`;
+  h+='<div class="hint2" id="hint"></div>'; L.innerHTML=h;
+  R.innerHTML='<div class="figbox2" id="fig"></div>'; $('fig').innerHTML=d.fig; $('fig').querySelectorAll('.fcap').forEach(x=>x.innerHTML=M(x.innerHTML));
+  if(st.done) return;
+  st.dz.forEach(v=>{ const t=[...L.querySelectorAll('.tile')].find(x=>x.dataset.v===v&&!x.classList.contains('used')); if(t) t.classList.add('used'); });
+  let sel=null;
+  const drop=(t,s)=>{ const i=+s.dataset.slot;
+    if(t.dataset.v===d.ans[i]){ st.dz[i]=t.dataset.v; if(st.dz.filter(x=>x!=null).length===3){ st.di++; st.dz=[]; if(st.di>=it.its.length) st.done=true; }
+      renderProp(it,st,L,R); footer(); setHint(GOOD[(st.di+st.dz.length)%GOOD.length],true); }
+    else { st.errs++; s.classList.remove('no'); void s.offsetWidth; s.classList.add('no'); setHint(PH[i]); } };
+  L.querySelectorAll('.tile:not(.used)').forEach(t=>{
+    t.onpointerdown=e=>{ e.preventDefault(); const fly=t.cloneNode(true); fly.classList.add('fly'); document.body.appendChild(fly); let moved=false;
+      const mv=ev=>{ fly.style.left=ev.clientX+'px'; fly.style.top=ev.clientY+'px'; L.querySelectorAll('.slot').forEach(s=>s.classList.remove('hov')); const u=document.elementFromPoint(ev.clientX,ev.clientY), sl=u&&u.closest('.slot[data-slot]'); if(sl) sl.classList.add('hov'); };
+      mv(e); t.style.opacity=.35;
+      const move=ev=>{ moved=true; mv(ev); };
+      const up=ev=>{ document.removeEventListener('pointermove',move); document.removeEventListener('pointerup',up); fly.remove(); t.style.opacity='';
+        const u=document.elementFromPoint(ev.clientX,ev.clientY), sl=u&&u.closest('.slot[data-slot]'); if(sl) return drop(t,sl);
+        if(!moved||Math.hypot(ev.clientX-e.clientX,ev.clientY-e.clientY)<6){ L.querySelectorAll('.tile').forEach(x=>x.classList.remove('sel')); sel=t; t.classList.add('sel'); } };
+      document.addEventListener('pointermove',move); document.addEventListener('pointerup',up); }; });
+  L.querySelectorAll('.slot[data-slot]').forEach(s=>s.onclick=()=>{ if(sel) drop(sel,s); else setHint('Сначала возьми отрезок — нажми на него или тащи мышкой.'); }); }
+
+/* ---- тест: карточки с выбором ---- */
+function renderQuiz(it,st,L,R){ st.qi=st.qi||0; st.miss=st.miss||[]; const n=it.qs.length;
+  if(st.done){ const ok=n-st.miss.length;
+    L.innerHTML=`<span class="tag practice">🖐 ${it.title}</span><div class="q">Результат: ${ok} из ${n} с первой попытки ${ok===n?'🔥':ok>=n-2?'👍':'💪'}</div><div class="txt">${st.miss.length?'Ошибки были в вопросах: '+st.miss.map(i=>i+1).join(', ')+'. Вернись к теории (кнопка «← Назад») и посмотри на них ещё раз.':(it.okText||'Отлично, без единой ошибки!')}</div><div class="say good">✓ Тест пройден. Жми «Дальше →».</div>`;
+    R.innerHTML=''; return; }
+  const q=it.qs[st.qi];
+  L.innerHTML=`<span class="tag practice">🖐 ${it.title}</span><div class="small">Вопрос ${st.qi+1} из ${n}</div><div class="q" style="font-size:18px">${M(q.q||it.q)}</div><div class="chips mx" id="qch">${shuffle(q.o,it.title+st.qi+(q.seed||'')).map(o=>`<button class="chip" type="button" data-v="${attr(o)}">${M(o)}</button>`).join('')}</div>${HB(st)}<div class="hint2" id="hint"></div><div id="qnext"></div>`;
+  R.innerHTML='<div class="figbox2" id="fig"></div>'; if(typeof q.fig==='function') q.fig($('fig')); else $('fig').innerHTML=q.fig||''; $('fig').querySelectorAll('.fcap').forEach(x=>x.innerHTML=M(x.innerHTML));
+  let tried=false; hintBtn(()=>q.h||it.h||'Перечитай правило на экране теории.');
+  L.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{ if(c.dataset.v===q.o[0]){
+      L.querySelectorAll('.chip').forEach(x=>x.disabled=true); c.classList.add('okchip'); setHint(GOOD[st.qi%GOOD.length]+' '+(q.why||''),true);
+      $('qnext').innerHTML=`<button class="btn primary" id="qgo" type="button">${st.qi+1<n?'Следующий вопрос ▶':'Узнать результат ▶'}</button>`;
+      $('qgo').onclick=()=>{ st.qi++; if(st.qi>=n) st.done=true; renderQuiz(it,st,L,R); footer(); }; }
+    else { st.errs++; if(!tried){ tried=true; st.miss.push(st.qi); } c.classList.remove('no'); void c.offsetWidth; c.classList.add('no'); setHint(NOPEH()); } }); }
+
+/* ---- живой чертёж: тяни вершину ---- */
+function dragPoint(svg,el,onMove){ el.onpointerdown=e=>{ e.preventDefault(); el.setPointerCapture(e.pointerId);
+  const mv=ev=>{ const p=svg.createSVGPoint(); p.x=ev.clientX; p.y=ev.clientY; const q=p.matrixTransform(svg.getScreenCTM().inverse()); onMove(q.x,q.y); };
+  el.onpointermove=mv; el.onpointerup=()=>{ el.onpointermove=null; }; }; }
+
+/* ---- задача из учебника: тетрадь ---- */
+function flat(it){ const out=[]; it.parts.forEach((p,pi)=>p.L.forEach((ln,j)=>out.push(Object.assign({},ln,{id:pi+'_'+j,pi,pre:j===0&&it.parts.length>1?(p.lb||'абвгдежз'[pi])+') ':''})))); return out; }
+function advance(it,st){ const F=flat(it); st.k++; st.bi=0; while(st.k<F.length&&F[st.k].a!=null) st.k++; if(st.k>=F.length){ st.done=true; st.k=F.length; } }
+function renderTask(it,st,L){
+  if(st.k<0) advance(it,st);
+  L.innerHTML=`<div class="cond"><span class="tag task">★ ${it.no}</span> ${M(it.cond)}<div class="parts mx" id="parts" style="--pc:${it.pc||Math.min(3,it.parts.length)}"></div></div><div class="nb mx" id="nb"></div><div class="panel" id="panel"></div>`;
+  refresh(); }
+function refresh(){ const it=ITEMS[idx], st=stOf(idx); if(it.figRe&&$('fig')) it.fig($('fig'),st); drawParts(it,st); drawNB(it,st); drawPanel(it,st); footer(); }
+function drawParts(it,st){ if(it.parts.length<2){ $('parts').style.display='none'; return; } const F=flat(it), cp=st.done?-1:F[st.k].pi;
+  $('parts').innerHTML=it.parts.map((p,i)=>{ const ok=st.done||i<cp; return `<div class="${i===cp?'cur':ok?'ok':''}">${ok?'✓ ':''}${p.lb||'абвгдежз'[i]}) ${M(p.e)}</div>`; }).join(''); }
+function lineHTML(l,st,cur){
+  if(l.a!=null) return l.pre+M(l.a);
+  const vals=st.vals[l.id]||[]; let j=0;
+  const h=M(l.t).replace(/□/g,()=>{ const v=vals[j], me=j++; return v!=null?`<span class="bk f">${M(v)}</span>`:(cur&&st.bi===me?'<span class="bk cur">?</span>':'<span class="bk">&nbsp;</span>'); });
+  return l.pre+h; }
+function drawNB(it,st){ const F=flat(it), nb=$('nb'); let h='';
+  for(let i=0;i<=st.k&&i<F.length;i++){ const l=F[i], cur=i===st.k&&!st.done;
+    if(l.pre&&i>0) h+='<div class="nl"></div>';
+    if(l.gap&&i>0) h+='<div class="nl"></div>';
+    h+=`<div class="nl${cur?' cur':''}${(!cur&&l.a==null)?' ok':''}"${cur?' id="curLine"':''}>${lineHTML(l,st,cur)}</div>`; }
+  nb.innerHTML=h; const c=$('curLine');
+  if(c){ const top=c.offsetTop, bot=top+c.offsetHeight; if(bot>nb.scrollTop+nb.clientHeight-8) nb.scrollTop=bot-nb.clientHeight+30; else if(top<nb.scrollTop) nb.scrollTop=top-8; }
+  else nb.scrollTop=nb.scrollHeight; }
+function drawPanel(it,st){ const P=$('panel'), F=flat(it);
+  if(st.done){ P.innerHTML=`<div class="say good">✓ Номер решён! ${st.errs?'Ошибок: '+st.errs+'.':'Без ошибок! 🔥'} Жми «Дальше →».</div>`; return; }
+  const l=F[st.k], b=l.b[st.bi]; let h;
+  if(b.o) h=`<div class="say">${M(b.q||'Что вписать в пропуск?')}</div><div class="chips mx">${shuffle(b.o,it.no+l.id+st.bi+(b.seed||'')).map(o=>`<button class="chip" type="button" data-v="${attr(o)}">${M(o)}</button>`).join('')}</div>`;
+  else if(b.r) h=`<div class="say">${M(b.q||'Ответ с корнем: слева — число перед корнем, справа — число под корнем. Если перед корнем ничего нет, левую клетку оставь пустой.')}</div><div class="inRow"><input class="inp sm" id="an1" autocomplete="off"><span class="rsg">√</span><input class="inp sm" id="an2" autocomplete="off"><button class="btn primary" id="chk" type="button">Проверить</button></div>`;
+  else if(b.mx) h=`<div class="say">${M(b.q||'Впиши смешанное число: слева целая часть, справа дробь. Дробную часть сократи.')}</div><div class="inRow"><input class="inp sm" id="an0" autocomplete="off"><span class="frIn"><input class="inp" id="an1" autocomplete="off"><span class="frBar"></span><input class="inp" id="an2" autocomplete="off"></span><button class="btn primary" id="chk" type="button">Проверить</button></div>`;
+  else if(b.fr) h=`<div class="say">${M(b.q||'Впиши дробью: сверху числитель, снизу знаменатель. Сокращай до конца.')}</div><div class="inRow"><span class="frIn"><input class="inp" id="an1" inputmode="text" autocomplete="off"><span class="frBar"></span><input class="inp" id="an2" inputmode="numeric" autocomplete="off"></span><button class="btn primary" id="chk" type="button">Проверить</button></div>`;
+  else h=`<div class="say">${M(b.q||'Впиши число:')}</div><div class="inRow"><input class="inp" id="ans" autocomplete="off" inputmode="text"><button class="btn primary" id="chk" type="button">Проверить</button><span class="small">дробь можно так: 1/8, минус — обычный «-»</span></div>`;
+  h+=HB(st)+'<div class="hint2" id="hint"></div>'; P.innerHTML=h; hintBtn(()=>b.h||it.h||'Перечитай правило на экране теории.');
+  const wrong=(els,msg)=>{ st.errs++; els.forEach(x=>{ x.classList.remove('no'); void x.offsetWidth; x.classList.add('no'); }); setHint(msg||NOPEH()); };
+  if(b.o){ P.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{ if(c.dataset.v===b.o[0]) fillBlank(it,st,l,b.o[0]); else wrong([c],null); }); return; }
+  if(b.r){ const i1=$('an1'), i2=$('an2'); const chk=()=>{ const k=i1.value.trim()===''?1:num(i1.value), m=num(i2.value); if(!isFinite(k)||!isFinite(m)) return;
+      const [a,c]=b.r; if(Math.abs(k-a)<1e-9&&Math.abs(m-c)<1e-9) return fillBlank(it,st,l,(a===1?'':fmtNum(a))+'√'+c);
+      if(Math.abs(k*k*m-a*a*c)<1e-9) return wrong([i1,i2],'Значение верное, но вынеси множитель из-под корня до конца (например, √{8} = √{4 · 2} = 2√2).');
+      wrong([i1,i2]); };
+    $('chk').onclick=chk; [i1,i2].forEach(x=>x.onkeydown=ev=>{ if(ev.key==='Enter') chk(); }); i1.focus({preventScroll:true}); return; }
+  if(b.mx){ const i0=$('an0'), i1=$('an1'), i2=$('an2'); const chk=()=>{ const w=i0.value.trim()===''?0:num(i0.value), p=num(i1.value), q=num(i2.value); if(!isFinite(w)||!isFinite(p)||!isFinite(q)||!q) return;
+      const [W,a,c]=b.mx; if(w===W&&p===a&&q===c) return fillBlank(it,st,l,W+' '+a+'/'+c);
+      if(Math.abs(w+p/q-(W+a/c))<1e-9) return wrong([i0,i1,i2],p>=q?'Значение верное, но выдели целую часть: дробная часть должна быть правильной дробью.':'Значение верное, но дробную часть можно сократить.');
+      wrong([i0,i1,i2]); };
+    $('chk').onclick=chk; [i0,i1,i2].forEach(x=>x.onkeydown=ev=>{ if(ev.key==='Enter') chk(); }); i0.focus({preventScroll:true}); return; }
+  if(b.fr){ const i1=$('an1'), i2=$('an2'); const chk=()=>{ const p=num(i1.value), q=num(i2.value); if(!isFinite(p)||!isFinite(q)||!q) return;
+      const [a,c]=b.fr; if(p===a&&q===c) return fillBlank(it,st,l,fmtFr(b.fr));
+      if(Math.abs(p/q-a/c)<1e-9) return wrong([i1,i2],gcd(a,c)===1?'Значение верное, но дробь можно сократить. Запиши несократимую дробь.':'Дробь равна нужной, но знаменатель должен быть '+c+'.');
+      if(Math.abs(p/q+a/c)<1e-9) return wrong([i1,i2],'Почти! Проверь знак.');
+      wrong([i1,i2]); };
+    $('chk').onclick=chk; [i1,i2].forEach(x=>x.onkeydown=e=>{ if(e.key==='Enter') chk(); }); i1.focus({preventScroll:true}); return; }
+  const inp=$('ans'); const chk=()=>{ const x=num(inp.value); if(!isFinite(x)) return; if(Math.abs(x-b.n)<1e-9) fillBlank(it,st,l,fmtNum(b.n)); else wrong([inp],Math.abs(x+b.n)<1e-9&&b.n!==0?'Почти! Проверь знак.':null); };
+  $('chk').onclick=chk; inp.onkeydown=e=>{ if(e.key==='Enter') chk(); }; inp.focus({preventScroll:true}); }
+function fillBlank(it,st,l,v){ (st.vals[l.id]=st.vals[l.id]||[])[st.bi]=v; st.bi++; if(st.bi>=l.b.length) advance(it,st); refresh(); setHint(GOOD[Math.floor(Math.random()*GOOD.length)],true); }
+
+/* ---- итог и отчёт ---- */
+function repRows(){ return ITEMS.map((it,i)=>[it,i]).filter(([it])=>gated(it)).map(([it,i])=>{ const st=S[i]||{};
+  const status=st.done?'решено':st.skipped?'пропущено':(st.k>=0||st.di>0||(st.dz&&Object.keys(st.dz).length))?'не дорешано':'не открыто';
+  return {name:it.k==='task'?it.no+' — '+it.short:it.title, status, errs:st.errs||0, ok:!!st.done, star:!!st.done&&!st.hu, hu:!!st.hu}; }); }
+function reportText(){ const r=repRows(); return [`Урок: ${LESSON}`,'Имя: '+(studentName||'—'),
+  `Решено: ${r.filter(x=>x.ok).length} из ${r.length}; пропущено: ${r.filter(x=>x.status==='пропущено').length}; ошибок всего: ${r.reduce((s,x)=>s+x.errs,0)}`,
+  ...r.map(x=>`${x.name}: ${x.status}, ошибок ${x.errs}`)].join('\n'); }
+function renderEnd(L){ const r=repRows();
+  L.innerHTML=`<div class="end">🎉 Урок пройден!</div><div class="rep"><div class="rrow"><label>Имя: <input class="rIn" id="rName" placeholder="напиши имя" value="${attr(studentName)}"></label></div>
+  <div class="rstats"><span>✅ Решено: ${r.filter(x=>x.ok).length} из ${r.length}</span><span>↷ Пропущено: ${r.filter(x=>x.status==='пропущено').length}</span><span>✗ Ошибок: ${r.reduce((s,x)=>s+x.errs,0)}</span></div>
+  <table class="rtab">${r.map(x=>`<tr><td>${x.name}</td><td class="${x.ok?'ok':x.status==='пропущено'?'skip':'bad'}">${x.status}</td><td>ошибок: ${x.errs}</td></tr>`).join('')}</table>
+  <div class="rrow"><button class="btn primary" id="copyRep" type="button">📋 Скопировать отчёт</button><span class="hint" id="copyMsg">Скопируй отчёт и отправь его учителю или сделай скриншот этого экрана.</span></div></div>`;
+  $('rName').oninput=e=>studentName=e.target.value;
+  $('copyRep').onclick=()=>{ const txt=reportText(), ok=()=>$('copyMsg').textContent='Скопировано ✓';
+    const fb=()=>{ const ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');}catch(e){} ta.remove(); ok(); };
+    if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok,fb); else fb(); }; }
+
+/* ---- меню ---- */
+$('menuBtn').onclick=()=>{ let h='',last=-1;
+  ITEMS.forEach((it,i)=>{ if(it.sec!==last){ h+=`<div class="mSec">${SECTIONS[it.sec]}</div>`; last=it.sec; } const st=S[i];
+    const name=it.k==='th'?'📘 '+it.title:(it.k==='pair'||it.k==='prop'||it.k==='quiz')?'🖐 '+it.title:it.k==='task'?'★ '+it.no+' — '+it.short:'🎉 Итог';
+    h+=`<button class="mItem" type="button" data-i="${i}">${i+1}. ${name}${st&&st.done?' ✅':st&&st.skipped?' ↷':''}</button>`; });
+  $('menuList').innerHTML=h; $('menuList').querySelectorAll('.mItem').forEach(b=>b.onclick=()=>{ idx=+b.dataset.i; $('menu').classList.remove('show'); render(); });
+  $('menu').classList.add('show'); };
+$('menuClose').onclick=()=>$('menu').classList.remove('show');
+
+/* ---- черновик ---- */
+const pad=$('pad'), ctx=pad.getContext('2d'); let color='#241B3A', erasing=false, drawing=false, last=null;
+function sizePad(){ const r=pad.getBoundingClientRect(); const img=pad.width?ctx.getImageData(0,0,pad.width,pad.height):null; pad.width=r.width; pad.height=r.height; if(img) ctx.putImageData(img,0,0); }
+sizePad(); window.addEventListener('resize',sizePad);
+document.querySelectorAll('.dot').forEach(d=>d.onclick=()=>{ document.querySelectorAll('.dot').forEach(x=>x.classList.remove('on')); d.classList.add('on'); color=d.dataset.c; erasing=false; $('eraser').classList.remove('yel'); });
+$('eraser').onclick=()=>{ erasing=!erasing; $('eraser').classList.toggle('yel',erasing); };
+$('clearPad').onclick=()=>ctx.clearRect(0,0,pad.width,pad.height);
+const pos=e=>{ const r=pad.getBoundingClientRect(); return [e.clientX-r.left,e.clientY-r.top]; };
+pad.onpointerdown=e=>{ drawing=true; last=pos(e); pad.setPointerCapture(e.pointerId); };
+pad.onpointermove=e=>{ if(!drawing) return; const p=pos(e); ctx.lineCap='round'; ctx.lineJoin='round';
+  ctx.globalCompositeOperation=erasing?'destination-out':'source-over'; ctx.strokeStyle=color; ctx.lineWidth=erasing?22:3;
+  ctx.beginPath(); ctx.moveTo(last[0],last[1]); ctx.lineTo(p[0],p[1]); ctx.stroke(); last=p; };
+pad.onpointerup=()=>{ drawing=false; };
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') $('menu').classList.remove('show'); });
+
+render();
+
+</script>
+</body>
+</html>

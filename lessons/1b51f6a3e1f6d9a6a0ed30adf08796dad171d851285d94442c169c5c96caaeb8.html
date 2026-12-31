@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Признаки подобия треугольников · 8 класс</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{ --pink:#FF3EA5; --pink-deep:#E01E85; --yellow:#FFE24B; --yellow-deep:#FFC629; --yelL:#FFF6C2; --pinkL:#FFE3F2; --cream:#FFF3F8; --ink:#241B3A; --ink-soft:#7A6E8C; --good:#2FAE64; --good-bg:#E4F8EB; --bad:#FF5D5D; --bad-bg:#FFEAEA; --teal:#22B8A8; --purple:#8C6BFF; --pen:#1d3c8f; }
+*{ box-sizing:border-box; }
+html,body{ margin:0; height:100%; }
+body{ font-family:'Space Grotesk',sans-serif; color:var(--ink); overflow:hidden; min-height:100vh;
+  background: radial-gradient(circle at 8% 4%, rgba(255,226,75,.55) 0, transparent 40%), radial-gradient(circle at 96% 8%, rgba(140,107,255,.28) 0, transparent 40%), radial-gradient(circle at 88% 96%, rgba(34,184,168,.25) 0, transparent 42%), linear-gradient(135deg,#FFE3F2 0%,#FFF3F8 100%); }
+.shell{ max-width:1640px; margin:0 auto; height:100vh; max-height:820px; padding:10px 12px; display:flex; gap:12px; }
+.wrap{ flex:1; min-width:0; height:100%; display:flex; flex-direction:column; gap:8px; }
+header{ display:flex; align-items:center; gap:12px; }
+.avatar{ width:48px; height:48px; border-radius:50%; border:3px solid var(--pink-deep); object-fit:cover; box-shadow:0 2px 0 rgba(36,27,58,.15); flex:none; }
+header h1{ font-size:18px; margin:0 0 3px; font-weight:800; line-height:1.1; }
+.handle{ display:inline-block; font-size:12px; font-weight:700; color:#fff; background:var(--pink); padding:2px 10px; border-radius:20px; text-decoration:none; border:1.5px solid var(--ink); }
+.hdrRight{ margin-left:auto; display:flex; gap:8px; }
+.topbar{ display:flex; align-items:center; gap:10px; font-size:12.5px; font-weight:700; }
+.secTag{ font-size:12.5px; font-weight:800; background:var(--yellow); padding:4px 12px; border-radius:20px; border:2px solid var(--ink); white-space:nowrap; }
+.stepNo{ font-family:'JetBrains Mono',monospace; color:var(--ink-soft); white-space:nowrap; font-size:12.5px; }
+.bar{ flex:1; height:12px; border:2px solid var(--ink); border-radius:10px; background:#fff; overflow:hidden; }
+.bar>div{ height:100%; width:0; background:linear-gradient(90deg,var(--pink),var(--yellow-deep)); transition:width .3s; }
+.btn{ font:inherit; font-weight:800; font-size:14px; border:2.5px solid var(--ink); background:#fff; border-radius:14px; padding:7px 13px; cursor:pointer; box-shadow:3px 3px 0 rgba(36,27,58,.2); color:var(--ink); }
+.btn:active{ transform:translate(2px,2px); box-shadow:1px 1px 0 rgba(36,27,58,.2); }
+.btn.primary{ background:var(--pink); color:#fff; }
+.btn.yel{ background:var(--yellow); }
+.btn[disabled]{ opacity:.45; cursor:default; }
+.btn.mini{ font-size:12px; padding:2px 9px; border-width:2px; border-radius:9px; box-shadow:none; }
+.card{ flex:1; min-height:0; background:#fff; border:3px solid var(--ink); border-radius:22px; box-shadow:6px 6px 0 rgba(36,27,58,.2); padding:14px 16px; display:flex; gap:14px; }
+.left{ flex:1.5; min-width:0; display:flex; flex-direction:column; gap:8px; overflow:auto; }
+.right{ flex:1; min-width:0; display:flex; flex-direction:column; }
+.right:empty{ display:none; }
+.tag{ align-self:flex-start; display:inline-block; font-size:12px; font-weight:800; color:var(--ink); border:2px solid var(--ink); border-radius:999px; padding:1px 10px; }
+.tag.theory{ background:var(--yelL); } .tag.practice{ background:var(--pinkL); } .tag.task{ background:var(--yellow); }
+.q{ font-size:21px; font-weight:800; line-height:1.25; }
+.txt{ font-size:15.5px; line-height:1.42; }
+.txt p{ margin:0 0 7px; }
+.v{ color:var(--pink-deep); font-weight:700; background:var(--pinkL); border-radius:5px; padding:0 2px; }
+.rule{ background:var(--yelL); border:2px dashed var(--ink); border-radius:12px; padding:9px 12px; font-weight:700; font-size:17px; line-height:1.35; margin:4px 0 6px; }
+.facts{ margin:0; padding-left:20px; } .facts li{ margin-bottom:6px; }
+.demo{ display:flex; flex-direction:column; gap:8px; }
+.fr{ display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; line-height:1.05; margin:0 2px; font-size:.82em; }
+.fr>span{ padding:0 2px; } .fr>span:last-child{ border-top:1.6px solid currentColor; }
+.nl .fr{ font-size:.78em; line-height:.95; }
+.frIn{ display:inline-flex; flex-direction:column; align-items:center; gap:3px; } .frIn .inp{ width:70px; text-align:center; padding:2px 6px; } .frBar{ display:block; width:84px; height:3px; background:var(--ink); border-radius:2px; }
+.signs{ display:grid; grid-template-columns:repeat(3,1fr); gap:6px; }
+.signs>div{ background:#fff; border:2px solid var(--ink); border-radius:10px; padding:4px 8px; font-size:13px; line-height:1.25; }
+.signs b{ display:block; font-size:20px; color:var(--pink); }
+.signs i{ display:block; font-style:normal; font-weight:700; margin-top:2px; }
+/* математика */
+.mx sup{ font-size:.62em; }
+.rt{ display:inline-flex; align-items:baseline; white-space:nowrap; } .rt>.ri{ position:relative; top:-1em; margin-right:-.32em; font-size:.5em; } .rt>.rs{ font-size:1.25em; line-height:1; transform:scaleY(1.04); transform-origin:bottom; } .rt>.ov{ border-top:.065em solid currentColor; padding:.02em .1em 0; margin-left:-.04em; }
+sup .fr{ font-size:.95em; }
+.nc{ border:2.5px solid var(--yellow-deep); background:var(--yelL); border-radius:999px; padding:0 .18em; }
+.cm{ color:var(--pink-deep); font-weight:800; } .cn{ color:var(--teal); font-weight:800; }
+.big{ font-size:44px; font-weight:700; line-height:1.4; text-align:center; }
+.rcard{ background:var(--yelL); border:2px dashed var(--ink); border-radius:16px; padding:10px 14px; font-size:30px; font-weight:700; text-align:center; }
+.rnote{ display:flex; gap:10px; justify-content:center; flex-wrap:wrap; font-size:15px; font-weight:700; margin-top:6px; } .rnote>span{ border:2px solid var(--ink); border-radius:999px; padding:2px 10px; background:#fff; }
+.parts{ display:grid; grid-template-columns:repeat(var(--pc,3),auto); gap:4px 14px; justify-content:start; margin-top:6px; font-size:19px; }
+.parts>div{ padding:1px 8px; border-radius:8px; } .parts>div.cur{ background:var(--yellow); font-weight:700; } .parts>div.ok{ color:var(--good); }
+.cond{ font-size:16px !important; }
+/* перетаскивание */
+.drow{ border-radius:16px; padding:6px 12px; display:flex; align-items:center; gap:18px; justify-content:center; }
+.drow.cur{ background:var(--yelL); border:2px dashed var(--ink); padding:14px 12px; } .drow.done{ font-size:24px; color:var(--good); }
+.drow.cur{ font-size:64px; padding:18px 12px 10px; } .drow sup{ font-size:.66em; } .drow .rt>.ri{ font-size:.6em; top:-.75em; margin-right:-.15em; } .drow .tile, .drow .slot{ font-size:1em; } .drow .dfr{ gap:4px; }
+.drow .arr{ font-size:34px; color:var(--ink-soft); }
+.tile{ display:inline-block; min-width:1.1em; text-align:center; padding:0 .12em; border:3px solid var(--ink); border-radius:12px; background:var(--yellow); cursor:grab; touch-action:none; user-select:none; box-shadow:2px 2px 0 rgba(36,27,58,.2); line-height:1.15; }
+.tile.ghost{ background:#fff; border-style:dashed; color:var(--ink-soft); }
+.tile.used{ visibility:hidden; } .tile.sel{ outline:4px solid var(--pink); }
+.tile.fly{ position:fixed; z-index:50; pointer-events:none; cursor:grabbing; transform:translate(-50%,-50%) scale(1.08); }
+.slot{ display:inline-block; min-width:1.2em; min-height:1.1em; border:3px dashed var(--ink); border-radius:12px; background:#fff; vertical-align:middle; line-height:1.1; text-align:center; }
+.slot.hov{ background:var(--pinkL); border-color:var(--pink); } .slot.ok{ border:3px solid var(--good); background:var(--good-bg); } .slot.no{ border-color:var(--bad); background:var(--bad-bg); animation:shake .3s; }
+.dfr{ display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; gap:2px; } .dfr>i{ display:block; width:100%; min-width:1.6em; height:.09em; background:currentColor; border-radius:2px; }
+.dcap{ font-size:17px; font-weight:700; line-height:1.35; background:var(--yelL); border:2px dashed var(--ink); border-radius:12px; padding:8px 12px; min-height:46px; }
+.cheat{ display:grid; grid-template-columns:1fr 1fr; gap:8px; } .cheat>div{ background:var(--yelL); border:2px solid var(--ink); border-radius:12px; padding:8px 10px; font-size:15.5px; line-height:1.3; }
+.dsteps{ margin:0; padding-left:22px; font-size:15px; line-height:1.38; display:flex; flex-direction:column; gap:4px; }
+.dsteps li{ padding:3px 7px; border-radius:9px; color:var(--ink-soft); }
+.dsteps li.cur{ background:var(--yelL); border:2px dashed var(--ink); color:var(--ink); font-weight:600; }
+.inRow{ display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+.inp{ font:inherit; font-family:'JetBrains Mono',monospace; font-size:17px; font-weight:700; width:130px; border:2.5px solid var(--ink); border-radius:12px; background:#fff; padding:5px 10px; outline:none; }
+.inp:focus{ border-color:var(--pink); }
+.inp.no{ border-color:var(--bad); background:var(--bad-bg); animation:shake .3s; }
+@keyframes shake{ 25%{transform:translateX(-5px)} 75%{transform:translateX(5px)} }
+.cond{ font-size:14px; line-height:1.42; background:var(--cream); border:2px dashed var(--ink); border-radius:14px; padding:8px 11px; flex:none; }
+.spr{ font-size:13px; color:var(--ink-soft); margin-top:3px; font-family:'JetBrains Mono',monospace; }
+/* тетрадь */
+.nb{ flex:1; min-height:120px; overflow:auto; position:relative; border:2px solid var(--ink); border-radius:14px; background-color:#fff;
+  background-image:linear-gradient(90deg,transparent 33px,rgba(255,62,165,.55) 33px,rgba(255,62,165,.55) 35px,transparent 35px),linear-gradient(rgba(70,130,200,.17) 1px,transparent 1px),linear-gradient(90deg,rgba(70,130,200,.17) 1px,transparent 1px);
+  background-size:100% 100%,26px 26px,26px 26px; background-attachment:local;
+  padding:3px 10px 14px 42px; font-family:'Caveat','Segoe Print','Comic Sans MS',cursive; font-size:24px; line-height:26px; color:var(--pen); }
+.nl{ position:relative; padding:0 6px; border-radius:6px; min-height:26px; }
+.nl.h{ font-weight:700; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; }
+.nl.cur{ background:rgba(255,226,75,.55); }
+.nl.ok::before{ content:'✓'; position:absolute; left:-30px; top:0; font:800 15px 'Space Grotesk',sans-serif; color:var(--good); }
+.bk{ display:inline-block; min-width:44px; padding:0 4px; border-bottom:2px solid var(--pen); text-align:center; line-height:23px; }
+.bk.cur{ background:var(--yellow); border-radius:6px 6px 0 0; border-bottom:3px solid var(--pink-deep); color:var(--pink-deep); font-weight:700; }
+.bk.f{ color:var(--pink-deep); font-weight:700; border-bottom-color:transparent; }
+.wait{ color:#8b93a8; }
+.u{ text-decoration:underline; text-underline-offset:3px; }
+.cl{ margin:0; padding-left:26px; }
+/* панель ответа */
+.panel{ flex:none; border:2px solid var(--ink); border-radius:14px; background:var(--cream); padding:8px 10px; display:flex; flex-direction:column; gap:7px; }
+.say{ font-weight:700; font-size:15px; line-height:1.32; }
+.say.good{ color:var(--good); font-size:16px; }
+.small{ font-size:13.5px; color:var(--ink-soft); line-height:1.3; }
+.alt{ font-size:14px; line-height:1.35; }
+.chips{ display:flex; flex-wrap:wrap; gap:7px; }
+.chip{ font:inherit; font-weight:700; font-size:14.5px; line-height:1.25; border:2.5px solid var(--ink); background:#fff; border-radius:12px; padding:5px 11px; cursor:pointer; box-shadow:2px 2px 0 rgba(36,27,58,.18); color:var(--ink); text-align:left; }
+.chip:hover{ background:var(--yelL); }
+.chip.no{ background:var(--bad-bg); border-color:var(--bad); animation:shake .3s; }
+.cards .chip{ background:#fff; border-style:dashed; }
+.selRow{ font-size:14px; display:flex; gap:8px; align-items:center; }
+.hint2{ font-size:14px; line-height:1.35; color:#7a2a00; background:#FFF1D6; border-radius:10px; padding:5px 9px; }
+.hint2.good{ color:var(--good); background:var(--good-bg); }
+.hint2:empty{ display:none; }
+.qz{ border-radius:14px; padding:8px 11px; display:flex; flex-direction:column; gap:7px; }
+.qz.cur{ background:var(--yelL); border:2px dashed var(--ink); }
+.qz.done{ opacity:.85; }
+.qq{ font-weight:700; font-size:16px; line-height:1.3; }
+.qa{ color:var(--good); font-weight:700; }
+/* чертёж */
+.figbox{ flex:1; min-height:0; position:relative; border:2px solid var(--ink); border-radius:16px; background:#fffdf8; overflow:hidden; }
+.figbox canvas{ position:absolute; left:0; top:0; width:100%; height:calc(100% - 20px); touch-action:none; cursor:grab; }
+.figtools{ position:absolute; right:8px; top:8px; display:flex; gap:5px; }
+.figtools .btn{ padding:1px 9px; font-size:15px; box-shadow:none; border-width:2px; border-radius:10px; }
+.fighint{ position:absolute; left:0; right:0; bottom:3px; font-size:11.5px; color:var(--ink-soft); text-align:center; }
+/* чертежи */
+.figbox2{ flex:1; min-height:0; border:2px solid var(--ink); border-radius:16px; background:#fffdf8; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; padding:8px; overflow:auto; }
+.gfig{ user-select:none; touch-action:none; width:100%; max-height:100%; flex:1 1 auto; min-height:0; }
+.gfig .vl{ font:italic 700 20px 'Times New Roman',serif; text-anchor:middle; fill:var(--ink); }
+.gfig .sl{ font:700 15px 'Space Grotesk',sans-serif; text-anchor:middle; fill:#7a2a00; }
+.gfig .av{ font:700 13px 'Space Grotesk',sans-serif; text-anchor:middle; fill:var(--pink-deep); }
+.gfig .md{ font:700 15px 'Space Grotesk',sans-serif; text-anchor:middle; fill:var(--ink); }
+.gfig .hit{ cursor:pointer; } .gfig .hit:hover{ stroke:rgba(255,198,41,.45); }
+.fcap{ font-size:14px; font-weight:600; line-height:1.3; text-align:center; color:var(--ink-soft); flex:none; }
+.ctl{ display:flex; gap:14px; flex-wrap:wrap; justify-content:center; font-weight:700; font-size:15px; flex:none; }
+.ctl label{ display:flex; gap:6px; align-items:center; } .ctl input[type=range]{ width:150px; accent-color:var(--pink); }
+.vbox{ background:var(--yelL); border:2px dashed var(--ink); border-radius:12px; padding:6px 12px; font-size:17px; font-weight:600; text-align:center; line-height:1.5; flex:none; }
+.chip.okchip{ background:var(--good-bg); border-color:var(--good); }
+.cmp{ border-collapse:collapse; width:100%; font-size:14.5px; line-height:1.3; margin:4px 0 8px; } .cmp td,.cmp th{ border:2px solid var(--ink); padding:5px 8px; text-align:left; vertical-align:top; } .cmp th{ background:var(--yellow); }
+.okc{ color:var(--good); } .noc{ color:var(--bad); }
+.plist{ display:flex; gap:8px; flex-wrap:wrap; font-size:20px; font-weight:800; } .plist>span{ border:3px solid; border-radius:12px; padding:2px 12px; background:#fff; }
+.plist .say{ flex-basis:100%; }
+.prow{ display:flex; align-items:center; justify-content:center; gap:16px; font-size:40px; font-weight:800; background:var(--yelL); border:2px dashed var(--ink); border-radius:16px; padding:10px; }
+.prow .dfr{ gap:6px; } .prow .dfr>i{ height:4px; min-width:2.4em; } .prow .fx{ color:var(--pink-deep); }
+.prow .slot{ min-width:2.4em; min-height:1.15em; font-size:1em; }
+.tiles{ display:flex; gap:14px; justify-content:center; font-size:30px; font-weight:800; }
+.tile{ padding:0 .25em; }
+.tile.fly{ font-size:30px; font-weight:800; }
+.donel{ font-size:20px; color:var(--good); display:flex; gap:22px; flex-wrap:wrap; }
+.gfig .hd{ cursor:grab; }
+footer{ display:flex; gap:8px; align-items:center; }
+footer .sp{ flex:1; }
+.menu{ position:fixed; inset:0; background:rgba(36,27,58,.45); display:none; align-items:center; justify-content:center; z-index:20; }
+.menu.show{ display:flex; }
+.menuBox{ background:#fff; border:3px solid var(--ink); border-radius:22px; width:min(820px,94vw); max-height:86vh; overflow:auto; padding:14px; box-shadow:6px 6px 0 rgba(36,27,58,.2); }
+.menuHead{ display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
+.mItem{ display:block; width:100%; text-align:left; font:inherit; font-size:14px; border:none; background:none; padding:4px 8px; border-radius:9px; cursor:pointer; color:var(--ink); }
+.mItem:hover{ background:var(--yelL); }
+.mSec{ font-weight:800; margin:8px 0 2px; color:var(--pink-deep); }
+.draft{ width:300px; flex:none; display:flex; flex-direction:column; background:#fff; border:3px solid var(--ink); border-radius:22px; overflow:hidden; box-shadow:6px 6px 0 rgba(36,27,58,.2); }
+.draftBar{ display:flex; gap:7px; align-items:center; flex-wrap:wrap; padding:7px 10px; border-bottom:2px solid var(--ink); background:var(--yellow); font-weight:800; font-size:14px; }
+.draftBar .btn{ font-size:13px; padding:4px 11px; border-radius:999px; box-shadow:none; border-width:2px; }
+.dot{ width:28px; height:28px; border-radius:50%; border:3px solid #fff; outline:2px solid var(--ink); cursor:pointer; }
+.dot.on{ outline:4px solid var(--ink); }
+#pad{ flex:1; min-height:0; width:100%; touch-action:none; cursor:crosshair; background-color:#fff;
+  background-image:linear-gradient(rgba(34,184,168,.3) 1px,transparent 1px),linear-gradient(90deg,rgba(34,184,168,.3) 1px,transparent 1px); background-size:24px 24px; }
+.end{ font-size:30px; font-weight:800; }
+.rep{ background:#fff; border:2px solid var(--ink); border-radius:14px; padding:10px 12px; width:100%; font-size:14px; }
+.rstats{ display:flex; gap:18px; font-weight:700; margin:6px 0; font-size:15px; flex-wrap:wrap; }
+.rtab{ width:100%; border-collapse:collapse; font-size:13px; }
+.rtab td{ border-bottom:1px dashed rgba(36,27,58,.25); padding:2px 5px; }
+.rtab td.bad{ color:var(--bad); font-weight:700; } .rtab td.ok{ color:var(--good); font-weight:700; } .rtab td.skip{ color:#8a6d00; font-weight:700; }
+.rIn{ font:inherit; border:2px solid var(--ink); border-radius:10px; padding:3px 8px; width:220px; }
+.rrow{ display:flex; gap:10px; align-items:center; margin:6px 0; flex-wrap:wrap; }
+.rrow label{ display:flex; gap:8px; align-items:center; font-weight:700; }
+.hint{ font-size:13.5px; color:var(--ink-soft); }
+@media (max-width:1200px){ .draft{ width:230px; } .nb{ font-size:21px; line-height:24px; background-size:100% 100%,24px 24px,24px 24px; } .nl{ min-height:24px; } .chip{ font-size:13.5px; } .cond{ font-size:14px; } }
+@media (max-width:1000px){ body{ overflow:auto; } .shell{ flex-direction:column; max-height:none; height:auto; } .wrap{ height:auto; min-height:92vh; } .card{ flex-direction:column; } .right{ min-height:360px; } .draft{ width:auto; height:40vh; } }
+</style>
+</head>
+<body>
+<div class="shell">
+<div class="wrap">
+  <header>
+    <img class="avatar" src="data:image/jpeg;base64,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" alt="Sonya">
+    <div>
+      <h1>П. 66–68. Признаки подобия треугольников · 8 класс · Атанасян 📐</h1>
+      <a class="handle" href="https://t.me/SonyaMath" target="_blank">@SonyaMath</a>
+    </div>
+    <div class="hdrRight">
+      <button class="btn" id="menuBtn" type="button">☰ Все задания</button>
+    </div>
+  </header>
+  <div class="topbar">
+    <span class="secTag" id="secTag"></span>
+    <span class="stepNo" id="stepNo"></span>
+    <div class="bar"><div id="bar"></div></div>
+  </div>
+  <div class="card" id="card">
+    <div class="left" id="left"></div>
+    <div class="right" id="right"></div>
+  </div>
+  <footer>
+    <button class="btn" id="prevBtn" type="button">← Назад</button>
+    <span class="sp"></span>
+    <button class="btn" id="skipBtn" type="button">Пропустить задание ⏭</button>
+    <button class="btn primary" id="nextBtn" type="button">Дальше →</button>
+  </footer>
+</div>
+<aside class="draft" id="draft">
+  <div class="draftBar">
+    <span>✏️ Черновик</span>
+    <span class="dot on" data-c="#241B3A" style="background:#241B3A"></span>
+    <span class="dot" data-c="#FF3EA5" style="background:#FF3EA5"></span>
+    <span class="dot" data-c="#22B8A8" style="background:#22B8A8"></span>
+    <button class="btn" id="eraser" type="button" title="Ластик">🧽</button>
+    <button class="btn" id="clearPad" type="button">Очистить</button>
+  </div>
+  <canvas id="pad"></canvas>
+</aside>
+</div>
+
+<div class="menu" id="menu"><div class="menuBox">
+  <div class="menuHead"><b>Все задания</b><button class="btn" id="menuClose" type="button">✕ Закрыть</button></div>
+  <div id="menuList"></div>
+</div></div>
+
+<script>
+/* ================= ЧЕРТЕЖИ ================= */
+const INK='#241B3A', PINK='#FF3EA5', TEAL='#22B8A8', PUR='#8C6BFF', YEL='#FFC629';
+const ACOL=[PINK,TEAL,PUR];
+const r1=v=>Math.round(v*10)/10;
+const pt=p=>r1(p[0])+','+r1(p[1]);
+/* треугольник по сторонам: P0=(0,0), P1=(x,0), P2 сверху; |P0P1|=x, |P1P2|=y, |P2P0|=z */
+function triPts(x,y,z){ const a=(x*x+z*z-y*y)/(2*x), h=Math.sqrt(Math.max(0,z*z-a*a)); return [[0,0],[x,0],[a,-h]]; }
+/* масштаб, поворот, отражение, сдвиг левого верхнего угла в (x,y) */
+function place(P,o){ const s=o.s||1, r=(o.rot||0)*Math.PI/180;
+  let Q=P.map(([a,b])=>[o.flip?-a:a,b]).map(([a,b])=>[(a*Math.cos(r)-b*Math.sin(r))*s,(a*Math.sin(r)+b*Math.cos(r))*s]);
+  const mx=Math.min(...Q.map(p=>p[0])), my=Math.min(...Q.map(p=>p[1])); return Q.map(([a,b])=>[a-mx+(o.x||0),b-my+(o.y||0)]); }
+const cen=P=>[(P[0][0]+P[1][0]+P[2][0])/3,(P[0][1]+P[1][1]+P[2][1])/3];
+const unit=(a,b)=>{ const d=[b[0]-a[0],b[1]-a[1]], L=Math.hypot(d[0],d[1])||1; return [d[0]/L,d[1]/L]; };
+function lbl(p,t,c,d,cls){ d=d||17; const u=unit(c,p); return `<text x="${r1(p[0]+u[0]*d)}" y="${r1(p[1]+u[1]*d+7)}" class="${cls||'vl'}">${t}</text>`; }
+function sideLbl(a,b,t,c,col){ const m=[(a[0]+b[0])/2,(a[1]+b[1])/2]; let n=[-(b[1]-a[1]),b[0]-a[0]]; const L=Math.hypot(n[0],n[1]); n=[n[0]/L,n[1]/L];
+  if((m[0]-c[0])*n[0]+(m[1]-c[1])*n[1]<0) n=[-n[0],-n[1]];
+  return `<text x="${r1(m[0]+n[0]*17)}" y="${r1(m[1]+n[1]*17+6)}" class="sl"${col?` style="fill:${col}"`:''}>${t}</text>`; }
+function arcs(V,A,B,k,col){ let s=''; const a1=Math.atan2(A[1]-V[1],A[0]-V[0]), a2=Math.atan2(B[1]-V[1],B[0]-V[0]); let d=a2-a1;
+  while(d>Math.PI) d-=2*Math.PI; while(d<-Math.PI) d+=2*Math.PI;
+  for(let i=0;i<k;i++){ const r=20+i*6, p1=[V[0]+r*Math.cos(a1),V[1]+r*Math.sin(a1)], p2=[V[0]+r*Math.cos(a1+d),V[1]+r*Math.sin(a1+d)];
+    s+=`<path d="M${pt(p1)} A${r},${r} 0 0 ${d>0?1:0} ${pt(p2)}" fill="none" stroke="${col||ACOL[k-1]}" stroke-width="3"/>`; } return s; }
+function rightMark(H,A,B){ const u=unit(H,A), w=unit(H,B), s=10;
+  return `<polyline points="${pt([H[0]+w[0]*s,H[1]+w[1]*s])} ${pt([H[0]+w[0]*s+u[0]*s,H[1]+w[1]*s+u[1]*s])} ${pt([H[0]+u[0]*s,H[1]+u[1]*s])}" fill="none" stroke="${INK}" stroke-width="1.8"/>`; }
+/* o: {P, n:[имена], fill, lab:[P0P1,P1P2,P2P0], labCol, ang:[дуг у P0,P1,P2], av:[подписи углов], h:{v,name}, mid:'текст в центре'} */
+function T(o){ const P=o.P, c=cen(P); let s=`<polygon points="${P.map(pt).join(' ')}" fill="${o.fill||'#FFE3F2'}" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>`;
+  if(o.ang) o.ang.forEach((k,i)=>{ if(k) s+=arcs(P[i],P[(i+1)%3],P[(i+2)%3],k); });
+  if(o.av) o.av.forEach((t,i)=>{ if(t){ const u=unit(P[i],c); s+=`<text x="${r1(P[i][0]+u[0]*38)}" y="${r1(P[i][1]+u[1]*38+5)}" class="av">${t}</text>`; } });
+  if(o.h){ const v=o.h.v, A=P[v], B=P[(v+1)%3], C=P[(v+2)%3], d=[C[0]-B[0],C[1]-B[1]];
+    const t=((A[0]-B[0])*d[0]+(A[1]-B[1])*d[1])/(d[0]*d[0]+d[1]*d[1]), H=[B[0]+t*d[0],B[1]+t*d[1]];
+    s+=`<line x1="${r1(A[0])}" y1="${r1(A[1])}" x2="${r1(H[0])}" y2="${r1(H[1])}" stroke="${PINK}" stroke-width="2.5" stroke-dasharray="7 4"/>`+rightMark(H,A,Math.hypot(H[0]-B[0],H[1]-B[1])>2?B:C)+lbl(H,o.h.name,c,18); }
+  if(o.lab) [[0,1],[1,2],[2,0]].forEach(([i,j],k)=>{ if(o.lab[k]) s+=sideLbl(P[i],P[j],o.lab[k],c,o.labCol&&o.labCol[k]); });
+  if(o.mid) s+=`<text x="${r1(c[0])}" y="${r1(c[1]+6)}" class="md">${o.mid}</text>`;
+  o.n.forEach((nm,i)=>{ s+=lbl(P[i],nm,c); });
+  return s; }
+const SVG=(w,h,body)=>`<svg class="gfig" viewBox="0 0 ${w} ${h}">${body}</svg>`;
+const CAP=t=>`<div class="fcap">${t}</div>`;
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+const red=(p,q)=>{ const g=gcd(p,q); return [p/g,q/g]; };
+
+const LESSON='Признаки подобия треугольников, п. 66–68, № 657–671 (8 класс, Атанасян)';
+const SECTIONS=['1 · Теория','2 · Тест: какой признак?','3 · Задачи из учебника','Итог'];
+
+/* ---------- помощники ---------- */
+const lerp=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
+const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+const add=(a,b,k)=>[a[0]+b[0]*(k==null?1:k),a[1]+b[1]*(k==null?1:k)];
+const RAD=Math.PI/180, dir=g=>[Math.cos(g*RAD),-Math.sin(g*RAD)];
+function inter(p1,p2,p3,p4){ const d1=[p2[0]-p1[0],p2[1]-p1[1]], d2=[p4[0]-p3[0],p4[1]-p3[1]], den=d1[0]*d2[1]-d1[1]*d2[0];
+  const t=((p3[0]-p1[0])*d2[1]-(p3[1]-p1[1])*d2[0])/den; return add(p1,d1,t); }
+/* треугольник по основанию и двум углам при нём: P0=A, P1=B, P2=C */
+function triA(c,A,B){ const b=c*Math.sin(B*RAD)/Math.sin((A+B)*RAD); return [[0,0],[c,0],[b*Math.cos(A*RAD),-b*Math.sin(A*RAD)]]; }
+/* вписать набор точек {имя:[x,y]} в окно w×h */
+function fitO(o,w,h,pad){ const ks=Object.keys(o), xs=ks.map(k=>o[k][0]), ys=ks.map(k=>o[k][1]);
+  const x0=Math.min(...xs), x1=Math.max(...xs), y0=Math.min(...ys), y1=Math.max(...ys);
+  const s=Math.min((w-2*pad)/((x1-x0)||1),(h-2*pad)/((y1-y0)||1)), ox=(w-(x1-x0)*s)/2, oy=(h-(y1-y0)*s)/2;
+  const r={}; ks.forEach(k=>r[k]=[(o[k][0]-x0)*s+ox,(o[k][1]-y0)*s+oy]); Object.defineProperty(r,'_s',{value:s}); return r; }
+const LN=(a,b,col,w,dash)=>`<line x1="${r1(a[0])}" y1="${r1(a[1])}" x2="${r1(b[0])}" y2="${r1(b[1])}" stroke="${col||INK}" stroke-width="${w||3}"${dash?' stroke-dasharray="7 5"':''} stroke-linecap="round"/>`;
+const PG=(ps,fill,col,w)=>`<polygon points="${ps.map(pt).join(' ')}" fill="${fill||'none'}" stroke="${col||INK}" stroke-width="${w||3}" stroke-linejoin="round"/>`;
+const DOT=p=>`<circle cx="${r1(p[0])}" cy="${r1(p[1])}" r="4.5" fill="${INK}"/>`;
+const TX=(p,t,cls,col)=>`<text x="${r1(p[0])}" y="${r1(p[1])}" class="${cls||'av'}"${col?` style="fill:${col}"`:''}>${t}</text>`;
+function angT(V,A,B,t,d,col){ const u=unit(V,A), w=unit(V,B); let m=[u[0]+w[0],u[1]+w[1]]; const L=Math.hypot(m[0],m[1])||1; m=[m[0]/L,m[1]/L]; return TX([V[0]+m[0]*(d||36),V[1]+m[1]*(d||36)+5],t,'av',col); }
+function tick(a,b,n){ n=n||1; const m=lerp(a,b,.5), u=unit(a,b), nn=[-u[1],u[0]]; let s=''; for(let i=0;i<(n||1);i++){ const c=add(m,u,(i-(n-1)/2)*6); s+=LN(add(c,nn,-7),add(c,nn,7),INK,2); } return s; }
+const YL='#FFF6C2', PL='#FFE3F2', TL='#D9F5F1';
+const fx=v=>fmtNum(Math.round(v*10)/10), f2=v=>(Math.round(v*100)/100).toFixed(2).replace('.',',');
+
+/* два треугольника рядом (основания на одной линии) */
+function duo(t1,t2,o){ o=o||{}; const w=o.w||440, h=o.h||250, gap=o.gap||2.6;
+  const mx=Math.max(...t1.P.map(p=>p[0])), mn=Math.min(...t2.P.map(p=>p[0]));
+  const raw={}; t1.P.forEach((p,i)=>raw['a'+i]=p); t2.P.forEach((p,i)=>raw['b'+i]=[p[0]-mn+mx+gap,p[1]]);
+  const F=fitO(raw,w,h,o.pad||38); const P1=[0,1,2].map(i=>F['a'+i]), P2=[0,1,2].map(i=>F['b'+i]);
+  return SVG(w,h,T(Object.assign({fill:YL},t1,{P:P1}))+T(Object.assign({},t2,{P:P2}))+(o.extra?o.extra(P1,P2):''))+(o.cap?CAP(o.cap):''); }
+const N1=['A','B','C'], N2=['A₁','B₁','C₁'];
+
+/* ================= ТЕОРИЯ: живые чертежи ================= */
+/* I признак: подбери углы второго треугольника */
+function vizI(box,st){ if(st.a==null){ st.a=40; st.b=70; st.c=7; }
+  box.innerHTML=`<svg class="gfig" viewBox="0 0 470 250" id="sv"></svg><div class="ctl"><label>∠A₁ = <b id="va"></b><input type="range" min="30" max="75" step="5" id="ra"></label><label>∠B₁ = <b id="vb"></b><input type="range" min="30" max="75" step="5" id="rb"></label><label>A₁B₁ <input type="range" min="3" max="8" step="0.5" id="rc"></label></div><div class="vbox mx" id="vt"></div>`;
+  function upd(){ $('ra').value=st.a; $('rb').value=st.b; $('rc').value=st.c; $('va').textContent=st.a+'°'; $('vb').textContent=st.b+'°';
+    const t1=triA(4,50,70), t2=triA(st.c,st.a,st.b), s1=[4,dist(t1[1],t1[2]),dist(t1[2],t1[0])], s2=[st.c,dist(t2[1],t2[2]),dist(t2[2],t2[0])];
+    $('sv').outerHTML; $('sv').innerHTML=duo({P:t1,n:N1,lab:s1.map(fx),av:['50°','70°','60°'],ang:[1,2,3]},{P:t2,n:N2,lab:s2.map(fx),av:[st.a+'°',st.b+'°',(180-st.a-st.b)+'°'],ang:[1,2,3],fill:PL},{w:470,h:250,pad:34}).replace(/^<svg[^>]*>|<\/svg>$/g,'');
+    const r=[0,1,2].map(i=>s1[i]/s2[i]), same=st.a===50&&st.b===70, set=[st.a,st.b,180-st.a-st.b].sort().join()===[50,60,70].sort().join();
+    $('vt').innerHTML=M(`\\f{AB}{A₁B₁} ≈ <b>${f2(r[0])}</b> &nbsp; \\f{BC}{B₁C₁} ≈ <b>${f2(r[1])}</b> &nbsp; \\f{CA}{C₁A₁} ≈ <b>${f2(r[2])}</b>`)+'<br>'+(same?'<b class="okc">∠A = ∠A₁ и ∠B = ∠B₁ → все три отношения равны. Треугольники подобны! (Попробуй подвинуть длину A₁B₁ — подобие не пропадёт.)</b>':set?'<b class="okc">Углы те же 50°, 60°, 70°, только в другом порядке — треугольники тоже подобны, но сходственные стороны другие (лежат против равных углов).</b>':'<span class="noc">Углы разные — отношения разные. Не подобны.</span> <span class="small">Сделай ∠A₁ = 50° и ∠B₁ = 70°.</span>'); }
+  $('ra').oninput=e=>{ st.a=+e.target.value; upd(); }; $('rb').oninput=e=>{ st.b=+e.target.value; upd(); }; $('rc').oninput=e=>{ st.c=+e.target.value; upd(); }; upd(); }
+
+/* II признак: крути угол между пропорциональными сторонами */
+function vizII(box,st){ if(st.g==null) st.g=95;
+  box.innerHTML=`<svg class="gfig" viewBox="0 0 470 250" id="sv"></svg><div class="ctl"><label>∠A₁ = <b id="vg"></b><input type="range" min="30" max="120" step="5" id="rg"></label></div><div class="vbox mx" id="vt"></div>`;
+  function upd(){ $('rg').value=st.g; $('vg').textContent=st.g+'°';
+    const t1=[[0,0],[4,0],add([0,0],dir(60),3)], t2=[[0,0],[6,0],add([0,0],dir(st.g),4.5)];
+    const bc=dist(t1[1],t1[2]), b1c1=dist(t2[1],t2[2]), ok=st.g===60;
+    $('sv').innerHTML=duo({P:t1,n:N1,lab:['4',fx(bc),'3'],labCol:[PINK,'',TEAL],av:['60°','',''],ang:[1,0,0]},{P:t2,n:N2,lab:['6',fx(b1c1),'4,5'],labCol:[PINK,'',TEAL],av:[st.g+'°','',''],ang:[1,0,0],fill:PL},{w:470,h:250,pad:34}).replace(/^<svg[^>]*>|<\/svg>$/g,'');
+    $('vt').innerHTML=M(`<b class="cm">\\f{AB}{A₁B₁} = \\f{4}{6}</b> = <b class="cn">\\f{AC}{A₁C₁} = \\f{3}{4,5}</b> ≈ 0,67 &nbsp; \\f{BC}{B₁C₁} ≈ <b>${f2(bc/b1c1)}</b>`)+'<br>'+(ok?'<b class="okc">Угол между сторонами тоже равен (60°) → третье отношение совпало. Подобны!</b>':'<span class="noc">Две стороны пропорциональны, но угол между ними другой — третья сторона «не та». Не подобны.</span> <span class="small">Поставь угол 60°.</span>'); }
+  $('rg').oninput=e=>{ st.g=+e.target.value; upd(); }; upd(); }
+
+/* III признак: подбери три стороны */
+function vizIII(box,st){ if(st.x==null){ st.x=6; st.y=8; st.z=9; }
+  box.innerHTML=`<svg class="gfig" viewBox="0 0 470 240" id="sv"></svg><div class="ctl"><label>A₁B₁ <b id="vx"></b><input type="range" min="2" max="12" step="0.5" id="rx"></label><label>B₁C₁ <b id="vy"></b><input type="range" min="2" max="12" step="0.5" id="ry"></label><label>C₁A₁ <b id="vz"></b><input type="range" min="2" max="12" step="0.5" id="rz"></label></div><div class="vbox mx" id="vt"></div>`;
+  function upd(){ ['x','y','z'].forEach(k=>{ $('r'+k).value=st[k]; $('v'+k).textContent=fmtNum(st[k]); });
+    const {x,y,z}=st, okT=x+y>z&&y+z>x&&x+z>y, r=[x/4,y/5,z/6], sim=okT&&Math.abs(r[0]-r[1])<1e-9&&Math.abs(r[1]-r[2])<1e-9;
+    const t1=triPts(4,5,6);
+    if(okT) $('sv').innerHTML=duo({P:t1,n:N1,lab:['4','5','6'],ang:sim?[1,2,3]:null},{P:triPts(x,y,z),n:N2,lab:[x,y,z].map(fmtNum),ang:sim?[1,2,3]:null,fill:PL},{w:470,h:240,pad:34}).replace(/^<svg[^>]*>|<\/svg>$/g,'');
+    else $('sv').innerHTML=`<text x="235" y="120" class="md" style="font-size:16px">Из таких отрезков треугольник не сложить!</text>`;
+    $('vt').innerHTML=M(`\\f{A₁B₁}{AB} = \\f{${fmtNum(x)}}{4} ≈ <b>${f2(r[0])}</b> &nbsp; \\f{B₁C₁}{BC} = \\f{${fmtNum(y)}}{5} ≈ <b>${f2(r[1])}</b> &nbsp; \\f{C₁A₁}{CA} = \\f{${fmtNum(z)}}{6} ≈ <b>${f2(r[2])}</b>`)+'<br>'+(sim?`<b class="okc">Все три отношения равны → подобны! А углы равны сами собой (смотри дужки).</b>`:'<span class="noc">Отношения не все равны — не подобны.</span> <span class="small">Подбери стороны так, чтобы все три отношения стали одинаковыми.</span>'); }
+  ['x','y','z'].forEach(k=>$('r'+k).oninput=e=>{ st[k]=+e.target.value; upd(); }); upd(); }
+
+/* прямая, параллельная стороне */
+function vizPar(box,st){ if(st.t==null) st.t=0.6;
+  box.innerHTML=`<svg class="gfig" viewBox="0 0 440 270" id="sv"></svg><div class="ctl"><label>Двигай прямую MN <input type="range" min="0.2" max="0.9" step="0.1" id="rt"></label></div><div class="vbox mx" id="vt"></div>`;
+  function upd(){ $('rt').value=st.t; const F=fitO({A:[0,0],C:[9,0],B:[3,-6]},440,270,36), {A,B,C}=F, Mm=lerp(B,A,st.t), Nn=lerp(B,C,st.t), c=cen([A,B,C]);
+    $('sv').innerHTML=PG([A,B,C],YL)+PG([Mm,B,Nn],PL,PINK,2)+LN(Mm,Nn,PINK,4)+arcs(B,A,C,1,PUR)+arcs(A,C,B,1,TEAL)+arcs(Mm,Nn,B,1,TEAL)+arcs(C,B,A,2,ACOL[2])+arcs(Nn,B,Mm,2,ACOL[2])
+      +DOT(Mm)+DOT(Nn)+lbl(A,'A',c)+lbl(B,'B',c)+lbl(C,'C',c)+lbl(Mm,'M',Nn,16)+lbl(Nn,'N',Mm,16);
+    const k=fmtNum(st.t);
+    $('vt').innerHTML=M(`∠B — общий, ∠BMN = ∠A (соответственные при MN ∥ AC) → <b class="cm">△MBN ∼ △ABC</b><br>\\f{BM}{BA} = \\f{BN}{BC} = \\f{MN}{AC} = <b class="cm">${k}</b>`); }
+  $('rt').oninput=e=>{ st.t=+e.target.value; upd(); }; upd(); }
+
+/* трапеция: треугольники AOB и COD */
+function vizTrap(box,st){ if(st.d==null) st.d=4;
+  box.innerHTML=`<svg class="gfig" viewBox="0 0 440 260" id="sv"></svg><div class="ctl"><label>Верхнее основание AB = <b id="vd"></b><input type="range" min="2" max="8" step="1" id="rd"></label></div><div class="vbox mx" id="vt"></div>`;
+  function upd(){ $('rd').value=st.d; $('vd').textContent=st.d; const d=st.d;
+    const F=fitO({D:[0,0],C:[10,0],A:[5-d/2-1,-6],B:[5+d/2-1,-6]},440,260,34), {A,B,C,D}=F, O=inter(A,C,B,D);
+    $('sv').innerHTML=PG([A,B,C,D],YL)+PG([A,O,B],PL,PINK,2)+PG([C,O,D],TL,TEAL,2)+LN(A,C,INK,2)+LN(B,D,INK,2)
+      +arcs(A,B,C,1,PUR)+arcs(C,D,A,1,PUR)+arcs(B,D,A,2,ACOL[2])+arcs(D,B,C,2,ACOL[2])
+      +DOT(O)+lbl(A,'A',O)+lbl(B,'B',O)+lbl(C,'C',O)+lbl(D,'D',O)+lbl(O,'O',lerp(A,B,.5),18);
+    const [p,q]=red(d,10), k=q===1?p:`\\f{${p}}{${q}}`;
+    $('vt').innerHTML=M(`AB ∥ DC → накрест лежащие углы равны (одинаковые дужки) → <b class="cm">△AOB</b> ∼ <b class="cn">△COD</b><br>\\f{AO}{OC} = \\f{BO}{OD} = \\f{AB}{CD} = \\f{${d}}{10} = <b>${k}</b>`); }
+  $('rd').oninput=e=>{ st.d=+e.target.value; upd(); }; upd(); }
+
+/* чертёж к доказательству I признака (рис. 222) */
+const FIG222=duo({P:triA(4,50,70),n:N1,ang:[1,2,0]},{P:triA(5.6,50,70),n:N2,ang:[1,2,0],fill:PL},{cap:'∠A = ∠A₁, ∠B = ∠B₁.'});
+/* чертёж к доказательствам II и III (рис. 223) */
+const FIG223=(()=>{ const t1=triA(4,40,30), big=triA(6,40,30); const raw={A1:t1[0],B1:t1[1],C1:t1[2]};
+  const sh=[0,5]; raw.A=add(big[0],sh); raw.B=add(big[1],sh); raw.C2=add([big[2][0],-big[2][1]],sh); raw.C=add([big[2][0]*1.05,big[2][1]*1.05],sh);
+  const F=fitO(raw,420,280,36), c1=cen([F.A1,F.B1,F.C1]), c=cen([F.A,F.B,F.C]);
+  return SVG(420,280,PG([F.A1,F.B1,F.C1],PL,PINK)+arcs(F.A1,F.B1,F.C1,1,PUR)+arcs(F.B1,F.C1,F.A1,2,ACOL[2])
+    +PG([F.A,F.B,F.C],YL)+PG([F.A,F.B,F.C2],'none',INK,1.8)+LN(F.A,F.B,PINK,3)+arcs(F.A,F.B,F.C2,1,PUR)+arcs(F.B,F.C2,F.A,2,ACOL[2])
+    +lbl(F.A1,'A₁',c1)+lbl(F.B1,'B₁',c1)+lbl(F.C1,'C₁',c1)+lbl(F.A,'A',F.B)+lbl(F.B,'B',F.A)+lbl(F.C,'C',F.A)+lbl(F.C2,'C₂',F.A)
+    +TX(add(F.A,unit(F.A,lerp(F.B,F.C2,.5)),34),'1')+TX(add(F.B,unit(F.B,lerp(F.A,F.C2,.5)),34),'2'))
+    +CAP('Вспомогательный △ABC₂: ∠1 = ∠A₁, ∠2 = ∠B₁.'); })();
+/* мини-шпаргалка */
+const FIGSUM=(()=>{ const mk=(a,b,cap)=>`<div class="small" style="font-weight:700;color:#241B3A">${cap}</div>`+duo(a,b,{w:400,h:118,pad:22,gap:2});
+  const t=triPts(4,5,6), t2=triPts(6,7.5,9);
+  return mk({P:t,n:['','',''],ang:[1,2,0]},{P:t2,n:['','',''],ang:[1,2,0],fill:PL},'I: два угла')
+   +mk({P:t,n:['','',''],ang:[1,0,0],lab:['k·','','k·'],labCol:[PINK,'',TEAL]},{P:t2,n:['','',''],ang:[1,0,0],fill:PL,lab:['●','','●'],labCol:[PINK,'',TEAL]},'II: две стороны в k раз + угол между ними')
+   +mk({P:t,n:['','',''],lab:['●','●','●'],labCol:[PINK,TEAL,PUR]},{P:t2,n:['','',''],fill:PL,lab:['●','●','●'],labCol:[PINK,TEAL,PUR]},'III: три стороны в k раз'); })();
+
+/* ================= ТЕСТ ================= */
+const OPT=['I признак','II признак','III признак','признак не подходит'];
+const Q=(c,o)=>Object.assign({o:[OPT[c]].concat(OPT.filter((_,i)=>i!==c))},o);
+const sideAng=(p,q,g)=>[[0,0],[p,0],add([0,0],dir(g),q)];
+function q4fig(){ const g=50, t=6*Math.cos(g*RAD)+Math.sqrt(36*Math.cos(g*RAD)**2+28); return [[0,0],[6,0],add([0,0],dir(g),t)]; }
+const QS=[
+ Q(0,{fig:duo({P:triA(4,40,75),n:N1,av:['40°','75°','']},{P:triA(5.5,40,75),n:N2,av:['40°','75°',''],fill:PL}),why:'Два угла одного равны двум углам другого.'}),
+ Q(0,{fig:duo({P:triA(4,50,60),n:N1,av:['50°','60°','']},{P:triA(5,60,70),n:N2,av:['60°','70°',''],fill:PL}),seed:'k',why:'∠C = 180° − 50° − 60° = 70°. У обоих есть углы 60° и 70°.',h:'Найди третий угол первого треугольника: 180° − 50° − 60°.'}),
+ Q(1,{fig:duo({P:sideAng(3,4,50),n:N1,lab:['3','','4'],av:['50°','','']},{P:sideAng(6,8,50),n:N2,lab:['6','','8'],av:['50°','',''],fill:PL}),why:'\\f{6}{3} = \\f{8}{4} = 2, и угол между этими сторонами равен.'}),
+ Q(3,{fig:duo({P:sideAng(3,4,50),n:N1,lab:['3','','4'],av:['50°','','']},{P:q4fig(),n:N2,lab:['6','8',''],av:['50°','',''],fill:PL}),seed:'e',why:'Во втором треугольнике угол 50° лежит НЕ между сторонами 6 и 8. Для II признака угол должен быть между пропорциональными сторонами.',h:'Посмотри: где во втором треугольнике угол 50° — между сторонами 6 и 8 или нет?'}),
+ Q(2,{fig:duo({P:triPts(4,6,8),n:N1,lab:['4','6','8']},{P:triPts(6,9,12),n:N2,lab:['6','9','12'],fill:PL}),why:'\\f{6}{4} = \\f{9}{6} = \\f{12}{8} = 1,5.'}),
+ Q(1,{fig:duo({P:sideAng(3,2,70),n:N1,lab:['3','','2'],av:['70°','','']},{P:sideAng(7.5,5,70),n:N2,lab:['7,5','','5'],av:['70°','',''],fill:PL}),seed:'q',why:'\\f{7,5}{3} = \\f{5}{2} = 2,5, угол между ними 70° в обоих.',h:'Сравни отношения \\f{7,5}{3} и \\f{5}{2}. А где угол 70°?'}),
+ Q(0,{fig:duo({P:triA(4,90,35),n:N1,av:['90°','35°','']},{P:triA(3.2,35,90),n:N2,av:['35°','90°',''],fill:PL}),seed:'r',why:'Прямые углы равны, и острые углы по 35° — значит, два угла равны.'}),
+ Q(3,{fig:duo({P:triPts(4,5,6),n:N1,lab:['4','5','6']},{P:triPts(8,10,13),n:N2,lab:['8','10','13'],fill:PL}),seed:'t',why:'\\f{8}{4} = \\f{10}{5} = 2, но \\f{13}{6} ≠ 2. Нужно, чтобы были пропорциональны ВСЕ три стороны.',h:'Посчитай все три отношения: \\f{8}{4}, \\f{10}{5}, \\f{13}{6}.'})
+];
+
+/* ================= ЧЕРТЕЖИ К ЗАДАЧАМ ================= */
+const F657=(()=>{ const F=fitO({P:[0,0],Q:[0,8],R:[12,8],S:[18,8],T:[18,-1],U:[0,11],V:[0,32],W:[28,32],X:[20,26],Y:[20,32]},420,380,30), {P,Q,R,S,T,U,V,W,X,Y}=F;
+  const c1=cen([P,Q,R]), c2=cen([R,S,T]), cb=cen([U,V,W]), cs=cen([X,Y,W]);
+  return SVG(420,380,PG([P,Q,R],YL)+PG([R,S,T],PL)+rightMark(Q,P,R)+rightMark(S,R,T)+arcs(R,Q,P,1,PINK)+arcs(T,S,R,1,PINK)
+    +angT(R,Q,P,'α',40)+angT(T,S,R,'α',40)+sideLbl(P,Q,'8',c1)+sideLbl(Q,R,'12',c1)+sideLbl(R,S,'6',c2)+sideLbl(S,T,'x',c2,'#c2185b')
+    +PG([U,V,W],YL)+PG([X,Y,W],PL,PINK)+rightMark(V,U,W)+rightMark(Y,X,W)+sideLbl(U,V,'y',cb,'#c2185b')+sideLbl(V,Y,'20',cb)+sideLbl(Y,W,'8',cb)+sideLbl(X,W,'10',cs))
+    +CAP('Рис. 224'); })();
+const F658=(()=>{ const A=[0,0],B=[12,0],D=[3,-6.32],C=[15,-6.32],E=[11,-6.32],Fp=inter(A,E,B,C); const F=fitO({A,B,C,D,E,F:Fp},420,270,34);
+  return SVG(420,270,PG([F.E,F.C,F.F],TL,TEAL,2)+PG([F.E,F.D,F.A],PL,PINK,2)+PG([F.A,F.B,F.C,F.D])+LN(F.C,F.F)+LN(F.A,F.F)+DOT(F.E)+DOT(F.F)
+    +lbl(F.A,'A',F.C)+lbl(F.B,'B',F.D)+lbl(F.C,'C',F.A,18)+lbl(F.D,'D',F.B)+lbl(F.E,'E',F.B,18)+lbl(F.F,'F',F.A))+CAP('ABCD — параллелограмм.'); })();
+const F659=(()=>{ const F=fitO({D:[0,0],C:[10,0],A:[2.6,-6],B:[6.6,-6]},420,250,36), {A,B,C,D}=F, O=inter(A,C,B,D);
+  return SVG(420,250,PG([A,B,C,D],YL)+PG([A,O,B],PL,PINK,2)+PG([C,O,D],TL,TEAL,2)+LN(A,C,INK,2)+LN(B,D,INK,2)+DOT(O)
+    +lbl(A,'A',O)+lbl(B,'B',O)+lbl(C,'C',O)+lbl(D,'D',O)+lbl(O,'O',lerp(A,B,.5),18))+CAP('ABCD — трапеция, AB ∥ DC.'); })();
+const F660=(()=>{ const t1=triPts(4,5,5), t2=triPts(5,4,4); return duo({P:t1,n:['','',''],fill:YL},{P:t2,n:['','',''],fill:PL},{extra:(P1,P2)=>tick(P1[1],P1[2])+tick(P1[2],P1[0])+tick(P2[1],P2[2],2)+tick(P2[2],P2[0],2),cap:'Два равнобедренных треугольника.'}); })();
+const F661=(()=>{ const t=triPts(8,10.4,9.6), A=t[0],B=t[1],Mp=t[2], D=lerp(Mp,A,6/9.6), C=lerp(Mp,B,6.5/10.4); const F=fitO({A,B,M:Mp,D,C},420,270,36), c=cen([F.A,F.B,F.M]);
+  return SVG(420,270,PG([F.A,F.B,F.C,F.D],YL)+PG([F.D,F.C,F.M],PL,PINK,2)+LN(F.D,F.M,INK,2,1)+LN(F.C,F.M,INK,2,1)
+    +lbl(F.A,'A',c)+lbl(F.B,'B',c)+lbl(F.M,'M',c)+lbl(F.D,'D',F.C)+lbl(F.C,'C',F.D)
+    +sideLbl(F.A,F.B,'8',c)+sideLbl(F.D,F.C,'5',F.A)+sideLbl(F.A,F.D,'3,6',c)+sideLbl(F.B,F.C,'3,9',c)+sideLbl(F.D,F.M,'?',c,'#c2185b')+sideLbl(F.C,F.M,'?',c,'#c2185b'))
+    +CAP('Основания 5 см и 8 см, боковые стороны 3,6 см и 3,9 см.'); })();
+const F662=(()=>{ const t=triPts(15,12,10), A=t[0],C=t[1],B=t[2]; const F=fitO({A,B,C,M:lerp(A,B,.5),N:lerp(B,C,.5),P:lerp(A,C,.5)},420,260,36), c=cen([F.A,F.B,F.C]);
+  return SVG(420,260,PG([F.A,F.C,F.B],YL)+PG([F.A,F.M,F.N,F.P],PL,PINK,3)+DOT(F.M)+DOT(F.N)+DOT(F.P)
+    +lbl(F.A,'A',c)+lbl(F.B,'B',c)+lbl(F.C,'C',c)+lbl(F.M,'M',c)+lbl(F.N,'N',c)+lbl(F.P,'P',F.B))+CAP('MN ∥ AC, NP ∥ AB.'); })();
+const F663=(()=>{ const O=[0,0], u=dir(25), dv=[-0.45,-1], B=[4,0], D=[9,0], A=inter(O,u,B,add(B,dv)), C=inter(O,u,D,add(D,dv)), C1=add(A,[D[0]-B[0],D[1]-B[1]]);
+  const F=fitO({O,A,B,C,D,C1,e1:add(O,u,dist(O,C)*1.12),e2:[10.5,0]},420,250,34);
+  return SVG(420,250,LN(F.O,F.e1)+LN(F.O,F.e2)+LN(lerp(F.A,F.B,-.25),lerp(F.A,F.B,1.2),PINK)+LN(lerp(F.C,F.D,-.15),lerp(F.C,F.D,1.12),PINK)+LN(F.A,F.C1,PUR,2.5,1)
+    +arcs(F.O,F.e2,F.e1,1,PUR)+arcs(F.A,F.C1,F.C,1,PUR)+arcs(F.A,F.O,F.B,2,TEAL)+arcs(F.C,F.O,F.D,2,TEAL)+DOT(F.C1)
+    +lbl(F.O,'O',F.e1)+lbl(F.A,'A',F.B,18)+lbl(F.B,'B',F.A,18)+lbl(F.C,'C',F.D,18)+lbl(F.D,'D',F.C,18)+lbl(F.C1,'C₁',F.A,14))+CAP('Рис. 225. AB ∥ CD, AC₁ ∥ BD.'); })();
+const F664=(()=>{ const u=dir(30), A=[0,0], B=[6,0], D=[10,0], E=add(A,u,9), C=lerp(A,E,.6); const F=fitO({A,B,D,C,E,e1:[11.5,0],e2:add(A,u,10.4)},420,240,34);
+  return SVG(420,240,LN(F.A,F.e1)+LN(F.A,F.e2)+LN(F.B,F.C,PINK)+LN(F.D,F.E,PINK)+DOT(F.B)+DOT(F.C)+DOT(F.D)+DOT(F.E)
+    +lbl(F.A,'A',F.D)+lbl(F.B,'B',F.C,16)+lbl(F.D,'D',F.C,16)+lbl(F.C,'C',F.B,16)+lbl(F.E,'E',F.B,16))+CAP('BC ∥ DE.'); })();
+const F665=(()=>{ const O=[0,0], a=[1,0.12], b=[1,-0.45], dv=[0.25,-1], pts={O}; [['A',3],['B',6],['C',10]].forEach(([n,t])=>{ pts[n]=add(O,a,t); pts[n+'1']=inter(pts[n],add(pts[n],dv),O,b); });
+  pts.ea=add(O,a,11.5); pts.eb=add(pts.C1,b,1.2); const F=fitO(pts,420,250,34);
+  let s=LN(F.O,F.ea)+LN(F.O,F.eb)+TX(add(F.ea,[0,-8]),'a','vl')+TX(add(F.eb,[6,4]),'b','vl')+DOT(F.O)+lbl(F.O,'O',F.ea);
+  ['A','B','C'].forEach(n=>{ s+=LN(lerp(F[n],F[n+'1'],-.15),lerp(F[n],F[n+'1'],1.15),PINK)+DOT(F[n])+DOT(F[n+'1'])+lbl(F[n],n,F[n+'1'],16)+lbl(F[n+'1'],n+'₁',F[n],16); });
+  return SVG(420,250,s)+CAP('AA₁ ∥ BB₁ ∥ CC₁. Если a и b пересекаются — в точке O.'); })();
+const F666=(()=>{ const u=dir(38), A=[0,0], B=[5,0], C=[16,0], D=add(A,u,8), Fp=add(A,u,10); const F=fitO({A,B,C,D,F:Fp,e1:[17.5,0],e2:add(A,u,11.5)},420,240,30);
+  return SVG(420,240,LN(F.A,F.e1)+LN(F.A,F.e2)+PG([F.A,F.C,F.D],'none',PINK,3)+PG([F.A,F.F,F.B],'none',TEAL,3)+arcs(F.A,F.C,F.D,1,PUR)
+    +[['B',F.B],['C',F.C],['D',F.D],['F',F.F]].map(([n,p])=>DOT(p)+lbl(p,n,n<'D'?add(p,[0,-10]):add(p,[3,10]),16)).join('')+lbl(F.A,'A',F.C))
+    +CAP('AB = 5, AC = 16, AD = 8, AF = 10. Розовый — △ACD, бирюзовый — △AFB.'); })();
+const F667=duo({P:triPts(3,5,7),n:N1,lab:['3','5','7']},{P:triPts(4.5,7.5,10.5),n:N2,lab:['4,5','7,5','10,5'],fill:PL},{cap:'Чертёж к пункту а).'});
+const F668=duo({P:triPts(4,4,4),n:N1},{P:triPts(6,6,6),n:N2,fill:PL},{extra:(P1,P2)=>[P1,P2].map(P=>tick(P[0],P[1])+tick(P[1],P[2])+tick(P[2],P[0])).join(''),cap:'Два равносторонних треугольника.'});
+const F669=(()=>{ const bh=Math.sqrt(3600-625), oh=bh*5/17; const F=fitO({A:[-25,0],C:[25,0],B:[0,-bh],H:[0,0],O:[0,-oh],t:[0,oh]},420,270,30), {A,B,C,H,O}=F, r=oh*F._s, c=cen([A,B,C]);
+  return SVG(420,270,PG([A,B,C],YL)+`<circle cx="${r1(O[0])}" cy="${r1(O[1])}" r="${r1(r)}" fill="none" stroke="${TEAL}" stroke-width="2.5"/>`+LN(B,H,PINK,2.5,1)+rightMark(H,B,C)+LN(A,O,PUR,2.5)
+    +arcs(A,C,O,1,PUR)+arcs(A,O,B,1,PUR)+DOT(O)+tick(A,B)+tick(B,C)+lbl(A,'A',c)+lbl(B,'B',c)+lbl(C,'C',c)+lbl(H,'H',B,18)+TX(add(O,[10,-6]),'O','vl'))
+    +CAP('AB = BC = 60 см, BO : OH = 12 : 5.'); })();
+const F670=(()=>{ const F=fitO({A:[0,0],B:[10,0],C:[3,-6],K:[1.875,-3.75],L:[5.625,-3.75],P:[1.875,0],Q:[5.625,0],H:[3,0]},420,250,34), c=cen([F.A,F.B,F.C]);
+  return SVG(420,250,PG([F.A,F.B,F.C],YL)+PG([F.P,F.Q,F.L,F.K],PL,PINK)+LN(F.C,F.H,PUR,2.5,1)+rightMark(F.H,F.C,F.B)
+    +lbl(F.A,'A',c)+lbl(F.B,'B',c)+lbl(F.C,'C',c)+lbl(F.H,'H',F.C,18)+lbl(F.K,'K',F.L,16)+lbl(F.L,'L',F.K,16)
+    +sideLbl(F.A,F.B,'a',c)+TX(add(lerp(F.C,F.H,.3),[12,0]),'h','sl')+sideLbl(F.P,F.K,'x',F.Q,'#c2185b'))+CAP('KL ∥ AB, CH — высота.'); })();
+const F671=(()=>{ const B=[0,0],C=[10,0],A=[3,-7],D=[5,0],Mp=lerp(A,D,.5),K=inter(B,Mp,A,C),L=inter(D,add(D,[K[0]-B[0],K[1]-B[1]]),A,C);
+  const F=fitO({A,B,C,D,M:Mp,K,L},420,260,34), c=cen([F.A,F.B,F.C]);
+  return SVG(420,260,PG([F.A,F.B,F.C],YL)+LN(F.A,F.D,PUR,2.5)+LN(F.B,F.K,PINK)+LN(F.D,F.L,TEAL,2.5,1)+tick(F.B,F.D)+tick(F.D,F.C)+DOT(F.D)+DOT(F.M)+DOT(F.K)+DOT(F.L)
+    +lbl(F.A,'A',c)+lbl(F.B,'B',c)+lbl(F.C,'C',c)+lbl(F.D,'D',F.A,16)+TX(add(F.M,[-20,-4]),'M','vl')+lbl(F.K,'K',F.B,16)+lbl(F.L,'L',F.B,16))
+    +CAP('AD — медиана, DL ∥ BK (дополнительное построение).'); })();
+
+/* ================= ПУНКТЫ УРОКА ================= */
+const FR='Впиши дробью: сверху числитель, снизу знаменатель. Сокращай до конца.';
+const PR=['первому','второму','третьему'];
+const ITEMS=[
+/* ---------- ТЕОРИЯ ---------- */
+{sec:0, k:'th', title:'Первый признак: два угла',
+ html:`<p>Чтобы доказать подобие по определению, надо проверить <b>3 угла и 3 отношения сторон</b>. Долго! Признаки подобия позволяют проверить меньше.</p>
+ <div class="rule mx">I признак. Если <b>два угла</b> одного треугольника соответственно равны двум углам другого, то такие треугольники подобны.</div>
+ <p><b>Попробуй:</b> справа подвигай ползунки углов ∠A₁ и ∠B₁. Пока углы разные — отношения сторон разные. Как только ∠A₁ = 50° и ∠B₁ = 70°, все три отношения становятся равными.</p>
+ <p class="small">Третий угол равен сам: 180° минус два других.</p>`, viz:vizI},
+{sec:0, k:'th', title:'Почему работает I признак? (п. 66)',
+ html:`<p>Пусть ∠A = ∠A₁, ∠B = ∠B₁. Докажем по шагам.</p>`,
+ demoStart:'∠A = ∠A₁, ∠B = ∠B₁ → △ABC ∼ △A₁B₁C₁ ?', demo0:'Нажми — разберём по шагам.',
+ demo:[
+  {f:'∠C = 180° − ∠A − ∠B = ∠C₁', cap:'По теореме о сумме углов третьи углы тоже равны. Значит, <b>все три угла</b> равны.'},
+  {f:'\\f{S<sub>ABC</sub>}{S<sub>A₁B₁C₁</sub>} = \\f{AB · AC}{A₁B₁ · A₁C₁} = \\f{CA · CB}{C₁A₁ · C₁B₁}', cap:'Площади треугольников с равным углом относятся как произведения сторон этого угла (п. 58). Берём угол A и угол C.'},
+  {f:'\\f{AB}{A₁B₁} = \\f{BC}{B₁C₁}', cap:'Приравняли правые части и сократили на \\f{AC}{A₁C₁}.'},
+  {f:'\\f{AB}{A₁B₁} = \\f{BC}{B₁C₁} = \\f{CA}{C₁A₁}', cap:'Так же через углы A и B получаем второе равенство. Углы равны, стороны пропорциональны — треугольники подобны! ✔'}],
+ viz:(box)=>{ box.innerHTML=FIG222; box.querySelectorAll('.fcap').forEach(x=>x.innerHTML=M(x.innerHTML)); }},
+{sec:0, k:'th', title:'Второй признак: две стороны и угол между ними',
+ html:`<div class="rule mx">II признак. Если <b>две стороны</b> одного треугольника пропорциональны двум сторонам другого и <b>углы между этими сторонами</b> равны, то такие треугольники подобны.</div>
+ <p>Справа стороны уже пропорциональны: <b class="cm">6 = 1,5 · 4</b>, <b class="cn">4,5 = 1,5 · 3</b>.</p>
+ <p><b>Крути угол ∠A₁.</b> Смотри на третье отношение \\f{BC}{B₁C₁}. Оно совпадёт с остальными только при одном значении угла.</p>
+ <p class="small">Важно: угол должен быть <b>между</b> пропорциональными сторонами!</p>`, viz:vizII},
+{sec:0, k:'th', title:'Третий признак: три стороны',
+ html:`<div class="rule mx">III признак. Если <b>три стороны</b> одного треугольника пропорциональны трём сторонам другого, то такие треугольники подобны.</div>
+ <p>Тут про углы ничего знать не нужно — они окажутся равными сами.</p>
+ <p><b>Задание:</b> справа подбери стороны A₁B₁, B₁C₁, C₁A₁ так, чтобы все три отношения стали одинаковыми. Например, увеличь треугольник в 1,5 или в 2 раза.</p>`, viz:vizIII},
+{sec:0, k:'th', title:'Почему работают II и III признаки? (п. 67–68)',
+ html:`<p>Оба доказательства используют один трюк: строим <b>вспомогательный △ABC₂</b>, у которого ∠1 = ∠A₁, ∠2 = ∠B₁. Он подобен △A₁B₁C₁ по I признаку.</p>`,
+ demoStart:'Вспомогательный △ABC₂ ∼ △A₁B₁C₁ (по I признаку)', demo0:'Нажимай кнопку.',
+ demo:[
+  {f:'\\f{AB}{A₁B₁} = \\f{AC₂}{A₁C₁} = \\f{BC₂}{B₁C₁}', cap:'Это следует из подобия △ABC₂ и △A₁B₁C₁.'},
+  {f:'AC = AC₂', cap:'<b>II признак.</b> По условию \\f{AB}{A₁B₁} = \\f{AC}{A₁C₁}. Сравниваем — получаем AC = AC₂.'},
+  {f:'∠B = ∠2 = ∠B₁', cap:'△ABC = △ABC₂ по двум сторонам и углу между ними. Значит, ∠B = ∠B₁, а ∠A = ∠A₁ — работает I признак. ✔'},
+  {f:'BC = BC₂, &nbsp; CA = C₂A', cap:'<b>III признак.</b> По условию все три отношения равны. Сравниваем с первым шагом — получаем BC = BC₂ и CA = C₂A.'},
+  {f:'∠A = ∠1 = ∠A₁', cap:'△ABC = △ABC₂ по трём сторонам. Значит, ∠A = ∠A₁, и стороны при нём пропорциональны — работает II признак. ✔'}],
+ viz:(box)=>{ box.innerHTML=FIG223; box.querySelectorAll('.fcap').forEach(x=>x.innerHTML=M(x.innerHTML)); }},
+{sec:0, k:'th', title:'Шпаргалка: равенство и подобие',
+ html:`<table class="cmp"><tr><th></th><th>Треугольники равны, если…</th><th>Треугольники подобны, если…</th></tr>
+ <tr><td><b>I</b></td><td>сторона и два прилежащих угла <b>равны</b></td><td><b>два угла</b> равны (стороны не нужны!)</td></tr>
+ <tr><td><b>II</b></td><td>две стороны и угол между ними <b>равны</b></td><td>две стороны <b>пропорциональны</b>, угол между ними <b>равен</b></td></tr>
+ <tr><td><b>III</b></td><td>три стороны <b>равны</b></td><td>три стороны <b>пропорциональны</b></td></tr></table>
+ <p><b>Запомни:</b> «равны» → «пропорциональны». А углы в признаках подобия всегда именно <b>равны</b>.</p>`,
+ viz:(box)=>{ box.innerHTML=FIGSUM; }},
+{sec:0, k:'th', title:'Прямая, параллельная стороне',
+ html:`<div class="rule mx">Прямая, параллельная стороне треугольника, отсекает от него треугольник, <b>подобный</b> данному.</div>
+ <p><b>Почему:</b> ∠B — общий, а ∠BMN = ∠A как соответственные углы при параллельных MN и AC. Два угла → I признак.</p>
+ <p>Двигай прямую MN ползунком. Коэффициент k меняется, но подобие остаётся всегда.</p>
+ <p class="small">Пригодится в № 658, 661, 662, 664.</p>`, viz:vizPar},
+{sec:0, k:'th', title:'Диагонали трапеции',
+ html:`<div class="rule mx">Диагонали трапеции делят её на треугольники, и два из них — <b>AOB</b> и <b>COD</b> (при основаниях) — подобны.</div>
+ <p><b>Почему:</b> при параллельных основаниях AB и DC углы ∠BAC и ∠DCA накрест лежащие, значит равны. И ∠ABD = ∠CDB тоже. Два угла → I признак.</p>
+ <p>Коэффициент подобия равен отношению оснований: <b>k = \\f{AB}{DC}</b>. Значит, диагонали делятся точкой O в том же отношении.</p>
+ <p class="small">Пригодится в № 659.</p>`, viz:vizTrap},
+
+/* ---------- ТЕСТ ---------- */
+{sec:1, k:'quiz', title:'Тест: какой признак?', q:'По какому признаку подобны эти треугольники?', qs:QS},
+
+/* ---------- ЗАДАЧИ ---------- */
+{sec:2, k:'task', no:'№ 657', short:'рисунок 224', fig:F657, h:'Против равных углов лежат сходственные стороны.',
+ cond:'По данным рисунка 224 найдите x и y.',
+ parts:[
+  {e:'x', L:[
+   {t:'Прямоугольные треугольники с углом α подобны по □ признаку', b:[{o:['первому','второму','третьему'],h:'Прямые углы равны и углы α равны — сколько это углов?'}]},
+   {t:'Катеты против α и при α: \\f{8}{12} = \\f{□}{x}', b:[{o:['6','8','12'],seed:'a',h:'Во втором треугольнике против угла α лежит катет 6.'}]},
+   {t:'x = \\f{12 · 6}{8} = □', b:[{n:9}]}]},
+  {e:'y', L:[
+   {t:'Розовый треугольник: катет = √(10² − 8²) = □', b:[{n:6,h:'Теорема Пифагора: 100 − 64 = 36.'}]},
+   {t:'У большого и розового треугольников общий острый угол → подобны: \\f{y}{6} = \\f{□}{8}', b:[{n:28,h:'Нижний катет большого треугольника: 20 + 8.'}]},
+   {t:'y = \\f{28 · 6}{8} = □', b:[{n:21}]}]}]},
+
+{sec:2, k:'task', no:'№ 658', short:'параллелограмм', fig:F658, h:'△ECF ∼ △EDA: AD ∥ BF.',
+ cond:'На стороне CD параллелограмма ABCD отмечена точка E. Прямые AE и BC пересекаются в точке F. Найдите:',
+ parts:[
+  {e:'EF и FC, если DE = 8 см, EC = 4 см, BC = 7 см, AE = 10 см', L:[
+   {t:'Углы ∠CEF и ∠DEA — □', b:[{o:['вертикальные','смежные','соответственные']}]},
+   {t:'∠ECF = ∠EDA — накрест лежащие (AD ∥ BF) → △ECF ∼ △EDA по □ признаку', b:[{o:['первому','второму','третьему'],seed:'c'}]},
+   {t:'\\f{EC}{ED} = \\f{FC}{AD} = \\f{EF}{EA} = \\f{4}{8} = □', b:[{fr:[1,2],q:FR}]},
+   {t:'FC = \\f{1}{2} · 7 = □ см', b:[{n:3.5,h:'AD = BC = 7 см (противоположные стороны параллелограмма).'}]},
+   {t:'EF = \\f{1}{2} · 10 = □ см', b:[{n:5}]}]},
+  {e:'DE и EC, если AB = 8 см, AD = 5 см, CF = 2 см', L:[
+   {t:'CD = AB = □ см', b:[{n:8}]},
+   {t:'\\f{DE}{EC} = \\f{AD}{CF} = □', b:[{fr:[5,2],q:FR}]},
+   {t:'Частей: 5 + 2 = 7, одна часть: \\f{8}{7}. &nbsp; DE = 5 · \\f{8}{7} = □', b:[{fr:[40,7],q:'Впиши дробью (неправильная дробь — это нормально):'}]},
+   {t:'EC = 2 · \\f{8}{7} = □', b:[{fr:[16,7],q:'Впиши дробью:'}]},
+   {a:'DE = 5\\f{5}{7} см, &nbsp; EC = 2\\f{2}{7} см'}]}]},
+
+{sec:2, k:'task', no:'№ 659', short:'диагонали трапеции', fig:F659, h:'△AOB ∼ △COD, k = \\f{AB}{DC}.',
+ cond:'Диагонали трапеции ABCD с основаниями AB и CD пересекаются в точке O. Найдите:',
+ parts:[
+  {e:'AB, если OB = 4 см, OD = 10 см, DC = 25 см', L:[
+   {t:'∠AOB = ∠COD — □', b:[{o:['вертикальные','смежные','накрест лежащие']}]},
+   {t:'∠OAB = ∠OCD — □ (AB ∥ DC) → △AOB ∼ △COD', b:[{o:['накрест лежащие','вертикальные','смежные'],seed:'d'}]},
+   {t:'\\f{AB}{DC} = \\f{OB}{OD}: &nbsp; \\f{AB}{25} = \\f{4}{10}, &nbsp; AB = □ см', b:[{n:10}]}]},
+  {e:'\\f{AO}{OC} и \\f{BO}{OD}, если AB = a, DC = b', L:[
+   {t:'\\f{AO}{OC} = \\f{BO}{OD} = □', b:[{o:['\\f{a}{b}','\\f{b}{a}','\\f{a}{a + b}'],seed:'s',h:'AO, BO и AB — стороны △AOB. Их делим на сходственные стороны △COD.'}]}]},
+  {e:'AO, если AB = 9,6 дм, DC = 24 см, AC = 15 см', L:[
+   {t:'9,6 дм = □ см', b:[{n:96}]},
+   {t:'\\f{AO}{OC} = \\f{AB}{DC} = \\f{96}{24} = □', b:[{n:4}]},
+   {t:'AO + OC = 15, частей 4 + 1 = 5, &nbsp; AO = □ см', b:[{n:12,h:'Одна часть: 15 : 5 = 3. AO — это 4 части.'}]}]}]},
+
+{sec:2, k:'task', no:'№ 660', short:'равнобедренные треугольники', fig:F660, pc:3,
+ cond:'Подобны ли равнобедренные треугольники, если они имеют:',
+ parts:[
+  {e:'по равному острому углу', L:[
+   {t:'Подобны? □', b:[{o:['не обязательно','всегда да','никогда'],h:'Острый угол может быть и при вершине, и при основании.'}]},
+   {t:'Пример: угол 50° при вершине (углы 50°, 65°, 65°) и угол 50° при основании (углы □)', b:[{o:['50°, 50°, 80°','50°, 65°, 65°','40°, 70°, 70°'],seed:'p',h:'Два угла при основании по 50°, третий: 180° − 100°.'}]}]},
+  {e:'по равному тупому углу', L:[
+   {t:'Тупой угол может быть только □', b:[{o:['при вершине','при основании'],h:'Если бы тупой угол был при основании, их было бы два — сумма больше 180°.'}]},
+   {t:'Углы при основании у обоих равны \\f{180° − φ}{2} → подобны по □ признаку', b:[{o:['первому','второму','третьему'],seed:'f'}]}]},
+  {e:'по прямому углу', L:[
+   {t:'Прямой угол — тоже только при вершине, углы при основании по □°', b:[{n:45}]},
+   {t:'Подобны? □', b:[{o:['да, по I признаку','нет','не обязательно'],seed:'g'}]}]}]},
+
+{sec:2, k:'task', no:'№ 661', short:'продолжения боковых сторон', fig:F661, h:'△MDC ∼ △MAB, k = \\f{5}{8}.',
+ cond:'Основания трапеции равны 5 см и 8 см. Боковые стороны, равные 3,6 см и 3,9 см, продолжены до пересечения в точке M. Найдите расстояния от точки M до концов меньшего основания.',
+ parts:[{e:'',L:[
+   {t:'DC ∥ AB → △MDC ∼ △MAB по □ признаку', b:[{o:['первому','второму','третьему'],seed:'h'}]},
+   {t:'\\f{MD}{MA} = \\f{MC}{MB} = \\f{DC}{AB} = □', b:[{fr:[5,8],q:FR}]},
+   {t:'MD = x: &nbsp; \\f{x}{x + 3,6} = \\f{5}{8} → 8x = 5x + 18 → x = □ см', b:[{n:6}]},
+   {t:'MC = y: &nbsp; \\f{y}{y + 3,9} = \\f{5}{8} → 8y = 5y + 19,5 → y = □ см', b:[{n:6.5}]}]}]},
+
+{sec:2, k:'task', no:'№ 662', short:'параллелограмм в треугольнике', fig:F662, h:'△BMN ∼ △BAC, так как MN ∥ AC.',
+ cond:'Точки M, N и P лежат соответственно на сторонах AB, BC и CA треугольника ABC, причём MN ∥ AC, NP ∥ AB. Найдите стороны четырёхугольника AMNP, если:',
+ parts:[
+  {e:'AB = 10 см, AC = 15 см, PN : MN = 2 : 3', L:[
+   {t:'AMNP — □', b:[{o:['параллелограмм','трапеция','ромб'],h:'Противоположные стороны попарно параллельны.'}]},
+   {a:'PN = AM, MN = AP. Пусть AM = 2t, MN = 3t.'},
+   {t:'△BMN ∼ △BAC: &nbsp; \\f{MN}{AC} = \\f{BM}{□}', b:[{o:['BA','BC','AM'],seed:'j'}]},
+   {t:'\\f{3t}{15} = \\f{10 − 2t}{10} → 30t = 150 − 30t → t = □', b:[{n:2.5}]},
+   {t:'AM = PN = □ см, &nbsp; MN = AP = □ см', b:[{n:5},{n:7.5}]}]},
+  {e:'AM = AP, AB = a, AC = b', L:[
+   {t:'AM = AP → AMNP — □', b:[{o:['ромб','квадрат','трапеция'],seed:'v',h:'Параллелограмм с равными соседними сторонами.'}]},
+   {a:'Сторона ромба x: MN = x, BM = a − x.'},
+   {t:'\\f{x}{b} = \\f{a − x}{a} → ax = ab − bx → x = □', b:[{o:['\\f{ab}{a + b}','\\f{a + b}{ab}','\\f{ab}{a − b}'],seed:'w',h:'Перенеси bx влево: x(a + b) = ab.'}]}]}]},
+
+{sec:2, k:'task', no:'№ 663', short:'доказательство (рис. 225)', fig:F663, h:'Смотри на дужки на чертеже.',
+ cond:'Стороны угла O пересечены параллельными прямыми AB и CD. Докажите, что отрезки OA и AC пропорциональны отрезкам OB и BD (рис. 225).',
+ parts:[{e:'',L:[
+   {a:'Проведём через A прямую AC₁ ∥ BD.'},
+   {t:'∠O = ∠CAC₁ — □ углы (AC₁ ∥ OD)', b:[{o:['соответственные','вертикальные','смежные']}]},
+   {t:'∠OAB = ∠C (соответственные, AB ∥ CD) → △OAB ∼ △ACC₁ по □ признаку', b:[{o:['первому','второму','третьему'],seed:'b'}]},
+   {a:'Значит, \\f{OA}{AC} = \\f{OB}{AC₁}.'},
+   {t:'ABDC₁ — □, поэтому AC₁ = BD', b:[{o:['параллелограмм','трапеция','треугольник'],seed:'n',h:'AB ∥ C₁D и AC₁ ∥ BD.'}]},
+   {a:'\\f{OA}{AC} = \\f{OB}{BD}, то есть \\f{OA}{OB} = \\f{AC}{BD}. Что и требовалось доказать ✔'}]}]},
+
+{sec:2, k:'task', no:'№ 664', short:'параллельные прямые и угол', pc:1, fig:F664, h:'△ABC ∼ △ADE: ∠A общий, BC ∥ DE.',
+ cond:'Стороны угла A пересечены параллельными прямыми BC и DE, причём точки B и D лежат на одной стороне угла, а C и E — на другой. Найдите:',
+ parts:[
+  {e:'AC, если CE = 10 см, AD = 22 см, BD = 8 см', L:[
+   {t:'AB = AD − BD = □ см', b:[{n:14}]},
+   {a:'△ABC ∼ △ADE: &nbsp; \\f{AC}{AE} = \\f{AB}{AD}: &nbsp; \\f{AC}{AC + 10} = \\f{14}{22}'},
+   {t:'22 · AC = 14 · AC + 140 → AC = □ см', b:[{n:17.5}]}]},
+  {e:'BD и DE, если AB = 10 см, AC = 8 см, BC = 4 см, CE = 4 см', L:[
+   {t:'AE = AC + CE = □ см', b:[{n:12}]},
+   {t:'k = \\f{AE}{AC} = \\f{12}{8} = □', b:[{fr:[3,2],q:FR}]},
+   {t:'AD = \\f{3}{2} · 10 = □ см, &nbsp; BD = □ см', b:[{n:15},{n:5}]},
+   {t:'DE = \\f{3}{2} · BC = □ см', b:[{n:6}]}]},
+  {e:'BC, если AB : BD = 2 : 1 и DE = 12 см', L:[
+   {t:'AB : AD = 2 : □', b:[{n:3,h:'AD = AB + BD: это 2 + 1 частей.'}]},
+   {t:'BC = \\f{2}{3} · DE = □ см', b:[{n:8}]}]}]},
+
+{sec:2, k:'task', no:'№ 665', short:'доказательство', fig:F665, h:'Используй подобие треугольников с вершиной O.',
+ cond:'Прямые a и b пересечены параллельными прямыми AA₁, BB₁, CC₁, причём точки A, B и C лежат на прямой a, а точки A₁, B₁ и C₁ — на прямой b. Докажите, что \\f{AB}{BC} = \\f{A₁B₁}{B₁C₁}.',
+ parts:[{e:'',L:[
+   {t:'Случай 1: a ∥ b. Тогда ABB₁A₁ и BCC₁B₁ — □, AB = A₁B₁, BC = B₁C₁ — равенство верно', b:[{o:['параллелограммы','трапеции','треугольники']}]},
+   {a:'Случай 2: a и b пересекаются в точке O.'},
+   {t:'△OAA₁ ∼ △OBB₁ ∼ △OCC₁ по □ признаку', b:[{o:['первому','второму','третьему'],seed:'m',h:'∠O общий, углы при A, B, C — соответственные.'}]},
+   {a:'Отсюда \\f{OA}{OA₁} = \\f{OB}{OB₁} = \\f{OC}{OC₁} — обозначим это число q.'},
+   {t:'AB = OB − OA = q · OB₁ − q · OA₁ = q · □', b:[{o:['A₁B₁','B₁C₁','OB₁'],seed:'y'}]},
+   {t:'Так же BC = q · □', b:[{o:['B₁C₁','A₁B₁','OC₁'],seed:'u'}]},
+   {a:'\\f{AB}{BC} = \\f{q · A₁B₁}{q · B₁C₁} = \\f{A₁B₁}{B₁C₁}. Что и требовалось доказать ✔'}]}]},
+
+{sec:2, k:'task', no:'№ 666', short:'подобны ли?', fig:F666, h:'Проверь II признак: две стороны и угол между ними.',
+ cond:'На одной из сторон данного угла A отложены отрезки AB = 5 см и AC = 16 см. На другой стороне этого же угла отложены отрезки AD = 8 см и AF = 10 см. Подобны ли треугольники ACD и AFB? Ответ обоснуйте.',
+ parts:[{e:'',L:[
+   {t:'Угол A у треугольников ACD и AFB — □', b:[{o:['общий','прямой','разный']}]},
+   {t:'\\f{AC}{AF} = \\f{16}{10} = □', b:[{fr:[8,5],q:FR}]},
+   {t:'\\f{AD}{AB} = \\f{8}{5} — отношения равны? □', b:[{o:['да','нет'],seed:'i'}]},
+   {t:'Значит, треугольники □', b:[{o:['подобны по II признаку','подобны по III признаку','не подобны'],seed:'o',h:'Две стороны пропорциональны, угол A между ними общий.'}]}]}]},
+
+{sec:2, k:'task', no:'№ 667', short:'три стороны', fig:F667, h:'Раздели каждую сторону второго треугольника на сходственную сторону первого.',
+ cond:'Подобны ли треугольники ABC и A₁B₁C₁, если:',
+ parts:[
+  {e:'AB = 3 см, BC = 5 см, CA = 7 см, A₁B₁ = 4,5 см, B₁C₁ = 7,5 см, C₁A₁ = 10,5 см', L:[
+   {t:'\\f{4,5}{3} = □, &nbsp; \\f{7,5}{5} = □, &nbsp; \\f{10,5}{7} = □', b:[{n:1.5},{n:1.5},{n:1.5}]},
+   {t:'Подобны? □', b:[{o:['да, по III признаку','нет','да, по I признаку'],seed:'l'}]}]},
+  {e:'AB = 1,7 см, BC = 3 см, CA = 4,2 см, A₁B₁ = 34 дм, B₁C₁ = 60 дм, C₁A₁ = 84 дм', L:[
+   {t:'Переводим в см: 34 дм = □ см, 60 дм = □ см, 84 дм = □ см', b:[{n:340},{n:600},{n:840}]},
+   {t:'\\f{340}{1,7} = □, &nbsp; \\f{600}{3} = □, &nbsp; \\f{840}{4,2} = □', b:[{n:200},{n:200},{n:200}]},
+   {t:'Подобны? □', b:[{o:['да, по III признаку','нет','да, по II признаку'],seed:'x'}]}]}]},
+
+{sec:2, k:'task', no:'№ 668', short:'равносторонние', fig:F668,
+ cond:'Докажите, что два равносторонних треугольника подобны.',
+ parts:[{e:'',L:[
+   {t:'У равностороннего треугольника каждый угол равен □°', b:[{n:60,h:'Все углы равны, их сумма 180°.'}]},
+   {t:'Значит, у двух равносторонних треугольников все углы □', b:[{o:['равны','разные']}]},
+   {t:'Два угла одного равны двум углам другого → подобны по □ признаку ✔', b:[{o:['первому','второму','третьему'],seed:'z'}]}]}]},
+
+{sec:2, k:'task', no:'№ 669', short:'центр вписанной окружности', fig:F669, h:'Вспомни свойство биссектрисы треугольника.',
+ cond:'Найдите основание равнобедренного треугольника, если центр вписанной в него окружности делит высоту, проведённую к основанию, в отношении 12 : 5, считая от вершины, а боковая сторона равна 60 см.',
+ parts:[{e:'',L:[
+   {t:'Центр вписанной окружности — точка пересечения □', b:[{o:['биссектрис','медиан','высот']}]},
+   {t:'Значит, AO — биссектриса треугольника □', b:[{o:['ABH','ABC','AOC'],seed:'g',h:'AO выходит из A и упирается в отрезок BH.'}]},
+   {t:'Свойство биссектрисы: \\f{BO}{OH} = \\f{AB}{□}', b:[{o:['AH','BH','AC'],seed:'q'}]},
+   {t:'\\f{12}{5} = \\f{60}{AH} → AH = □ см', b:[{n:25}]},
+   {t:'BH — и медиана, AC = 2 · AH = □ см', b:[{n:50}]}]}]},
+
+{sec:2, k:'task', no:'№ 670', short:'квадрат в треугольнике', fig:F670, h:'△CKL ∼ △CAB, так как KL ∥ AB.',
+ cond:'В треугольнике ABC сторона AB равна a, а высота CH равна h. Найдите сторону квадрата, вписанного в треугольник ABC так, что две соседние вершины квадрата лежат на стороне AB, а две другие — соответственно на сторонах AC и BC.',
+ parts:[{e:'',L:[
+   {t:'Сторона квадрата KL параллельна □', b:[{o:['AB','AC','CH']}]},
+   {t:'△CKL ∼ △CAB по □ признаку', b:[{o:['первому','второму','третьему'],seed:'e'}]},
+   {t:'Высота △CKL из вершины C равна □', b:[{o:['h − x','h','x'],seed:'t',h:'Вся высота h, а квадрат «съедает» снизу x.'}]},
+   {a:'Высоты подобных треугольников относятся как сходственные стороны: \\f{KL}{AB} = \\f{h − x}{h}'},
+   {t:'\\f{x}{a} = \\f{h − x}{h} → xh = ah − ax → x = □', b:[{o:['\\f{ah}{a + h}','\\f{a + h}{ah}','\\f{ah}{h − a}'],seed:'r',h:'Перенеси ax влево: x(h + a) = ah.'}]}]}]},
+
+{sec:2, k:'task', no:'№ 671', short:'медиана и прямая через B', fig:F671, h:'Прямая, параллельная стороне, отсекает подобный треугольник.',
+ cond:'Через точку M, взятую на медиане AD треугольника ABC, и вершину B проведена прямая, пересекающая сторону AC в точке K. Найдите отношение \\f{AK}{KC}, если:',
+ parts:[
+  {e:'M — середина отрезка AD', L:[
+   {a:'Проведём DL ∥ BK (L на AC).'},
+   {t:'△CDL ∼ △CBK: &nbsp; \\f{CL}{CK} = \\f{CD}{CB} = □', b:[{fr:[1,2],q:FR,h:'D — середина BC.'}]},
+   {t:'Значит, L — □ отрезка KC', b:[{o:['середина','конец','треть']}]},
+   {t:'△AMK ∼ △ADL, M — середина AD → K — □ отрезка AL', b:[{o:['середина','конец','треть'],seed:'k'}]},
+   {t:'AK = KL = LC → \\f{AK}{KC} = □', b:[{fr:[1,2],q:FR}]}]},
+  {e:'\\f{AM}{MD} = \\f{1}{2}', L:[
+   {a:'Снова DL ∥ BK, и снова KL = LC.'},
+   {t:'△AMK ∼ △ADL: &nbsp; \\f{AK}{AL} = \\f{AM}{AD} = □', b:[{fr:[1,3],q:FR,h:'AM — 1 часть, MD — 2 части, AD — 3 части.'}]},
+   {t:'AK = 1 часть, AL = 3 части, KL = □ части', b:[{n:2}]},
+   {t:'LC = KL, &nbsp; KC = KL + LC = □ части', b:[{n:4}]},
+   {t:'\\f{AK}{KC} = □', b:[{fr:[1,4],q:FR}]}]}]},
+
+{sec:3, k:'end'}
+];
+
+/* ================= ОБЩЕЕ ================= */
+const $ = id => document.getElementById(id);
+const FRX = s => String(s).replace(/(\d+)\/(\d+)/g,'<span class="fr"><span>$1</span><span>$2</span></span>');
+const attr = s => String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;');
+function hash(s){ let h=2166136261; for(const c of s){ h^=c.charCodeAt(0); h=Math.imul(h,16777619); } return h>>>0; }
+function shuffle(arr,seed){ const a=arr.slice(); let x=hash(seed)||1; const rnd=()=>{ x^=x<<13; x>>>=0; x^=x>>>17; x^=x<<5; x>>>=0; return x/4294967296; };
+  for(let i=a.length-1;i>0;i--){ const j=Math.floor(rnd()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+
+/* Мини-разметка формул:  x^{1/2}  √{x}  √[3]{x^{2}}  \f{числ}{знам}  □ — пропуск */
+function M(s){ s=String(s); let i=0;
+  const root=(n,b)=>`<span class="rt">${n?`<sup class="ri">${n}</sup>`:''}<span class="rs">√</span><span class="ov">${b}</span></span>`;
+  function grp(){ if(s[i]==='{'){ i++; return parse(true); } return ''; }
+  function parse(inB){ let o='';
+    while(i<s.length){ const c=s[i];
+      if(c==='}'&&inB){ i++; return o; }
+      if(c==='^'&&s[i+1]==='{'){ i++; o+='<sup>'+grp()+'</sup>'; continue; }
+      if(c==='√'){ i++; let n=''; if(s[i]==='['){ const j=s.indexOf(']',i); n=s.slice(i+1,j); i=j+1; }
+        if(s[i]==='{') o+=root(n,grp()); else { let j=i; while(j<s.length&&/[0-9a-zA-Z,]/.test(s[j])) j++; o+=root(n,s.slice(i,j)); i=j; } continue; }
+      if(s.startsWith('\\f{',i)){ i+=2; const a=grp(); const b=grp(); o+=`<span class="fr"><span>${a}</span><span>${b}</span></span>`; continue; }
+      o+=c; i++; }
+    return o; }
+  return FRX(parse(false)); }
+const fmtNum = v => String(v).replace('-','−').replace('.',',');
+const fmtFr = ([p,q]) => q===1?fmtNum(p):(p<0?'−':'')+Math.abs(p)+'/'+q;
+const num = v => { v=String(v).trim().replace(/\s/g,'').replace(/−/g,'-').replace(/,/g,'.'); const m=v.match(/^(-?\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/); return m?(+m[1])/(+m[2]):(v===''?NaN:Number(v)); };
+
+/* ================= УРОК ================= */
+let idx=0; const S={}; let studentName='';
+const stOf=i=>S[i]||(S[i]={k:-1,bi:0,vals:{},errs:0,done:false,skipped:false,ds:0,di:0,dz:{}});
+const GOOD=['Верно! 🎉','Точно! ⭐','Отлично! 🔥','Так держать! ✨','Супер! 💪'];
+
+function render(){ const it=ITEMS[idx], st=stOf(idx);
+  $('secTag').textContent=SECTIONS[it.sec]; $('stepNo').textContent=(idx+1)+' / '+ITEMS.length; $('bar').style.width=(idx/(ITEMS.length-1)*100)+'%';
+  const L=$('left'), R=$('right'); L.innerHTML=''; R.innerHTML='';
+  if(it.k==='th') renderTh(it,st,L); else if(it.k==='pair') renderPair(it,st,L,R); else if(it.k==='prop') renderProp(it,st,L,R); else if(it.k==='quiz') renderQuiz(it,st,L,R); else if(it.k==='task') renderTask(it,st,L); else renderEnd(L);
+  if(it.fig){ R.innerHTML='<div class="figbox2" id="fig"></div>'; if(typeof it.fig==='function') it.fig($('fig'),st); else $('fig').innerHTML=it.fig; $('fig').querySelectorAll('.fcap').forEach(x=>x.innerHTML=M(x.innerHTML)); }
+  footer(); }
+const gated=it=>it.k==='task'||it.k==='pair'||it.k==='prop'||it.k==='quiz';
+function footer(){ const it=ITEMS[idx], st=stOf(idx);
+  $('prevBtn').style.visibility=idx>0?'visible':'hidden';
+  $('skipBtn').style.display=gated(it)&&!st.done?'':'none';
+  $('nextBtn').style.visibility=it.k==='end'?'hidden':'visible';
+  $('nextBtn').disabled=gated(it)&&!st.done; }
+$('nextBtn').onclick=()=>{ if(idx<ITEMS.length-1){ idx++; render(); } };
+$('prevBtn').onclick=()=>{ if(idx>0){ idx--; render(); } };
+$('skipBtn').onclick=()=>{ stOf(idx).skipped=true; if(idx<ITEMS.length-1){ idx++; render(); } };
+function setHint(t,ok){ const h=$('hint'); if(!h) return; h.innerHTML=M(t||''); h.className='hint2'+(ok?' good':''); }
+
+/* ---- теория ---- */
+function renderTh(it,st,L){
+  L.innerHTML=`<span class="tag theory">📘 ${it.tagT||'Теория'}</span><div class="q">${it.title}</div><div class="txt">${M(it.html)}</div>${it.demo?'<div class="demo" id="demo"></div>':''}`;
+  if(it.demo) drawDemo(it,st);
+  if(it.viz){ const R=$('right'); R.innerHTML='<div class="figbox2 viz" id="viz"></div>'; it.viz($('viz'),st); } }
+function drawDemo(it,st){ const n=it.demo.length;
+  $('demo').innerHTML=`<div class="big mx" id="dshow">${M(it.demo[Math.max(0,st.ds-1)].f)}</div><div class="dcap">${st.ds?M(it.demo[st.ds-1].cap):M(it.demo0||'Нажми — посчитаем по шагам.')}</div>
+   <div class="inRow"><button class="btn primary" id="dNext" type="button" ${st.ds>=n?'disabled':''}>${st.ds===0?'Показать ▶':'Следующий шаг ▶'}</button>${st.ds?'<button class="btn" id="dRe" type="button">↺ Сначала</button>':''}<span class="stepNo">шаг ${st.ds} из ${n}</span></div>`;
+  if(!st.ds) $('dshow').innerHTML=M(it.demoStart||it.demo[0].f);
+  $('dNext').onclick=()=>{ if(st.ds<n){ st.ds++; drawDemo(it,st); } };
+  if($('dRe')) $('dRe').onclick=()=>{ st.ds=0; drawDemo(it,st); }; }
+
+/* ---- найди пары сходственных сторон ---- */
+function renderPair(it,st,L,R){ st.pr=st.pr||[];
+  L.innerHTML=`<span class="tag practice">🖐 Найди пары</span><div class="q">${it.title}</div><div class="txt">${M(it.html)}</div><div class="plist mx" id="plist"></div><div class="hint2" id="hint"></div>`;
+  R.innerHTML='<div class="figbox2" id="fig"></div>'; drawPair(it,st); }
+function drawPair(it,st){ const d=it.pd, all=d.s1.concat(d.s2);
+  const pi=id=>st.pr.findIndex(p=>p[0]===id||p[1]===id);
+  let s=d.base;
+  all.forEach(x=>{ const k=pi(x.id), sel=st.sel===x.id; if(k>=0||sel) s+=`<line x1="${r1(x.a[0])}" y1="${r1(x.a[1])}" x2="${r1(x.b[0])}" y2="${r1(x.b[1])}" stroke="${k>=0?ACOL[k]:YEL}" stroke-width="7" stroke-linecap="round"/>`; });
+  s+=d.top||'';
+  all.forEach(x=>{ s+=`<line class="hit" data-id="${x.id}" x1="${r1(x.a[0])}" y1="${r1(x.a[1])}" x2="${r1(x.b[0])}" y2="${r1(x.b[1])}" stroke="transparent" stroke-width="24" stroke-linecap="round"/>`; });
+  $('fig').innerHTML=SVG(d.w,d.h,s)+'<div class="fcap">Нажми на сторону в одном треугольнике, потом — на её пару в другом.</div>';
+  $('plist').innerHTML=st.pr.map((p,i)=>`<span style="border-color:${ACOL[i]}">${p[0]} ↔ ${p[1]}</span>`).join('')+(st.done?`<div class="say good">✓ Все три пары найдены! ${st.errs?'Ошибок: '+st.errs+'.':'Без ошибок! 🔥'} ${M(it.after||'')}</div>`:'');
+  if(st.done) return;
+  $('fig').querySelectorAll('.hit').forEach(h=>h.onclick=()=>{ const id=h.dataset.id; if(pi(id)>=0) return;
+    const in1=x=>d.s1.some(y=>y.id===x);
+    if(!st.sel||in1(st.sel)===in1(id)){ st.sel=id; setHint(''); drawPair(it,st); return; }
+    const a=in1(st.sel)?st.sel:id, b=in1(st.sel)?id:st.sel;
+    if(d.ans[a]===b){ st.pr.push([a,b]); st.sel=null; if(st.pr.length===d.s1.length) st.done=true; drawPair(it,st); footer(); setHint(st.done?'':GOOD[st.pr.length%GOOD.length],true); }
+    else { st.errs++; const sa=st.sel; st.sel=null; drawPair(it,st); setHint(`Сторона <b>${a}</b> лежит против угла <b>${d.opp[a]}</b>. Найди в другом треугольнике угол с таким же числом дужек — пара для ${a} лежит против него.`); } }); }
+
+/* ---- собери пропорцию (перетаскивание) ---- */
+const PH=['Внизу под кусочком — боковая сторона, к которой он <b>прилегает</b> (у них общий конец).','Справа сверху — <b>второй кусочек</b> основания.','Внизу — боковая сторона, к которой прилегает <b>второй кусочек</b>.'];
+function renderProp(it,st,L,R){ st.di=st.di||0; if(!Array.isArray(st.dz)) st.dz=[];
+  const d=it.its[Math.min(st.di,it.its.length-1)];
+  const box=(i)=>st.dz[i]!=null?`<span class="slot ok">${st.dz[i]}</span>`:`<span class="slot" data-slot="${i}">&nbsp;</span>`;
+  let h=`<span class="tag practice">🖐 ${it.title}</span><div class="txt">${M(it.sub)}</div><div class="small">${it.its.length>1?'Чертёж '+(Math.min(st.di,it.its.length-1)+1)+' из '+it.its.length+'. ':''}${M(d.say||'')}</div>`;
+  if(!st.done){ h+=`<div class="prow"><span class="dfr"><span class="fx">${d.first}</span><i></i>${box(0)}</span><span>=</span><span class="dfr">${box(1)}<i></i>${box(2)}</span></div>
+    <div class="tiles">${shuffle(d.tiles,it.title+st.di).map(t=>`<span class="tile" data-v="${t}">${t}</span>`).join('')}</div>
+    <div class="small">Тащи отрезок мышкой в пустую клетку или нажми отрезок, потом клетку.</div>`; }
+  h+=`<div class="donel">${it.its.slice(0,st.di).map(x=>`<div>✓ ${M(`\f{${x.first}}{${x.ans[0]}} = \f{${x.ans[1]}}{${x.ans[2]}}`)}</div>`).join('')}</div>`;
+  if(st.done) h+=`<div class="say good">✓ Все пропорции собраны! ${st.errs?'Ошибок: '+st.errs+'.':'Без ошибок! 🔥'}</div>`;
+  h+='<div class="hint2" id="hint"></div>'; L.innerHTML=h;
+  R.innerHTML='<div class="figbox2" id="fig"></div>'; $('fig').innerHTML=d.fig; $('fig').querySelectorAll('.fcap').forEach(x=>x.innerHTML=M(x.innerHTML));
+  if(st.done) return;
+  st.dz.forEach(v=>{ const t=[...L.querySelectorAll('.tile')].find(x=>x.dataset.v===v&&!x.classList.contains('used')); if(t) t.classList.add('used'); });
+  let sel=null;
+  const drop=(t,s)=>{ const i=+s.dataset.slot;
+    if(t.dataset.v===d.ans[i]){ st.dz[i]=t.dataset.v; if(st.dz.filter(x=>x!=null).length===3){ st.di++; st.dz=[]; if(st.di>=it.its.length) st.done=true; }
+      renderProp(it,st,L,R); footer(); setHint(GOOD[(st.di+st.dz.length)%GOOD.length],true); }
+    else { st.errs++; s.classList.remove('no'); void s.offsetWidth; s.classList.add('no'); setHint(PH[i]); } };
+  L.querySelectorAll('.tile:not(.used)').forEach(t=>{
+    t.onpointerdown=e=>{ e.preventDefault(); const fly=t.cloneNode(true); fly.classList.add('fly'); document.body.appendChild(fly); let moved=false;
+      const mv=ev=>{ fly.style.left=ev.clientX+'px'; fly.style.top=ev.clientY+'px'; L.querySelectorAll('.slot').forEach(s=>s.classList.remove('hov')); const u=document.elementFromPoint(ev.clientX,ev.clientY), sl=u&&u.closest('.slot[data-slot]'); if(sl) sl.classList.add('hov'); };
+      mv(e); t.style.opacity=.35;
+      const move=ev=>{ moved=true; mv(ev); };
+      const up=ev=>{ document.removeEventListener('pointermove',move); document.removeEventListener('pointerup',up); fly.remove(); t.style.opacity='';
+        const u=document.elementFromPoint(ev.clientX,ev.clientY), sl=u&&u.closest('.slot[data-slot]'); if(sl) return drop(t,sl);
+        if(!moved||Math.hypot(ev.clientX-e.clientX,ev.clientY-e.clientY)<6){ L.querySelectorAll('.tile').forEach(x=>x.classList.remove('sel')); sel=t; t.classList.add('sel'); } };
+      document.addEventListener('pointermove',move); document.addEventListener('pointerup',up); }; });
+  L.querySelectorAll('.slot[data-slot]').forEach(s=>s.onclick=()=>{ if(sel) drop(sel,s); else setHint('Сначала возьми отрезок — нажми на него или тащи мышкой.'); }); }
+
+/* ---- тест: карточки с выбором ---- */
+function renderQuiz(it,st,L,R){ st.qi=st.qi||0; st.miss=st.miss||[]; const n=it.qs.length;
+  if(st.done){ const ok=n-st.miss.length;
+    L.innerHTML=`<span class="tag practice">🖐 ${it.title}</span><div class="q">Результат: ${ok} из ${n} с первой попытки ${ok===n?'🔥':ok>=n-2?'⭐':'💪'}</div><div class="txt">${st.miss.length?'Ошибки были в вопросах: '+st.miss.map(i=>i+1).join(', ')+'. Перечитай шпаргалку и посмотри на них ещё раз (кнопка «← Назад» на шпаргалку).':'Ты отлично различаешь признаки подобия!'}</div><div class="say good">✓ Тест пройден. Жми «Дальше →».</div>`;
+    R.innerHTML=''; return; }
+  const q=it.qs[st.qi];
+  L.innerHTML=`<span class="tag practice">🖐 ${it.title}</span><div class="small">Вопрос ${st.qi+1} из ${n}</div><div class="q" style="font-size:18px">${M(q.q||it.q)}</div><div class="chips mx" id="qch">${shuffle(q.o,it.title+st.qi+(q.seed||'')).map(o=>`<button class="chip" type="button" data-v="${attr(o)}">${M(o)}</button>`).join('')}</div><div class="hint2" id="hint"></div><div id="qnext"></div>`;
+  R.innerHTML='<div class="figbox2" id="fig"></div>'; $('fig').innerHTML=q.fig; $('fig').querySelectorAll('.fcap').forEach(x=>x.innerHTML=M(x.innerHTML));
+  let tried=false;
+  L.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{ if(c.dataset.v===q.o[0]){
+      L.querySelectorAll('.chip').forEach(x=>x.disabled=true); c.classList.add('okchip'); setHint(GOOD[st.qi%GOOD.length]+' '+(q.why||''),true);
+      $('qnext').innerHTML=`<button class="btn primary" id="qgo" type="button">${st.qi+1<n?'Следующий вопрос ▶':'Узнать результат ▶'}</button>`;
+      $('qgo').onclick=()=>{ st.qi++; if(st.qi>=n) st.done=true; renderQuiz(it,st,L,R); footer(); }; }
+    else { st.errs++; if(!tried){ tried=true; st.miss.push(st.qi); } c.classList.remove('no'); void c.offsetWidth; c.classList.add('no'); setHint(q.h||'Посмотри ещё раз: какие данные отмечены на чертеже?'); } }); }
+
+/* ---- живой чертёж: тяни вершину ---- */
+function dragPoint(svg,el,onMove){ el.onpointerdown=e=>{ e.preventDefault(); el.setPointerCapture(e.pointerId);
+  const mv=ev=>{ const p=svg.createSVGPoint(); p.x=ev.clientX; p.y=ev.clientY; const q=p.matrixTransform(svg.getScreenCTM().inverse()); onMove(q.x,q.y); };
+  el.onpointermove=mv; el.onpointerup=()=>{ el.onpointermove=null; }; }; }
+
+/* ---- задача из учебника: тетрадь ---- */
+function flat(it){ const out=[]; it.parts.forEach((p,pi)=>p.L.forEach((ln,j)=>out.push(Object.assign({},ln,{id:pi+'_'+j,pi,pre:j===0&&it.parts.length>1?(pi+1)+') ':''})))); return out; }
+function advance(it,st){ const F=flat(it); st.k++; st.bi=0; while(st.k<F.length&&F[st.k].a!=null) st.k++; if(st.k>=F.length){ st.done=true; st.k=F.length; } }
+function renderTask(it,st,L){
+  if(st.k<0) advance(it,st);
+  L.innerHTML=`<div class="cond"><span class="tag task">★ ${it.no}</span> ${it.cond}<div class="parts mx" id="parts" style="--pc:${it.pc||Math.min(3,it.parts.length)}"></div></div><div class="nb mx" id="nb"></div><div class="panel" id="panel"></div>`;
+  refresh(); }
+function refresh(){ const it=ITEMS[idx], st=stOf(idx); drawParts(it,st); drawNB(it,st); drawPanel(it,st); footer(); }
+function drawParts(it,st){ if(it.parts.length<2){ $('parts').style.display='none'; return; } const F=flat(it), cp=st.done?-1:F[st.k].pi;
+  $('parts').innerHTML=it.parts.map((p,i)=>{ const ok=st.done||i<cp; return `<div class="${i===cp?'cur':ok?'ok':''}">${ok?'✓ ':''}${i+1}) ${M(p.e)}</div>`; }).join(''); }
+function lineHTML(l,st,cur){
+  if(l.a!=null) return l.pre+M(l.a);
+  const vals=st.vals[l.id]||[]; let j=0;
+  const h=M(l.t).replace(/□/g,()=>{ const v=vals[j], me=j++; return v!=null?`<span class="bk f">${M(v)}</span>`:(cur&&st.bi===me?'<span class="bk cur">?</span>':'<span class="bk">&nbsp;</span>'); });
+  return l.pre+h; }
+function drawNB(it,st){ const F=flat(it), nb=$('nb'); let h='';
+  for(let i=0;i<=st.k&&i<F.length;i++){ const l=F[i], cur=i===st.k&&!st.done;
+    if(l.pre&&i>0) h+='<div class="nl"></div>';
+    if(l.gap&&i>0) h+='<div class="nl"></div>';
+    h+=`<div class="nl${cur?' cur':''}${(!cur&&l.a==null)?' ok':''}"${cur?' id="curLine"':''}>${lineHTML(l,st,cur)}</div>`; }
+  nb.innerHTML=h; const c=$('curLine');
+  if(c){ const top=c.offsetTop, bot=top+c.offsetHeight; if(bot>nb.scrollTop+nb.clientHeight-8) nb.scrollTop=bot-nb.clientHeight+30; else if(top<nb.scrollTop) nb.scrollTop=top-8; }
+  else nb.scrollTop=nb.scrollHeight; }
+function drawPanel(it,st){ const P=$('panel'), F=flat(it);
+  if(st.done){ P.innerHTML=`<div class="say good">✓ Номер решён! ${st.errs?'Ошибок: '+st.errs+'.':'Без ошибок! 🔥'} Жми «Дальше →».</div>`; return; }
+  const l=F[st.k], b=l.b[st.bi]; let h;
+  if(b.o) h=`<div class="say">${M(b.q||'Что вписать в пропуск?')}</div><div class="chips mx">${shuffle(b.o,it.no+l.id+st.bi+(b.seed||'')).map(o=>`<button class="chip" type="button" data-v="${attr(o)}">${M(o)}</button>`).join('')}</div>`;
+  else if(b.fr) h=`<div class="say">${M(b.q||'Впиши дробью: сверху числитель, снизу знаменатель. Сокращай до конца.')}</div><div class="inRow"><span class="frIn"><input class="inp" id="an1" inputmode="text" autocomplete="off"><span class="frBar"></span><input class="inp" id="an2" inputmode="numeric" autocomplete="off"></span><button class="btn primary" id="chk" type="button">Проверить</button></div>`;
+  else h=`<div class="say">${M(b.q||'Впиши число:')}</div><div class="inRow"><input class="inp" id="ans" autocomplete="off" inputmode="text"><button class="btn primary" id="chk" type="button">Проверить</button><span class="small">дробь можно так: 1/8, минус — обычный «-»</span></div>`;
+  h+='<div class="hint2" id="hint"></div>'; P.innerHTML=h;
+  const wrong=(els,msg)=>{ st.errs++; els.forEach(x=>{ x.classList.remove('no'); void x.offsetWidth; x.classList.add('no'); }); setHint(msg||b.h||it.h||'Проверь ещё раз.'); };
+  if(b.o){ P.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{ if(c.dataset.v===b.o[0]) fillBlank(it,st,l,b.o[0]); else wrong([c],(b.ho&&b.ho[c.dataset.v])||null); }); return; }
+  if(b.fr){ const i1=$('an1'), i2=$('an2'); const chk=()=>{ const p=num(i1.value), q=num(i2.value); if(!isFinite(p)||!isFinite(q)||!q) return;
+      const [a,c]=b.fr; if(p===a&&q===c) return fillBlank(it,st,l,fmtFr(b.fr));
+      if(Math.abs(p/q-a/c)<1e-9) return wrong([i1,i2],'Значение верное, но дробь можно сократить. Запиши несократимую дробь.');
+      if(Math.abs(p/q+a/c)<1e-9) return wrong([i1,i2],'Почти! Проверь знак.');
+      wrong([i1,i2]); };
+    $('chk').onclick=chk; [i1,i2].forEach(x=>x.onkeydown=e=>{ if(e.key==='Enter') chk(); }); i1.focus({preventScroll:true}); return; }
+  const inp=$('ans'); const chk=()=>{ const x=num(inp.value); if(!isFinite(x)) return; if(Math.abs(x-b.n)<1e-9) fillBlank(it,st,l,fmtNum(b.n)); else wrong([inp],Math.abs(x+b.n)<1e-9&&b.n!==0?'Почти! Проверь знак.':null); };
+  $('chk').onclick=chk; inp.onkeydown=e=>{ if(e.key==='Enter') chk(); }; inp.focus({preventScroll:true}); }
+function fillBlank(it,st,l,v){ (st.vals[l.id]=st.vals[l.id]||[])[st.bi]=v; st.bi++; if(st.bi>=l.b.length) advance(it,st); refresh(); setHint(GOOD[Math.floor(Math.random()*GOOD.length)],true); }
+
+/* ---- итог и отчёт ---- */
+function repRows(){ return ITEMS.map((it,i)=>[it,i]).filter(([it])=>gated(it)).map(([it,i])=>{ const st=S[i]||{};
+  const status=st.done?'решено':st.skipped?'пропущено':(st.k>=0||st.di>0||(st.dz&&Object.keys(st.dz).length))?'не дорешано':'не открыто';
+  return {name:it.k==='task'?it.no+' — '+it.short:it.title, status, errs:st.errs||0, ok:!!st.done}; }); }
+function reportText(){ const r=repRows(); return [`Урок: ${LESSON}`,'Имя: '+(studentName||'—'),
+  `Решено: ${r.filter(x=>x.ok).length} из ${r.length}; пропущено: ${r.filter(x=>x.status==='пропущено').length}; ошибок всего: ${r.reduce((s,x)=>s+x.errs,0)}`,
+  ...r.map(x=>`${x.name}: ${x.status}, ошибок ${x.errs}`)].join('\n'); }
+function renderEnd(L){ const r=repRows();
+  L.innerHTML=`<div class="end">🎉 Урок пройден!</div><div class="rep"><div class="rrow"><label>Имя: <input class="rIn" id="rName" placeholder="напиши имя" value="${attr(studentName)}"></label></div>
+  <div class="rstats"><span>✅ Решено: ${r.filter(x=>x.ok).length} из ${r.length}</span><span>↷ Пропущено: ${r.filter(x=>x.status==='пропущено').length}</span><span>✗ Ошибок: ${r.reduce((s,x)=>s+x.errs,0)}</span></div>
+  <table class="rtab">${r.map(x=>`<tr><td>${x.name}</td><td class="${x.ok?'ok':x.status==='пропущено'?'skip':'bad'}">${x.status}</td><td>ошибок: ${x.errs}</td></tr>`).join('')}</table>
+  <div class="rrow"><button class="btn primary" id="copyRep" type="button">📋 Скопировать отчёт</button><span class="hint" id="copyMsg">Скопируй отчёт и отправь его учителю или сделай скриншот этого экрана.</span></div></div>`;
+  $('rName').oninput=e=>studentName=e.target.value;
+  $('copyRep').onclick=()=>{ const txt=reportText(), ok=()=>$('copyMsg').textContent='Скопировано ✓';
+    const fb=()=>{ const ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');}catch(e){} ta.remove(); ok(); };
+    if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok,fb); else fb(); }; }
+
+/* ---- меню ---- */
+$('menuBtn').onclick=()=>{ let h='',last=-1;
+  ITEMS.forEach((it,i)=>{ if(it.sec!==last){ h+=`<div class="mSec">${SECTIONS[it.sec]}</div>`; last=it.sec; } const st=S[i];
+    const name=it.k==='th'?'📘 '+it.title:(it.k==='pair'||it.k==='prop'||it.k==='quiz')?'🖐 '+it.title:it.k==='task'?'★ '+it.no+' — '+it.short:'🎉 Итог';
+    h+=`<button class="mItem" type="button" data-i="${i}">${i+1}. ${name}${st&&st.done?' ✅':st&&st.skipped?' ↷':''}</button>`; });
+  $('menuList').innerHTML=h; $('menuList').querySelectorAll('.mItem').forEach(b=>b.onclick=()=>{ idx=+b.dataset.i; $('menu').classList.remove('show'); render(); });
+  $('menu').classList.add('show'); };
+$('menuClose').onclick=()=>$('menu').classList.remove('show');
+
+/* ---- черновик ---- */
+const pad=$('pad'), ctx=pad.getContext('2d'); let color='#241B3A', erasing=false, drawing=false, last=null;
+function sizePad(){ const r=pad.getBoundingClientRect(); const img=pad.width?ctx.getImageData(0,0,pad.width,pad.height):null; pad.width=r.width; pad.height=r.height; if(img) ctx.putImageData(img,0,0); }
+sizePad(); window.addEventListener('resize',sizePad);
+document.querySelectorAll('.dot').forEach(d=>d.onclick=()=>{ document.querySelectorAll('.dot').forEach(x=>x.classList.remove('on')); d.classList.add('on'); color=d.dataset.c; erasing=false; $('eraser').classList.remove('yel'); });
+$('eraser').onclick=()=>{ erasing=!erasing; $('eraser').classList.toggle('yel',erasing); };
+$('clearPad').onclick=()=>ctx.clearRect(0,0,pad.width,pad.height);
+const pos=e=>{ const r=pad.getBoundingClientRect(); return [e.clientX-r.left,e.clientY-r.top]; };
+pad.onpointerdown=e=>{ drawing=true; last=pos(e); pad.setPointerCapture(e.pointerId); };
+pad.onpointermove=e=>{ if(!drawing) return; const p=pos(e); ctx.lineCap='round'; ctx.lineJoin='round';
+  ctx.globalCompositeOperation=erasing?'destination-out':'source-over'; ctx.strokeStyle=color; ctx.lineWidth=erasing?22:3;
+  ctx.beginPath(); ctx.moveTo(last[0],last[1]); ctx.lineTo(p[0],p[1]); ctx.stroke(); last=p; };
+pad.onpointerup=()=>{ drawing=false; };
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') $('menu').classList.remove('show'); });
+
+render();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Сечения и теория к зачёту · 10 класс</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{ --ink:#241B3A; --pink:#FF4FA3; --pinkL:#FFD6EC; --yel:#FFD23F; --yelL:#FFF3B0; --ok:#1FA35B; --bad:#E5484D; --blue:#3B82F6; }
+*{ box-sizing:border-box; }
+html,body{ margin:0; height:100%; }
+body{ font-family:'Space Grotesk',system-ui,sans-serif; color:var(--ink);
+  background:linear-gradient(135deg,var(--pinkL) 0%,#FFE7C2 50%,var(--yelL) 100%); overflow:hidden; }
+.wrap{ max-width:1240px; margin:0 auto; height:100vh; max-height:720px; padding:10px 16px; display:flex; flex-direction:column; gap:8px; }
+header{ display:flex; align-items:center; gap:12px; }
+.avatar{ width:48px; height:48px; border-radius:50%; border:3px solid var(--ink); background:var(--pink); color:#fff;
+  display:flex; align-items:center; justify-content:center; font-weight:800; font-size:22px; overflow:hidden; flex:none; }
+.avatar img{ width:100%; height:100%; object-fit:cover; }
+header h1{ font-size:20px; margin:0; line-height:1.1; }
+.handle{ font-family:'JetBrains Mono',monospace; font-size:13px; color:var(--pink); font-weight:700; text-decoration:none; }
+.hdrRight{ margin-left:auto; display:flex; gap:8px; }
+.topbar{ display:flex; align-items:center; gap:10px; font-size:13px; font-weight:600; }
+.secTag{ background:var(--yel); border:2px solid var(--ink); border-radius:999px; padding:2px 10px; }
+.stepNo{ font-family:'JetBrains Mono',monospace; }
+.bar{ flex:1; height:10px; border:2px solid var(--ink); border-radius:999px; background:#fff; overflow:hidden; }
+.bar>div{ height:100%; width:0; background:linear-gradient(90deg,var(--pink),var(--yel)); transition:width .3s; }
+.btn{ font:inherit; font-weight:700; font-size:14px; border:2px solid var(--ink); background:#fff; border-radius:12px; padding:6px 12px; cursor:pointer; box-shadow:3px 3px 0 var(--ink); }
+.btn:active{ transform:translate(2px,2px); box-shadow:1px 1px 0 var(--ink); }
+.btn.primary{ background:var(--pink); color:#fff; }
+.btn.yel{ background:var(--yel); }
+.btn[disabled]{ opacity:.45; cursor:default; }
+.card{ flex:1; min-height:0; background:#fff; border:3px solid var(--ink); border-radius:20px; box-shadow:6px 6px 0 var(--ink); padding:16px 20px; display:flex; gap:20px; }
+.left{ flex:1.1; min-width:0; display:flex; flex-direction:column; gap:8px; overflow:hidden; }
+.right{ flex:1; min-width:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; }
+.right:empty{ display:none; }
+.tag{ align-self:flex-start; font-size:12px; font-weight:700; border:2px solid var(--ink); border-radius:999px; padding:1px 10px; }
+.tag.theory{ background:var(--yelL); } .tag.practice{ background:var(--pinkL); } .tag.task{ background:var(--yel); }
+.q{ font-size:20px; font-weight:700; line-height:1.25; }
+.txt{ font-size:15.5px; line-height:1.4; }
+.txt p{ margin:0 0 6px; }
+.formula{ font-family:'JetBrains Mono',monospace; font-weight:700; font-size:20px; background:var(--yelL); border:2px solid var(--ink); border-radius:12px; padding:6px 12px; display:inline-flex; align-items:center; gap:8px; align-self:flex-start; }
+.fr{ display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; line-height:1.1; margin:0 2px; }
+.fr>span{ white-space:nowrap; }
+.fr>span:first-child{ padding:0 4px 1px; }
+.fr>span:last-child{ border-top:2px solid currentColor; padding:1px 4px 0; width:100%; text-align:center; }
+.opts{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.opt{ font:inherit; font-size:17px; font-weight:600; text-align:left; border:2px solid var(--ink); background:#fff; border-radius:12px; padding:8px 12px; cursor:pointer; }
+.opt:hover{ background:var(--yelL); }
+.opt b{ display:inline-block; width:24px; color:var(--pink); }
+.opt.ok{ background:#D9F7E5; border-color:var(--ok); }
+.opt.no{ background:#FDE2E2; border-color:var(--bad); animation:shake .3s; }
+@keyframes shake{ 25%{transform:translateX(-5px)} 75%{transform:translateX(5px)} }
+.inRow{ display:flex; gap:8px; align-items:center; }
+.inp{ font:inherit; font-family:'JetBrains Mono',monospace; font-size:18px; font-weight:700; width:120px; border:none; border-bottom:3px solid var(--ink); background:var(--yelL); padding:3px 8px; border-radius:6px 6px 0 0; outline:none; }
+.inp.no{ border-color:var(--bad); background:#FDE2E2; animation:shake .3s; }
+.fb{ font-weight:700; min-height:20px; font-size:15px; }
+.fb.ok{ color:var(--ok); } .fb.no{ color:var(--bad); }
+.explain{ display:none; font-size:14.5px; line-height:1.35; background:#F4F0FF; border-left:5px solid var(--pink); border-radius:8px; padding:6px 10px; }
+.explain.show{ display:block; }
+.cond{ font-size:15.5px; line-height:1.35; background:var(--yelL); border:2px solid var(--ink); border-radius:12px; padding:8px 12px; }
+.lines{ display:flex; flex-direction:column; gap:5px; font-family:'JetBrains Mono',monospace; font-size:16px; }
+.line{ padding:4px 8px; border-radius:8px; }
+.line.cur{ background:#FFF8D6; border:2px dashed var(--ink); }
+.blank{ display:inline-block; min-width:44px; border-bottom:3px solid var(--ink); text-align:center; margin:0 3px; color:transparent; }
+.filled{ display:inline-block; min-width:30px; border-bottom:3px solid var(--ok); color:var(--ok); text-align:center; margin:0 3px; font-weight:700; }
+.line .inp{ width:90px; font-size:16px; padding:1px 6px; }
+.stepOpts{ display:flex; flex-wrap:wrap; gap:6px; margin-top:4px; }
+.stepOpts .opt{ font-size:14px; padding:4px 10px; }
+.hint{ font-size:13.5px; color:#6B5B95; }
+footer{ display:flex; gap:8px; align-items:center; }
+footer .sp{ flex:1; }
+.ctrl{ display:flex; flex-direction:column; gap:4px; width:100%; max-width:380px; font-size:14px; font-weight:600; }
+.ctrl label{ display:flex; align-items:center; gap:8px; }
+.ctrl input[type=range]{ flex:1; accent-color:var(--pink); }
+.figTxt{ font-family:'JetBrains Mono',monospace; font-weight:700; font-size:17px; text-align:center; }
+svg text{ font-family:'Space Grotesk',sans-serif; font-weight:700; }
+/* развилка */
+.flow{ display:flex; flex-direction:column; align-items:center; gap:6px; width:100%; }
+.fbox{ border:2px solid var(--ink); border-radius:12px; padding:5px 10px; background:var(--yelL); font-weight:700; font-size:14px; text-align:center; }
+.fbox.root{ background:var(--pink); color:#fff; }
+.frow{ display:flex; gap:6px; justify-content:center; flex-wrap:wrap; max-width:440px; }
+.frow .fbox{ background:#fff; font-size:13px; display:flex; flex-direction:column; align-items:center; gap:3px; min-width:92px; }
+.frow .fbox .fm{ font-family:'JetBrains Mono',monospace; font-size:14px; color:var(--pink); display:flex; align-items:center; white-space:nowrap; }
+.arrows{ font-size:18px; line-height:1; letter-spacing:40px; }
+/* меню */
+.menu{ position:fixed; inset:0; background:rgba(36,27,58,.45); display:none; align-items:center; justify-content:center; z-index:20; }
+.menu.show{ display:flex; }
+.menuBox{ background:#fff; border:3px solid var(--ink); border-radius:18px; width:min(820px,94vw); max-height:86vh; overflow:auto; padding:14px; }
+.menuHead{ display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
+.mItem{ display:block; width:100%; text-align:left; font:inherit; font-size:14px; border:none; background:none; padding:4px 8px; border-radius:8px; cursor:pointer; }
+.mItem:hover{ background:var(--yelL); }
+.mSec{ font-weight:800; margin:8px 0 2px; color:var(--pink); }
+/* черновик */
+.draft{ position:fixed; inset:0; z-index:30; display:none; flex-direction:column; background:#fff; }
+.draft.show{ display:flex; }
+.draftBar{ display:flex; gap:8px; align-items:center; padding:8px 12px; border-bottom:3px solid var(--ink); background:var(--yelL); }
+.dot{ width:30px; height:30px; border-radius:50%; border:3px solid #fff; outline:2px solid var(--ink); cursor:pointer; }
+.dot.on{ outline:4px solid var(--ink); }
+#pad{ flex:1; width:100%; touch-action:none; cursor:crosshair;
+  background-color:#fff;
+  background-image:linear-gradient(#cfe0f5 1px,transparent 1px),linear-gradient(90deg,#cfe0f5 1px,transparent 1px);
+  background-size:24px 24px; }
+.end{ font-size:30px; font-weight:800; }
+.ctrl select{ font:inherit; font-size:13px; border:2px solid var(--ink); border-radius:8px; padding:1px 4px; background:var(--yelL); }
+.repSum{ display:flex; flex-wrap:wrap; gap:6px 14px; font-size:15px; background:var(--yelL); border:2px solid var(--ink); border-radius:12px; padding:6px 12px; }
+.repGrid{ display:grid; grid-template-columns:1fr 1fr; gap:3px 10px; font-size:12.5px; }
+.repRow{ display:grid; grid-template-columns:20px 1fr auto; gap:4px; padding:2px 6px; border-radius:6px; align-items:center; }
+.repRow span:nth-child(2){ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.repRow.ok{ background:#D9F7E5; } .repRow.fix{ background:#FFF3B0; } .repRow.skip{ background:#FDE2E2; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="avatar" id="avatar">С</div>
+    <div>
+      <h1>Сечения многогранников и теория к зачёту ✨</h1>
+      <a class="handle" href="https://t.me/SonyaMath" target="_blank">Соня · @SonyaMath</a>
+    </div>
+    <div class="hdrRight">
+      <button class="btn yel" id="draftBtn" type="button">✏️ Черновик</button>
+      <button class="btn" id="menuBtn" type="button">☰ Все задания</button>
+    </div>
+  </header>
+  <div class="topbar">
+    <span class="secTag" id="secTag"></span>
+    <span class="stepNo" id="stepNo"></span>
+    <div class="bar"><div id="bar"></div></div>
+  </div>
+  <div class="card" id="card">
+    <div class="left" id="left"></div>
+    <div class="right" id="right"></div>
+  </div>
+  <footer>
+    <button class="btn" id="prevBtn" type="button">← Назад</button>
+    <span class="sp"></span>
+    <button class="btn" id="skipBtn" type="button">Пропустить задание ⏭</button>
+    <button class="btn primary" id="nextBtn" type="button">Дальше →</button>
+  </footer>
+</div>
+
+<div class="menu" id="menu"><div class="menuBox">
+  <div class="menuHead"><b>Все задания</b><button class="btn" id="menuClose" type="button">✕ Закрыть</button></div>
+  <div id="menuList"></div>
+</div></div>
+
+<div class="draft" id="draft">
+  <div class="draftBar">
+    <b>Черновик</b>
+    <span class="dot on" data-c="#241B3A" style="background:#241B3A"></span>
+    <span class="dot" data-c="#FF4FA3" style="background:#FF4FA3"></span>
+    <span class="dot" data-c="#3B82F6" style="background:#3B82F6"></span>
+    <button class="btn" id="eraser" type="button">🧽 Ластик</button>
+    <button class="btn" id="clearPad" type="button">🗑 Очистить</button>
+    <span style="flex:1"></span>
+    <button class="btn primary" id="draftClose" type="button">✕ Закрыть черновик</button>
+  </div>
+  <canvas id="pad"></canvas>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const FR = (a,b) => `<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const SECTIONS = ['1 · Как строить сечения','2 · Лаборатория сечений','3 · Задачи на сечения','4 · Теория к зачёту'];
+const GOOD = ['Верно! 🎉','Точно! ⭐','Отлично! 🔥','Так держать! ✨','Супер! 💪'];
+const LET = ['А','Б','В','Г'];
+
+function svgWrap(w,h,inner){ return `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" style="max-width:100%">${inner}</svg>`; }
+
+/* ================= 3D-ФИГУРЫ ================= */
+const SOLIDS = {
+  cube:{name:'Куб', V:{A:[0,0,0],B:[1,0,0],C:[1,1,0],D:[0,1,0],A1:[0,0,1],B1:[1,0,1],C1:[1,1,1],D1:[0,1,1]},
+    E:['AB','BC','CD','DA','A1B1','B1C1','C1D1','D1A1','AA1','BB1','CC1','DD1'], hidden:['CD','DA','DD1'], s:150, ox:95, oy:225},
+  par:{name:'Параллелепипед', V:{A:[0,0,0],B:[1.5,0,0],C:[1.5,1,0],D:[0,1,0],A1:[.35,0,1],B1:[1.85,0,1],C1:[1.85,1,1],D1:[.35,1,1]},
+    E:['AB','BC','CD','DA','A1B1','B1C1','C1D1','D1A1','AA1','BB1','CC1','DD1'], hidden:['CD','DA','DD1'], s:118, ox:45, oy:225},
+  tet:{name:'Тетраэдр', V:{A:[0,0,0],B:[1.3,0,0],C:[1.0,1.3,0],D:[.5,.45,1.1]},
+    E:['AB','BC','CA','DA','DB','DC'], hidden:['CA'], s:140, ox:60, oy:235}
+};
+function edgeEnds(sol,e){ const m=e.match(/^([A-D]1?)([A-D]1?)$/); return [m[1],m[2]]; }
+function proj(sol,p){ const s=sol.s; return [sol.ox + p[0]*s + p[1]*s*0.45, sol.oy - p[2]*s - p[1]*s*0.32]; }
+const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]], add=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]], mul=(a,k)=>[a[0]*k,a[1]*k,a[2]*k];
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2], cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+function ptOn(sol,e,t){ const [a,b]=edgeEnds(sol,e); return add(sol.V[a],mul(sub(sol.V[b],sol.V[a]),t)); }
+function section(sol,P){
+  const n=cross(sub(P[1],P[0]),sub(P[2],P[0])); const L=Math.hypot(...n);
+  if(L<1e-6) return null;
+  const nn=mul(n,1/L), d0=dot(nn,P[0]); const pts=[];
+  const push=p=>{ if(!pts.some(q=>Math.hypot(...sub(p,q))<1e-4)) pts.push(p); };
+  sol.E.forEach(e=>{ const [a,b]=edgeEnds(sol,e), A=sol.V[a], B=sol.V[b];
+    const da=dot(nn,A)-d0, db=dot(nn,B)-d0;
+    if(Math.abs(da)<1e-6) push(A); if(Math.abs(db)<1e-6) push(B);
+    if(da*db<-1e-12){ push(add(A,mul(sub(B,A),da/(da-db)))); } });
+  if(pts.length<3) return pts;
+  const c=mul(pts.reduce(add,[0,0,0]),1/pts.length);
+  const u=sub(pts[0],c), uu=mul(u,1/Math.hypot(...u)), v=cross(nn,uu);
+  pts.sort((p,q)=>Math.atan2(dot(sub(p,c),v),dot(sub(p,c),uu))-Math.atan2(dot(sub(q,c),v),dot(sub(q,c),uu)));
+  return pts;
+}
+const NAMES={3:'треугольник',4:'четырёхугольник',5:'пятиугольник',6:'шестиугольник'};
+function drawSolid(sol,P,labels,showSec,hl){
+  let g='';
+  const sec = (showSec && P.length===3) ? section(sol,P) : null;
+  if(sec && sec.length>=3){ g+=`<polygon points="${sec.map(p=>proj(sol,p).join(',')).join(' ')}" fill="#FF4FA3" fill-opacity=".35" stroke="#FF4FA3" stroke-width="3" stroke-linejoin="round"/>`; }
+  sol.E.forEach(e=>{ const [a,b]=edgeEnds(sol,e), p=proj(sol,sol.V[a]), q=proj(sol,sol.V[b]);
+    const H=hl&&hl.includes(e); g+=`<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="${H?'#FF4FA3':'#241B3A'}" stroke-width="${H?5:2.5}" ${sol.hidden.includes(e)?'stroke-dasharray="6 5" opacity=".7"':''} stroke-linecap="round"/>`; });
+  Object.entries(sol.V).forEach(([k,p])=>{ const q=proj(sol,p); const up=p[2]>0.5;
+    g+=`<text x="${q[0]+(p[0]>0.7?10:-10)}" y="${q[1]+(up?-8:18)}" font-size="15" text-anchor="middle" fill="#241B3A">${k.replace('1','₁')}</text>`; });
+  if(sec) sec.forEach(p=>{ const q=proj(sol,p); g+=`<circle cx="${q[0]}" cy="${q[1]}" r="3.5" fill="#FF4FA3"/>`; });
+  P.forEach((p,i)=>{ const q=proj(sol,p); g+=`<circle cx="${q[0]}" cy="${q[1]}" r="6" fill="#FFD23F" stroke="#241B3A" stroke-width="2"/><text x="${q[0]+11}" y="${q[1]-7}" font-size="15" fill="#FF4FA3" font-weight="800">${labels[i]}</text>`; });
+  return {svg:svgWrap(400,270,g), sec};
+}
+
+const FIGS = {
+  // лаборатория: выбираем три точки на рёбрах — программа строит сечение
+  lab(el,o){
+    let solKey=o.solid||'cube'; const lab=['M','N','K'];
+    let cfg=(o.pts||[['AB',.5],['BC',.5],['BB1',.5]]).map(x=>[...x]);
+    const draw=()=>{
+      const sol=SOLIDS[solKey];
+      cfg.forEach(c=>{ if(!sol.E.includes(c[0])) c[0]=sol.E[0]; });
+      const P=cfg.map(c=>ptOn(sol,c[0],c[1]));
+      const r=drawSolid(sol,P,lab,true);
+      el.querySelector('.svgBox').innerHTML=r.svg;
+      let txt;
+      if(!r.sec) txt='Точки на одной прямой — плоскость не определена. Сдвинь точку.';
+      else if(r.sec.length<3) txt='Плоскость только касается фигуры — сечения нет.';
+      else txt=`Сечение — <b style="color:#FF4FA3">${NAMES[r.sec.length]||r.sec.length+'-угольник'}</b>`+(o.goal?` · цель: ${NAMES[o.goal]}`:'');
+      el.querySelector('.figTxt').innerHTML=txt;
+      if(o.onGoal && r.sec && r.sec.length===o.goal) o.onGoal();
+    };
+    const sel=i=>`<select data-i="${i}" class="eSel">${SOLIDS[solKey].E.map(e=>`<option ${e===cfg[i][0]?'selected':''}>${e}</option>`).join('')}</select>`;
+    const build=()=>{
+      el.innerHTML=`<div class="svgBox"></div><div class="figTxt"></div><div class="ctrl">
+        ${o.fixed?'':`<div style="display:flex;gap:6px">${Object.keys(SOLIDS).map(k=>`<button class="btn ${k===solKey?'yel':''}" type="button" data-s="${k}" style="font-size:13px;padding:3px 8px">${SOLIDS[k].name}</button>`).join('')}</div>`}
+        ${cfg.map((c,i)=>`<label><b style="color:#FF4FA3;width:16px">${lab[i]}</b> ребро ${sel(i)} <input type="range" min="0" max="1" step="0.05" value="${c[1]}" data-r="${i}"></label>`).join('')}</div>`;
+      el.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{ solKey=b.dataset.s; build(); });
+      el.querySelectorAll('.eSel').forEach(s=>s.onchange=()=>{ cfg[+s.dataset.i][0]=s.value; draw(); });
+      el.querySelectorAll('[data-r]').forEach(r=>r.oninput=()=>{ cfg[+r.dataset.r][1]=+r.value; draw(); });
+      draw();
+    };
+    build();
+  },
+  // статичная картинка с точками; после решения показывает сечение
+  sol(el,o){
+    const sol=SOLIDS[o.solid]; const P=o.pts.map(c=>ptOn(sol,c[0],c[1]));
+    const done=state[idx]&&state[idx].done;
+    const r=drawSolid(sol,P,o.labels||['M','N','K'],done,o.hl);
+    el.innerHTML=`<div class="svgBox">${r.svg}</div><div class="figTxt">${o.hl?'':(done?'Сечение построено ✓':'Сечение появится, когда решишь задачу')}</div>`;
+  },
+  // развилка: правила построения сечений
+  rules(el){
+    el.innerHTML=`<div class="flow">
+      <div class="fbox root">Строим сечение по трём точкам</div><div class="arrows">↓</div>
+      <div class="fbox">① Две точки в <b>одной грани</b>? → соединяем отрезком</div><div class="arrows">↓</div>
+      <div class="fbox">② Грани <b>параллельны</b>? → отрезки сечения в них параллельны</div><div class="arrows">↓</div>
+      <div class="fbox">③ Не хватает точки? → продлеваем отрезок до пересечения<br>с прямой ребра в той же грани (<b>след</b>)</div><div class="arrows">↓</div>
+      <div class="fbox root">Обходим все грани → замкнутый многоугольник</div>
+    </div>`;
+  },
+  // развилка: аксиомы
+  axioms(el){
+    el.innerHTML=`<div class="flow">
+      <div class="fbox root">Аксиомы стереометрии</div>
+      <div class="frow" style="flex-direction:column;align-items:stretch;max-width:420px">
+        <div class="fbox" style="text-align:left">А1 · Через <b>3 точки</b>, не лежащие на одной прямой, проходит плоскость, и притом только одна</div>
+        <div class="fbox" style="text-align:left">А2 · Если <b>2 точки прямой</b> лежат в плоскости, то вся прямая лежит в этой плоскости</div>
+        <div class="fbox" style="text-align:left">А3 · Если две плоскости имеют <b>общую точку</b>, то они пересекаются по прямой, проходящей через эту точку</div>
+      </div>
+      <div class="fbox" style="margin-top:4px">Следствия: плоскость задают<br>прямая + точка вне её · две пересекающиеся прямые</div>
+    </div>`;
+  },
+  // развилка: взаимное расположение прямых
+  lines(el){
+    el.innerHTML=`<div class="flow">
+      <div class="fbox root">Две прямые в пространстве</div><div class="arrows">↙ ↓ ↘</div>
+      <div class="frow">
+        <div class="fbox">Пересекаются<span>1 общая точка</span><span>в одной плоскости</span></div>
+        <div class="fbox">Параллельны<span>нет общих точек</span><span>в одной плоскости</span></div>
+        <div class="fbox" style="background:#FFD6EC">Скрещиваются<span>нет общих точек</span><span><b>не</b> в одной плоскости</span></div>
+      </div>
+      <div class="fbox" style="margin-top:6px">Признак скрещивающихся: одна прямая лежит в плоскости,<br>другая пересекает плоскость в точке не на первой прямой</div>
+    </div>`;
+  }
+};
+
+/* ================= УРОК ================= */
+const ITEMS = [
+// 1 · как строить
+{sec:0,k:'th',title:'Что такое сечение',fig:['lab',{solid:'cube',pts:[['AB',.5],['BC',.5],['BB1',.5]]}],
+ html:`<p><b>Секущая плоскость</b> — плоскость, которая «разрезает» фигуру.</p>
+ <p><b>Сечение</b> — многоугольник, который получился на разрезе. Его стороны — отрезки, по которым плоскость пересекает <b>грани</b>.</p>
+ <p>Плоскость задаётся <b>тремя точками</b> (аксиома А1). Поэтому в задачах обычно дают три точки на рёбрах.</p>
+ <p>Справа можно двигать точки M, N, K и смотреть, какое получается сечение.</p>`},
+{sec:0,k:'th',title:'Три правила построения',fig:['rules',{}],
+ html:`<p>① Если две точки сечения лежат <b>в одной грани</b> — просто соединяем их.</p>
+ <p>② Если плоскость пересекает две <b>параллельные грани</b> — отрезки сечения в них параллельны (теорема о двух параллельных плоскостях и третьей).</p>
+ <p>③ Если точек не хватает — продлеваем отрезок до пересечения с продолжением ребра этой же грани. Это <b>метод следов</b>.</p>`},
+{sec:0,k:'th',title:'Сколько сторон может быть у сечения',fig:['lab',{solid:'tet',pts:[['DA',.5],['DB',.5],['DC',.5]]}],
+ html:`<p>Каждая сторона сечения лежит в своей грани. Значит, сторон <b>не больше, чем граней</b>.</p>
+ <p><b>Тетраэдр</b>: 4 грани → сечение — треугольник или четырёхугольник.</p>
+ <p><b>Параллелепипед и куб</b>: 6 граней → от треугольника до шестиугольника.</p>
+ <p>Семиугольник в кубе получить <b>нельзя</b>!</p>`},
+// 2 · лаборатория
+{sec:1,k:'lab',title:'Тетраэдр → четырёхугольник',fig:['lab',{solid:'tet',fixed:true,goal:4,pts:[['DA',.5],['DB',.5],['DC',.5]]}],
+ q:'Сейчас сечение тетраэдра — треугольник. Перемещай точки M, N, K (меняй рёбра и ползунки), чтобы получился <b>четырёхугольник</b>.',
+ ex:'Чтобы получился четырёхугольник, плоскость должна пересечь все 4 грани — например, точки на рёбрах DA, DC и BC. Тогда плоскость отделяет пару рёбер от другой пары.'},
+{sec:1,k:'lab',title:'Куб → шестиугольник',fig:['lab',{solid:'cube',fixed:true,goal:6,pts:[['AB',.5],['BC',.5],['BB1',.5]]}],
+ q:'Это сечение куба — треугольник. Добейся <b>шестиугольника</b>.',
+ ex:'Шестиугольник — когда плоскость пересекает все 6 граней. Например, середины рёбер AB, CC₁ и A₁D₁ дают правильный шестиугольник.'},
+{sec:1,k:'lab',title:'Параллелепипед → пятиугольник',fig:['lab',{solid:'par',fixed:true,goal:5,pts:[['AB',.5],['BC',.5],['BB1',.5]]}],
+ q:'Теперь параллелепипед. Найди положение точек, при котором сечение — <b>пятиугольник</b>.',
+ ex:'Пятиугольник — плоскость пересекает 5 граней из 6. Например, точки на AB, BC и на ребре верхней грани, далеко от вершины B₁.'},
+// 3 · задачи
+{sec:2,k:'st',title:'Задача 1 · тетраэдр',fig:['sol',{solid:'tet',pts:[['DA',.5],['DB',.5],['DC',.5]]}],
+ cond:'Постройте сечение тетраэдра DABC плоскостью, проходящей через середины M, N, K рёбер DA, DB, DC.',
+ steps:[
+  {pre:'M и N лежат в грани',opts:['ABC','DAB','DBC'],c:1},
+  {pre:'N и K лежат в грани',opts:['DBC','DAC','ABC'],c:0},
+  {pre:'K и M лежат в грани',opts:['DAB','ABC','DAC'],c:2},
+  {pre:'Сечение MNK —',opts:['четырёхугольник','треугольник','пятиугольник'],c:1},
+  {pre:'MN — средняя линия △DAB, поэтому MN ∥',opts:['AB','DC','BC'],c:0}],
+ ex:'Сечение — треугольник MNK. Его стороны — средние линии граней, поэтому плоскость MNK ∥ ABC.'},
+{sec:2,k:'st',title:'Задача 2 · тетраэдр',fig:['sol',{solid:'tet',pts:[['DA',.5],['DC',.5],['BC',.5]],labels:['M','N','K']}],
+ cond:'M, N, K — середины рёбер DA, DC и BC тетраэдра DABC. Постройте сечение плоскостью MNK.',
+ steps:[
+  {pre:'MN — средняя линия △DAC, значит MN ∥',opts:['AC','DB','AB'],c:0},
+  {pre:'Плоскость пересекает грань ABC по прямой через K, параллельной',opts:['AB','AC','DB'],c:1},
+  {pre:'Эта прямая пересекает AB в точке L — середине',opts:['DA','BC','AB'],c:2},
+  {pre:'Сечение MNKL —',opts:['треугольник','параллелограмм','трапеция с разными основаниями'],c:1}],
+ ex:'MN ∥ AC и KL ∥ AC, MN = KL = ½AC → MNKL — параллелограмм. Здесь работает правило ②: прямая сечения параллельна линии в другой грани.'},
+{sec:2,k:'st',title:'Задача 3 · куб',fig:['sol',{solid:'cube',pts:[['AB',0],['BC',1],['BB1',1]],labels:['A','C','B₁']}],
+ cond:'Постройте сечение куба ABCDA₁B₁C₁D₁ плоскостью, проходящей через точки A, C и B₁.',
+ steps:[
+  {pre:'A и C лежат в грани',opts:['ABCD','AA₁B₁B','BB₁C₁C'],c:0},
+  {pre:'A и B₁ соединяем по грани',opts:['ABCD','AA₁B₁B','DD₁C₁C'],c:1},
+  {pre:'C и B₁ соединяем по грани',opts:['BB₁C₁C','AA₁D₁D','A₁B₁C₁D₁'],c:0},
+  {pre:'AC, AB₁, CB₁ — диагонали равных квадратов, значит △AB₁C',opts:['прямоугольный','равнобедренный, но не равносторонний','равносторонний'],c:2}],
+ ex:'Сечение — равносторонний треугольник AB₁C: все его стороны — диагонали граней куба.'},
+{sec:2,k:'st',title:'Задача 4 · параллелепипед',fig:['sol',{solid:'par',pts:[['AB',0],['AB',1],['C1D1',0]],labels:['A','B','C₁']}],
+ cond:'Постройте сечение параллелепипеда ABCDA₁B₁C₁D₁ плоскостью, проходящей через A, B и C₁.',
+ steps:[
+  {pre:'B и C₁ лежат в грани',opts:['BB₁C₁C','ABCD','AA₁D₁D'],c:0},
+  {pre:'AB лежит в грани ABCD, а она ∥ A₁B₁C₁D₁. Значит, в верхней грани линия сечения ∥',opts:['BC','AB','AA₁'],c:1},
+  {pre:'Через C₁ параллельно AB проходит ребро',opts:['C₁D₁','B₁C₁','CC₁'],c:0},
+  {pre:'Сечение ABC₁D₁ —',opts:['параллелограмм','треугольник','пятиугольник'],c:0}],
+ ex:'AB ∥ D₁C₁ и AB = D₁C₁ → ABC₁D₁ — параллелограмм. Это правило ②: в параллельных гранях линии сечения параллельны.'},
+{sec:2,k:'ch',q:'Сечение куба проходит через середины трёх рёбер, выходящих из вершины B. Какая это фигура?',fig:['sol',{solid:'cube',pts:[['AB',.5],['BC',.5],['BB1',.5]]}],opts:['квадрат','равносторонний треугольник','прямоугольный треугольник','шестиугольник'],c:1,ex:'Все три стороны — средние линии равных квадратных граней, они равны. Это равносторонний треугольник.'},
+// 4 · теория
+{sec:3,k:'th',title:'Аксиомы стереометрии',fig:['axioms',{}],
+ html:`<p>Основные фигуры стереометрии: <b>точка, прямая, плоскость</b>.</p>
+ <p>Три аксиомы описывают, как они связаны (справа).</p>
+ <p>Из аксиом следуют две теоремы: через <b>прямую и точку</b> вне её, а также через <b>две пересекающиеся прямые</b> проходит плоскость, и притом только одна.</p>`},
+{sec:3,k:'ch',q:'Сколько плоскостей можно провести через три точки, не лежащие на одной прямой?',opts:['бесконечно много','две','ни одной','ровно одну'],c:3,ex:'Аксиома А1: через три точки, не лежащие на одной прямой, проходит плоскость, и притом только одна.'},
+{sec:3,k:'ch',q:'Две точки прямой лежат в плоскости α. Что можно сказать о прямой?',opts:['вся прямая лежит в α','прямая пересекает α','прямая параллельна α','ничего нельзя сказать'],c:0,ex:'Аксиома А2: если две точки прямой лежат в плоскости, то все точки прямой лежат в этой плоскости.'},
+{sec:3,k:'ch',q:'Две различные плоскости имеют общую точку. Тогда они…',opts:['совпадают','параллельны','пересекаются по прямой','имеют ровно одну общую точку'],c:2,ex:'Аксиома А3: если две плоскости имеют общую точку, то они имеют общую прямую, на которой лежат все их общие точки.'},
+{sec:3,k:'ch',q:'Какие из этих объектов НЕ задают единственную плоскость?',opts:['две пересекающиеся прямые','прямая и точка вне её','три точки на одной прямой','три точки не на одной прямой'],c:2,ex:'Через прямую (а значит, через три точки на ней) проходит бесконечно много плоскостей.'},
+{sec:3,k:'th',title:'Взаимное расположение прямых',fig:['lines',{}],
+ html:`<p>В пространстве есть новый случай — <b>скрещивающиеся прямые</b>: они не пересекаются и не параллельны, потому что не лежат в одной плоскости.</p>
+ <p><b>Параллельные прямые</b> — лежат в одной плоскости и не пересекаются.</p>
+ <p>Две прямые, параллельные третьей, параллельны.</p>`},
+{sec:3,k:'ch',q:'Какие прямые называются скрещивающимися?',opts:['не имеющие общих точек','не лежащие в одной плоскости','перпендикулярные','лежащие в параллельных плоскостях'],c:1,ex:'Скрещивающиеся — те, которые не лежат в одной плоскости. «Нет общих точек» есть и у параллельных.'},
+{sec:3,k:'ch',q:'Как расположены прямые AB и CC₁ в кубе ABCDA₁B₁C₁D₁?',fig:['sol',{solid:'cube',pts:[],labels:[],hl:['AB','CC1']}],opts:['параллельны','пересекаются','скрещиваются','совпадают'],c:2,ex:'CC₁ пересекает плоскость ABCD в точке C, которая не лежит на AB. По признаку прямые скрещиваются.'},
+{sec:3,k:'ch',q:'Признак параллельности прямой и плоскости: прямая, не лежащая в плоскости, параллельна этой плоскости, если она…',opts:['перпендикулярна какой-нибудь прямой плоскости','параллельна какой-нибудь прямой, лежащей в плоскости','не пересекает одну прямую плоскости','пересекает две прямые плоскости'],c:1,ex:'Достаточно найти в плоскости одну прямую, параллельную данной.'},
+{sec:3,k:'ch',q:'Признак параллельности плоскостей: плоскости параллельны, если…',opts:['одна прямая первой плоскости параллельна второй','у них нет общей прямой','две пересекающиеся прямые одной плоскости соответственно параллельны двум прямым другой','у них есть общая точка'],c:2,ex:'Нужны именно две пересекающиеся прямые. Одной прямой недостаточно.'},
+{sec:3,k:'ch',q:'Две параллельные плоскости пересечены третьей. Линии пересечения…',opts:['пересекаются','параллельны','скрещиваются','могут быть любыми'],c:1,ex:'Это свойство мы используем в сечениях (правило ②): в параллельных гранях линии сечения параллельны.'},
+{sec:3,k:'ch',q:'Сколько рёбер у тетраэдра и у параллелепипеда?',opts:['4 и 8','6 и 12','6 и 8','4 и 12'],c:1,ex:'Тетраэдр: 4 грани, 6 рёбер, 4 вершины. Параллелепипед: 6 граней, 12 рёбер, 8 вершин.'},
+{sec:3,k:'ch',q:'Какое свойство параллелепипеда верно?',opts:['все грани — квадраты','диагонали не пересекаются','противоположные грани параллельны и равны','у него 6 вершин'],c:2,ex:'Противоположные грани параллельны и равны; диагонали пересекаются в одной точке и делятся ею пополам.'},
+{sec:3,k:'end'}
+];
+
+/* ================= ДВИЖОК ================= */
+let idx=0;
+const T0=Date.now(); let END_T=0;
+function fallback(t,cb){ const a=document.createElement('textarea'); a.value=t; document.body.appendChild(a); a.select(); try{document.execCommand('copy');cb();}catch(e){} a.remove(); }
+function taskName(it){ if(it.k==='lab') return 'Лаборатория: '+it.title; return it.k==='st' ? it.title+' ('+it.cond.replace(/^[^:]*:\s*/,'')+')' : (it.q.length>55?it.q.slice(0,55)+'…':it.q); }
+function report(){
+  const rows=[]; let ok=0,fix=0,skip=0,n=0;
+  ITEMS.forEach((it,i)=>{ if(it.k==='th'||it.k==='end') return; n++;
+    const st=state[i]||{}; let r;
+    if(st.done&&!st.err){ ok++; r={icon:'✅',cls:'ok',note:'верно'}; }
+    else if(st.done){ fix++; r={icon:'🟡',cls:'fix',note:'ошибок: '+st.err}; }
+    else { skip++; r={icon:'⏭',cls:'skip',note:(st.err?'не решено, ошибок: '+st.err:'пропущено')}; }
+    r.name=n+'. '+taskName(it); rows.push(r); });
+  const min=Math.max(1,Math.round(((END_T||Date.now())-T0)/60000));
+  const text='Итог урока «Сечения и теория к зачёту»\n'+
+    `Верно с первого раза: ${ok} из ${n}\nВерно с ошибками: ${fix}\nПропущено: ${skip}\nВремя: ${min} мин\n\n`+
+    rows.map(r=>`${r.icon} ${r.name} — ${r.note}`).join('\n');
+  return {rows,ok,fix,skip,min,text};
+}
+const state={}; // idx -> {done, step}
+const CYR={'х':'x','а':'a','у':'y','с':'c','в':'b','м':'m','т':'m','п':'n','о':'o','к':'k','р':'p','е':'e'};
+const SUPD={'2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
+const norm=s=>String(s).trim().toLowerCase().replace(/\s+/g,'').replace(/[*·^]/g,'').replace(',','.')
+  .replace(/[хаусвмтпокре]/g,ch=>CYR[ch]).replace(/([a-z])(\d)/g,(m,l,d)=>l+(SUPD[d]||d));
+function good(){ return GOOD[Math.floor(Math.random()*GOOD.length)]; }
+
+function render(){
+  const it=ITEMS[idx], st=state[idx]||(state[idx]={done:false,step:0});
+  $('secTag').textContent=SECTIONS[it.sec];
+  $('stepNo').textContent=`${idx+1} / ${ITEMS.length}`;
+  $('bar').style.width=(idx/(ITEMS.length-1)*100)+'%';
+  $('prevBtn').disabled = idx===0;
+  const L=$('left'), R=$('right'); L.innerHTML=''; L.style.overflow=''; R.innerHTML='';
+  const isTask = it.k!=='th' && it.k!=='end';
+  $('skipBtn').style.visibility = isTask ? 'visible':'hidden';
+  $('nextBtn').disabled = isTask && !st.done;
+  $('nextBtn').style.visibility = it.k==='end' ? 'hidden':'visible';
+  if(it.fig){ const box=document.createElement('div'); box.style.width='100%'; box.style.display='flex'; box.style.flexDirection='column'; box.style.alignItems='center'; box.style.gap='6px'; R.appendChild(box); const fo=Object.assign({},it.fig[1]||{}); if(it.k==='lab') fo.onGoal=()=>{ if(st.done) return; st.done=true; $('nextBtn').disabled=false; const f=$('fb'); if(f){ f.className='fb ok'; f.textContent=good(); } const x=$('ex'); if(x) x.classList.add('show'); };
+    FIGS[it.fig[0]](box,fo); }
+
+  if(it.k==='th'){
+    L.innerHTML=`<span class="tag theory">${it.tag||'📘 Теория'}</span><div class="q">${it.title}</div><div class="txt">${it.html}</div>`;
+  } else if(it.k==='in'){
+    L.innerHTML=`<span class="tag practice">✍️ Впиши ответ</span><div class="q">${it.q}</div>
+      <div class="inRow"><input class="inp" id="ans" autocomplete="off" inputmode="text"><span>${it.unit||''}</span><button class="btn primary" id="chk" type="button">Проверить</button></div>
+      <div class="fb" id="fb"></div><div class="explain" id="ex">${it.ex}</div>`;
+    const inp=$('ans');
+    const check=()=>{ if(st.done) return; if(norm(inp.value)===norm(it.a)){ st.done=true; inp.disabled=true; $('fb').className='fb ok'; $('fb').textContent=good(); $('ex').classList.add('show'); $('nextBtn').disabled=false; }
+      else { st.err=(st.err||0)+1; $('fb').className='fb no'; $('fb').textContent='Почти! Попробуй ещё раз 🙂'; inp.classList.remove('no'); void inp.offsetWidth; inp.classList.add('no'); } };
+    $('chk').onclick=check; inp.onkeydown=e=>{ if(e.key==='Enter') check(); };
+    if(st.done){ inp.value=it.a; inp.disabled=true; $('fb').className='fb ok'; $('fb').textContent='Решено ✓'; $('ex').classList.add('show'); } else inp.focus();
+  } else if(it.k==='lab'){
+    L.innerHTML=`<span class="tag practice">🎛 Лаборатория</span><div class="q">${it.title}</div><div class="txt">${it.q}</div><div class="fb" id="fb"></div><div class="explain" id="ex">${it.ex}</div>`;
+    if(st.done){ $('fb').className='fb ok'; $('fb').textContent='Получилось ✓'; $('ex').classList.add('show'); }
+  } else if(it.k==='ch'){
+    L.innerHTML=`<span class="tag practice">👆 Выбери ответ</span><div class="q">${it.q}</div>
+      <div class="opts">${it.opts.map((o,i)=>`<button class="opt" data-i="${i}" type="button"><b>${LET[i]})</b>${o}</button>`).join('')}</div>
+      <div class="fb" id="fb"></div><div class="explain" id="ex">${it.ex}</div>`;
+    L.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+      if(st.done) return; const i=+b.dataset.i;
+      if(i===it.c){ st.done=true; if(it.fig&&it.fig[0]==='sol') setTimeout(render,700); b.classList.add('ok'); $('fb').className='fb ok'; $('fb').textContent=good(); $('ex').classList.add('show'); $('nextBtn').disabled=false; }
+      else { st.err=(st.err||0)+1; b.classList.remove('no'); void b.offsetWidth; b.classList.add('no'); $('fb').className='fb no'; $('fb').textContent='Не этот. Подумай ещё 🙂'; }
+    });
+    if(st.done){ L.querySelector(`.opt[data-i="${it.c}"]`).classList.add('ok'); $('fb').className='fb ok'; $('fb').textContent='Решено ✓'; $('ex').classList.add('show'); }
+  } else if(it.k==='st'){
+    L.innerHTML=`<span class="tag task">★ ${it.title}</span><div class="cond">${it.cond}</div>
+      <div><b>Решение:</b></div><div class="lines" id="lines"></div><div class="fb" id="fb"></div><div class="explain" id="ex">${it.ex}</div>`;
+    drawSteps(it,st);
+  } else if(it.k==='end'){
+    if(!END_T) END_T=Date.now();
+    const RP=report();
+    L.style.overflow='auto';
+    L.innerHTML=`<div class="end" style="font-size:24px">Урок пройден! 🎉 Итог</div>
+      <div class="repSum"><span>✅ Верно с первого раза: <b>${RP.ok}</b></span><span>🟡 Верно с ошибками: <b>${RP.fix}</b></span><span>⏭ Пропущено: <b>${RP.skip}</b></span><span>⏱ Время: <b>${RP.min} мин</b></span></div>
+      <div class="repGrid">${RP.rows.map(r=>`<div class="repRow ${r.cls}"><span>${r.icon}</span><span>${r.name}</span><span>${r.note}</span></div>`).join('')}</div>
+      <div style="display:flex;gap:8px;align-items:center;margin-top:6px"><button class="btn primary" id="copyRep" type="button">📋 Скопировать отчёт</button><span class="hint" id="copyFb">Можно скопировать итог</span></div>`;
+    $('copyRep').onclick=()=>{ const t=RP.text; const done=()=>{$('copyFb').textContent='Скопировано ✓ Теперь вставь в чат с Соней';};
+      if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done,()=>fallback(t,done)); else fallback(t,done); };
+    $('bar').style.width='100%';
+  }
+}
+
+function drawSteps(it,st){
+  const box=$('lines'); box.innerHTML='';
+  it.steps.forEach((s,i)=>{
+    const d=document.createElement('div'); d.className='line'+(i===st.step&&!st.done?' cur':'');
+    const val = s.opts ? s.opts[s.c] : s.a;
+    if(i<st.step || st.done){ d.innerHTML=`${s.pre} <span class="filled">${val}</span> ${s.post||''}`; }
+    else if(i===st.step){
+      if(s.opts){ d.innerHTML=`${s.pre} <span class="blank">___</span><div class="stepOpts">${s.opts.map((o,j)=>`<button class="opt" type="button" data-j="${j}">${o}</button>`).join('')}</div>`; }
+      else { d.innerHTML=`${s.pre} <input class="inp" id="sIn" autocomplete="off" inputmode="text"> ${s.post||''} <button class="btn primary" id="sChk" type="button" style="padding:3px 10px;font-size:13px">OK</button>`; }
+    } else { d.innerHTML=`${s.pre} <span class="blank">___</span> ${s.post||''}`; d.style.opacity='.45'; }
+    box.appendChild(d);
+  });
+  if(st.done){ $('fb').className='fb ok'; $('fb').textContent='Решено ✓'; $('ex').classList.add('show'); return; }
+  const s=it.steps[st.step];
+  const ok=()=>{ st.step++; if(st.step>=it.steps.length){ st.done=true; if(it.fig&&it.fig[0]==='sol') setTimeout(render,900); $('nextBtn').disabled=false; $('fb').className='fb ok'; $('fb').textContent=good(); } else { $('fb').textContent=''; } drawSteps(it,st); };
+  const bad=(el)=>{ st.err=(st.err||0)+1; el.classList.remove('no'); void el.offsetWidth; el.classList.add('no'); $('fb').className='fb no'; $('fb').textContent='Почти! Проверь этот шаг ещё раз 🙂'; };
+  if(s.opts){ box.querySelectorAll('.stepOpts .opt').forEach(b=>b.onclick=()=>{ +b.dataset.j===s.c ? ok() : bad(b); }); }
+  else { const inp=$('sIn'); const chk=()=>{ norm(inp.value)===norm(s.a) ? ok() : bad(inp); }; $('sChk').onclick=chk; inp.onkeydown=e=>{ if(e.key==='Enter') chk(); }; inp.focus(); }
+}
+
+$('nextBtn').onclick=()=>{ if(idx<ITEMS.length-1){ idx++; render(); } };
+$('prevBtn').onclick=()=>{ if(idx>0){ idx--; render(); } };
+$('skipBtn').onclick=()=>{ const st=state[idx]; if(st&&!st.done) st.skipped=true; if(idx<ITEMS.length-1){ idx++; render(); } };
+// меню
+$('menuBtn').onclick=()=>{
+  let h='', last=-1;
+  ITEMS.forEach((it,i)=>{ if(it.sec!==last){ h+=`<div class="mSec">${SECTIONS[it.sec]}</div>`; last=it.sec; }
+    const name = it.k==='th' ? '📘 '+it.title : it.k==='st' ? '★ '+it.title : it.k==='end' ? '🎉 Итог' : '✍️ '+(it.q.length>70?it.q.slice(0,70)+'…':it.q);
+    const mark = state[i]&&state[i].done ? ' ✅' : '';
+    h+=`<button class="mItem" type="button" data-i="${i}">${i+1}. ${name}${mark}</button>`; });
+  $('menuList').innerHTML=h;
+  $('menuList').querySelectorAll('.mItem').forEach(b=>b.onclick=()=>{ idx=+b.dataset.i; $('menu').classList.remove('show'); render(); });
+  $('menu').classList.add('show');
+};
+$('menuClose').onclick=()=>$('menu').classList.remove('show');
+
+// черновик в клетку
+const pad=$('pad'), ctx=pad.getContext('2d'); let color='#241B3A', erasing=false, drawing=false, last=null;
+function sizePad(){ const r=pad.getBoundingClientRect(); const img = pad.width? ctx.getImageData(0,0,pad.width,pad.height):null; pad.width=r.width; pad.height=r.height; if(img) ctx.putImageData(img,0,0); }
+$('draftBtn').onclick=()=>{ $('draft').classList.add('show'); sizePad(); };
+$('draftClose').onclick=()=>$('draft').classList.remove('show');
+document.querySelectorAll('.dot').forEach(d=>d.onclick=()=>{ document.querySelectorAll('.dot').forEach(x=>x.classList.remove('on')); d.classList.add('on'); color=d.dataset.c; erasing=false; $('eraser').classList.remove('yel'); });
+$('eraser').onclick=()=>{ erasing=!erasing; $('eraser').classList.toggle('yel',erasing); };
+$('clearPad').onclick=()=>ctx.clearRect(0,0,pad.width,pad.height);
+const pos=e=>{ const r=pad.getBoundingClientRect(); return [e.clientX-r.left,e.clientY-r.top]; };
+pad.onpointerdown=e=>{ drawing=true; last=pos(e); pad.setPointerCapture(e.pointerId); };
+pad.onpointermove=e=>{ if(!drawing) return; const p=pos(e); ctx.lineCap='round'; ctx.lineJoin='round';
+  ctx.globalCompositeOperation = erasing?'destination-out':'source-over'; ctx.strokeStyle=color; ctx.lineWidth=erasing?22:3;
+  ctx.beginPath(); ctx.moveTo(last[0],last[1]); ctx.lineTo(p[0],p[1]); ctx.stroke(); last=p; };
+pad.onpointerup=()=>{ drawing=false; };
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ $('draft').classList.remove('show'); $('menu').classList.remove('show'); } });
+
+render();
+</script>
+</body>
+</html>

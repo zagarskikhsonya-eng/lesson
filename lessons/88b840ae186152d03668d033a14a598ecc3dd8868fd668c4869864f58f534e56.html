@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Тепловые явления · Физика 8</title>
+<style>
+
+:root{ --pink:#FF3EA5; --pink-deep:#E01E85; --yellow:#FFE24B; --yellow-deep:#FFC629; --yelL:#FFF6C2; --pinkL:#FFE3F2; --cream:#FFF3F8; --ink:#241B3A; --ink-soft:#7A6E8C; --good:#2FAE64; --good-bg:#E4F8EB; --bad:#FF5D5D; --bad-bg:#FFEAEA; --teal:#22B8A8; --purple:#8C6BFF; --pen:#1d3c8f; }
+*{ box-sizing:border-box; }
+html,body{ margin:0; height:100%; }
+body{ font-family:'Space Grotesk',sans-serif; color:var(--ink); overflow:hidden; min-height:100vh;
+  background: radial-gradient(circle at 8% 4%, rgba(255,226,75,.55) 0, transparent 40%), radial-gradient(circle at 96% 8%, rgba(140,107,255,.28) 0, transparent 40%), radial-gradient(circle at 88% 96%, rgba(34,184,168,.25) 0, transparent 42%), linear-gradient(135deg,#FFE3F2 0%,#FFF3F8 100%); }
+.shell{ max-width:1640px; margin:0 auto; height:100vh; max-height:820px; padding:10px 12px; display:flex; gap:12px; }
+.wrap{ flex:1; min-width:0; height:100%; display:flex; flex-direction:column; gap:8px; }
+header{ display:flex; align-items:center; gap:12px; }
+.avatar{ width:48px; height:48px; border-radius:50%; border:3px solid var(--pink-deep); object-fit:cover; box-shadow:0 2px 0 rgba(36,27,58,.15); flex:none; }
+header h1{ font-size:18px; margin:0 0 3px; font-weight:800; line-height:1.1; }
+.handle{ display:inline-block; font-size:12px; font-weight:700; color:#fff; background:var(--pink); padding:2px 10px; border-radius:20px; text-decoration:none; border:1.5px solid var(--ink); }
+.hdrRight{ margin-left:auto; display:flex; gap:8px; }
+.topbar{ display:flex; align-items:center; gap:10px; font-size:12.5px; font-weight:700; }
+.secTag{ font-size:12.5px; font-weight:800; background:var(--yellow); padding:4px 12px; border-radius:20px; border:2px solid var(--ink); white-space:nowrap; }
+.stepNo{ font-family:'JetBrains Mono',monospace; color:var(--ink-soft); white-space:nowrap; font-size:12.5px; }
+.bar{ flex:1; height:12px; border:2px solid var(--ink); border-radius:10px; background:#fff; overflow:hidden; }
+.bar>div{ height:100%; width:0; background:linear-gradient(90deg,var(--pink),var(--yellow-deep)); transition:width .3s; }
+.btn{ font:inherit; font-weight:800; font-size:14px; border:2.5px solid var(--ink); background:#fff; border-radius:14px; padding:7px 13px; cursor:pointer; box-shadow:3px 3px 0 rgba(36,27,58,.2); color:var(--ink); }
+.btn:active{ transform:translate(2px,2px); box-shadow:1px 1px 0 rgba(36,27,58,.2); }
+.btn.primary{ background:var(--pink); color:#fff; }
+.btn.yel{ background:var(--yellow); }
+.btn[disabled]{ opacity:.45; cursor:default; }
+.btn.mini{ font-size:12px; padding:2px 9px; border-width:2px; border-radius:9px; box-shadow:none; }
+.card{ flex:1; min-height:0; background:#fff; border:3px solid var(--ink); border-radius:22px; box-shadow:6px 6px 0 rgba(36,27,58,.2); padding:14px 16px; display:flex; gap:14px; }
+.left{ flex:1.5; min-width:0; display:flex; flex-direction:column; gap:8px; overflow:auto; }
+.right{ flex:1; min-width:0; display:flex; flex-direction:column; }
+.right:empty{ display:none; }
+.tag{ align-self:flex-start; display:inline-block; font-size:12px; font-weight:800; color:var(--ink); border:2px solid var(--ink); border-radius:999px; padding:1px 10px; }
+.tag.theory{ background:var(--yelL); } .tag.practice{ background:var(--pinkL); } .tag.task{ background:var(--yellow); }
+.q{ font-size:21px; font-weight:800; line-height:1.25; }
+.txt{ font-size:15.5px; line-height:1.42; }
+.txt p{ margin:0 0 7px; }
+.v{ color:var(--pink-deep); font-weight:700; background:var(--pinkL); border-radius:5px; padding:0 2px; }
+.rule{ background:var(--yelL); border:2px dashed var(--ink); border-radius:12px; padding:9px 12px; font-weight:700; font-size:17px; line-height:1.35; margin:4px 0 6px; }
+.facts{ margin:0; padding-left:20px; } .facts li{ margin-bottom:6px; }
+.demo{ display:flex; flex-direction:column; gap:8px; }
+.fr{ display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; line-height:1.05; margin:0 2px; font-size:.82em; }
+.fr>span{ padding:0 2px; } .fr>span:last-child{ border-top:1.6px solid currentColor; }
+.nl .fr{ font-size:.78em; line-height:.95; }
+.frIn{ display:inline-flex; flex-direction:column; align-items:center; gap:3px; } .frIn .inp{ width:70px; text-align:center; padding:2px 6px; } .frBar{ display:block; width:84px; height:3px; background:var(--ink); border-radius:2px; }
+.signs{ display:grid; grid-template-columns:repeat(3,1fr); gap:6px; }
+.signs>div{ background:#fff; border:2px solid var(--ink); border-radius:10px; padding:4px 8px; font-size:13px; line-height:1.25; }
+.signs b{ display:block; font-size:20px; color:var(--pink); }
+.signs i{ display:block; font-style:normal; font-weight:700; margin-top:2px; }
+/* математика */
+.mx sup{ font-size:.62em; }
+.rt{ display:inline-flex; align-items:baseline; white-space:nowrap; } .rt>.ri{ position:relative; top:-1em; margin-right:-.32em; font-size:.5em; } .rt>.rs{ font-size:1.25em; line-height:1; transform:scaleY(1.04); transform-origin:bottom; } .rt>.ov{ border-top:.065em solid currentColor; padding:.02em .1em 0; margin-left:-.04em; }
+sup .fr{ font-size:.95em; }
+.nc{ border:2.5px solid var(--yellow-deep); background:var(--yelL); border-radius:999px; padding:0 .18em; }
+.cm{ color:var(--pink-deep); font-weight:800; } .cn{ color:var(--teal); font-weight:800; }
+.big{ font-size:44px; font-weight:700; line-height:1.4; text-align:center; }
+.rcard{ background:var(--yelL); border:2px dashed var(--ink); border-radius:16px; padding:10px 14px; font-size:30px; font-weight:700; text-align:center; }
+.rnote{ display:flex; gap:10px; justify-content:center; flex-wrap:wrap; font-size:15px; font-weight:700; margin-top:6px; } .rnote>span{ border:2px solid var(--ink); border-radius:999px; padding:2px 10px; background:#fff; }
+.parts{ display:grid; grid-template-columns:repeat(var(--pc,3),auto); gap:4px 14px; justify-content:start; margin-top:6px; font-size:19px; }
+.parts>div{ padding:1px 8px; border-radius:8px; } .parts>div.cur{ background:var(--yellow); font-weight:700; } .parts>div.ok{ color:var(--good); }
+.cond{ font-size:16px !important; }
+/* перетаскивание */
+.drow{ border-radius:16px; padding:6px 12px; display:flex; align-items:center; gap:18px; justify-content:center; }
+.drow.cur{ background:var(--yelL); border:2px dashed var(--ink); padding:14px 12px; } .drow.done{ font-size:24px; color:var(--good); }
+.drow.cur{ font-size:64px; padding:18px 12px 10px; } .drow sup{ font-size:.66em; } .drow .rt>.ri{ font-size:.6em; top:-.75em; margin-right:-.15em; } .drow .tile, .drow .slot{ font-size:1em; } .drow .dfr{ gap:4px; }
+.drow .arr{ font-size:34px; color:var(--ink-soft); }
+.tile{ display:inline-block; min-width:1.1em; text-align:center; padding:0 .12em; border:3px solid var(--ink); border-radius:12px; background:var(--yellow); cursor:grab; touch-action:none; user-select:none; box-shadow:2px 2px 0 rgba(36,27,58,.2); line-height:1.15; }
+.tile.ghost{ background:#fff; border-style:dashed; color:var(--ink-soft); }
+.tile.used{ visibility:hidden; } .tile.sel{ outline:4px solid var(--pink); }
+.tile.fly{ position:fixed; z-index:50; pointer-events:none; cursor:grabbing; transform:translate(-50%,-50%) scale(1.08); }
+.slot{ display:inline-block; min-width:1.2em; min-height:1.1em; border:3px dashed var(--ink); border-radius:12px; background:#fff; vertical-align:middle; line-height:1.1; text-align:center; }
+.slot.hov{ background:var(--pinkL); border-color:var(--pink); } .slot.ok{ border:3px solid var(--good); background:var(--good-bg); } .slot.no{ border-color:var(--bad); background:var(--bad-bg); animation:shake .3s; }
+.dfr{ display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; gap:2px; } .dfr>i{ display:block; width:100%; min-width:1.6em; height:.09em; background:currentColor; border-radius:2px; }
+.dcap{ font-size:17px; font-weight:700; line-height:1.35; background:var(--yelL); border:2px dashed var(--ink); border-radius:12px; padding:8px 12px; min-height:46px; }
+.cheat{ display:grid; grid-template-columns:1fr 1fr; gap:8px; } .cheat>div{ background:var(--yelL); border:2px solid var(--ink); border-radius:12px; padding:8px 10px; font-size:15.5px; line-height:1.3; }
+.dsteps{ margin:0; padding-left:22px; font-size:15px; line-height:1.38; display:flex; flex-direction:column; gap:4px; }
+.dsteps li{ padding:3px 7px; border-radius:9px; color:var(--ink-soft); }
+.dsteps li.cur{ background:var(--yelL); border:2px dashed var(--ink); color:var(--ink); font-weight:600; }
+.inRow{ display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+.inp{ font:inherit; font-family:'JetBrains Mono',monospace; font-size:17px; font-weight:700; width:130px; border:2.5px solid var(--ink); border-radius:12px; background:#fff; padding:5px 10px; outline:none; }
+.inp:focus{ border-color:var(--pink); }
+.inp.no{ border-color:var(--bad); background:var(--bad-bg); animation:shake .3s; }
+@keyframes shake{ 25%{transform:translateX(-5px)} 75%{transform:translateX(5px)} }
+.cond{ font-size:14px; line-height:1.42; background:var(--cream); border:2px dashed var(--ink); border-radius:14px; padding:8px 11px; flex:none; }
+.spr{ font-size:13px; color:var(--ink-soft); margin-top:3px; font-family:'JetBrains Mono',monospace; }
+/* тетрадь */
+.nb{ flex:1; min-height:120px; overflow:auto; position:relative; border:2px solid var(--ink); border-radius:14px; background-color:#fff;
+  background-image:linear-gradient(90deg,transparent 33px,rgba(255,62,165,.55) 33px,rgba(255,62,165,.55) 35px,transparent 35px),linear-gradient(rgba(70,130,200,.17) 1px,transparent 1px),linear-gradient(90deg,rgba(70,130,200,.17) 1px,transparent 1px);
+  background-size:100% 100%,26px 26px,26px 26px; background-attachment:local;
+  padding:3px 10px 14px 42px; font-family:'Caveat','Segoe Print','Comic Sans MS',cursive; font-size:24px; line-height:26px; color:var(--pen); }
+.nl{ position:relative; padding:0 6px; border-radius:6px; min-height:26px; }
+.nl.h{ font-weight:700; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; }
+.nl.cur{ background:rgba(255,226,75,.55); }
+.nl.ok::before{ content:'✓'; position:absolute; left:-30px; top:0; font:800 15px 'Space Grotesk',sans-serif; color:var(--good); }
+.bk{ display:inline-block; min-width:44px; padding:0 4px; border-bottom:2px solid var(--pen); text-align:center; line-height:23px; }
+.bk.cur{ background:var(--yellow); border-radius:6px 6px 0 0; border-bottom:3px solid var(--pink-deep); color:var(--pink-deep); font-weight:700; }
+.bk.f{ color:var(--pink-deep); font-weight:700; border-bottom-color:transparent; }
+.wait{ color:#8b93a8; }
+.u{ text-decoration:underline; text-underline-offset:3px; }
+.cl{ margin:0; padding-left:26px; }
+/* панель ответа */
+.panel{ flex:none; border:2px solid var(--ink); border-radius:14px; background:var(--cream); padding:8px 10px; display:flex; flex-direction:column; gap:7px; }
+.say{ font-weight:700; font-size:15px; line-height:1.32; }
+.say.good{ color:var(--good); font-size:16px; }
+.small{ font-size:13.5px; color:var(--ink-soft); line-height:1.3; }
+.alt{ font-size:14px; line-height:1.35; }
+.chips{ display:flex; flex-wrap:wrap; gap:7px; }
+.chip{ font:inherit; font-weight:700; font-size:14.5px; line-height:1.25; border:2.5px solid var(--ink); background:#fff; border-radius:12px; padding:5px 11px; cursor:pointer; box-shadow:2px 2px 0 rgba(36,27,58,.18); color:var(--ink); text-align:left; }
+.chip:hover{ background:var(--yelL); }
+.chip.no{ background:var(--bad-bg); border-color:var(--bad); animation:shake .3s; }
+.cards .chip{ background:#fff; border-style:dashed; }
+.selRow{ font-size:14px; display:flex; gap:8px; align-items:center; }
+.hint2{ font-size:14px; line-height:1.35; color:#7a2a00; background:#FFF1D6; border-radius:10px; padding:5px 9px; }
+.hint2.good{ color:var(--good); background:var(--good-bg); }
+.hint2:empty{ display:none; }
+.qz{ border-radius:14px; padding:8px 11px; display:flex; flex-direction:column; gap:7px; }
+.qz.cur{ background:var(--yelL); border:2px dashed var(--ink); }
+.qz.done{ opacity:.85; }
+.qq{ font-weight:700; font-size:16px; line-height:1.3; }
+.qa{ color:var(--good); font-weight:700; }
+/* чертёж */
+.figbox{ flex:1; min-height:0; position:relative; border:2px solid var(--ink); border-radius:16px; background:#fffdf8; overflow:hidden; }
+.figbox canvas{ position:absolute; left:0; top:0; width:100%; height:calc(100% - 20px); touch-action:none; cursor:grab; }
+.figtools{ position:absolute; right:8px; top:8px; display:flex; gap:5px; }
+.figtools .btn{ padding:1px 9px; font-size:15px; box-shadow:none; border-width:2px; border-radius:10px; }
+.fighint{ position:absolute; left:0; right:0; bottom:3px; font-size:11.5px; color:var(--ink-soft); text-align:center; }
+/* чертежи */
+.figbox2{ flex:1; min-height:0; border:2px solid var(--ink); border-radius:16px; background:#fffdf8; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; padding:8px; overflow:auto; }
+.gfig{ user-select:none; touch-action:none; width:100%; max-height:100%; flex:1 1 auto; min-height:0; }
+.gfig .vl{ font:italic 700 20px 'Times New Roman',serif; text-anchor:middle; fill:var(--ink); }
+.gfig .sl{ font:700 15px 'Space Grotesk',sans-serif; text-anchor:middle; fill:#7a2a00; }
+.gfig .av{ font:700 13px 'Space Grotesk',sans-serif; text-anchor:middle; fill:var(--pink-deep); }
+.gfig .md{ font:700 15px 'Space Grotesk',sans-serif; text-anchor:middle; fill:var(--ink); }
+.gfig .hit{ cursor:pointer; } .gfig .hit:hover{ stroke:rgba(255,198,41,.45); }
+.fcap{ font-size:14px; font-weight:600; line-height:1.3; text-align:center; color:var(--ink-soft); flex:none; }
+.ctl{ display:flex; gap:14px; flex-wrap:wrap; justify-content:center; font-weight:700; font-size:15px; flex:none; }
+.ctl label{ display:flex; gap:6px; align-items:center; } .ctl input[type=range]{ width:150px; accent-color:var(--pink); }
+.vbox{ background:var(--yelL); border:2px dashed var(--ink); border-radius:12px; padding:6px 12px; font-size:17px; font-weight:600; text-align:center; line-height:1.5; flex:none; }
+.chip.okchip{ background:var(--good-bg); border-color:var(--good); }
+.cmp{ border-collapse:collapse; width:100%; font-size:14.5px; line-height:1.3; margin:4px 0 8px; } .cmp td,.cmp th{ border:2px solid var(--ink); padding:5px 8px; text-align:left; vertical-align:top; } .cmp th{ background:var(--yellow); }
+.inp.sm{ width:72px; } .rsg{ font-size:28px; font-weight:800; margin:0 -2px; }
+.sheet{ width:100%; max-width:440px; font-size:17px; line-height:1.45; }
+.sheet h4{ margin:0 0 6px; font-size:18px; color:var(--pink-deep); text-align:center; }
+.sheet .rw{ background:var(--yelL); border:2px dashed var(--ink); border-radius:12px; padding:6px 10px; margin:5px 0; font-weight:600; }
+.sheet .rw b{ color:var(--pink-deep); }
+.xpr{ font-size:30px; font-weight:700; text-align:center; line-height:1.6; padding:10px; }
+.xpr .fr{ font-size:.85em; }
+.hl{ background:var(--yellow); border-radius:6px; padding:0 3px; } .hl2{ background:#C9F1EC; border-radius:6px; padding:0 3px; }
+.ftab{ border-collapse:collapse; font-size:19px; margin:4px auto; } .ftab td{ border:1.5px solid var(--ink); padding:4px 10px; text-align:center; background:#fff; }
+.flow{ display:flex; flex-direction:column; gap:6px; width:100%; max-width:440px; font-size:16px; }
+.flow .st{ border:2px solid var(--ink); border-radius:12px; padding:6px 10px; background:#fff; font-weight:600; }
+.flow .st.on{ background:var(--yellow); } .flow .ar{ text-align:center; font-weight:800; color:var(--pink-deep); }
+.okc{ color:var(--good); } .noc{ color:var(--bad); }
+.plist{ display:flex; gap:8px; flex-wrap:wrap; font-size:20px; font-weight:800; } .plist>span{ border:3px solid; border-radius:12px; padding:2px 12px; background:#fff; }
+.plist .say{ flex-basis:100%; }
+.prow{ display:flex; align-items:center; justify-content:center; gap:16px; font-size:40px; font-weight:800; background:var(--yelL); border:2px dashed var(--ink); border-radius:16px; padding:10px; }
+.prow .dfr{ gap:6px; } .prow .dfr>i{ height:4px; min-width:2.4em; } .prow .fx{ color:var(--pink-deep); }
+.prow .slot{ min-width:2.4em; min-height:1.15em; font-size:1em; }
+.tiles{ display:flex; gap:14px; justify-content:center; font-size:30px; font-weight:800; }
+.tile{ padding:0 .25em; }
+.tile.fly{ font-size:30px; font-weight:800; }
+.donel{ font-size:20px; color:var(--good); display:flex; gap:22px; flex-wrap:wrap; }
+.gfig .hd{ cursor:grab; }
+footer{ display:flex; gap:8px; align-items:center; }
+footer .sp{ flex:1; }
+.menu{ position:fixed; inset:0; background:rgba(36,27,58,.45); display:none; align-items:center; justify-content:center; z-index:20; }
+.menu.show{ display:flex; }
+.menuBox{ background:#fff; border:3px solid var(--ink); border-radius:22px; width:min(820px,94vw); max-height:86vh; overflow:auto; padding:14px; box-shadow:6px 6px 0 rgba(36,27,58,.2); }
+.menuHead{ display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
+.mItem{ display:block; width:100%; text-align:left; font:inherit; font-size:14px; border:none; background:none; padding:4px 8px; border-radius:9px; cursor:pointer; color:var(--ink); }
+.mItem:hover{ background:var(--yelL); }
+.mSec{ font-weight:800; margin:8px 0 2px; color:var(--pink-deep); }
+.draft{ width:300px; flex:none; display:flex; flex-direction:column; background:#fff; border:3px solid var(--ink); border-radius:22px; overflow:hidden; box-shadow:6px 6px 0 rgba(36,27,58,.2); }
+.draftBar{ display:flex; gap:7px; align-items:center; flex-wrap:wrap; padding:7px 10px; border-bottom:2px solid var(--ink); background:var(--yellow); font-weight:800; font-size:14px; }
+.draftBar .btn{ font-size:13px; padding:4px 11px; border-radius:999px; box-shadow:none; border-width:2px; }
+.dot{ width:28px; height:28px; border-radius:50%; border:3px solid #fff; outline:2px solid var(--ink); cursor:pointer; }
+.dot.on{ outline:4px solid var(--ink); }
+#pad{ flex:1; min-height:0; width:100%; touch-action:none; cursor:crosshair; background-color:#fff;
+  background-image:linear-gradient(rgba(34,184,168,.3) 1px,transparent 1px),linear-gradient(90deg,rgba(34,184,168,.3) 1px,transparent 1px); background-size:24px 24px; }
+.end{ font-size:30px; font-weight:800; }
+.rep{ background:#fff; border:2px solid var(--ink); border-radius:14px; padding:10px 12px; width:100%; font-size:14px; }
+.rstats{ display:flex; gap:18px; font-weight:700; margin:6px 0; font-size:15px; flex-wrap:wrap; }
+.rtab{ width:100%; border-collapse:collapse; font-size:13px; }
+.rtab td{ border-bottom:1px dashed rgba(36,27,58,.25); padding:2px 5px; }
+.rtab td.bad{ color:var(--bad); font-weight:700; } .rtab td.ok{ color:var(--good); font-weight:700; } .rtab td.skip{ color:#8a6d00; font-weight:700; }
+.rIn{ font:inherit; border:2px solid var(--ink); border-radius:10px; padding:3px 8px; width:220px; }
+.rrow{ display:flex; gap:10px; align-items:center; margin:6px 0; flex-wrap:wrap; }
+.rrow label{ display:flex; gap:8px; align-items:center; font-weight:700; }
+.hint{ font-size:13.5px; color:var(--ink-soft); }
+@media (max-width:1200px){ .draft{ width:230px; } .nb{ font-size:21px; line-height:24px; background-size:100% 100%,24px 24px,24px 24px; } .nl{ min-height:24px; } .chip{ font-size:13.5px; } .cond{ font-size:14px; } }
+@media (max-width:1000px){ body{ overflow:auto; } .shell{ flex-direction:column; max-height:none; height:auto; } .wrap{ height:auto; min-height:92vh; } .card{ flex-direction:column; } .right{ min-height:360px; } .draft{ width:auto; height:40vh; } }
+
+
+/* ===== физика: тепловые явления ===== */
+.right{ flex:1.05; }
+.left{ flex:1.25; }
+.q{ font-size:20px; }
+.rule{ font-size:16px; }
+.txt{ font-size:15.5px; }
+.vis{ flex:1; min-height:0; border:2px solid var(--ink); border-radius:16px; background:#fffdf8; display:flex; flex-direction:column; align-items:stretch; justify-content:center; gap:6px; padding:8px; overflow:hidden; position:relative; }
+.vis svg{ width:100%; height:100%; flex:1 1 auto; min-height:0; display:block; }
+.vrow{ flex:1; min-height:0; display:flex; gap:8px; align-items:stretch; }
+.vrow>*{ min-width:0; }
+.vis canvas{ width:100%; height:100%; display:block; }
+.ctlBox{ display:flex; flex-direction:column; gap:6px; background:var(--cream); border:2px solid var(--ink); border-radius:14px; padding:8px 10px; }
+.sld{ display:flex; align-items:center; gap:10px; font-weight:700; font-size:15px; }
+.sld input[type=range]{ flex:1; accent-color:var(--pink); height:22px; }
+.sld b{ min-width:92px; text-align:right; color:var(--pink-deep); font-family:'JetBrains Mono',monospace; font-size:15px; }
+.sld .lab{ min-width:120px; }
+.tabs{ display:flex; gap:6px; flex-wrap:wrap; }
+.tabs .chip.on{ background:var(--yellow); }
+.state{ background:var(--yelL); border:2px dashed var(--ink); border-radius:12px; padding:7px 11px; font-size:15.5px; font-weight:600; line-height:1.35; }
+.state b{ color:var(--pink-deep); }
+.bigF{ font-size:30px; font-weight:800; text-align:center; background:var(--yelL); border:2px dashed var(--ink); border-radius:16px; padding:6px 10px; line-height:1.5; }
+.bigF .fr{ font-size:.8em; }
+.leg{ display:grid; grid-template-columns:auto 1fr; gap:2px 10px; font-size:14.5px; line-height:1.3; }
+.leg>b{ color:var(--pink-deep); font-size:16px; }
+.opts{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.opts.one{ grid-template-columns:1fr; }
+.opt{ font:inherit; font-weight:700; font-size:16px; line-height:1.3; text-align:left; border:2.5px solid var(--ink); background:#fff; border-radius:14px; padding:9px 12px; cursor:pointer; box-shadow:3px 3px 0 rgba(36,27,58,.18); color:var(--ink); display:flex; gap:9px; align-items:center; }
+.opt:hover{ background:var(--yelL); }
+.opt .L{ flex:none; width:28px; height:28px; border-radius:50%; border:2px solid var(--ink); display:flex; align-items:center; justify-content:center; font-size:14px; background:var(--pinkL); }
+.opt.no{ background:var(--bad-bg); border-color:var(--bad); color:#a33; }
+.opt.yes{ background:var(--good-bg); border-color:var(--good); }
+.opt[disabled]{ cursor:default; }
+.mt{ border-collapse:separate; border-spacing:0 6px; width:100%; font-size:15.5px; }
+.mt td{ padding:3px 6px; vertical-align:middle; }
+.mt td:first-child{ font-weight:700; }
+.mt .mb{ font:inherit; font-weight:800; font-size:14px; border:2px solid var(--ink); background:#fff; border-radius:10px; padding:4px 9px; margin:0 3px 0 0; cursor:pointer; }
+.mt .mb.on{ background:var(--yellow); }
+.mt tr.no td:first-child{ color:var(--bad); } .mt tr.ok td:first-child{ color:var(--good); }
+.mcols{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-size:15px; font-weight:700; }
+.mcols>span{ background:var(--yelL); border:2px solid var(--ink); border-radius:10px; padding:2px 10px; }
+.exp{ font-size:15px; line-height:1.38; font-weight:600; color:var(--good); background:var(--good-bg); border-radius:12px; padding:7px 11px; }
+.hint3{ font-size:15px; line-height:1.38; color:#7a2a00; background:#FFF1D6; border-radius:12px; padding:7px 11px; }
+.qno{ display:inline-block; font-size:12px; font-weight:800; background:var(--pink); color:#fff; border:2px solid var(--ink); border-radius:999px; padding:1px 9px; margin-right:6px; vertical-align:middle; }
+/* задачи */
+.cond{ font-size:16px !important; line-height:1.4; background:#fff; border:2px solid var(--ink); border-radius:12px; padding:7px 10px; flex:none; }
+.cond .v{ font-size:inherit; }
+.nb{ min-height:100px; font-size:23px; }
+.nb .fr{ font-size:.8em; vertical-align:middle; }
+.nb .fr .bk{ min-width:40px; }
+.danoBlk{ display:inline-block; border-right:2px solid var(--pen); border-bottom:2px solid var(--pen); padding:0 12px 2px 0; margin:2px 0 4px; }
+.dz{ display:grid; grid-template-columns:1fr; gap:4px; }
+.dslot{ display:flex; align-items:center; gap:8px; font-size:15px; font-weight:700; }
+.dslot .sl2{ min-width:110px; min-height:32px; border:2.5px dashed var(--ink); border-radius:10px; background:#fff; display:inline-flex; align-items:center; justify-content:center; padding:2px 8px; cursor:pointer; font-family:'JetBrains Mono',monospace; }
+.dslot .sl2.ok{ border:2.5px solid var(--good); background:var(--good-bg); color:var(--good); cursor:default; }
+.dslot .sl2.hov{ background:var(--pinkL); border-color:var(--pink); }
+.dslot .sym{ min-width:34px; font:italic 700 19px 'Times New Roman',serif; color:var(--pen); }
+.dslot .ds{ color:var(--ink-soft); font-weight:600; }
+.dpool{ display:flex; flex-wrap:wrap; gap:7px; }
+.dchip{ font:inherit; font-family:'JetBrains Mono',monospace; font-weight:800; font-size:15px; border:2.5px solid var(--ink); background:var(--yellow); border-radius:11px; padding:4px 11px; cursor:grab; touch-action:none; user-select:none; box-shadow:2px 2px 0 rgba(36,27,58,.2); }
+.dchip.sel{ outline:4px solid var(--pink); }
+.dchip.used{ visibility:hidden; }
+.dchip.no{ background:var(--bad-bg); border-color:var(--bad); animation:shake .3s; }
+.dfly{ position:fixed; z-index:60; pointer-events:none; transform:translate(-50%,-50%) scale(1.08); }
+.ansIn{ display:flex; gap:8px; align-items:center; flex-wrap:wrap; font-weight:700; font-size:15px; }
+.ansIn .inp{ width:150px; }
+.inp.no{ border-color:var(--bad); background:var(--bad-bg); }
+@keyframes shake{ 0%,100%{transform:translateX(0)} 25%{transform:translateX(-5px)} 75%{transform:translateX(5px)} }
+@keyframes flow{ to{ stroke-dashoffset:-40; } }
+.flowA{ stroke-dasharray:14 6; animation:flow 1s linear infinite; }
+.flowS{ stroke-dasharray:14 6; animation:flow 2.2s linear infinite; }
+@keyframes rise{ 0%{ transform:translateY(0); opacity:.9 } 100%{ transform:translateY(-40px); opacity:0 } }
+.bub{ animation:rise 1.4s linear infinite; }
+@keyframes flick{ 0%,100%{ transform:scaleY(1) } 50%{ transform:scaleY(1.12) } }
+.flame{ animation:flick .5s ease-in-out infinite; transform-box:fill-box; transform-origin:50% 100%; }
+.svgT{ font:700 14px 'Space Grotesk',sans-serif; fill:var(--ink); }
+.svgS{ font:600 12px 'Space Grotesk',sans-serif; fill:var(--ink-soft); }
+.svgB{ font:800 17px 'Space Grotesk',sans-serif; fill:var(--ink); }
+.svgP{ font:800 16px 'Space Grotesk',sans-serif; fill:var(--pink-deep); }
+.svgV{ font:italic 700 18px 'Times New Roman',serif; fill:var(--ink); }
+.tapT{ cursor:pointer; }
+.tapT:hover rect{ fill:#FFF6C2; }
+.pt{ cursor:pointer; }
+.pt:hover circle{ fill:var(--yellow); }
+.ptab{ border-collapse:collapse; font-size:12.5px; margin:0 auto; font-family:'JetBrains Mono',monospace; }
+.ptab td,.ptab th{ border:1px solid rgba(36,27,58,.35); padding:1px 5px; text-align:center; min-width:26px; }
+.ptab th{ background:var(--yellow); font-size:12px; }
+.ptab td.rh{ background:var(--pinkL); font-weight:800; }
+.ptab .tp{ cursor:pointer; }
+.ptab .tp:hover{ outline:2px solid var(--pink); }
+.ptab .hc{ background:#FFE9A8; } .ptab .hr{ background:#FFE9A8; } .ptab .hx{ background:var(--pink); color:#fff; font-weight:800; }
+.ptab .cap{ background:#fff; font-size:11px; font-family:'Space Grotesk',sans-serif; font-weight:700; }
+.illu{ flex:1; display:flex; align-items:center; justify-content:center; font-size:120px; line-height:1; }
+.endBox{ display:flex; flex-direction:column; gap:10px; align-items:center; justify-content:center; height:100%; text-align:center; }
+.endBox .big2{ font-size:46px; font-weight:800; }
+.cards3{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+.cards3>div{ background:#fff; border:2px solid var(--ink); border-radius:12px; padding:6px 8px; font-size:14px; line-height:1.3; }
+.cards3 b{ display:block; color:var(--pink-deep); font-size:15px; }
+@media (max-height:700px){ .q{ font-size:18px; } .txt,.state{ font-size:14.5px; } .rule{ font-size:15px; padding:6px 10px; } .opt{ padding:6px 10px; font-size:15px; } .bigF{ font-size:25px; padding:3px 8px; } .nb{ font-size:21px; line-height:24px; } header h1{ font-size:16px; } .avatar{ width:40px; height:40px; } .cond{ font-size:15px !important; padding:5px 9px; } }
+
+.ptab td.rh.hx,.ptab th.hx{ background:var(--pink); color:#fff; }
+
+.tag.v1{ background:var(--ink); color:#fff; border-color:var(--ink); }
+.v1sheet{ background:#fff; border:2.5px solid var(--ink); border-radius:14px; padding:10px 14px; font-family:'Times New Roman',serif; font-size:16px; line-height:1.4; box-shadow:3px 3px 0 rgba(36,27,58,.15); }
+
+</style>
+</head>
+<body>
+<div class="shell">
+<div class="wrap">
+  <header>
+    <img class="avatar" src="data:image/jpeg;base64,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" alt="Sonya">
+    <div>
+      <h1>Тепловые явления. Изменение агрегатных состояний вещества · Физика 8 🔥</h1>
+      <a class="handle" href="https://t.me/SonyaMath" target="_blank">@SonyaMath</a>
+    </div>
+    <div class="hdrRight">
+      <button class="btn" id="menuBtn" type="button">☰ Все задания</button>
+    </div>
+  </header>
+  <div class="topbar">
+    <span class="secTag" id="secTag"></span>
+    <span class="stepNo" id="stepNo"></span>
+    <div class="bar"><div id="bar"></div></div>
+  </div>
+  <div class="card" id="card">
+    <div class="left" id="left"></div>
+    <div class="right" id="right"></div>
+  </div>
+  <footer>
+    <button class="btn" id="prevBtn" type="button">← Назад</button>
+    <span class="sp"></span>
+    <button class="btn" id="skipBtn" type="button">Пропустить задание ⏭</button>
+    <button class="btn primary" id="nextBtn" type="button">Дальше →</button>
+  </footer>
+</div>
+<aside class="draft" id="draft">
+  <div class="draftBar">
+    <span>✏️ Черновик</span>
+    <span class="dot on" data-pc="0" style="background:#241B3A"></span>
+    <span class="dot" data-pc="1" style="background:#FF3EA5"></span>
+    <span class="dot" data-pc="2" style="background:#22B8A8"></span>
+    <button class="btn" id="clearPad" type="button">Очистить</button>
+  </div>
+  <canvas id="pad"></canvas>
+</aside>
+</div>
+<div class="menu" id="menu"><div class="menuBox">
+  <div class="menuHead"><b>Все задания</b><button class="btn" id="menuClose" type="button">✕ Закрыть</button></div>
+  <div id="menuList"></div>
+</div></div>
+<script>
+/* ================= ДВИЖОК УРОКА ================= */
+const $=id=>document.getElementById(id);
+const F=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const LET=['А','Б','В','Г','Д','Е'];
+function fmt(x,d){ if(d==null) d=4; if(!isFinite(x)) return '—'; const neg=x<0; x=Math.abs(x);
+  let s=String(+x.toFixed(d)); if(/e/.test(s)) s=x.toFixed(d);
+  let [ip,fp]=s.split('.'); if(ip.length>=5) ip=ip.replace(/\B(?=(\d{3})+(?!\d))/g,'\u202f');
+  return (neg?'−':'')+ip+(fp?','+fp:''); }
+function pnum(s){ s=String(s==null?'':s).trim().replace(/[\s\u202f\u00a0]+/g,'').replace(/[−–—]/g,'-').replace(',','.');
+  if(!/^-?(\d+\.?\d*|\.\d+)$/.test(s)) return NaN; return parseFloat(s); }
+function hash(str){ let h=2166136261; for(const ch of str){ h^=ch.charCodeAt(0); h=Math.imul(h,16777619); } return h>>>0; }
+function perm(n,seed){ const a=[...Array(n).keys()]; let x=seed||1; for(let i=n-1;i>0;i--){ x=(Math.imul(x,1103515245)+12345)>>>0; const j=x%(i+1); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+
+let ST={i:0,s:{},d:[]};
+const SLMAP={};
+function S(id){ if(!ST.s[id]){ const sl=SLMAP[id]; ST.s[id]=sl&&sl.def?JSON.parse(JSON.stringify(sl.def)):{}; } return ST.s[id]; }
+const cur=()=>SL[ST.i];
+
+/* ---------- части строк тетради ---------- */
+const B=(v,o)=>Object.assign({b:1,v,tol:Math.max(Math.abs(v)*0.005,1e-9)},o||{});
+const PF=(t,b)=>({f:1,t,bo:b});
+function blanks(parts,out){ out=out||[]; parts.forEach(p=>{ if(p&&p.b) out.push(p); else if(p&&p.f){ blanks(p.t,out); blanks(p.bo,out); } }); return out; }
+function rLine(parts,bi,typed){ let n=0;
+  const go=ps=>ps.map(p=>{ if(typeof p==='string') return p;
+    if(p.f) return `<span class="fr"><span>${go(p.t)}</span><span>${go(p.bo)}</span></span>`;
+    const j=n++; const txt=p.s!=null?p.s:fmt(p.v);
+    if(j<bi) return `<span class="bk f">${txt}</span>`;
+    if(j===bi) return `<span class="bk cur" id="curBk">${typed?esc(typed):'\u00a0'}</span>`;
+    return `<span class="bk">\u00a0</span>`; }).join('');
+  return go(parts); }
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------- отрисовка ---------- */
+function render(){
+  const sl=cur(), st=S(sl.id);
+  $('secTag').textContent=sl.sec; $('stepNo').textContent=(ST.i+1)+' / '+SL.length;
+  $('bar').style.width=(100*(ST.i+1)/SL.length)+'%';
+  $('prevBtn').disabled=ST.i===0; $('prevBtn').style.visibility=ST.i===0?'hidden':'visible';
+  const task=sl.kind==='q'||sl.kind==='t';
+  $('skipBtn').style.display=task&&!st.ok&&!st.sk?'':'none';
+  $('nextBtn').style.display=ST.i<SL.length-1?'':'none';
+  const L=$('left'), R=$('right');
+  if(sl.kind==='th'){ L.innerHTML=sl.L(st); R.innerHTML=sl.R?sl.R(st):''; syncCtl(st); if(sl.draw) sl.draw(st); }
+  else if(sl.kind==='q') renderQ(sl,st,L,R);
+  else if(sl.kind==='t') renderT(sl,st,L,R);
+  else if(sl.kind==='end'){ L.innerHTML=sl.L(st); R.innerHTML=''; }
+  renderMenu();
+}
+function syncCtl(st){ document.querySelectorAll('#card input[type=range][data-k]').forEach(el=>{ const k=el.dataset.k; if(st[k]!=null) el.value=st[k]; }); }
+
+/* ---------- тест ---------- */
+function renderQ(sl,st,L,R){
+  const LL=sl.lets||LET;
+  let h=sl.tag?`<div class="tag v1">${sl.tag}</div><div class="q">${sl.q}</div>`:`<div class="tag practice">Тест${sl.src?' · <b>'+sl.src+'</b>':''}</div><div class="q">${sl.q}</div>`;
+  if(sl.cs&&!st.ok) h+=`<div class="small">Выбери <b>два</b> ответа. Выбрано верных: ${(st.p||[]).length} из ${sl.cs.length}</div>`;
+  if(sl.mt){
+    h+=`<div class="mcols">${sl.cols.map((c,j)=>`<span>${LET[j]}) ${c}</span>`).join('')}</div><table class="mt">`;
+    const m=st.m||[];
+    sl.mt.forEach((r,ri)=>{ const cls=st.ok?'ok':(st.bad&&st.bad.includes(ri)?'no':'');
+      h+=`<tr class="${cls}"><td>${ri+1}. ${r[0]}</td><td style="white-space:nowrap">${sl.cols.map((c,j)=>`<button class="mb ${m[ri]===j?'on':''}" data-mr="${ri}:${j}" ${st.ok?'disabled':''}>${LET[j]}</button>`).join('')}</td></tr>`; });
+    h+='</table>';
+  } else {
+    h+=`<div class="opts ${sl.one||sl.opts.some(o=>o.length>34)?'one':''}">`;
+    sl.opts.forEach((o,k)=>{ const yes=sl.cs?(st.p||[]).includes(k):(st.ok&&k===sl.c); const cls=yes?'yes':((st.w||[]).includes(k)?'no':'');
+      h+=`<button class="opt ${cls}" data-opt="${k}" ${st.ok||yes?'disabled':''}><span class="L">${LL[k]}</span><span>${o}</span></button>`; });
+    h+='</div>';
+  }
+  if(st.ok) h+=`<div class="exp">✓ Верно! ${sl.ex||''}</div>`;
+  else if(st.e) h+=`<div class="hint3">Подсказка: ${sl.h||'подумай ещё раз.'}</div>`;
+  L.innerHTML=h;
+  R.innerHTML=`<div class="vis">${sl.fig?sl.fig(st,sl):`<div class="illu">${sl.em||'🤔'}</div>`}</div>`;
+}
+function pickQ(k){ const sl=cur(), st=S(sl.id); if(st.ok||sl.kind!=='q') return;
+  if(sl.cs){ st.p=st.p||[]; if(sl.cs.includes(k)){ if(!st.p.includes(k)) st.p.push(k); if(sl.cs.every(x=>st.p.includes(x))) st.ok=1; } else { st.w=st.w||[]; if(!st.w.includes(k)) st.w.push(k); st.e=(st.e||0)+1; } render(); return; }
+  if(k===sl.c){ st.ok=1; } else { st.w=st.w||[]; if(!st.w.includes(k)) st.w.push(k); st.e=(st.e||0)+1; } render(); }
+function matchQ(r,c){ const sl=cur(), st=S(sl.id); if(st.ok) return; st.m=st.m||sl.mt.map(()=>null); st.m[r]=c;
+  if(st.bad) st.bad=st.bad.filter(x=>x!==r);
+  if(st.m.every(x=>x!=null)){ const bad=sl.mt.map((row,i)=>st.m[i]===row[1]?-1:i).filter(i=>i>=0);
+    if(!bad.length){ st.ok=1; st.bad=[]; } else { st.bad=bad; st.e=(st.e||0)+1; } }
+  render(); }
+
+/* ---------- задачи ---------- */
+function renderT(sl,st,L,R){
+  st.k=st.k||0; st.b=st.b||0;
+  const steps=sl.steps, k=st.k;
+  let nb='';
+  steps.forEach((sp,j)=>{ if(j>k) return; const done=j<k||st.ok;
+    if(sp.t==='dano'){ const dn=st.dn||[];
+      const rows=sp.slots.map((s,i)=>(done||dn[i])?`<div class="nl">${s.s} = ${s.v}</div>`:'').join('');
+      nb+=`<div class="nl h">Дано:</div><div class="danoBlk">${rows||'<div class="nl wait">…</div>'}</div>`;
+      if(done&&sp.find) nb+=`<div class="nl">Найти: ${sp.find}</div><div class="nl h">Решение:</div>`; }
+    else if(sp.t==='ln'){ nb+=`<div class="nl ${done?'ok':'cur'}">${rLine(sp.parts,done?1e9:st.b,done?'':st.t)}</div>`; }
+    else if(done&&sp.w){ nb+=`<div class="nl ok">${sp.w}</div>`; }
+  });
+  if(st.ok&&sl.ans) nb+=`<div class="nl h">${sl.ans}</div>`;
+  let pn='';
+  const sp=steps[k];
+  if(st.ok){ pn=`<div class="say good">🎉 Задача решена! ${sl.ex||''}</div>`; }
+  else if(sp.t==='dano'){ const dn=st.dn||[], du=st.du||[];
+    const chips=sp.slots.map(s=>s.v).concat(sp.extra||[]); const order=perm(chips.length,hash(sl.id));
+    pn=`<div class="say">Запишем «Дано»: перетащи число в нужную строку (или нажми на число, потом на строку).</div>
+      <div class="dz" style="${sp.slots.length>4?'grid-template-columns:1fr 1fr':''}">${sp.slots.map((s,i)=>`<div class="dslot"><span class="sym">${s.s}</span>=<span class="sl2 ${dn[i]?'ok':''}" data-slot="${i}">${dn[i]?s.v:'?'}</span><span class="ds">${s.d||''}</span></div>`).join('')}</div>
+      <div class="dpool">${order.map(ci=>`<span class="dchip ${du.includes(ci)?'used':''} ${st.sel===ci?'sel':''} ${st.nx===ci?'no':''}" data-chip="${ci}">${chips[ci]}</span>`).join('')}</div>`;
+    if(st.h) pn+=`<div class="hint3">${sp.h||'Посмотри в условии, к чему относится это число. Единицы измерения подскажут.'}</div>`;
+  }
+  else if(sp.t==='ln'){ const bl=blanks(sp.parts), b=bl[st.b];
+    pn=`<div class="say">${sp.q||'Впиши число в жёлтую клетку.'}</div>
+      <div class="ansIn"><input class="inp ${st.h?'no':''}" id="ans" autocomplete="off" inputmode="decimal" value="${esc(st.t||'')}" placeholder="число"><button class="btn primary" id="chk" type="button">Проверить</button><span class="small">клетка ${st.b+1} из ${bl.length}</span></div>`;
+    if(st.h) pn+=`<div class="hint3">${(b&&b.h)||sp.h||'Проверь вычисления.'}</div>`; }
+  else if(sp.t==='ch'){ pn=`<div class="say">${sp.q}</div><div class="opts ${sp.o.some(o=>o.length>30)?'one':''}">${sp.o.map((o,j)=>`<button class="opt ${(st.w||[]).includes(j)?'no':''}" data-cho="${j}"><span class="L">${LET[j]}</span><span>${o}</span></button>`).join('')}</div>`;
+    if(st.h) pn+=`<div class="hint3">${sp.h||'Подумай ещё раз.'}</div>`; }
+  else if(sp.t==='tap'){ pn=`<div class="say">👉 ${sp.q}</div>`; if(st.h) pn+=`<div class="hint3">${sp.h||'Не то место, попробуй ещё.'}</div>`; }
+  L.innerHTML=`${sl.tag?`<div class="tag v1">${sl.tag}</div>`:`<div class="tag task">Задача ${sl.no}</div>`}<div class="cond">${sl.cond}</div><div class="nb" id="nb">${nb}</div><div class="panel">${pn}</div>`;
+  R.innerHTML=`<div class="vis">${sl.fig?sl.fig(st,sl):''}</div>`;
+  const n=$('nb'); if(n) n.scrollTop=n.scrollHeight;
+}
+function nextStep(st,sl){ st.k++; st.b=0; st.t=''; st.h=0; st.w=[]; st.sel=null; st.nx=null; if(st.k>=sl.steps.length){ st.ok=1; st.k=sl.steps.length-1; } }
+function checkLn(){ const sl=cur(), st=S(sl.id); if(sl.kind!=='t'||st.ok) return; const sp=sl.steps[st.k]; if(sp.t!=='ln') return;
+  const inp=$('ans'); if(inp) st.t=inp.value;
+  const bl=blanks(sp.parts), b=bl[st.b], v=pnum(st.t);
+  if(!isNaN(v)&&Math.abs(v-b.v)<=b.tol+1e-12){ st.b++; st.t=''; st.h=0; if(st.b>=bl.length) nextStep(st,sl); }
+  else { st.e=(st.e||0)+1; st.h=1; }
+  render(); const a=$('ans'); if(a) a.focus(); }
+function choT(j){ const sl=cur(), st=S(sl.id); if(st.ok) return; const sp=sl.steps[st.k]; if(sp.t!=='ch') return;
+  if(j===sp.c) nextStep(st,sl); else { st.w=st.w||[]; if(!st.w.includes(j)) st.w.push(j); st.e=(st.e||0)+1; st.h=1; } render(); }
+function tapT(tg){ const sl=cur(), st=S(sl.id); if(sl.kind!=='t'||st.ok) return; const sp=sl.steps[st.k]; if(sp.t!=='tap') return;
+  if(tg===sp.tg) nextStep(st,sl); else { st.e=(st.e||0)+1; st.h=1; } render(); }
+function placeD(ci,si){ const sl=cur(), st=S(sl.id); const sp=sl.steps[st.k]; if(!sp||sp.t!=='dano') return;
+  st.dn=st.dn||[]; st.du=st.du||[]; if(st.dn[si]) return;
+  const chips=sp.slots.map(s=>s.v).concat(sp.extra||[]);
+  if(chips[ci]===sp.slots[si].v){ st.dn[si]=1; st.du.push(ci); st.sel=null; st.nx=null; st.h=0;
+    if(sp.slots.every((s,i)=>st.dn[i])){ st.dn=[]; st.du=[]; nextStep(st,sl); } }
+  else { st.e=(st.e||0)+1; st.h=1; st.nx=ci; st.sel=null; }
+  render(); }
+
+/* ---------- события ---------- */
+const card=$('card');
+card.addEventListener('input',e=>{ const t=e.target, sl=cur(), st=S(sl.id);
+  if(t.matches('input[type=range][data-k]')){ st[t.dataset.k]=+t.value; if(sl.draw) sl.draw(st); }
+  else if(t.id==='ans'){ st.t=t.value; if(st.h){ st.h=0; t.classList.remove('no'); } const bk=$('curBk'); if(bk) bk.textContent=t.value||'\u00a0'; } });
+card.addEventListener('keydown',e=>{ if(e.target.id==='ans'&&e.key==='Enter'){ e.preventDefault(); checkLn(); } });
+card.addEventListener('click',e=>{ const t=e.target.closest('[data-set],[data-opt],[data-mr],[data-cho],[data-tap],[data-act],#chk,[data-slot]'); if(!t) return;
+  const sl=cur(), st=S(sl.id);
+  if(t.dataset.set!=null){ t.dataset.set.split(';').forEach(kv=>{ const [k,v]=kv.split(':'); st[k]=isNaN(+v)?v:+v; }); render(); }
+  else if(t.dataset.act!=null){ if(sl.act&&sl.act[t.dataset.act]) sl.act[t.dataset.act](st); render(); }
+  else if(t.dataset.opt!=null) pickQ(+t.dataset.opt);
+  else if(t.dataset.mr!=null){ const [r,c]=t.dataset.mr.split(':').map(Number); matchQ(r,c); }
+  else if(t.dataset.cho!=null) choT(+t.dataset.cho);
+  else if(t.dataset.tap!=null) tapT(t.dataset.tap);
+  else if(t.id==='chk') checkLn();
+  else if(t.dataset.slot!=null){ if(st.sel!=null) placeD(st.sel,+t.dataset.slot); } });
+/* перетаскивание чисел в «Дано» */
+let drag=null;
+card.addEventListener('pointerdown',e=>{ const c=e.target.closest('.dchip'); if(!c||c.classList.contains('used')) return;
+  drag={ci:+c.dataset.chip,x:e.clientX,y:e.clientY,el:c,fly:null}; e.preventDefault(); });
+document.addEventListener('pointermove',e=>{ if(!drag) return; const dx=e.clientX-drag.x, dy=e.clientY-drag.y;
+  if(!drag.fly&&Math.hypot(dx,dy)>6){ drag.fly=drag.el.cloneNode(true); drag.fly.classList.add('dfly'); document.body.appendChild(drag.fly); drag.el.style.opacity='.3'; }
+  if(drag.fly){ drag.fly.style.left=e.clientX+'px'; drag.fly.style.top=e.clientY+'px';
+    document.querySelectorAll('.sl2.hov').forEach(x=>x.classList.remove('hov'));
+    const u=document.elementFromPoint(e.clientX,e.clientY); const s=u&&u.closest('.sl2'); if(s) s.classList.add('hov'); } });
+document.addEventListener('pointerup',e=>{ if(!drag) return; const d=drag; drag=null;
+  if(d.fly){ d.fly.remove(); d.el.style.opacity=''; const u=document.elementFromPoint(e.clientX,e.clientY); const s=u&&u.closest('.sl2');
+    if(s) placeD(d.ci,+s.dataset.slot); else render(); }
+  else { const st=S(cur().id); st.sel=st.sel===d.ci?null:d.ci; st.nx=null; render(); } });
+
+function go(i){ if(i<0||i>=SL.length) return; ST.i=i; $('menu').classList.remove('show'); render(); }
+$('prevBtn').onclick=()=>go(ST.i-1);
+$('nextBtn').onclick=()=>go(ST.i+1);
+$('skipBtn').onclick=()=>{ const st=S(cur().id); if(!st.ok) st.sk=1; go(ST.i+1); };
+$('menuBtn').onclick=()=>$('menu').classList.add('show');
+$('menuClose').onclick=()=>$('menu').classList.remove('show');
+function renderMenu(){ let h='', sec='';
+  SL.forEach((sl,i)=>{ if(sl.sec!==sec){ sec=sl.sec; h+=`<div class="mSec">${sec}</div>`; }
+    const st=ST.s[sl.id]||{}; const mk=st.ok?(st.e?'✓':'⭐'):(st.sk?'↷':'');
+    h+=`<button class="mItem" data-go="${i}" style="${i===ST.i?'background:var(--yelL);font-weight:800':''}">${i+1}. ${sl.mt_title||sl.title||''} <b>${mk}</b></button>`; });
+  $('menuList').innerHTML=h; }
+$('menuList').addEventListener('click',e=>{ const b=e.target.closest('[data-go]'); if(b) go(+b.dataset.go); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') $('menu').classList.remove('show'); });
+
+/* ---------- черновик ---------- */
+const pad=$('pad'), ctx=pad.getContext('2d'), PCOL=['#241B3A','#FF3EA5','#22B8A8'];
+let pc=0, drawing=false, cstroke=null, lastP=null;
+function padW(){ return pad.getBoundingClientRect().width||300; }
+function fitPad(){ const r=pad.getBoundingClientRect(), dpr=window.devicePixelRatio||1; pad.width=Math.max(1,r.width*dpr); pad.height=Math.max(1,r.height*dpr); ctx.setTransform(dpr,0,0,dpr,0,0); redrawPad(); }
+function redrawPad(){ const r=pad.getBoundingClientRect(), k=(r.width||300)/1000; ctx.clearRect(0,0,pad.width,pad.height); ctx.lineCap='round'; ctx.lineJoin='round'; ctx.lineWidth=3;
+  (ST.d||[]).forEach(s=>{ ctx.strokeStyle=PCOL[s.c]||PCOL[0]; const p=s.p; if(p.length<2) return; ctx.beginPath(); ctx.moveTo(p[0]*k,p[1]*k);
+    if(p.length===2) ctx.lineTo(p[0]*k+.1,p[1]*k+.1); for(let i=2;i<p.length;i+=2) ctx.lineTo(p[i]*k,p[i+1]*k); ctx.stroke(); }); }
+const ppos=e=>{ const r=pad.getBoundingClientRect(); return [e.clientX-r.left,e.clientY-r.top]; };
+const toU=p=>{ const k=1000/padW(); return [Math.round(p[0]*k),Math.round(p[1]*k)]; };
+pad.onpointerdown=e=>{ drawing=true; lastP=ppos(e); try{ pad.setPointerCapture(e.pointerId); }catch(_){} cstroke={c:pc,p:toU(lastP)}; };
+pad.onpointermove=e=>{ if(!drawing) return; const p=ppos(e); ctx.strokeStyle=PCOL[pc]; ctx.lineWidth=3; ctx.lineCap='round';
+  ctx.beginPath(); ctx.moveTo(lastP[0],lastP[1]); ctx.lineTo(p[0],p[1]); ctx.stroke(); lastP=p;
+  const u=toU(p), q=cstroke.p, n=q.length; if(Math.hypot(u[0]-q[n-2],u[1]-q[n-1])>=4) q.push(u[0],u[1]); };
+pad.onpointerup=pad.onpointercancel=()=>{ if(!drawing) return; drawing=false; if(cstroke){ ST.d.push(cstroke); cstroke=null; } };
+document.querySelectorAll('.dot[data-pc]').forEach(d=>d.onclick=()=>{ pc=+d.dataset.pc; document.querySelectorAll('.dot').forEach(x=>x.classList.toggle('on',x===d)); });
+$('clearPad').onclick=()=>{ ST.d=[]; redrawPad(); };
+window.addEventListener('resize',()=>{ fitPad(); });
+
+/* ---------- анимация ---------- */
+function loop(ts){ const sl=cur(); if(sl.anim) try{ sl.anim(S(sl.id),ts); }catch(e){} requestAnimationFrame(loop); }
+
+/* ---------- синхронизация с доской (postMessage) ---------- */
+const WB_LIMIT=7600;
+let wbApplying=false, wbLast='', wbTimer=null;
+const wbBytes=s=>{ try{ return new TextEncoder().encode(s).length; }catch(e){ return unescape(encodeURIComponent(s)).length; } };
+function simplify(p,eps){ const n=p.length/2; if(n<=2) return p.slice(); const keep=new Array(n).fill(false); keep[0]=keep[n-1]=true; const stack=[[0,n-1]];
+  while(stack.length){ const [a,b]=stack.pop(); let mi=-1, md=0; const ax=p[2*a],ay=p[2*a+1],bx=p[2*b],by=p[2*b+1], L=Math.hypot(bx-ax,by-ay)||1;
+    for(let i=a+1;i<b;i++){ const d=Math.abs((bx-ax)*(ay-p[2*i+1])-(ax-p[2*i])*(by-ay))/L; if(d>md){ md=d; mi=i; } }
+    if(md>eps&&mi>0){ keep[mi]=true; stack.push([a,mi],[mi,b]); } }
+  const out=[]; for(let i=0;i<n;i++) if(keep[i]) out.push(p[2*i],p[2*i+1]); return out; }
+function wbSnapshot(){ const s={v:1,i:ST.i,s:ST.s,d:ST.d}; let j=JSON.stringify(s); if(wbBytes(j)<=WB_LIMIT) return j;
+  for(const eps of [2,4,8,14,24]){ s.d=ST.d.map(x=>({c:x.c,p:simplify(x.p,eps)})); j=JSON.stringify(s); if(wbBytes(j)<=WB_LIMIT) return j; }
+  while(s.d.length){ s.d=s.d.slice(1); j=JSON.stringify(s); if(wbBytes(j)<=WB_LIMIT) return j; }
+  return j; }
+function wbSendNow(){ wbTimer=null; if(wbApplying) return; const j=wbSnapshot(); if(j===wbLast) return; wbLast=j;
+  try{ if(window.parent&&window.parent!==window) window.parent.postMessage({type:'wb:state',state:JSON.parse(j)},'*'); }catch(e){} }
+function wbSchedule(){ if(wbApplying) return; clearTimeout(wbTimer); wbTimer=setTimeout(wbSendNow,90); }
+['click','pointerup','pointercancel','input','change','keyup'].forEach(ev=>document.addEventListener(ev,wbSchedule));
+function wbApply(s){ if(!s||typeof s!=='object') return; wbApplying=true; clearTimeout(wbTimer); wbTimer=null;
+  try{ const ae=document.activeElement, hadFocus=ae&&ae.id==='ans';
+    ST.s=(s.s&&typeof s.s==='object')?s.s:{};
+    if(typeof s.i==='number'&&s.i>=0&&s.i<SL.length) ST.i=s.i;
+    ST.d=Array.isArray(s.d)?s.d.filter(x=>x&&Array.isArray(x.p)).map(x=>({c:+x.c||0,p:x.p.map(Number)})):[];
+    drawing=false; cstroke=null; redrawPad(); $('menu').classList.remove('show'); drag=null; document.querySelectorAll('.dfly').forEach(x=>x.remove());
+    render(); if(hadFocus){ const a=$('ans'); if(a){ a.focus(); a.setSelectionRange(a.value.length,a.value.length); } }
+    wbLast=wbSnapshot();
+  }catch(e){ console.error(e); } finally{ wbApplying=false; } }
+window.addEventListener('message',e=>{ if(e.source!==window.parent) return; const d=e.data; if(!d||typeof d!=='object') return;
+  if(d.type==='wb:init'){ if(d.state) wbApply(d.state); }
+  else if(d.type==='wb:state'&&d.state) wbApply(d.state); });
+
+function start(){ SL.forEach(sl=>SLMAP[sl.id]=sl); render(); fitPad(); requestAnimationFrame(loop); wbLast=wbSnapshot();
+  try{ if(window.parent&&window.parent!==window) window.parent.postMessage({type:'wb:ready'},'*'); }catch(e){} }
+
+/* ================= СОДЕРЖАНИЕ: ТЕОРИЯ ================= */
+const UNIT_C=F('Дж','кг·°C');
+const TEMPCOL=t=>{ const h=Math.max(0,Math.min(230,230-(t+40)/180*230)); return `hsl(${h},85%,52%)`; };
+function thermo(x,y,h,t,tmin,tmax,lab,col){ const fr=Math.max(0,Math.min(1,(t-tmin)/(tmax-tmin))); const lh=(h-24)*fr;
+  col=col||'#FF3EA5';
+  return `<g><rect x="${x-8}" y="${y}" width="16" height="${h}" rx="8" fill="#fff" stroke="#241B3A" stroke-width="2.5"/>
+  <rect x="${x-4}" y="${y+h-12-lh}" width="8" height="${lh+6}" rx="4" fill="${col}"/>
+  <circle cx="${x}" cy="${y+h+6}" r="13" fill="${col}" stroke="#241B3A" stroke-width="2.5"/>
+  ${lab?`<text x="${x}" y="${y-8}" text-anchor="middle" class="svgT">${lab}</text>`:''}</g>`; }
+const sld=(k,lab,min,max,step,unit)=>`<div class="sld"><span class="lab">${lab}</span><input type="range" data-k="${k}" min="${min}" max="${max}" step="${step}"><b id="v_${k}"></b></div>`;
+const setv=(k,txt)=>{ const e=$('v_'+k); if(e) e.innerHTML=txt; };
+const H=(id,html)=>{ const e=$(id); if(e) e.innerHTML=html; };
+const TH=(title,txt)=>`<div class="tag theory">Теория</div><div class="q">${title}</div>${txt}`;
+
+const SL=[];
+
+/* 1. Молекулы и температура */
+SL.push({id:'m',kind:'th',sec:'Теория',title:'Молекулы и температура',def:{t:20},
+  L:st=>TH('Молекулы и температура 🌡️',`<div class="txt">Всё вокруг состоит из крошечных частиц — <b>молекул</b>. Они всё время движутся.</div>
+    <div class="rule">🔥 Горячее — молекулы движутся <b>быстрее</b>.<br>🧊 Холодное — молекулы движутся <b>медленнее</b>.<br>Температура показывает, как быстро движутся молекулы.</div>
+    <div class="ctlBox">${sld('t','Температура воды',-40,140,1)}<div class="small">Двигай ползунок и смотри на молекулы справа.</div></div>
+    <div class="state" id="st_m"></div>`),
+  R:st=>`<div class="vis"><svg viewBox="0 0 420 300" id="viz"></svg></div>`,
+  draw(st){ const t=st.t; setv('t',t+' °C');
+    let s; if(t<0) s='<b>Лёд</b> (твёрдое тело): молекулы стоят по местам в <b>кристаллической решётке</b> и только дрожат.';
+    else if(t===0) s='<b>0 °C — лёд тает (плавление).</b> Пока весь лёд не растает, температура не меняется.';
+    else if(t<100) s='<b>Вода</b> (жидкость): молекулы бегают, но держатся близко друг к другу.';
+    else if(t===100) s='<b>100 °C — вода кипит.</b> Пока вся вода не выкипит, температура не меняется.';
+    else s='<b>Пар</b> (газ): молекулы летают далеко друг от друга, очень быстро.';
+    H('st_m',s);
+    let g=thermo(45,40,200,t,-40,140,'',TEMPCOL(t))+`<text x="45" y="28" text-anchor="middle" class="svgP">${t} °C</text>`;
+    g+=`<rect x="120" y="20" width="285" height="265" rx="16" fill="#fffdf8" stroke="#241B3A" stroke-width="2.5"/>`;
+    if(t>=0&&t<=100) g+=`<rect x="122" y="${t<100?110:150}" width="281" height="${t<100?173:133}" rx="12" fill="#cfe9ff" opacity=".7"/>`;
+    for(let i=0;i<24;i++) g+=`<circle id="mo${i}" r="9" fill="${TEMPCOL(t)}" stroke="#241B3A" stroke-width="1.6"/>`;
+    H('viz',g); this.anim(st,performance.now()); },
+  anim(st,ts){ const t=st.t, v=0.25+Math.max(0,(t+45))/120;
+    for(let i=0;i<24;i++){ const c=$('mo'+i); if(!c) return; const p=i*2.39, f=0.7+((i*37)%10)/12; let x,y;
+      if(t<0){ const A=1+(t+41)/10; x=160+(i%6)*42+A*Math.sin(ts*0.012*v*f+p); y=150+Math.floor(i/6)*34+A*Math.cos(ts*0.011*v*f+p*1.7); }
+      else if(t<=100){ const cx=150+(i%8)*31, cy=140+Math.floor(i/8)*45; x=cx+16*Math.sin(ts*0.0021*v*f+p); y=cy+14*Math.sin(ts*0.0017*v*f+p*1.3); }
+      else { const tri=u=>{ u=u-Math.floor(u); return u<.5?2*u:2-2*u; }; x=135+255*tri(ts*0.00011*v*f+p*0.37); y=35+235*tri(ts*0.00009*v*(1.6-f*0.5)+p*0.61); }
+      c.setAttribute('cx',x.toFixed(1)); c.setAttribute('cy',y.toFixed(1)); } }
+});
+
+/* 2. Внутренняя энергия */
+SL.push({id:'e',kind:'th',sec:'Теория',title:'Внутренняя энергия',def:{u:3,last:''},
+  L:st=>{ const msg={fire:'Монету нагрели в пламени: внутренняя энергия <b>увеличилась</b>. Способ: <b>теплопередача</b>.',
+      ham:'По монете много раз ударили молотком, и она нагрелась! Энергия <b>увеличилась</b>. Способ: <b>совершение работы</b>.',
+      rub:'Монету потёрли о стол, и она нагрелась. Энергия <b>увеличилась</b>. Способ: <b>совершение работы</b> (трение).',
+      ice:'Монету положили в снег: она остыла, энергия <b>уменьшилась</b>. Способ: <b>теплопередача</b>.'}[st.last]||'Нажимай на кнопки и смотри, что происходит с монетой.';
+    return TH('Внутренняя энергия ⚡',`<div class="txt"><b>Внутренняя энергия</b> — это энергия всех молекул тела: энергия их <b>движения</b> (кинетическая) и их <b>взаимодействия</b> (потенциальная).</div>
+    <div class="rule">Изменить внутреннюю энергию можно двумя способами:<br>1) <b>теплопередачей</b> (нагреть или охладить);<br>2) <b>совершая работу</b> (трение, удары, сжатие).</div>
+    <div class="tabs"><button class="chip" data-act="fire">🔥 Нагреть в пламени</button><button class="chip" data-act="ham">🔨 Бить молотком</button><button class="chip" data-act="rub">🖐 Потереть о стол</button><button class="chip" data-act="ice">❄️ В снег</button></div>
+    <div class="state">${msg}</div>`); },
+  act:{ fire:st=>{ st.u=Math.min(10,st.u+2); st.last='fire'; }, ham:st=>{ st.u=Math.min(10,st.u+1); st.last='ham'; },
+    rub:st=>{ st.u=Math.min(10,st.u+1); st.last='rub'; }, ice:st=>{ st.u=Math.max(0,st.u-2); st.last='ice'; } },
+  R:st=>{ const t=-10+st.u*15, col=TEMPCOL(t); const ic={fire:'🔥',ham:'🔨',rub:'🖐',ice:'❄️'}[st.last]||'';
+    let m=''; for(let i=0;i<12;i++) m+=`<circle id="eo${i}" r="7" fill="${col}" stroke="#241B3A" stroke-width="1.4"/>`;
+    return `<div class="vis"><svg viewBox="0 0 420 300">
+      <circle cx="170" cy="150" r="105" fill="#FFE9A8" stroke="#241B3A" stroke-width="3"/><circle cx="170" cy="150" r="88" fill="none" stroke="#C99A1E" stroke-width="3" stroke-dasharray="6 6"/>
+      ${m}<text x="170" y="285" text-anchor="middle" class="svgT">молекулы монеты</text>
+      <text x="60" y="60" font-size="44">${ic}</text>
+      <rect x="330" y="40" width="44" height="220" rx="10" fill="#fff" stroke="#241B3A" stroke-width="2.5"/>
+      <rect x="334" y="${256-21.2*st.u}" width="36" height="${21.2*st.u}" rx="7" fill="#FF3EA5"/>
+      <text x="352" y="28" text-anchor="middle" class="svgT">энергия</text><text x="352" y="285" text-anchor="middle" class="svgP">${st.u>=7?'много':st.u>=4?'средне':'мало'}</text>
+    </svg></div>`; },
+  anim(st,ts){ const v=0.2+st.u*0.18; for(let i=0;i<12;i++){ const c=$('eo'+i); if(!c) return; const a=i/12*6.283, r=i%2?40:72;
+    const A=1+st.u*0.9; c.setAttribute('cx',(170+r*Math.cos(a)+A*Math.sin(ts*0.013*v+i)).toFixed(1)); c.setAttribute('cy',(150+r*Math.sin(a)+A*Math.cos(ts*0.012*v+i*1.3)).toFixed(1)); } }
+});
+
+/* 3. Теплопередача */
+SL.push({id:'h',kind:'th',sec:'Теория',title:'Виды теплопередачи',def:{md:'cond',s:0},
+  L:st=>{ const T={cond:['Теплопроводность','Энергия передаётся <b>от частицы к частице</b> внутри тела или при касании. Металлы проводят тепло хорошо, дерево, воздух и шерсть плохо.'],
+      conv:['Конвекция','Тёплая жидкость или газ <b>легче</b>, она поднимается вверх, а холодная опускается. Так прогревается вся вода в кастрюле и воздух в комнате. Бывает только в <b>жидкостях и газах</b>.'],
+      rad:['Излучение','Энергия идёт <b>лучами</b>, даже через пустоту (космос). Так греет Солнце и костёр. <b>Тёмные</b> тела поглощают лучи сильнее и нагреваются быстрее.']}[st.md];
+    return TH('Как тепло переходит от тела к телу ➡️',`<div class="rule">Тепло всегда идёт <b>от горячего к холодному</b>, пока температуры не сравняются.</div>
+    <div class="tabs"><button class="chip ${st.md==='cond'?'on':''}" data-set="md:cond">🥄 Теплопроводность</button><button class="chip ${st.md==='conv'?'on':''}" data-set="md:conv">🫕 Конвекция</button><button class="chip ${st.md==='rad'?'on':''}" data-set="md:rad">☀️ Излучение</button></div>
+    <div class="state"><b>${T[0]}.</b> ${T[1]}</div>
+    ${st.md==='cond'?`<div class="ctlBox">${sld('s','Прошло времени',0,10,0.5)}<div class="small">Чай 80 °C, ложка 20 °C. Двигай время и смотри на стрелки.</div></div><div class="state" id="st_h"></div>`:''}`); },
+  R:st=>`<div class="vis"><svg viewBox="0 0 420 300" id="viz"></svg></div>`,
+  draw(st){ let g='';
+    if(st.md==='cond'){ const s=st.s, tt=70+10*Math.exp(-0.45*s), ts=70-50*Math.exp(-0.45*s), d=tt-ts; setv('s',fmt(s,1)+' мин');
+      H('st_h',d>1.5?`Чай <b>${Math.round(tt)} °C</b> остывает, ложка <b>${Math.round(ts)} °C</b> нагревается. Тепло идёт от чая к ложке.`:`Температуры почти сравнялись (<b>${Math.round(tt)} °C</b>). Тепло больше не переходит.`);
+      g=`<path d="M70 120 h190 l-18 150 h-154 z" fill="#fff" stroke="#241B3A" stroke-width="3"/><path d="M260 150 q45 0 40 40 q-5 30 -45 30" fill="none" stroke="#241B3A" stroke-width="3"/>
+      <path d="M74 135 h182 l-16 131 h-150 z" fill="${TEMPCOL(tt)}" opacity=".55"/>
+      <line x1="120" y1="250" x2="215" y2="40" stroke="${TEMPCOL(ts)}" stroke-width="12" stroke-linecap="round"/><line x1="120" y1="250" x2="215" y2="40" stroke="#241B3A" stroke-width="2" stroke-dasharray="1 0" opacity=".25"/>
+      <text x="110" y="200" class="svgB">чай ${Math.round(tt)} °C</text><text x="230" y="40" class="svgB">ложка ${Math.round(ts)} °C</text>
+      ${d>1.5?`<path d="M100 175 Q130 150 150 165" class="flowA" fill="none" stroke="#FF3EA5" stroke-width="${2+d/8}" marker-end="url(#ah)"/><path d="M215 175 Q190 150 172 160" class="flowA" fill="none" stroke="#FF3EA5" stroke-width="${2+d/8}" marker-end="url(#ah)"/><path d="M180 120 Q200 100 195 85" class="flowA" fill="none" stroke="#FF3EA5" stroke-width="${2+d/10}" marker-end="url(#ah)"/>`:''}
+      <defs><marker id="ah" markerWidth="8" markerHeight="8" refX="5" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#FF3EA5"/></marker></defs>`; }
+    else if(st.md==='conv'){ g=`<defs><marker id="ah" markerWidth="8" markerHeight="8" refX="5" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#241B3A"/></marker></defs>
+      <rect x="90" y="60" width="240" height="170" rx="10" fill="#cfe9ff" stroke="#241B3A" stroke-width="3"/>
+      <path d="M210 215 C 210 150, 210 110, 210 85" class="flowS" fill="none" stroke="#E01E85" stroke-width="5" marker-end="url(#ah)"/>
+      <path d="M200 80 C 150 80, 115 90, 115 120" class="flowS" fill="none" stroke="#a46" stroke-width="4" marker-end="url(#ah)"/><path d="M220 80 C 270 80, 305 90, 305 120" class="flowS" fill="none" stroke="#a46" stroke-width="4" marker-end="url(#ah)"/>
+      <path d="M115 130 C 115 180, 130 210, 190 215" class="flowS" fill="none" stroke="#3b7dd8" stroke-width="4" marker-end="url(#ah)"/><path d="M305 130 C 305 180, 290 210, 230 215" class="flowS" fill="none" stroke="#3b7dd8" stroke-width="4" marker-end="url(#ah)"/>
+      <text x="222" y="150" class="svgT" fill="#E01E85">тёплая вверх</text><text x="96" y="200" class="svgS">холодная вниз</text>
+      <rect x="80" y="232" width="260" height="12" rx="4" fill="#555"/>
+      <g class="flame"><path d="M170 290 q-12 -22 0 -42 q6 16 12 6 q14 18 0 36 z" fill="#FF7A00"/><path d="M230 290 q-12 -22 0 -42 q6 16 12 6 q14 18 0 36 z" fill="#FF7A00"/><path d="M200 292 q-14 -26 0 -50 q8 18 14 8 q16 22 0 42 z" fill="#FFC629"/></g>`; }
+    else { let rays=''; for(let i=0;i<5;i++){ const y=70+i*40; rays+=`<line x1="120" y1="${150+(y-150)*0.3}" x2="300" y2="${y}" class="flowA" stroke="#FFB000" stroke-width="4"/>`; }
+      g=`<circle cx="75" cy="150" r="55" fill="#FFE24B" stroke="#FFB000" stroke-width="6"/><text x="75" y="157" text-anchor="middle" class="svgB">Солнце</text>${rays}
+      <circle cx="350" cy="150" r="45" fill="#5bb0ff" stroke="#241B3A" stroke-width="3"/><path d="M330 130 q15 -10 25 5 q-5 15 -20 10 z M350 165 q20 -5 25 10 q-15 10 -25 -10z" fill="#4caf50"/>
+      <text x="350" y="220" text-anchor="middle" class="svgB">Земля</text><text x="210" y="285" text-anchor="middle" class="svgS">между ними пустота (космос), а лучи всё равно доходят</text>`; }
+    H('viz',g); }
+});
+
+/* 4. Q = c m Δt */
+const SUBS=[['вода',4200,'#5bb0ff'],['масло',1700,'#f5c542'],['стекло',840,'#9ad0c2'],['чугун',540,'#555'],['сталь',500,'#8a8fa0']];
+SL.push({id:'c',kind:'th',sec:'Теория',title:'Нагревание: Q = c·m·Δt',def:{sub:0,m:2,t1:20,t2:80},
+  L:st=>TH('Сколько теплоты нужно, чтобы нагреть 🔥',`<div class="bigF">Q = c · m · (t₂ − t₁)</div>
+    <div class="leg"><b>Q</b><span>количество теплоты, Дж (джоули)</span><b>c</b><span>удельная теплоёмкость, ${UNIT_C}: сколько джоулей нужно, чтобы нагреть <b>1 кг на 1 °C</b></span><b>m</b><span>масса, кг</span><b>t₁, t₂</b><span>начальная и конечная температура, °C</span></div>
+    <div class="tabs">${SUBS.map((s,i)=>`<button class="chip ${st.sub===i?'on':''}" data-set="sub:${i}">${s[0]}</button>`).join('')}</div>
+    <div class="ctlBox">${sld('m','Масса m',0.1,5,0.1)}${sld('t1','Было t₁',0,100,1)}${sld('t2','Стало t₂',0,100,1)}</div>`),
+  R:st=>`<div class="vis"><div class="state" id="st_c" style="font-size:15px"></div><svg viewBox="0 0 420 220" id="viz"></svg></div>`,
+  draw(st){ const s=SUBS[st.sub], dt=st.t2-st.t1, Q=s[1]*st.m*dt; setv('m',fmt(st.m,1)+' кг'); setv('t1',st.t1+' °C'); setv('t2',st.t2+' °C');
+    H('st_c',`${s[0]}: c = <b>${fmt(s[1])}</b> ${UNIT_C}<br>Q = ${fmt(s[1])} · ${fmt(st.m,1)} · (${st.t2} − ${st.t1}) = <b>${fmt(Q)} Дж</b>`+(dt<0?'<br>Q меньше нуля: тело <b>остывает и отдаёт</b> теплоту.':dt===0?'<br>Температура не меняется, теплота не нужна.':''));
+    const mx=Math.max(1,...SUBS.map(x=>Math.abs(x[1]*st.m*dt))); let g=`<text x="10" y="18" class="svgS">Та же масса, те же градусы, разные вещества:</text>`;
+    SUBS.forEach((x,i)=>{ const q=Math.abs(x[1]*st.m*dt), w=240*q/mx, y=32+i*36;
+      g+=`<text x="10" y="${y+20}" class="svgT">${x[0]}</text><rect x="75" y="${y+4}" width="${Math.max(2,w)}" height="22" rx="6" fill="${x[2]}" stroke="${i===st.sub?'#E01E85':'#241B3A'}" stroke-width="${i===st.sub?3.5:1.5}"/><text x="${80+w}" y="${y+20}" class="svgS">${fmt(q/1000,1)} кДж</text>`; });
+    H('viz',g); }
+});
+
+/* 5. График агрегатных состояний */
+const GH=[[0,-20],[15,0],[40,0],[60,100],[95,100],[100,120]], GC=[[0,120],[5,100],[40,100],[60,0],[85,0],[100,-20]];
+function gval(P,s){ for(let i=1;i<P.length;i++) if(s<=P[i][0]){ const a=P[i-1],b=P[i]; return {T:a[1]+(b[1]-a[1])*(s-a[0])/(b[0]-a[0]||1),seg:i}; } return {T:P[P.length-1][1],seg:P.length-1}; }
+const gx=s=>50+s*3.4, gy=T=>255-(T+20)*1.55;
+SL.push({id:'g',kind:'th',sec:'Теория',title:'График: лёд → вода → пар',def:{s:0,md:'heat'},
+  L:st=>TH('Лёд → вода → пар: график 📈',`<div class="tabs"><button class="chip ${st.md==='heat'?'on':''}" data-set="md:heat;s:0">🔥 Нагреваем лёд</button><button class="chip ${st.md==='cool'?'on':''}" data-set="md:cool;s:0">❄️ Охлаждаем пар</button></div>
+    <div class="ctlBox">${sld('s','Время',0,100,1)}</div><div class="state" id="st_g"></div>
+    <div class="rule">Пока вещество <b>плавится</b> или <b>кипит</b>, его температура <b>не меняется</b>: на графике «полочка».</div>
+    <div class="leg"><b>λ</b><span>удельная теплота плавления, ${F('Дж','кг')}: Q = λ·m</span><b>L</b><span>удельная теплота парообразования, ${F('Дж','кг')}: Q = L·m</span></div>`),
+  R:st=>`<div class="vis"><svg viewBox="0 0 420 300" id="viz"></svg></div>`,
+  draw(st){ const P=st.md==='heat'?GH:GC, v=gval(P,st.s); setv('s',st.s);
+    const N=st.md==='heat'?['','нагревание льда: Q = c·m·Δt','<b>плавление</b> льда при 0 °C: Q = λ·m','нагревание воды: Q = c·m·Δt','<b>кипение</b> воды при 100 °C: Q = L·m','нагревание пара']
+      :['','охлаждение пара','<b>конденсация</b> пара при 100 °C: пар отдаёт Q = L·m','остывание воды','<b>кристаллизация</b> (замерзание) при 0 °C: вода отдаёт Q = λ·m','охлаждение льда'];
+    H('st_g',`Сейчас <b>${String(Math.round(v.T)).replace('-','−')} °C</b>: ${N[v.seg]}.`);
+    let g=`<line x1="50" y1="20" x2="50" y2="270" stroke="#241B3A" stroke-width="2"/><line x1="40" y1="${gy(-20)}" x2="400" y2="${gy(-20)}" stroke="#241B3A" stroke-width="2"/>
+      <text x="44" y="16" text-anchor="end" class="svgS">t, °C</text><text x="398" y="${gy(-20)+18}" text-anchor="end" class="svgS">время</text>`;
+    [-20,0,100,120].forEach(T=>g+=`<text x="38" y="${gy(T)+4}" text-anchor="end" class="svgS">${String(T).replace('-','−')}</text><line x1="50" y1="${gy(T)}" x2="400" y2="${gy(T)}" stroke="#241B3A" stroke-opacity=".12"/>`);
+    g+=`<polyline points="${P.map(p=>gx(p[0])+','+gy(p[1])).join(' ')}" fill="none" stroke="#241B3A" stroke-opacity=".25" stroke-width="4"/>`;
+    const done=P.filter(p=>p[0]<=st.s).map(p=>gx(p[0])+','+gy(p[1])); done.push(gx(st.s)+','+gy(v.T));
+    g+=`<polyline points="${done.join(' ')}" fill="none" stroke="#FF3EA5" stroke-width="5" stroke-linejoin="round"/><circle cx="${gx(st.s)}" cy="${gy(v.T)}" r="8" fill="#FFE24B" stroke="#241B3A" stroke-width="2.5"/>`;
+    const ph=st.md==='heat'?['','🧊','🧊💧','💧','♨️','💨'][v.seg]:['','💨','♨️','💧','🧊💧','🧊'][v.seg];
+    g+=`<rect x="300" y="190" width="100" height="60" rx="12" fill="#fff" stroke="#241B3A" stroke-width="2"/><text x="350" y="232" text-anchor="middle" font-size="32">${ph}</text>`;
+    H('viz',g); }
+});
+
+/* 6. Сгорание топлива */
+const FUEL=[['дрова',10],['каменный уголь',27],['бензин',46],['природный газ',44]];
+SL.push({id:'q',kind:'th',sec:'Теория',title:'Сгорание топлива: Q = q·m',def:{f:0,m:2},
+  L:st=>TH('Сгорание топлива 🔥',`<div class="bigF">Q = q · m</div>
+    <div class="leg"><b>q</b><span>удельная теплота сгорания, ${F('Дж','кг')}: сколько энергии выделится при сгорании <b>1 кг</b> топлива</span><b>m</b><span>масса топлива, кг</span></div>
+    <div class="tabs">${FUEL.map((f,i)=>`<button class="chip ${st.f===i?'on':''}" data-set="f:${i}">${f[0]}</button>`).join('')}</div>
+    <div class="ctlBox">${sld('m','Масса топлива',0.5,10,0.5)}</div><div class="state" id="st_q"></div>
+    <div class="small">1 МДж (мегаджоуль) = 1 000 000 Дж</div>`),
+  R:st=>`<div class="vis"><svg viewBox="0 0 420 300" id="viz"></svg></div>`,
+  draw(st){ const f=FUEL[st.f], Q=f[1]*st.m; setv('m',fmt(st.m,1)+' кг');
+    H('st_q',`${f[0]}: q = <b>${f[1]} ${F('МДж','кг')}</b><br>Q = ${f[1]} · ${fmt(st.m,1)} = <b>${fmt(Q,1)} МДж</b>`);
+    const k=Math.min(1,Q/460), h=60+190*k;
+    H('viz',`<g class="flame"><path d="M210 ${270-h} C ${150-60*k} ${270-h*0.45}, ${130-30*k} 270, 210 270 C ${290+30*k} 270, ${270+60*k} ${270-h*0.45}, 210 ${270-h} z" fill="#FF7A00"/>
+      <path d="M210 ${270-h*0.7} C 175 ${270-h*0.3}, 170 268, 210 268 C 250 268, 245 ${270-h*0.3}, 210 ${270-h*0.7} z" fill="#FFC629"/></g>
+      <rect x="120" y="268" width="180" height="22" rx="8" fill="#8B5A2B" stroke="#241B3A" stroke-width="2"/>
+      <text x="210" y="24" text-anchor="middle" class="svgP">выделится ${fmt(Q,1)} МДж</text>`); }
+});
+
+/* 7. КПД */
+SL.push({id:'k',kind:'th',sec:'Теория',title:'КПД двигателя',def:{A:400},
+  L:st=>TH('КПД: сколько энергии пошло на дело ⚙️',`<div class="bigF">η = ${F('A<sub>п</sub>','Q<sub>з</sub>')} · 100 %</div>
+    <div class="leg"><b>η</b><span>КПД (коэффициент полезного действия), «эта»</span><b>A<sub>п</sub></b><span>полезная работа (то, что нам нужно)</span><b>Q<sub>з</sub></b><span>затраченная энергия (от сгорания топлива)</span></div>
+    <div class="ctlBox">${sld('A','Полезная работа',0,1000,10)}<div class="small">Двигатель получил Q<sub>з</sub> = 1000 Дж.</div></div><div class="state" id="st_k"></div>
+    <div class="rule">КПД всегда <b>меньше 100 %</b>: часть энергии уходит на нагрев воздуха и трение.</div>`),
+  R:st=>`<div class="vis"><svg viewBox="0 0 420 300" id="viz"></svg></div>`,
+  draw(st){ const A=st.A, L=1000-A, wA=8+100*A/1000, wL=8+100*L/1000; setv('A',A+' Дж');
+    H('st_k',`η = ${F(A,1000)} · 100 % = <b>${fmt(A/10,1)} %</b>. Потери: <b>${L} Дж</b>.`);
+    H('viz',`<rect x="10" y="${110-54}" width="110" height="108" fill="#FFC629" stroke="#241B3A" stroke-width="2"/><text x="65" y="115" text-anchor="middle" class="svgB">1000 Дж</text>
+      <path d="M120 ${56} h80 q60 0 60 ${(wA)/2} h0 v${0}" fill="none"/>
+      <path d="M120 56 L230 56 L330 ${130-wA/2} L330 ${130+wA/2} L230 ${56+wA} L120 ${56+wA} z" fill="#2FAE64" opacity=".85" stroke="#241B3A" stroke-width="1.5"/>
+      <path d="M120 ${56+wA} L120 164 L200 164 L ${250-wL/2} 250 L ${250+wL/2} 250 L 230 ${56+wA} z" fill="#FF3EA5" opacity=".75" stroke="#241B3A" stroke-width="1.5"/>
+      <text x="338" y="126" class="svgB">полезно</text><text x="338" y="146" class="svgT">${A} Дж</text>
+      <text x="250" y="275" text-anchor="middle" class="svgB">потери ${L} Дж</text><text x="250" y="293" text-anchor="middle" class="svgS">нагрев воздуха, трение</text>`); }
+});
+
+/* 8. Психрометр */
+const PT=[[100,81,63,45,28,11],[100,84,68,51,35,20],[100,85,70,56,42,28,14],[100,86,73,60,47,35,23,10],[100,87,75,63,51,40,28,18,7],[100,88,76,65,54,44,34,24,14,5],
+ [100,89,78,68,57,48,38,29,20,11],[100,89,79,70,60,51,42,34,25,17,9],[100,90,81,71,62,54,46,37,30,22,15],[100,91,82,73,65,56,49,41,34,27,20],[100,91,83,74,66,59,51,44,37,30,24],
+ [100,92,83,76,68,61,54,47,40,34,28],[100,92,84,77,69,62,56,49,43,37,31],[100,92,85,78,71,64,58,51,46,40,34],[100,93,85,78,72,65,59,53,48,42,37],[100,93,86,79,73,67,61,55,50,44,39]];
+function ptab(o){ o=o||{}; const tp=o.tap;
+  let h=`<table class="ptab"><tr><th class="cap">t сух.,<br>°C</th><th class="cap" colspan="11">Разность показаний сухого и влажного термометров, °C</th></tr><tr><th></th>`;
+  for(let c=0;c<=10;c++) h+=`<th class="${tp?'tp':''} ${o.hc===c?'hx':''}" ${tp?`data-tap="c${c}"`:''}>${c}</th>`;
+  h+='</tr>';
+  PT.forEach((row,r)=>{ h+=`<tr><td class="rh ${tp?'tp':''} ${o.hr===r?'hx':''}" ${tp?`data-tap="r${r}"`:''}>${r*2}</td>`;
+    for(let c=0;c<=10;c++){ const v=row[c]; const cls=(o.hx&&o.hx[0]===r&&o.hx[1]===c)?'hx':((o.hr===r||o.hc===c)?'hc':'');
+      h+=`<td class="${tp&&v!=null?'tp':''} ${cls}" ${tp&&v!=null?`data-tap="x${r}_${c}"`:''}>${v!=null?v:'—'}</td>`; }
+    h+='</tr>'; });
+  return h+'</table><div class="small" style="text-align:center">Психрометрическая таблица: относительная влажность, %</div>'; }
+SL.push({id:'p',kind:'th',sec:'Теория',title:'Влажность и психрометр',def:{t:20,d:4},
+  L:st=>TH('Влажность воздуха и психрометр 💧',`<div class="txt"><b>Психрометр</b> — два термометра. У «влажного» кончик обёрнут мокрой тканью: вода испаряется и <b>охлаждает</b> его.</div>
+    <div class="rule">Чем <b>суше</b> воздух, тем быстрее испарение и <b>больше разница</b> показаний. Разница 0 — влажность 100 %.</div>
+    <div class="ctlBox">${sld('t','Сухой термометр',0,30,2)}${sld('d','Разность',0,10,1)}</div>
+    <div class="state" id="st_p"></div><div class="vrow" style="flex:none;height:118px"><svg viewBox="0 0 300 150" id="viz2"></svg></div>`),
+  R:st=>`<div class="vis" id="ptb"></div>`,
+  draw(st){ const r=Math.max(0,Math.min(15,Math.round(st.t/2))); st.t=r*2; st.d=Math.max(0,Math.min(10,Math.round(st.d))); const v=PT[r][st.d], tw=st.t-st.d; setv('t',st.t+' °C'); setv('d',st.d+' °C');
+    H('st_p',v!=null?`Сухой ${st.t} °C, влажный ${tw} °C → строка <b>${st.t}</b>, столбец <b>${st.d}</b>: φ = <b>${v} %</b>`:'Такой разности при этой температуре не бывает, в таблице прочерк.');
+    H('viz2',thermo(70,22,90,st.t,-10,32,'сухой','#FF3EA5')+`<text x="100" y="80" class="svgB">${st.t} °C</text>`+thermo(200,22,90,tw,-10,32,'влажный','#22B8A8')+`<text x="230" y="80" class="svgB">${tw} °C</text><path d="M185 118 q15 -8 30 0 v10 q-15 8 -30 0z" fill="#9ad0ff" opacity=".8"/>`);
+    H('ptb',ptab({hr:r,hc:st.d,hx:[r,st.d]})); }
+});
+
+/* ================= ТЕСТ ================= */
+function nph(o){ o=o||{}; const P=[[1,40,250],[2,110,150],[3,200,150],[4,260,60],[5,320,150],[6,370,150],[7,400,240]];
+  let g=`<svg viewBox="0 0 430 300"><line x1="30" y1="20" x2="30" y2="275" stroke="#241B3A" stroke-width="2"/><line x1="20" y1="270" x2="420" y2="270" stroke="#241B3A" stroke-width="2"/>
+  <text x="36" y="22" class="svgS">t, °C</text><text x="418" y="292" text-anchor="end" class="svgS">время</text>
+  <line x1="30" y1="150" x2="370" y2="150" stroke="#241B3A" stroke-opacity=".2" stroke-dasharray="4 4"/><text x="26" y="154" text-anchor="end" class="svgS">80</text>
+  <polyline points="${P.map(p=>p[1]+','+p[2]).join(' ')}" fill="none" stroke="#FF3EA5" stroke-width="4" stroke-linejoin="round"/>`;
+  if(o.seg){ const a=P[o.seg[0]-1], b=P[o.seg[1]-1]; g+=`<line x1="${a[1]}" y1="${a[2]}" x2="${b[1]}" y2="${b[2]}" stroke="#FFC629" stroke-width="9" stroke-linecap="round" opacity=".8"/>`; }
+  P.forEach(p=>g+=`<circle cx="${p[1]}" cy="${p[2]}" r="6" fill="#fff" stroke="#241B3A" stroke-width="2"/><text x="${p[1]}" y="${p[2]-12}" text-anchor="middle" class="svgB">${p[0]}</text>`);
+  return g+`<text x="215" y="292" text-anchor="middle" class="svgS">нагревание и охлаждение нафталина</text></svg>`; }
+function cupSpoon(){ return `<svg viewBox="0 0 300 260"><path d="M50 90 h150 l-14 140 h-122 z" fill="#c98a4b" stroke="#241B3A" stroke-width="3"/><path d="M200 115 q40 0 36 35 q-4 26 -40 26" fill="none" stroke="#241B3A" stroke-width="3"/>
+  <line x1="90" y1="200" x2="170" y2="20" stroke="#9aa0b0" stroke-width="10" stroke-linecap="round"/><text x="125" y="250" text-anchor="middle" class="svgT">горячий чай и металлическая ложка</text>
+  <path d="M110 70 q-8 -14 0 -28 M140 70 q-8 -14 0 -28" stroke="#bbb" stroke-width="3" fill="none"/></svg>`; }
+function roomFig(){ return `<svg viewBox="0 0 320 260"><rect x="10" y="10" width="300" height="230" fill="#fffdf8" stroke="#241B3A" stroke-width="3"/>
+  <rect x="30" y="170" width="70" height="55" rx="6" fill="#fff" stroke="#241B3A" stroke-width="2.5"/>${[0,1,2,3,4].map(i=>`<line x1="${40+i*13}" y1="175" x2="${40+i*13}" y2="220" stroke="#241B3A" stroke-width="2"/>`).join('')}
+  <path d="M65 165 C 65 90, 120 40, 230 40 C 290 40, 290 120, 290 160 C 290 210, 200 215, 110 205" class="flowS" fill="none" stroke="#E01E85" stroke-width="4"/>
+  <text x="160" y="140" text-anchor="middle" class="svgT">батарея отопления</text></svg>`; }
+function sunFig(){ return `<svg viewBox="0 0 320 220"><circle cx="60" cy="110" r="45" fill="#FFE24B" stroke="#FFB000" stroke-width="6"/>${[0,1,2,3].map(i=>`<line x1="110" y1="${95+i*10}" x2="240" y2="${60+i*35}" class="flowA" stroke="#FFB000" stroke-width="3"/>`).join('')}
+  <circle cx="275" cy="110" r="32" fill="#5bb0ff" stroke="#241B3A" stroke-width="2.5"/><text x="160" y="205" text-anchor="middle" class="svgS">космос: воздуха нет</text></svg>`; }
+function statesFig(){ const box=(x,lab,pts)=>`<rect x="${x}" y="30" width="120" height="120" rx="10" fill="#fff" stroke="#241B3A" stroke-width="2.5"/>${pts.map(p=>`<circle cx="${x+p[0]}" cy="${30+p[1]}" r="7" fill="#FF3EA5" stroke="#241B3A" stroke-width="1.3"/>`).join('')}<text x="${x+60}" y="175" text-anchor="middle" class="svgB">${lab}</text>`;
+  const sol=[]; for(let i=0;i<4;i++) for(let j=0;j<4;j++) sol.push([24+i*24,24+j*24]);
+  return `<svg viewBox="0 0 420 190">${box(10,'А',[[20,20],[95,35],[60,70],[25,100],[100,100]])}${box(150,'Б',sol)}${box(290,'В',[[15,105],[32,92],[50,106],[68,95],[86,107],[104,96],[22,82],[42,75],[62,80],[82,72],[100,80],[30,60]])}</svg>`; }
+function cups3(){ const c=(x,t,col)=>`<path d="M${x} 60 h80 l-8 110 h-64 z" fill="${col}" opacity=".6" stroke="#241B3A" stroke-width="2.5"/><text x="${x+40}" y="200" text-anchor="middle" class="svgB">${t} °C</text>`;
+  return `<svg viewBox="0 0 360 220">${c(20,10,'#9ad0ff')}${c(140,50,'#ffd27a')}${c(260,90,'#ff8a6b')}</svg>`; }
+
+const Q=(o)=>SL.push(Object.assign({kind:'q',sec:'Тест'},o));
+Q({id:'q1',title:'Температура повысится, если…',src:'№1 из контрольной',q:'Температура тела повысится, если…',
+  opts:['молекулы будут взаимодействовать сильнее','увеличится число молекул','скорость его молекул возрастёт','увеличится его масса'],c:2,one:1,
+  ex:'Температура показывает, как быстро движутся молекулы.',h:'Вспомни первый слайд: что меняется у молекул, когда вода нагревается?',fig:()=>cups3()});
+Q({id:'q2',title:'Что такое внутренняя энергия',src:'№2 из контрольной',q:'Какую энергию называют внутренней энергией тела?',
+  opts:['Энергию теплового движения частиц тела','Энергию их взаимодействия','Внешнюю энергию','Кинетическую и потенциальную энергию всех частиц тела'],c:3,one:1,
+  ex:'Внутренняя энергия = энергия движения молекул (кинетическая) + энергия их взаимодействия (потенциальная). Варианты А и Б называют только половину.',h:'Внутренняя энергия складывается из двух частей. Ищи ответ, где есть обе.',em:'⚡'});
+Q({id:'q3',title:'Начало плавления на графике',src:'№3 из контрольной',q:'На рисунке график нагревания и охлаждения нафталина. Какая точка соответствует началу плавления (таяния)?',
+  opts:['5','3','2','1'],c:2,ex:'От 1 до 2 твёрдый нафталин нагревается. В точке 2 начинается плавление: участок 2–3 — горизонтальная «полочка».',h:'Плавление идёт при постоянной температуре. Найди начало первой горизонтальной «полочки».',fig:()=>nph()});
+Q({id:'q4',title:'Величины и единицы',src:'№4 из контрольной',q:'Установи соответствие между величиной и её единицей измерения.',
+  cols:['Дж','кг',F('Дж','кг'),UNIT_C],mt:[['Удельная теплоёмкость',3],['Удельная теплота плавления',2],['Количество теплоты',0],['Масса',1]],
+  ex:'c — на 1 кг и на 1 °C, λ — на 1 кг, теплота — в джоулях, масса — в килограммах.',h:'Удельная теплоёмкость отвечает за «1 кг и 1 °C», удельная теплота плавления только за «1 кг».',em:'📏'});
+Q({id:'q5',title:'Нагревание жидкости',q:'На каком участке графика нагревается уже <b>жидкий</b> нафталин?',opts:['1–2','3–4','5–6','2–3'],c:1,
+  ex:'После плавления (2–3) нафталин жидкий и на участке 3–4 нагревается.',h:'Жидкость появляется после плавления. Что идёт сразу после участка 2–3?',fig:()=>nph()});
+Q({id:'q6',title:'Кристаллизация',q:'На каком участке нафталин <b>кристаллизуется</b> (затвердевает)?',opts:['2–3','4–5','6–7','5–6'],c:3,
+  ex:'При охлаждении 5–6 — вторая «полочка»: жидкость превращается в кристаллы при той же температуре.',h:'Кристаллизация тоже идёт при постоянной температуре, но уже при остывании (график идёт вниз).',fig:()=>nph()});
+Q({id:'q7',title:'Температура при плавлении',q:'Что происходит с температурой нафталина на участке 2–3?',opts:['растёт','не меняется','падает','сначала растёт, потом падает'],c:1,
+  ex:'Энергия идёт на разрушение кристаллической решётки, а не на ускорение молекул, поэтому температура стоит.',h:'Посмотри, как идёт линия между точками 2 и 3.',fig:()=>nph({seg:[2,3]})});
+Q({id:'q8',title:'Два способа изменить энергию',q:'Какими двумя способами можно изменить внутреннюю энергию тела?',
+  opts:['совершением работы и теплопередачей','поднять тело выше или опустить ниже','изменить цвет тела','изменить форму сосуда'],c:0,one:1,
+  ex:'Работа (трение, удар, сжатие) и теплопередача (нагреть, охладить).',h:'Вспомни слайд с монетой: молоток и пламя.',em:'🔨🔥'});
+Q({id:'q9',title:'Монету потёрли',q:'Монету долго тёрли о стол, и она нагрелась. Как изменилась её внутренняя энергия и каким способом?',
+  opts:['уменьшилась, теплопередачей','увеличилась, теплопередачей','не изменилась','увеличилась, совершением работы'],c:3,one:1,
+  ex:'Нагрелась — энергия выросла. Трение — это работа.',h:'Монету никто не грел огнём. Её тёрли — это какой способ?',em:'🪙'});
+Q({id:'q10',title:'Ложка в чае',q:'Металлическая ложка в горячем чае быстро нагрелась. Какой это вид теплопередачи?',opts:['излучение','конвекция','теплопроводность'],c:2,
+  ex:'Тепло прошло от чая по металлу, от частицы к частице.',h:'Ложка касается чая, тепло идёт по металлу.',fig:()=>cupSpoon()});
+Q({id:'q11',title:'Батарея отопления',q:'Батарея отопления прогревает воздух во всей комнате. Каким способом в основном?',opts:['конвекция','теплопроводность','излучение'],c:0,
+  ex:'Тёплый воздух поднимается от батареи, холодный опускается к ней — воздух перемешивается.',h:'Воздух — это газ. Что делает тёплый газ?',fig:()=>roomFig()});
+Q({id:'q12',title:'Солнце и Земля',q:'Каким способом энергия Солнца доходит до Земли через космос?',opts:['теплопроводность','излучение','конвекция'],c:1,
+  ex:'В космосе нет вещества, поэтому работают только лучи — излучение.',h:'В космосе пусто: нет ни частиц, ни воздуха.',fig:()=>sunFig()});
+Q({id:'q13',title:'Смысл 4200',q:`Удельная теплоёмкость воды 4200 ${UNIT_C}. Что это значит?`,
+  opts:['чтобы вскипятить 1 кг воды, нужно 4200 Дж','4200 кг воды нагреваются на 1 °C','при сгорании 1 кг воды выделяется 4200 Дж','чтобы нагреть 1 кг воды на 1 °C, нужно 4200 Дж'],c:3,one:1,
+  ex:'Удельная теплоёмкость — энергия на 1 кг и 1 °C.',h:'Посмотри на единицу: Дж на (кг · °C).',em:'💧'});
+Q({id:'q14',title:'Вода или масло',q:'Воде и маслу (по 1 кг) дали одинаковое количество теплоты. Что нагреется сильнее? c<sub>воды</sub> = 4200, c<sub>масла</sub> = 1700.',opts:['масло','вода','одинаково'],c:0,
+  ex:'Маслу нужно меньше энергии на каждый градус, поэтому при той же энергии оно нагреется сильнее.',h:'У кого теплоёмкость меньше, тому нужно меньше энергии на 1 °C.',em:'🫒💧'});
+Q({id:'q15',title:'Лёд тает',q:'Пока лёд тает при 0 °C, что происходит с его температурой?',opts:['понижается','повышается','не меняется'],c:2,
+  ex:'Плавление идёт при постоянной температуре.',h:'Вспомни «полочку» на графике.',em:'🧊'});
+Q({id:'q16',title:'Лёд в тёплой воде',q:'Кусочек льда бросили в тёплую воду. Как изменится внутренняя энергия?',cols:['увеличится','уменьшится','не изменится'],mt:[['льда',0],['воды',1]],
+  ex:'Тепло идёт от тёплой воды к льду: лёд получает энергию, вода отдаёт.',h:'Тепло идёт от горячего к холодному. Кто отдаёт, а кто получает?',em:'🧊➡️'});
+Q({id:'q17',title:'Формула плавления',q:'По какой формуле считают теплоту, нужную для плавления?',opts:['Q = c·m·(t₂ − t₁)','Q = q·m','Q = λ·m','Q = L·m'],c:2,
+  ex:'λ — удельная теплота плавления.',h:'Для плавления своя буква: «лямбда».',em:'🧊'});
+Q({id:'q18',title:'Формулы и процессы',q:'Соедини процесс с формулой.',cols:['Q = q·m','Q = c·m·Δt','Q = L·m','Q = λ·m'],
+  mt:[['Нагревание воды',1],['Плавление льда',3],['Сгорание топлива',0],['Кипение воды',2]],ex:'Нагрев — c, плавление — λ, кипение — L, топливо — q.',h:'q — топливо, λ — плавление, L — кипение.',em:'🧪'});
+Q({id:'q19',title:'Испарение',q:'Испарение воды происходит…',opts:['только при 100 °C','только на Солнце','при любой температуре','только зимой'],c:2,
+  ex:'Лужи высыхают и в прохладную погоду. Испарение идёт всегда, кипение — только при 100 °C.',h:'Высыхает ли лужа в пасмурный день?',em:'💨'});
+Q({id:'q20',title:'Холодно после купания',q:'Почему после купания на ветру становится холодно?',opts:['вода испаряется и охлаждает кожу','ветер приносит снег','вода нагревает кожу'],c:0,one:1,
+  ex:'При испарении жидкость забирает энергию и охлаждается. Так же работает влажный термометр.',h:'Что происходит с водой на коже на ветру?',em:'🏖️'});
+Q({id:'q21',title:'Где твёрдое тело',q:'На каком рисунке твёрдое тело (молекулы в кристаллической решётке)?',opts:['А','Б','В'],c:1,
+  ex:'В твёрдом теле молекулы стоят ровными рядами и только дрожат.',h:'Ищи ровные ряды.',fig:()=>statesFig()});
+Q({id:'q22',title:'Смысл q',q:'Удельная теплота сгорания бензина 46 '+F('МДж','кг')+'. Что это значит?',
+  opts:['чтобы нагреть 1 кг бензина на 1 °C, нужно 46 МДж','при сгорании 1 кг бензина выделяется 46 МДж','46 кг бензина дают 1 МДж','бензин кипит при 46 °C'],c:1,one:1,
+  ex:'q — энергия от сгорания 1 кг топлива.',h:'Слово «сгорание» подскажет.',em:'⛽'});
+Q({id:'q23',title:'КПД 100 %?',q:'Может ли КПД теплового двигателя быть 100 % или больше?',opts:['да, у хороших двигателей','да, если топливо дорогое','нет, всегда меньше 100 %'],c:2,one:1,
+  ex:'Часть энергии всегда теряется: нагрев воздуха, трение.',h:'Вспомни розовую стрелку «потери».',em:'⚙️'});
+Q({id:'q24',title:'Посчитай КПД',q:'Двигатель получил 1000 Дж энергии и совершил полезную работу 300 Дж. Чему равен КПД?',opts:['300 %','70 %','30 %','3 %'],c:2,
+  ex:'η = '+F(300,1000)+' · 100 % = 30 %.',h:'Полезную работу дели на затраченную энергию и умножь на 100 %.',em:'🚗'});
+Q({id:'q25',title:'Влажный термометр',q:'Что показывает влажный термометр психрометра?',opts:['больше, чем сухой','всегда 0 °C','меньше сухого или столько же'],c:2,one:1,
+  ex:'Вода с ткани испаряется и охлаждает термометр.',h:'Испарение охлаждает.',em:'🌡️💧'});
+Q({id:'q26',title:'Показания одинаковы',q:'Сухой и влажный термометры показывают одинаково. Какая относительная влажность?',opts:['0 %','50 %','нельзя узнать','100 %'],c:3,
+  ex:'Разность 0 — первый столбец таблицы, там везде 100 %.',h:'Посмотри в таблице столбец «разность 0».',fig:()=>`<div style="overflow:auto">${ptab({hc:0})}</div>`});
+Q({id:'q27',title:'Температура понизится, если…',q:'Температура тела понизится, если…',opts:['молекул станет больше','скорость молекул уменьшится','тело переложить на другой стол','масса тела увеличится'],c:1,one:1,
+  ex:'Медленнее молекулы — ниже температура.',h:'Это вопрос №1 наоборот.',fig:()=>cups3()});
+Q({id:'q28',title:'Где молекулы быстрее',q:'В каком стакане молекулы воды движутся быстрее всего?',opts:['в стакане 90 °C','в стакане 10 °C','в стакане 50 °C'],c:0,
+  ex:'Чем выше температура, тем быстрее молекулы.',h:'Температура = скорость молекул.',fig:()=>cups3()});
+Q({id:'q29',title:'1 л или 3 л',q:'Что быстрее нагреется на одинаковой плите от 20 °C до 100 °C: 1 л воды или 3 л воды?',opts:['3 л','одинаково','1 л'],c:2,
+  ex:'Q = c·m·Δt: чем меньше масса, тем меньше теплоты нужно.',h:'Посмотри на формулу Q = c·m·Δt: от чего зависит Q?',em:'🫖'});
+
+/* ================= ЗАДАЧИ ================= */
+const T=(o)=>SL.push(Object.assign({kind:'t',sec:'Задачи'},o));
+const sub=(a,b)=>`${a}<sub>${b}</sub>`;
+const FIND=x=>x+' — ?';
+function psFig(st,sl){ const k=st.ok?99:(st.k||0), o={tap:!st.ok}; const P=sl.hl||{};
+  Object.keys(P).forEach(key=>{ if(k>=+key) Object.assign(o,P[key]); });
+  return `<div style="overflow:auto;flex:1;display:flex;flex-direction:column;justify-content:center">${ptab(o)}</div>`; }
+function logs(n,lab){ let g=''; for(let i=0;i<n;i++){ const x=40+(i%3)*110, y=60+Math.floor(i/3)*80; g+=`<rect x="${x}" y="${y}" width="90" height="34" rx="17" fill="#B07A45" stroke="#241B3A" stroke-width="2.5"/><ellipse cx="${x+88}" cy="${y+17}" rx="9" ry="16" fill="#E4B77F" stroke="#241B3A" stroke-width="2"/>`; }
+  return `<svg viewBox="0 0 400 260">${g}<g class="flame"><path d="M200 250 q-30 -30 0 -60 q8 20 16 8 q24 26 0 52 z" fill="#FF7A00"/></g><text x="200" y="30" text-anchor="middle" class="svgB">${lab}</text></svg>`; }
+function potFig(liq,col,lab,metal){ return `<svg viewBox="0 0 400 270"><text x="200" y="26" text-anchor="middle" class="svgB">${lab}</text>
+  <path d="M80 90 h240 v120 q0 20 -20 20 h-200 q-20 0 -20 -20 z" fill="${metal}" stroke="#241B3A" stroke-width="3"/><rect x="60" y="85" width="280" height="10" rx="5" fill="${metal}" stroke="#241B3A" stroke-width="2.5"/>
+  <path d="M88 120 h224 v86 q0 16 -16 16 h-192 q-16 0 -16 -16 z" fill="${col}" opacity=".8"/><text x="200" y="175" text-anchor="middle" class="svgB">${liq}</text>
+  <rect x="70" y="236" width="260" height="10" rx="4" fill="#555"/><g class="flame"><path d="M150 268 q-10 -16 0 -30 q5 12 10 4 q12 14 0 26z M240 268 q-10 -16 0 -30 q5 12 10 4 q12 14 0 26z" fill="#FF7A00"/></g></svg>`; }
+function sankeyFig(qz,ap,lab){ return `<svg viewBox="0 0 400 260"><text x="200" y="24" text-anchor="middle" class="svgB">${lab}</text>
+  <rect x="20" y="70" width="90" height="100" fill="#FFC629" stroke="#241B3A" stroke-width="2"/><text x="65" y="115" text-anchor="middle" class="svgT">получил</text><text x="65" y="135" text-anchor="middle" class="svgB">${qz}</text>
+  <path d="M110 70 L230 70 L330 105 L330 145 L230 110 L110 110 z" fill="#2FAE64" opacity=".85"/><text x="335" y="120" class="svgT">полезно</text><text x="335" y="140" class="svgB">${ap}</text>
+  <path d="M110 110 L110 170 L180 170 L230 240 L280 240 L230 110 z" fill="#FF3EA5" opacity=".7"/><text x="255" y="258" text-anchor="middle" class="svgS">потери</text></svg>`; }
+
+/* №5 психрометр */
+T({id:'t5',no:'№5 из контрольной',title:'№5 Психрометр: найти сухой',cond:'Относительная влажность воздуха <b>49 %</b>, разность показаний сухого и влажного термометров <b>6 °C</b>. Что показывает сухой термометр? Пользуйся психрометрической таблицей.',
+  hl:{2:{hc:6},3:{hc:6,hx:[9,6]},4:{hc:6,hr:9,hx:[9,6]}},fig:psFig,
+  steps:[{t:'ch',q:'Где в таблице искать разность 6 °C?',o:['в левом столбце (температура сухого)','в верхней строке (разность показаний)','внутри таблицы'],c:1,w:'Разность 6 °C — в верхней строке.',h:'Посмотри на подпись над верхней строкой таблицы.'},
+    {t:'tap',q:'Нажми в таблице на заголовок столбца «6».',tg:'c6',w:'Столбец «разность 6 °C» найден.'},
+    {t:'tap',q:'Найди в этом столбце число 49 и нажми на него.',tg:'x9_6',w:'В столбце 6 нашли 49 %.',h:'Иди вниз по жёлтому столбцу, пока не встретишь 49.'},
+    {t:'tap',q:'Нажми на температуру сухого термометра в начале этой строки (розовый столбец слева).',tg:'r9',h:'Иди от числа 49 влево до розовой клетки.'},
+    {t:'ln',q:'Запиши показание сухого термометра.',parts:[sub('t','сух'),' = ',B(18),' °C']},
+    {t:'ln',q:'А сколько показывает влажный термометр?',parts:[sub('t','вл'),' = 18 − 6 = ',B(12),' °C'],h:'Влажный показывает меньше сухого на разность.'}],
+  ans:'Ответ: сухой термометр 18 °C.',ex:'Влажный при этом показывает 12 °C.'});
+
+/* П5 психрометр: найти влажность */
+T({id:'p5',no:'похожая на №5',title:'Психрометр: найти влажность',cond:'Сухой термометр показывает <b>20 °C</b>, влажный — <b>16 °C</b>. Найди относительную влажность воздуха.',
+  hl:{2:{hr:10},3:{hr:10,hc:4,hx:[10,4]}},fig:psFig,
+  steps:[{t:'ln',q:'Сначала найдём разность показаний.',parts:['Разность: 20 − 16 = ',B(4),' °C']},
+    {t:'tap',q:'Нажми в таблице на строку сухого термометра «20» (розовый столбец).',tg:'r10'},
+    {t:'tap',q:'Теперь нажми на заголовок столбца с разностью 4.',tg:'c4',h:'Разности написаны в верхней строке.'},
+    {t:'ln',q:'Что стоит на пересечении? Запиши влажность.',parts:['φ = ',B(66),' %']}],
+  ans:'Ответ: 66 %.'});
+
+/* №6 КПД турбины */
+T({id:'t6',no:'№6 из контрольной',title:'№6 КПД турбины',cond:'Турбина получила <b>2400 кДж</b> теплоты и совершила полезную работу <b>940 кДж</b>. Найди КПД турбины.',
+  fig:()=>sankeyFig('2400 кДж','940 кДж','турбина'),
+  steps:[{t:'dano',slots:[{s:'Q<sub>з</sub>',v:'2400 кДж',d:'затратили'},{s:'A<sub>п</sub>',v:'940 кДж',d:'полезная работа'}],extra:['94 кДж','100 %','24 кДж'],find:FIND('η')},
+    {t:'ch',q:'Какая формула КПД верная?',o:[`η = ${F('Q<sub>з</sub>','A<sub>п</sub>')} · 100 %`,`η = ${F('A<sub>п</sub>','Q<sub>з</sub>')} · 100 %`,'η = A<sub>п</sub> · Q<sub>з</sub>','η = Q<sub>з</sub> − A<sub>п</sub>'],c:1,
+     w:`η = ${F('A<sub>п</sub>','Q<sub>з</sub>')} · 100 %`,h:'Полезную часть делим на всю затраченную энергию.'},
+    {t:'ln',q:'Подставь числа и посчитай. Округли до целых.',parts:['η = ',PF([B(940)],[B(2400)]),' · 100 % ≈ ',B(39,{tol:0.3}),' %'],h:'Сверху полезная работа, снизу затраченная энергия.'}],
+  ans:'Ответ: η ≈ 39 %.',ex:'Точнее 39,2 %.'});
+
+/* П3 работа по КПД */
+T({id:'p3',no:'похожая на №6',title:'Работа двигателя по КПД',cond:'КПД двигателя <b>25 %</b>. От сгорания топлива он получил <b>4600 кДж</b>. Какую полезную работу совершил двигатель?',
+  fig:()=>sankeyFig('4600 кДж','? кДж','двигатель'),
+  steps:[{t:'dano',slots:[{s:'η',v:'25 %'},{s:'Q<sub>з</sub>',v:'4600 кДж'}],extra:['46 кДж','2,5 %'],find:FIND('A<sub>п</sub>')},
+    {t:'ch',q:'Как найти полезную работу?',o:['A<sub>п</sub> = Q<sub>з</sub> : η','A<sub>п</sub> = Q<sub>з</sub> − η','A<sub>п</sub> = η · Q<sub>з</sub> (η в долях)','A<sub>п</sub> = η + Q<sub>з</sub>'],c:2,
+     w:'A<sub>п</sub> = η · Q<sub>з</sub>',h:'25 % — это четверть. Полезная работа — часть от всей энергии.'},
+    {t:'ln',q:'25 % запиши десятичной дробью и посчитай.',parts:['A<sub>п</sub> = ',B(0.25,{h:'25 % = 25 сотых = 0,25'}),' · ',B(4600),' = ',B(1150),' кДж']}],
+  ans:'Ответ: 1150 кДж.'});
+
+/* П6 уголь */
+T({id:'p6',no:'похожая на №8',title:'Сгорание угля',cond:'Сколько теплоты выделится при полном сгорании <b>3 кг</b> каменного угля? Удельная теплота сгорания угля <b>27 '+F('МДж','кг')+'</b>.',
+  fig:()=>`<svg viewBox="0 0 400 260"><text x="200" y="28" text-anchor="middle" class="svgB">3 кг угля</text>${[0,1,2].map(i=>`<path d="M${70+i*95} 200 l20 -50 l35 -10 l25 30 l-10 30 z" fill="#2b2b2b" stroke="#000" stroke-width="2"/>`).join('')}<g class="flame"><path d="M200 140 q-25 -25 0 -55 q8 18 14 6 q22 24 0 49 z" fill="#FF7A00"/></g></svg>`,
+  steps:[{t:'dano',slots:[{s:'m',v:'3 кг'},{s:'q',v:'27 '+F('МДж','кг')+''}],extra:['30 кг','2,7 '+F('МДж','кг')+''],find:FIND('Q')},
+    {t:'ch',q:'Какая формула нужна?',o:['Q = c·m·Δt','Q = λ·m','Q = q : m','Q = q·m'],c:3,w:'Q = q · m',h:'Топливо сгорает — буква q.'},
+    {t:'ln',q:'Посчитай.',parts:['Q = ',B(27),' · ',B(3),' = ',B(81),' МДж']},
+    {t:'ln',q:'Переведи в джоули (1 МДж = 1 000 000 Дж).',parts:['81 МДж = ',B(81000000),' Дж'],h:'Умножь 81 на миллион: допиши шесть нулей.'}],
+  ans:'Ответ: 81 МДж = 81 000 000 Дж.'});
+
+/* №8 поленья */
+T({id:'t8',no:'№8 из контрольной',title:'№8 Яблоневые поленья',cond:'Для растопки печи взяли <b>6</b> сухих яблоневых поленьев массой примерно <b>0,7 кг</b> каждое. Удельная теплота сгорания сухих яблоневых дров <b>14 '+F('МДж','кг')+'</b>. Сколько теплоты выделится при их полном сгорании?',
+  fig:()=>logs(6,'6 поленьев по 0,7 кг'),
+  steps:[{t:'dano',slots:[{s:'N',v:'6',d:'поленьев'},{s:'m<sub>1</sub>',v:'0,7 кг',d:'одно полено'},{s:'q',v:'14 '+F('МДж','кг')+''}],extra:['7 кг','1,4 '+F('МДж','кг')+''],find:FIND('Q')},
+    {t:'ln',q:'Сначала найдём массу всех поленьев.',parts:['m = ',B(6),' · ',B(0.7),' = ',B(4.2),' кг']},
+    {t:'ch',q:'Какая формула для сгорания?',o:['Q = λ·m','Q = q·m','Q = c·m·Δt','Q = L·m'],c:1,w:'Q = q · m',h:'Сгорание топлива — буква q.'},
+    {t:'ln',q:'Посчитай теплоту.',parts:['Q = ',B(14),' · ',B(4.2),' = ',B(58.8),' МДж']},
+    {t:'ln',q:'Переведи в джоули.',parts:['58,8 МДж = ',B(58800000),' Дж'],h:'1 МДж = 1 000 000 Дж: запятую сдвигаем на 6 знаков вправо.'}],
+  ans:'Ответ: 58,8 МДж.'});
+
+/* П1 кастрюля с водой */
+T({id:'p1',no:'похожая на №7',title:'Вода в алюминиевой кастрюле',cond:`Сколько теплоты нужно, чтобы нагреть <b>2 л</b> воды в алюминиевой кастрюле массой <b>0,5 кг</b> от <b>20 °C</b> до <b>100 °C</b>? c<sub>воды</sub> = 4200 ${UNIT_C}, c<sub>ал</sub> = 920 ${UNIT_C}.`,
+  fig:()=>potFig('вода 2 л','#5bb0ff','20 °C → 100 °C','#d8dde6'),
+  steps:[{t:'ch',q:'Какая масса у 2 л воды?',o:['2 кг','20 кг','0,2 кг','2000 кг'],c:0,w:'m<sub>в</sub> = 2 кг (1 л воды весит 1 кг)',h:'1 литр воды весит 1 килограмм.'},
+    {t:'dano',slots:[{s:'m<sub>в</sub>',v:'2 кг'},{s:'m<sub>ал</sub>',v:'0,5 кг'},{s:'t<sub>1</sub>',v:'20 °C'},{s:'t<sub>2</sub>',v:'100 °C'},{s:'c<sub>в</sub>',v:'4200'},{s:'c<sub>ал</sub>',v:'920'}],extra:['5 кг','200 °C'],find:FIND('Q')},
+    {t:'ch',q:'Что нагревается?',o:['только вода','только кастрюля','и вода, и кастрюля'],c:2,w:'Q = Q<sub>1</sub> + Q<sub>2</sub> (вода + кастрюля)',h:'Кастрюля стоит на огне вместе с водой.'},
+    {t:'ln',q:'На сколько градусов нагреваем?',parts:['Δt = ',B(100),' − ',B(20),' = ',B(80),' °C']},
+    {t:'ln',q:'Теплота для воды.',parts:['Q<sub>1</sub> = ',B(4200),' · ',B(2),' · ',B(80),' = ',B(672000),' Дж']},
+    {t:'ln',q:'Теплота для кастрюли.',parts:['Q<sub>2</sub> = ',B(920),' · ',B(0.5),' · ',B(80),' = ',B(36800),' Дж']},
+    {t:'ln',q:'Сложи.',parts:['Q = ',B(708800),' Дж ≈ ',B(709,{tol:1}),' кДж'],h:'Сложи Q₁ и Q₂. 1 кДж = 1000 Дж.'}],
+  ans:'Ответ: ≈ 709 кДж.'});
+
+/* №7 масло в чугунной кастрюле */
+T({id:'t7',no:'№7 из контрольной',title:'№7 Масло в чугунной кастрюле',cond:`Повар налил в чугунную кастрюлю массой <b>1,8 кг</b> <b>1,2 л</b> подсолнечного масла (плотность <b>920 ${F('кг','м³')}</b>) и нагрел от <b>20 °C</b> до <b>180 °C</b>. Сколько теплоты понадобилось? c<sub>масла</sub> = 1700 ${UNIT_C}, c<sub>чугуна</sub> = 540 ${UNIT_C}.`,
+  fig:()=>potFig('масло 1,2 л','#f5c542','20 °C → 180 °C','#555b66'),
+  steps:[{t:'dano',slots:[{s:'m<sub>к</sub>',v:'1,8 кг'},{s:'V',v:'1,2 л'},{s:'ρ',v:'920 '+F('кг','м³')+''},{s:'t<sub>1</sub>',v:'20 °C'},{s:'t<sub>2</sub>',v:'180 °C'}],extra:['1,8 л','12 кг','160 °C'],find:FIND('Q')},
+    {t:'ln',q:'Переведи литры в кубические метры (1 л = 0,001 м³).',parts:['V = 1,2 л = ',B(0.0012),' м³'],h:'Умножь 1,2 на 0,001: запятая сдвигается на 3 знака влево.'},
+    {t:'ch',q:'Как найти массу масла?',o:['m = V : ρ','m = ρ : V','m = ρ · V','m = ρ + V'],c:2,w:'m<sub>м</sub> = ρ · V',h:'Плотность — масса одного кубометра.'},
+    {t:'ln',q:'Масса масла.',parts:['m<sub>м</sub> = ',B(920),' · ',B(0.0012),' = ',B(1.104),' кг']},
+    {t:'ln',q:'На сколько градусов нагрели?',parts:['Δt = ',B(160),' °C']},
+    {t:'ln',q:'Теплота для масла.',parts:['Q<sub>1</sub> = ',B(1700),' · ',B(1.104),' · ',B(160),' = ',B(300288),' Дж']},
+    {t:'ln',q:'Теплота для кастрюли.',parts:['Q<sub>2</sub> = ',B(540),' · ',B(1.8),' · ',B(160),' = ',B(155520),' Дж']},
+    {t:'ln',q:'Сложи и переведи в кДж.',parts:['Q = ',B(455808),' Дж ≈ ',B(456,{tol:1}),' кДж']}],
+  ans:'Ответ: ≈ 456 кДж.'});
+
+/* П2 смешивание */
+T({id:'p2',no:'похожая на №9',title:'Смешали горячую и холодную воду',cond:'В ванночку налили <b>200 г</b> кипятка (100 °C) и <b>300 г</b> воды при <b>20 °C</b>. Какая температура установится? Потерями тепла пренебречь.',
+  fig:(st)=>`<svg viewBox="0 0 400 260"><path d="M40 60 h90 l-10 90 h-70 z" fill="#ff8a6b" opacity=".7" stroke="#241B3A" stroke-width="2.5"/><text x="85" y="175" text-anchor="middle" class="svgT">200 г, 100 °C</text>
+    <path d="M270 60 h90 l-10 90 h-70 z" fill="#9ad0ff" opacity=".8" stroke="#241B3A" stroke-width="2.5"/><text x="315" y="175" text-anchor="middle" class="svgT">300 г, 20 °C</text>
+    ${(st.k>=1||st.ok)?`<path d="M135 100 L 262 100" class="flowA" stroke="#FF3EA5" stroke-width="6" fill="none" marker-end="url(#ah2)"/><text x="200" y="90" text-anchor="middle" class="svgP">тепло</text>`:''}
+    <defs><marker id="ah2" markerWidth="8" markerHeight="8" refX="5" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#FF3EA5"/></marker></defs>
+    <rect x="110" y="200" width="180" height="45" rx="12" fill="#cfe9ff" stroke="#241B3A" stroke-width="2.5"/><text x="200" y="228" text-anchor="middle" class="svgB">t = ${st.ok?'52':'?'} °C</text></svg>`,
+  steps:[{t:'ch',q:'Куда пойдёт тепло?',o:['от холодной воды к кипятку','от кипятка к холодной воде','никуда'],c:1,w:'Кипяток отдаёт тепло, холодная вода получает.',h:'Тепло всегда идёт от горячего к холодному.'},
+    {t:'ch',q:'Какое уравнение верное (t — общая температура)?',o:['c·0,2·(t − 100) = c·0,3·(t − 20)','c·0,2·(100 − t) = c·0,3·(t − 20)','c·0,2·(100 − t) = c·0,3·(20 − t)'],c:1,
+     w:'c·0,2·(100 − t) = c·0,3·(t − 20) | : c',h:'Кипяток остывает от 100 до t: (100 − t). Холодная нагревается от 20 до t: (t − 20).'},
+    {t:'ln',q:'Раскрой скобки.',parts:[B(20),' − 0,2t = 0,3t − ',B(6)]},
+    {t:'ln',q:'Перенеси t в одну сторону, числа в другую.',parts:[B(26),' = 0,5t']},
+    {t:'ln',q:'Найди t.',parts:['t = ',B(52),' °C']}],
+  ans:'Ответ: 52 °C.'});
+
+/* №9 стакан, масло, брусок */
+T({id:'t9',no:'№9 из контрольной',title:'№9 Стальной брусок в масле',cond:`В стеклянном стакане массой <b>150 г</b> находится <b>200 г</b> подсолнечного масла при <b>22 °C</b>. В масло опустили стальной брусок массой <b>300 г</b>, нагретый до <b>210 °C</b>. Какая температура установится? c<sub>стекла</sub> = 840, c<sub>масла</sub> = 1700, c<sub>стали</sub> = 500 ${UNIT_C}.`,
+  fig:(st)=>{ const k=st.ok?99:st.k||0; return `<svg viewBox="0 0 400 270"><defs><marker id="ah3" markerWidth="8" markerHeight="8" refX="5" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#FF3EA5"/></marker></defs>
+    <g class="tapT" data-tap="glass"><path d="M90 50 h220 l-18 205 h-184 z" fill="#e8f6ff" stroke="#241B3A" stroke-width="3"/><text x="330" y="70" class="svgT">стакан</text><text x="330" y="88" class="svgS">150 г, 22 °C</text></g>
+    <g class="tapT" data-tap="oil"><path d="M96 110 h208 l-13 140 h-182 z" fill="#f5c542" opacity=".75"/><text x="330" y="140" class="svgT">масло</text><text x="330" y="158" class="svgS">200 г, 22 °C</text></g>
+    <g class="tapT" data-tap="bar"><rect x="165" y="150" width="70" height="80" rx="6" fill="#8a8fa0" stroke="#241B3A" stroke-width="3"/><text x="200" y="196" text-anchor="middle" class="svgT" fill="#fff">сталь</text></g><text x="6" y="200" class="svgS">брусок</text><text x="6" y="216" class="svgS">300 г, 210 °C</text>
+    ${k>=1?`<path d="M165 190 L120 190" class="flowA" stroke="#FF3EA5" stroke-width="5" marker-end="url(#ah3)"/><path d="M235 190 L280 190" class="flowA" stroke="#FF3EA5" stroke-width="5" marker-end="url(#ah3)"/><path d="M200 150 L200 118" class="flowA" stroke="#FF3EA5" stroke-width="5" marker-end="url(#ah3)"/>`:''}</svg>`; },
+  steps:[{t:'tap',q:'Нажми на рисунке на тело, которое <b>отдаёт</b> тепло.',tg:'bar',w:'Отдаёт тепло горячий брусок.',h:'Отдаёт тот, кто горячее всех.'},
+    {t:'ch',q:'Кто получает тепло?',o:['масло и стакан','только масло','только стакан'],c:0,w:'Получают масло и стакан: они нагреваются от 22 °C до t.',h:'Стакан и масло были одинаково холодные (22 °C).'},
+    {t:'ln',q:'Масса · теплоёмкость для стакана (граммы переведи в кг).',parts:[sub('m','ст'),'·',sub('c','ст'),' = ',B(0.15),' · 840 = ',B(126)],h:'150 г = 0,15 кг.'},
+    {t:'ln',q:'Для масла.',parts:[sub('m','м'),'·',sub('c','м'),' = ',B(0.2),' · 1700 = ',B(340)]},
+    {t:'ln',q:'Для бруска.',parts:[sub('m','б'),'·',sub('c','б'),' = ',B(0.3),' · 500 = ',B(150)]},
+    {t:'ch',q:'Какое уравнение теплового баланса верное?',o:['126·(t − 22) = 150·(210 − t)','466·(22 − t) = 150·(210 − t)','466·(t − 22) = 150·(t − 210)','466·(t − 22) = 150·(210 − t)'],c:3,
+     w:'466·(t − 22) = 150·(210 − t)',h:'Получают стакан и масло вместе (126 + 340), они нагреваются: (t − 22). Брусок остывает: (210 − t).'},
+    {t:'ln',q:'Раскрой скобки.',parts:[B(466),'t − ',B(10252),' = ',B(31500),' − 150t']},
+    {t:'ln',q:'Перенеси t влево, числа вправо.',parts:[B(616),'t = ',B(41752)]},
+    {t:'ln',q:'Найди t, округли до десятых.',parts:['t ≈ ',B(67.8,{tol:0.15}),' °C']}],
+  ans:'Ответ: ≈ 67,8 °C (около 68 °C).'});
+
+/* П4 лёд */
+function iceGraph(st){ const k=st.ok?99:st.k||0;
+  return `<svg viewBox="0 0 400 260"><line x1="40" y1="20" x2="40" y2="230" stroke="#241B3A" stroke-width="2"/><line x1="30" y1="200" x2="390" y2="200" stroke="#241B3A" stroke-width="2"/>
+  <text x="36" y="18" class="svgS">t, °C</text><text x="34" y="104" text-anchor="end" class="svgS">0</text><text x="34" y="204" text-anchor="end" class="svgS">−10</text><text x="385" y="220" text-anchor="end" class="svgS">время</text>
+  <line x1="40" y1="100" x2="380" y2="100" stroke="#241B3A" stroke-opacity=".15"/>
+  <g class="tapT" data-tap="seg1"><line x1="50" y1="200" x2="150" y2="100" stroke="${k>=2?'#2FAE64':'#FF3EA5'}" stroke-width="7" stroke-linecap="round"/><line x1="50" y1="200" x2="150" y2="100" stroke="transparent" stroke-width="26"/></g>
+  <g class="tapT" data-tap="seg2"><line x1="150" y1="100" x2="360" y2="100" stroke="${k>=2?'#FFC629':'#FF3EA5'}" stroke-width="7" stroke-linecap="round"/><line x1="150" y1="100" x2="360" y2="100" stroke="transparent" stroke-width="26"/></g>
+  <text x="70" y="140" class="svgS">🧊</text><text x="250" y="88" text-anchor="middle" class="svgS">🧊💧</text></svg>`; }
+T({id:'p4',no:'похожая на №10',title:'Растопить лёд',cond:`Сколько теплоты нужно, чтобы <b>2 кг</b> льда при <b>−10 °C</b> превратить в воду при <b>0 °C</b>? c<sub>льда</sub> = 2100 ${UNIT_C}, λ = 3,4·10⁵ ${F('Дж','кг')}.`,
+  fig:iceGraph,
+  steps:[{t:'ch',q:'Из каких этапов состоит процесс?',o:['только плавление','нагревание льда до 0 °C и плавление','нагревание воды и кипение'],c:1,w:'Q = Q<sub>1</sub> (нагрев льда) + Q<sub>2</sub> (плавление)',h:'Лёд холоднее 0 °C. Может ли он сразу таять?'},
+    {t:'tap',q:'Нажми на графике участок <b>плавления</b>.',tg:'seg2',h:'Плавление — «полочка», температура не меняется.'},
+    {t:'ln',q:'Нагреваем лёд от −10 °C до 0 °C.',parts:['Q<sub>1</sub> = ',B(2100),' · ',B(2),' · ',B(10),' = ',B(42000),' Дж'],h:'От −10 до 0 — это 10 градусов.'},
+    {t:'ln',q:'Плавим лёд: Q = λm (3,4·10⁵ = 340 000).',parts:['Q<sub>2</sub> = ',B(340000),' · ',B(2),' = ',B(680000),' Дж']},
+    {t:'ln',q:'Сложи и переведи в кДж.',parts:['Q = ',B(722000),' Дж = ',B(722),' кДж']}],
+  ans:'Ответ: 722 кДж.'});
+
+/* №10 лёд в газировке */
+T({id:'t10',no:'№10 из контрольной',title:'№10 Лёд в газировке',cond:'В стакан с <b>180 г</b> газировки (считать водой) при <b>25 °C</b> бросили <b>5</b> кубиков льда с ребром <b>1,5 см</b> при <b>−8 °C</b>. Плотность льда <b>900 '+F('кг','м³')+'</b>. Растает ли весь лёд? Какая температура установится? Потерями пренебречь. c<sub>в</sub> = 4200, c<sub>л</sub> = 2100, λ = 3,4·10⁵ '+F('Дж','кг')+'.',
+  fig:()=>`<svg viewBox="0 0 400 260"><path d="M100 30 h200 l-20 220 h-160 z" fill="#c98a4b" opacity=".55" stroke="#241B3A" stroke-width="3"/>
+    ${[[130,60],[190,50],[245,65],[150,115],[220,110]].map(p=>`<rect x="${p[0]}" y="${p[1]}" width="36" height="36" rx="5" fill="#e8f6ff" stroke="#5bb0ff" stroke-width="2.5"/>`).join('')}
+    <text x="320" y="70" class="svgT">5 кубиков</text><text x="320" y="88" class="svgS">a = 1,5 см</text><text x="320" y="106" class="svgS">−8 °C</text><text x="200" y="220" text-anchor="middle" class="svgB">180 г, 25 °C</text></svg>`,
+  steps:[{t:'dano',slots:[{s:'m<sub>г</sub>',v:'180 г'},{s:'t<sub>г</sub>',v:'25 °C'},{s:'N',v:'5'},{s:'a',v:'1,5 см'},{s:'ρ<sub>л</sub>',v:'900 '+F('кг','м³')+''},{s:'t<sub>л</sub>',v:'−8 °C'}],extra:['15 см','8 °C'],find:'растает ли весь лёд? t — ?'},
+    {t:'ln',q:'Объём одного кубика: V₁ = a³ (a · a · a).',parts:[sub('V','1'),' = ',B(3.375,{tol:0.002}),' см³'],h:'1,5 · 1,5 · 1,5'},
+    {t:'ln',q:'Объём всех пяти кубиков.',parts:['V = ',B(16.875,{tol:0.002}),' см³']},
+    {t:'ln',q:'Масса льда (900 '+F('кг','м³')+' = 0,9 '+F('г','см³')+'). Округли до десятых.',parts:[sub('m','л'),' = ',B(0.9),' · 16,875 ≈ ',B(15.2,{tol:0.06}),' г ≈ 0,0152 кг']},
+    {t:'ch',q:'Что должно случиться со льдом, чтобы он весь растаял?',o:['только расплавиться','нагреться до 25 °C','нагреться до 0 °C и расплавиться'],c:2,w:'Лёд: нагрев до 0 °C (Q₁) + плавление (Q₂)',h:'Лёд холоднее 0 °C, а тает только при 0 °C.'},
+    {t:'ln',q:'Нагрев льда от −8 °C до 0 °C. Округли до целых.',parts:['Q<sub>1</sub> = ',B(2100),' · 0,0152 · ',B(8),' ≈ ',B(255,{tol:3}),' Дж']},
+    {t:'ln',q:'Плавление льда. Округли до целых.',parts:['Q<sub>2</sub> = ',B(340000),' · 0,0152 ≈ ',B(5168,{tol:8}),' Дж']},
+    {t:'ln',q:'Сколько всего нужно льду, чтобы растаять?',parts:[sub('Q','1')+' + '+sub('Q','2'),' ≈ ',B(5423,{tol:10}),' Дж']},
+    {t:'ln',q:'Сколько газировка может отдать, остывая до 0 °C?',parts:['Q<sub>3</sub> = 4200 · ',B(0.18),' · ',B(25),' = ',B(18900),' Дж']},
+    {t:'ch',q:'Растает ли весь лёд?',o:['нет, энергии не хватит','да, 18 900 Дж больше, чем 5 423 Дж','растает ровно половина'],c:1,w:'Весь лёд растает: 18 900 > 5 423.',h:'Сравни, сколько может отдать газировка и сколько нужно льду.'},
+    {t:'ch',q:'Талая вода (0,0152 кг) потом тоже нагреется от 0 °C до t. Какое уравнение верное?',o:['756·(25 − t) = 5423','756·(25 − t) = 5423 + 63,8·t','756·(t − 25) = 5423 + 63,8·t','63,8·(25 − t) = 5423 + 756·t'],c:1,one:1,
+     w:'756·(25 − t) = 5423 + 63,8·t',h:'Газировка: 4200·0,18 = 756, она остывает (25 − t). Талая вода: 4200·0,0152 ≈ 63,8, она нагревается от 0 до t.'},
+    {t:'ln',q:'Раскрой скобки и перенеси.',parts:[B(18900),' − ',B(5423,{tol:10}),' = 756t + 63,8t']},
+    {t:'ln',q:'Посчитай обе стороны.',parts:[B(13477,{tol:12}),' = ',B(819.8,{tol:0.3}),'t']},
+    {t:'ln',q:'Найди t, округли до десятых.',parts:['t ≈ ',B(16.4,{tol:0.15}),' °C']}],
+  ans:'Ответ: весь лёд растает, t ≈ 16,4 °C.'});
+
+/* Итог */
+SL.push({id:'end',kind:'end',sec:'Итог',title:'Итог и шпаргалка',
+  L:()=>{ let qo=0,qn=0,to=0,tn=0; SL.forEach(s=>{ const x=ST.s[s.id]||{}; if(s.kind==='q'){ qn++; if(x.ok) qo++; } if(s.kind==='t'){ tn++; if(x.ok) to++; } });
+    return `<div class="endBox"><div class="big2">🎉 Урок пройден!</div><div class="q">Тест: <b>${qo} из ${qn}</b> · Задачи: <b>${to} из ${tn}</b></div>
+    <div class="cards3" style="width:100%;text-align:left">
+      <div><b>Нагревание</b>Q = c·m·(t₂ − t₁)</div><div><b>Плавление</b>Q = λ·m (t не меняется)</div><div><b>Кипение</b>Q = L·m (t не меняется)</div>
+      <div><b>Сгорание</b>Q = q·m</div><div><b>КПД</b>η = ${F('A<sub>п</sub>','Q<sub>з</sub>')} · 100 %</div><div><b>Тепловой баланс</b>Q<sub>отдал</sub> = Q<sub>получил</sub></div>
+    </div><div class="small">Тепло идёт от горячего к холодному. Влажность — по психрометрической таблице.</div></div>`; }});
+
+/* ================= ВАРИАНТ 1 — КАК НА КОНТРОЛЬНОЙ ================= */
+const V1='Вариант 1';
+const V1T=n=>`Вариант 1 · №${n} как на контрольной`;
+const SHEET=['a','b','c','d'];
+const REF=x=>`<div class="small" style="margin-top:4px">Справочные данные (на листке их нет, берём из таблиц учебника): ${x}</div>`;
+SL.push({id:'v1i',kind:'th',sec:V1,title:'Вариант 1: что это',
+  L:()=>`<div class="tag v1">Вариант 1 — как на контрольной</div><div class="q">Вариант 1: все 10 заданий слово в слово, как на листке</div>
+    <div class="rule">Это отдельный блок. Задания и числа точно как на контрольной. Решай так, как будешь решать на работе.</div>
+    <div class="cards3" style="text-align:left;font-size:14px">
+      <div><b>№1–№4</b>Тест: выбор ответа и соответствие</div><div><b>№5</b>Психрометрическая таблица</div><div><b>№6</b>КПД турбины</div>
+      <div><b>№7</b>Вода в алюминиевой кружке</div><div><b>№8</b>Сухие шишки</div><div><b>№9–№10</b>Тепловой баланс</div></div>`,
+  R:()=>`<div class="vis"><div class="illu">📝</div></div>`});
+
+const QV=(o)=>SL.push(Object.assign({kind:'q',sec:V1,lets:SHEET},o));
+QV({id:'v1q1',title:'№1 Температура тела зависит от…',tag:V1T(1),q:'Температура тела зависит от…',
+  opts:['количества в нем молекул','расположения молекул в теле','их размеров','скорости движения частиц, из которых состоит тело'],c:3,one:1,
+  ex:'Чем быстрее движутся частицы, тем выше температура.',h:'Вспомни: что происходит с молекулами, когда тело нагревают?',fig:()=>cups3()});
+QV({id:'v1q2',title:'№2 Два способа изменить внутреннюю энергию',tag:V1T(2),q:'Какими двумя способами можно изменить внутреннюю энергию тела?',
+  opts:['Сообщив телу большую скорость','Совершением работы телом или над телом','Опустив тело на меньшую высоту','Теплопередачей'],cs:[1,3],one:1,
+  ex:'Два способа: совершить работу (трение, удар) и теплопередача (нагрев от горячего тела).',h:'Скорость и высота тела меняют механическую энергию, а не внутреннюю.',em:'🔥'});
+QV({id:'v1q3',title:'№3 Отвердевание нафталина',tag:V1T(3),q:'На рисунке представлен график зависимости температуры нафталина от времени при нагревании и охлаждении. В начальный момент нафталин находился в твердом состоянии. Какой участок графика соответствует процессу отвердевания нафталина?',
+  opts:['1-2','4-5','5-6','2-3'],c:2,
+  ex:'5–6 — «полочка» при остывании: жидкость затвердевает при постоянной температуре.',h:'Отвердевание идёт при постоянной температуре, когда вещество остывает (после точки 4).',fig:()=>nph()});
+QV({id:'v1q4',title:'№4 Величины и буквы',tag:V1T(4),q:'Установите соответствие между названием физической величины и её буквенным обозначением.',
+  cols:['λ','Q','m','q','c'],mt:[['Удельная теплоёмкость',4],['Удельная теплота плавления',0],['Удельная теплота сгорания',3],['Масса',2],['Количество теплоты',1]],
+  ex:'Ответ: 1–Д, 2–А, 3–Г, 4–В, 5–Б.',h:'Удельная теплота сгорания — маленькая q, количество теплоты — большая Q.',em:'🔤'});
+
+const TV=(o)=>SL.push(Object.assign({kind:'t',sec:V1},o));
+TV({id:'v1t5',title:'№5 Психрометрическая таблица',tag:V1T(5),cond:'С помощью психрометрической таблицы определите разницу в показаниях сухого и влажного термометра, если температура в помещении <b>22°С</b>, а относительная влажность воздуха <b>68%</b>.',
+  hl:{2:{hr:11},3:{hr:11,hx:[11,4]},4:{hr:11,hc:4,hx:[11,4]}},fig:psFig,
+  steps:[{t:'ch',q:'Температура в помещении — это показание какого термометра?',o:['влажного','сухого','это разность показаний'],c:1,w:'22 °С показывает сухой термометр.',h:'Обычный термометр в комнате — сухой.'},
+    {t:'tap',q:'Нажми в таблице на строку «22» (розовый столбец слева).',tg:'r11',h:'В розовом столбце слева найди 22.'},
+    {t:'tap',q:'Иди по этой строке вправо и нажми на число 68.',tg:'x11_4',w:'В строке 22 нашли 68 %.',h:'Смотри только жёлтую строку 22.'},
+    {t:'tap',q:'Поднимись от числа 68 вверх и нажми на заголовок этого столбца.',tg:'c4',h:'Заголовки столбцов в верхней строке.'},
+    {t:'ln',q:'Запиши разницу показаний.',parts:['Δt = ',B(4),' °С']},
+    {t:'ln',q:'А сколько показывает влажный термометр?',parts:[sub('t','вл'),' = 22 − 4 = ',B(18),' °С'],h:'Влажный показывает меньше сухого на разницу.'}],
+  ans:'Ответ: разница 4 °С.',ex:'Влажный термометр показывает 18 °С.'});
+TV({id:'v1t6',title:'№6 КПД паровой турбины',tag:V1T(6),cond:'Чему равен коэффициент полезного действия паровой турбины, если полученное ею количество теплоты равно <b>1000 МДж</b>, а полезная работа составляет <b>400 МДж</b>?',
+  fig:()=>sankeyFig('1000 МДж','400 МДж','паровая турбина'),
+  steps:[{t:'dano',slots:[{s:'Q<sub>з</sub>',v:'1000 МДж',d:'получено'},{s:'A<sub>п</sub>',v:'400 МДж',d:'полезная работа'}],extra:['600 МДж','100 %','40 МДж'],find:FIND('η')},
+    {t:'ch',q:'Какая формула КПД верная?',o:['η = A<sub>п</sub> · Q<sub>з</sub>',`η = ${F('Q<sub>з</sub>','A<sub>п</sub>')} · 100 %`,'η = Q<sub>з</sub> − A<sub>п</sub>',`η = ${F('A<sub>п</sub>','Q<sub>з</sub>')} · 100 %`],c:3,
+     w:`η = ${F('A<sub>п</sub>','Q<sub>з</sub>')} · 100 %`,h:'Полезную часть делим на всю полученную энергию.'},
+    {t:'ln',q:'Подставь числа и посчитай.',parts:['η = ',PF([B(400)],[B(1000)]),' · 100 % = ',B(40),' %'],h:'Сверху полезная работа, снизу полученная теплота.'}],
+  ans:'Ответ: η = 40 %.'});
+TV({id:'v1t7',title:'№7 Вода в алюминиевой кружке',tag:V1T(7),cond:'В походе турист решил вскипятить воду для чая в алюминиевой кружке массой <b>240 г</b>. Рассчитайте количество теплоты, которое потребуется для нагревания воды массой <b>300 г</b> от <b>15°С</b> до температуры кипения (<b>100°С</b>).'+REF(`c<sub>воды</sub> = 4200 ${UNIT_C}, c<sub>алюминия</sub> = 920 ${UNIT_C}.`),
+  fig:()=>potFig('вода 300 г','#9ad0ff','кружка 240 г: 15 °С → 100 °С','#c0c6d0'),
+  steps:[{t:'dano',slots:[{s:'m<sub>к</sub>',v:'240 г',d:'кружка'},{s:'m<sub>в</sub>',v:'300 г',d:'вода'},{s:'t<sub>1</sub>',v:'15 °С'},{s:'t<sub>2</sub>',v:'100 °С'}],extra:['30 г','24 г','85 °С'],find:FIND('Q')},
+    {t:'ln',q:'Переведи граммы в килограммы.',parts:[sub('m','в'),' = ',B(0.3),' кг,  ',sub('m','к'),' = ',B(0.24),' кг'],h:'1 кг = 1000 г: раздели на 1000.'},
+    {t:'ln',q:'На сколько градусов нагреваем?',parts:['Δt = 100 − 15 = ',B(85),' °С']},
+    {t:'ch',q:'Что нагревается на костре?',o:['только вода','только кружка','и вода, и кружка'],c:2,w:'Нагреваются и вода, и кружка: Q = Q<sub>1</sub> + Q<sub>2</sub>',h:'Кружка стоит на огне вместе с водой.'},
+    {t:'ln',q:'Теплота для воды: Q = c · m · Δt.',parts:['Q<sub>1</sub> = ',B(4200),' · ',B(0.3),' · ',B(85),' = ',B(107100),' Дж']},
+    {t:'ln',q:'Теплота для алюминиевой кружки.',parts:['Q<sub>2</sub> = ',B(920),' · ',B(0.24),' · ',B(85),' = ',B(18768),' Дж']},
+    {t:'ln',q:'Сложи и переведи в кДж (округли до целых).',parts:['Q = ',B(125868),' Дж ≈ ',B(126,{tol:0.6}),' кДж']}],
+  ans:'Ответ: ≈ 126 кДж.',ex:'Если учитель просит только воду, то 107,1 кДж.'});
+TV({id:'v1t8',title:'№8 Сухие шишки',tag:V1T(8),cond:'Для обогрева палатки туристы сожгли сухие шишки общей массой <b>0,5 кг</b>. Вычислите, какое количество теплоты выделилось, если удельная теплота сгорания такого природного топлива примерно равна <b>25 '+F('МДж','кг')+'</b>.',
+  fig:()=>`<svg viewBox="0 0 400 260"><text x="200" y="28" text-anchor="middle" class="svgB">шишки 0,5 кг</text>
+    ${[[110,90],[180,70],[250,95],[145,140],[220,140]].map(p=>`<ellipse cx="${p[0]+20}" cy="${p[1]+30}" rx="22" ry="34" fill="#9b6a3c" stroke="#241B3A" stroke-width="2.5"/>${[0,1,2].map(i=>`<path d="M${p[0]+2} ${p[1]+14+i*16} q18 8 36 0" fill="none" stroke="#241B3A" stroke-width="1.6"/>`).join('')}`).join('')}
+    <g class="flame"><path d="M200 255 q-34 -30 0 -62 q8 20 16 8 q26 26 0 54 z" fill="#FF7A00"/></g></svg>`,
+  steps:[{t:'dano',slots:[{s:'m',v:'0,5 кг'},{s:'q',v:'25 '+F('МДж','кг')}],extra:['5 кг','2,5 '+F('МДж','кг')],find:FIND('Q')},
+    {t:'ch',q:'По какой формуле считаем теплоту сгорания?',o:['Q = c · m · Δt','Q = λ · m','Q = q · m','Q = L · m'],c:2,w:'Q = q · m',h:'Сгорание топлива — буква q.'},
+    {t:'ln',q:'Подставь и посчитай.',parts:['Q = ',B(25),' · ',B(0.5),' = ',B(12.5),' МДж']},
+    {t:'ln',q:'Переведи в джоули (1 МДж = 1 000 000 Дж).',parts:['Q = ',B(12500000),' Дж']}],
+  ans:'Ответ: 12,5 МДж.'});
+TV({id:'v1t9',title:'№9 Цинк и олово',tag:V1T(9),cond:'В лаборатории для опыта взяли два цилиндра одинаковой массы: один из цинка (<b>m = 120 г</b>), нагретый до <b>98°С</b>, и один из олова при <b>18°С</b>. Их быстро соединили и изолировали. Определите установившуюся температуру. Удельная теплоемкость цинка <b>400 '+UNIT_C+'</b>, олова – <b>230 '+UNIT_C+'</b>. Потерями тепла пренебречь.',
+  fig:()=>`<svg viewBox="0 0 400 260">
+    <g class="tapT" data-tap="zn"><rect x="60" y="70" width="110" height="140" rx="14" fill="#b9c2cf" stroke="#241B3A" stroke-width="3"/><ellipse cx="115" cy="70" rx="55" ry="14" fill="#d6dde6" stroke="#241B3A" stroke-width="3"/><text x="115" y="150" text-anchor="middle" class="svgB">цинк</text></g>
+    <g class="tapT" data-tap="sn"><rect x="230" y="70" width="110" height="140" rx="14" fill="#e8e3d6" stroke="#241B3A" stroke-width="3"/><ellipse cx="285" cy="70" rx="55" ry="14" fill="#f4f0e6" stroke="#241B3A" stroke-width="3"/><text x="285" y="150" text-anchor="middle" class="svgB">олово</text></g>
+    <text x="115" y="235" text-anchor="middle" class="svgS">120 г, 98 °С</text><text x="285" y="235" text-anchor="middle" class="svgS">120 г, 18 °С</text></svg>`,
+  steps:[{t:'tap',q:'Нажми на рисунке на цилиндр, который <b>отдаёт</b> тепло.',tg:'zn',w:'Отдаёт тепло горячий цинк, получает олово.',h:'Отдаёт тот, кто горячее.'},
+    {t:'ch',q:'Какое уравнение теплового баланса верное? (t — общая температура)',o:['m·400·(98 − t) = m·230·(t − 18)','m·400·(t − 98) = m·230·(t − 18)','m·230·(98 − t) = m·400·(t − 18)','400·98 = 230·18'],c:0,one:1,
+     w:'m·400·(98 − t) = m·230·(t − 18)',h:'Цинк остывает от 98 до t: (98 − t). Олово нагревается от 18 до t: (t − 18). У каждого — своя теплоёмкость.'},
+    {t:'ch',q:'Массы одинаковые. Что можно сделать с m?',o:['подставить 120 только слева','сократить: m есть в обеих частях','m нельзя трогать'],c:1,w:'400·(98 − t) = 230·(t − 18)',h:'Если обе части умножены на одно и то же число, его можно сократить.'},
+    {t:'ln',q:'Раскрой скобки.',parts:[B(39200),' − ',B(400),'t = ',B(230),'t − ',B(4140)]},
+    {t:'ln',q:'Перенеси t вправо, числа влево.',parts:[B(43340),' = ',B(630),'t']},
+    {t:'ln',q:'Найди t, округли до десятых.',parts:['t ≈ ',B(68.8,{tol:0.15}),' °С']}],
+  ans:'Ответ: t ≈ 68,8 °С (около 69 °С).',ex:'Масса 120 г в ответ не вошла: одинаковые массы сократились.'});
+TV({id:'v1t10',title:'№10 Лёд в термосе с чаем',tag:V1T(10),cond:'В термос, содержащий <b>220 г</b> горячего чая при <b>90°С</b>, положили на остывание <b>3</b> кубика льда из морозилки размером <b>2x2x2 см</b> каждый. Плотность льда <b>900 '+F('кг','м³')+'</b>, температура льда <b>-12°С</b>. Определите конечную температуру содержимого термоса после установления теплового равновесия. Теплоёмкостью термоса и испарением пренебречь.'+REF(`c<sub>воды</sub> = 4200, c<sub>льда</sub> = 2100 ${UNIT_C}, λ = 3,4·10⁵ ${F('Дж','кг')}.`),
+  fig:()=>`<svg viewBox="0 0 400 260"><rect x="120" y="40" width="160" height="210" rx="22" fill="#e9b0c8" stroke="#241B3A" stroke-width="3"/><rect x="135" y="70" width="130" height="165" rx="12" fill="#c98a4b" opacity=".6"/>
+    ${[[150,85],[200,95],[175,140]].map(p=>`<rect x="${p[0]}" y="${p[1]}" width="38" height="38" rx="5" fill="#e8f6ff" stroke="#5bb0ff" stroke-width="2.5"/>`).join('')}
+    <text x="300" y="80" class="svgT">3 кубика</text><text x="300" y="98" class="svgS">2×2×2 см</text><text x="300" y="116" class="svgS">−12 °С</text><text x="200" y="215" text-anchor="middle" class="svgB">чай 220 г, 90 °С</text></svg>`,
+  steps:[{t:'dano',slots:[{s:'m<sub>ч</sub>',v:'220 г'},{s:'t<sub>ч</sub>',v:'90 °С'},{s:'N',v:'3'},{s:'a',v:'2 см'},{s:'ρ<sub>л</sub>',v:'900 '+F('кг','м³')},{s:'t<sub>л</sub>',v:'−12 °С'}],extra:['8 см','12 °С'],find:FIND('t')},
+    {t:'ln',q:'Объём одного кубика: V₁ = a · a · a.',parts:[sub('V','1'),' = ',B(8),' см³']},
+    {t:'ln',q:'Объём трёх кубиков.',parts:['V = ',B(24),' см³']},
+    {t:'ln',q:'Масса льда (900 '+F('кг','м³')+' = 0,9 '+F('г','см³')+').',parts:[sub('m','л'),' = 0,9 · 24 = ',B(21.6),' г = ',B(0.0216),' кг']},
+    {t:'ch',q:'Что должно случиться со льдом, чтобы он весь растаял?',o:['нагреться до 0 °С и расплавиться','только расплавиться','нагреться до 90 °С'],c:0,w:'Лёд: нагрев до 0 °С (Q₁) + плавление (Q₂)',h:'Лёд холоднее 0 °С, а тает только при 0 °С.'},
+    {t:'ln',q:'Нагрев льда от −12 °С до 0 °С. Округли до целых.',parts:['Q<sub>1</sub> = ',B(2100),' · 0,0216 · ',B(12),' ≈ ',B(544,{tol:1}),' Дж']},
+    {t:'ln',q:'Плавление льда.',parts:['Q<sub>2</sub> = ',B(340000),' · 0,0216 = ',B(7344),' Дж']},
+    {t:'ln',q:'Сколько всего нужно льду, чтобы растаять?',parts:[sub('Q','1')+' + '+sub('Q','2'),' ≈ ',B(7888,{tol:2}),' Дж']},
+    {t:'ln',q:'Сколько чай может отдать, остывая до 0 °С?',parts:['Q<sub>3</sub> = 4200 · ',B(0.22),' · ',B(90),' = ',B(83160),' Дж']},
+    {t:'ch',q:'Растает ли весь лёд?',o:['нет, энергии не хватит','растает ровно половина','да, 83 160 Дж больше, чем 7 888 Дж'],c:2,w:'Весь лёд растает: 83 160 > 7 888.',h:'Сравни, сколько может отдать чай и сколько нужно льду.'},
+    {t:'ch',q:'Талая вода (0,0216 кг) потом нагреется от 0 °С до t. Какое уравнение верное?',o:['924·(90 − t) = 7888','90,72·(90 − t) = 7888 + 924·t','924·(t − 90) = 7888 + 90,72·t','924·(90 − t) = 7888 + 90,72·t'],c:3,one:1,
+     w:'924·(90 − t) = 7888 + 90,72·t',h:'Чай: 4200·0,22 = 924, он остывает (90 − t). Талая вода: 4200·0,0216 = 90,72, она нагревается от 0 до t.'},
+    {t:'ln',q:'Раскрой скобки и перенеси.',parts:[B(83160),' − ',B(7888,{tol:2}),' = 924t + 90,72t']},
+    {t:'ln',q:'Посчитай обе стороны.',parts:[B(75272,{tol:3}),' = ',B(1014.72,{tol:0.5}),'t']},
+    {t:'ln',q:'Найди t, округли до десятых.',parts:['t ≈ ',B(74.2,{tol:0.15}),' °С']}],
+  ans:'Ответ: t ≈ 74,2 °С (весь лёд растает).'});
+{ const i=SL.findIndex(s=>s.id==='end'); if(i>=0) SL.push(SL.splice(i,1)[0]); }
+
+start();
+
+</script>
+</body>
+</html>
