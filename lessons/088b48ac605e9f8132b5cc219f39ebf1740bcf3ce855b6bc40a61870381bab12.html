@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ОГЭ · Задание 9 · Уравнения · Теория и тренировка</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{ --pink:#FF3EA5; --pink-deep:#E01E85; --yellow:#FFE24B; --yellow-deep:#FFC629; --yelL:#FFF6C2; --pinkL:#FFE3F2; --cream:#FFF3F8; --ink:#241B3A; --ink-soft:#7A6E8C; --good:#2FAE64; --good-bg:#E4F8EB; --bad:#FF5D5D; --bad-bg:#FFEAEA; --teal:#22B8A8; --purple:#8C6BFF; --pen:#1d3c8f; }
+*{ box-sizing:border-box; }
+html,body{ margin:0; height:100%; }
+body{ font-family:'Space Grotesk',sans-serif; color:var(--ink); overflow:hidden; min-height:100vh;
+  background: radial-gradient(circle at 8% 4%, rgba(255,226,75,.55) 0, transparent 40%), radial-gradient(circle at 96% 8%, rgba(140,107,255,.28) 0, transparent 40%), radial-gradient(circle at 88% 96%, rgba(34,184,168,.25) 0, transparent 42%), linear-gradient(135deg,#FFE3F2 0%,#FFF3F8 100%); }
+.shell{ max-width:1640px; margin:0 auto; height:100vh; max-height:820px; padding:10px 12px; display:flex; gap:12px; }
+.wrap{ flex:1; min-width:0; height:100%; display:flex; flex-direction:column; gap:8px; }
+header{ display:flex; align-items:center; gap:12px; }
+.avatar{ width:48px; height:48px; border-radius:50%; border:3px solid var(--pink-deep); object-fit:cover; box-shadow:0 2px 0 rgba(36,27,58,.15); flex:none; }
+header h1{ font-size:18px; margin:0 0 3px; font-weight:800; line-height:1.1; }
+.handle{ display:inline-block; font-size:12px; font-weight:700; color:#fff; background:var(--pink); padding:2px 10px; border-radius:20px; text-decoration:none; border:1.5px solid var(--ink); }
+.hdrRight{ margin-left:auto; display:flex; gap:8px; }
+.topbar{ display:flex; align-items:center; gap:10px; font-size:12.5px; font-weight:700; }
+.secTag{ font-size:12.5px; font-weight:800; background:var(--yellow); padding:4px 12px; border-radius:20px; border:2px solid var(--ink); white-space:nowrap; }
+.stepNo{ font-family:'JetBrains Mono',monospace; color:var(--ink-soft); white-space:nowrap; font-size:12.5px; }
+.bar{ flex:1; height:12px; border:2px solid var(--ink); border-radius:10px; background:#fff; overflow:hidden; }
+.bar>div{ height:100%; width:0; background:linear-gradient(90deg,var(--pink),var(--yellow-deep)); transition:width .3s; }
+.btn{ font:inherit; font-weight:800; font-size:14px; border:2.5px solid var(--ink); background:#fff; border-radius:14px; padding:7px 13px; cursor:pointer; box-shadow:3px 3px 0 rgba(36,27,58,.2); color:var(--ink); }
+.btn:active{ transform:translate(2px,2px); box-shadow:1px 1px 0 rgba(36,27,58,.2); }
+.btn.primary{ background:var(--pink); color:#fff; }
+.btn.yel{ background:var(--yellow); }
+.btn[disabled]{ opacity:.45; cursor:default; }
+.btn.mini{ font-size:12px; padding:2px 9px; border-width:2px; border-radius:9px; box-shadow:none; }
+.card{ flex:1; min-height:0; background:#fff; border:3px solid var(--ink); border-radius:22px; box-shadow:6px 6px 0 rgba(36,27,58,.2); padding:14px 16px; display:flex; gap:14px; }
+.left{ flex:1.5; min-width:0; display:flex; flex-direction:column; gap:8px; overflow:auto; }
+.right{ flex:1; min-width:0; display:flex; flex-direction:column; }
+.right:empty{ display:none; }
+.tag{ align-self:flex-start; display:inline-block; font-size:12px; font-weight:800; color:var(--ink); border:2px solid var(--ink); border-radius:999px; padding:1px 10px; }
+.tag.theory{ background:var(--yelL); } .tag.practice{ background:var(--pinkL); } .tag.task{ background:var(--yellow); }
+.q{ font-size:21px; font-weight:800; line-height:1.25; }
+.txt{ font-size:15.5px; line-height:1.42; }
+.txt p{ margin:0 0 7px; }
+.v{ color:var(--pink-deep); font-weight:700; background:var(--pinkL); border-radius:5px; padding:0 2px; }
+.rule{ background:var(--yelL); border:2px dashed var(--ink); border-radius:12px; padding:9px 12px; font-weight:700; font-size:17px; line-height:1.35; margin:4px 0 6px; }
+.facts{ margin:0; padding-left:20px; } .facts li{ margin-bottom:6px; }
+.demo{ display:flex; flex-direction:column; gap:8px; }
+.fr{ display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; line-height:1.05; margin:0 2px; font-size:.82em; }
+.fr>span{ padding:0 2px; } .fr>span:last-child{ border-top:1.6px solid currentColor; }
+.nl .fr{ font-size:.78em; line-height:.95; }
+.frIn{ display:inline-flex; flex-direction:column; align-items:center; gap:3px; } .frIn .inp{ width:70px; text-align:center; padding:2px 6px; } .frBar{ display:block; width:84px; height:3px; background:var(--ink); border-radius:2px; }
+.signs{ display:grid; grid-template-columns:repeat(3,1fr); gap:6px; }
+.signs>div{ background:#fff; border:2px solid var(--ink); border-radius:10px; padding:4px 8px; font-size:13px; line-height:1.25; }
+.signs b{ display:block; font-size:20px; color:var(--pink); }
+.signs i{ display:block; font-style:normal; font-weight:700; margin-top:2px; }
+/* математика */
+.mx sup{ font-size:.62em; }
+.rt{ display:inline-flex; align-items:baseline; white-space:nowrap; } .rt>.ri{ position:relative; top:-1em; margin-right:-.32em; font-size:.5em; } .rt>.rs{ font-size:1.25em; line-height:1; transform:scaleY(1.04); transform-origin:bottom; } .rt>.ov{ border-top:.065em solid currentColor; padding:.02em .1em 0; margin-left:-.04em; }
+sup .fr{ font-size:.95em; }
+.nc{ border:2.5px solid var(--yellow-deep); background:var(--yelL); border-radius:999px; padding:0 .18em; }
+.cm{ color:var(--pink-deep); font-weight:800; } .cn{ color:var(--teal); font-weight:800; }
+.big{ font-size:44px; font-weight:700; line-height:1.4; text-align:center; }
+.rcard{ background:var(--yelL); border:2px dashed var(--ink); border-radius:16px; padding:10px 14px; font-size:30px; font-weight:700; text-align:center; }
+.rnote{ display:flex; gap:10px; justify-content:center; flex-wrap:wrap; font-size:15px; font-weight:700; margin-top:6px; } .rnote>span{ border:2px solid var(--ink); border-radius:999px; padding:2px 10px; background:#fff; }
+.parts{ display:grid; grid-template-columns:repeat(var(--pc,3),auto); gap:4px 14px; justify-content:start; margin-top:6px; font-size:19px; }
+.parts>div{ padding:1px 8px; border-radius:8px; } .parts>div.cur{ background:var(--yellow); font-weight:700; } .parts>div.ok{ color:var(--good); }
+.cond{ font-size:16px !important; }
+/* перетаскивание */
+.drow{ border-radius:16px; padding:6px 12px; display:flex; align-items:center; gap:18px; justify-content:center; }
+.drow.cur{ background:var(--yelL); border:2px dashed var(--ink); padding:14px 12px; } .drow.done{ font-size:24px; color:var(--good); }
+.drow.cur{ font-size:64px; padding:18px 12px 10px; } .drow sup{ font-size:.66em; } .drow .rt>.ri{ font-size:.6em; top:-.75em; margin-right:-.15em; } .drow .tile, .drow .slot{ font-size:1em; } .drow .dfr{ gap:4px; }
+.drow .arr{ font-size:34px; color:var(--ink-soft); }
+.tile{ display:inline-block; min-width:1.1em; text-align:center; padding:0 .12em; border:3px solid var(--ink); border-radius:12px; background:var(--yellow); cursor:grab; touch-action:none; user-select:none; box-shadow:2px 2px 0 rgba(36,27,58,.2); line-height:1.15; }
+.tile.ghost{ background:#fff; border-style:dashed; color:var(--ink-soft); }
+.tile.used{ visibility:hidden; } .tile.sel{ outline:4px solid var(--pink); }
+.tile.fly{ position:fixed; z-index:50; pointer-events:none; cursor:grabbing; transform:translate(-50%,-50%) scale(1.08); }
+.slot{ display:inline-block; min-width:1.2em; min-height:1.1em; border:3px dashed var(--ink); border-radius:12px; background:#fff; vertical-align:middle; line-height:1.1; text-align:center; }
+.slot.hov{ background:var(--pinkL); border-color:var(--pink); } .slot.ok{ border:3px solid var(--good); background:var(--good-bg); } .slot.no{ border-color:var(--bad); background:var(--bad-bg); animation:shake .3s; }
+.dfr{ display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; gap:2px; } .dfr>i{ display:block; width:100%; min-width:1.6em; height:.09em; background:currentColor; border-radius:2px; }
+.dcap{ font-size:17px; font-weight:700; line-height:1.35; background:var(--yelL); border:2px dashed var(--ink); border-radius:12px; padding:8px 12px; min-height:46px; }
+.cheat{ display:grid; grid-template-columns:1fr 1fr; gap:8px; } .cheat>div{ background:var(--yelL); border:2px solid var(--ink); border-radius:12px; padding:8px 10px; font-size:15.5px; line-height:1.3; }
+.dsteps{ margin:0; padding-left:22px; font-size:15px; line-height:1.38; display:flex; flex-direction:column; gap:4px; }
+.dsteps li{ padding:3px 7px; border-radius:9px; color:var(--ink-soft); }
+.dsteps li.cur{ background:var(--yelL); border:2px dashed var(--ink); color:var(--ink); font-weight:600; }
+.inRow{ display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+.inp{ font:inherit; font-family:'JetBrains Mono',monospace; font-size:17px; font-weight:700; width:130px; border:2.5px solid var(--ink); border-radius:12px; background:#fff; padding:5px 10px; outline:none; }
+.inp:focus{ border-color:var(--pink); }
+.inp.no{ border-color:var(--bad); background:var(--bad-bg); animation:shake .3s; }
+@keyframes shake{ 25%{transform:translateX(-5px)} 75%{transform:translateX(5px)} }
+.cond{ font-size:14px; line-height:1.42; background:var(--cream); border:2px dashed var(--ink); border-radius:14px; padding:8px 11px; flex:none; }
+.spr{ font-size:13px; color:var(--ink-soft); margin-top:3px; font-family:'JetBrains Mono',monospace; }
+/* тетрадь */
+.nb{ flex:1; min-height:120px; overflow:auto; position:relative; border:2px solid var(--ink); border-radius:14px; background-color:#fff;
+  background-image:linear-gradient(90deg,transparent 33px,rgba(255,62,165,.55) 33px,rgba(255,62,165,.55) 35px,transparent 35px),linear-gradient(rgba(70,130,200,.17) 1px,transparent 1px),linear-gradient(90deg,rgba(70,130,200,.17) 1px,transparent 1px);
+  background-size:100% 100%,26px 26px,26px 26px; background-attachment:local;
+  padding:3px 10px 14px 42px; font-family:'Caveat','Segoe Print','Comic Sans MS',cursive; font-size:24px; line-height:26px; color:var(--pen); }
+.nl{ position:relative; padding:0 6px; border-radius:6px; min-height:26px; }
+.nl.h{ font-weight:700; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; }
+.nl.cur{ background:rgba(255,226,75,.55); }
+.nl.ok::before{ content:'✓'; position:absolute; left:-30px; top:0; font:800 15px 'Space Grotesk',sans-serif; color:var(--good); }
+.bk{ display:inline-block; min-width:44px; padding:0 4px; border-bottom:2px solid var(--pen); text-align:center; line-height:23px; }
+.bk.cur{ background:var(--yellow); border-radius:6px 6px 0 0; border-bottom:3px solid var(--pink-deep); color:var(--pink-deep); font-weight:700; }
+.bk.f{ color:var(--pink-deep); font-weight:700; border-bottom-color:transparent; }
+.wait{ color:#8b93a8; }
+.u{ text-decoration:underline; text-underline-offset:3px; }
+.cl{ margin:0; padding-left:26px; }
+/* панель ответа */
+.panel{ flex:none; border:2px solid var(--ink); border-radius:14px; background:var(--cream); padding:8px 10px; display:flex; flex-direction:column; gap:7px; }
+.say{ font-weight:700; font-size:15px; line-height:1.32; }
+.say.good{ color:var(--good); font-size:16px; }
+.small{ font-size:13.5px; color:var(--ink-soft); line-height:1.3; }
+.alt{ font-size:14px; line-height:1.35; }
+.chips{ display:flex; flex-wrap:wrap; gap:7px; }
+.chip{ font:inherit; font-weight:700; font-size:14.5px; line-height:1.25; border:2.5px solid var(--ink); background:#fff; border-radius:12px; padding:5px 11px; cursor:pointer; box-shadow:2px 2px 0 rgba(36,27,58,.18); color:var(--ink); text-align:left; }
+.chip:hover{ background:var(--yelL); }
+.chip.no{ background:var(--bad-bg); border-color:var(--bad); animation:shake .3s; }
+.cards .chip{ background:#fff; border-style:dashed; }
+.selRow{ font-size:14px; display:flex; gap:8px; align-items:center; }
+.hint2{ font-size:14px; line-height:1.35; color:#7a2a00; background:#FFF1D6; border-radius:10px; padding:5px 9px; }
+.hint2.good{ color:var(--good); background:var(--good-bg); }
+.hint2:empty{ display:none; }
+.qz{ border-radius:14px; padding:8px 11px; display:flex; flex-direction:column; gap:7px; }
+.qz.cur{ background:var(--yelL); border:2px dashed var(--ink); }
+.qz.done{ opacity:.85; }
+.qq{ font-weight:700; font-size:16px; line-height:1.3; }
+.qa{ color:var(--good); font-weight:700; }
+/* чертёж */
+.figbox{ flex:1; min-height:0; position:relative; border:2px solid var(--ink); border-radius:16px; background:#fffdf8; overflow:hidden; }
+.figbox canvas{ position:absolute; left:0; top:0; width:100%; height:calc(100% - 20px); touch-action:none; cursor:grab; }
+.figtools{ position:absolute; right:8px; top:8px; display:flex; gap:5px; }
+.figtools .btn{ padding:1px 9px; font-size:15px; box-shadow:none; border-width:2px; border-radius:10px; }
+.fighint{ position:absolute; left:0; right:0; bottom:3px; font-size:11.5px; color:var(--ink-soft); text-align:center; }
+/* чертежи */
+.figbox2{ flex:1; min-height:0; border:2px solid var(--ink); border-radius:16px; background:#fffdf8; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; padding:8px; overflow:auto; }
+.gfig{ user-select:none; touch-action:none; width:100%; max-height:100%; flex:1 1 auto; min-height:0; }
+.gfig .vl{ font:italic 700 20px 'Times New Roman',serif; text-anchor:middle; fill:var(--ink); }
+.gfig .sl{ font:700 15px 'Space Grotesk',sans-serif; text-anchor:middle; fill:#7a2a00; }
+.gfig .av{ font:700 13px 'Space Grotesk',sans-serif; text-anchor:middle; fill:var(--pink-deep); }
+.gfig .md{ font:700 15px 'Space Grotesk',sans-serif; text-anchor:middle; fill:var(--ink); }
+.gfig .hit{ cursor:pointer; } .gfig .hit:hover{ stroke:rgba(255,198,41,.45); }
+.fcap{ font-size:14px; font-weight:600; line-height:1.3; text-align:center; color:var(--ink-soft); flex:none; }
+.ctl{ display:flex; gap:14px; flex-wrap:wrap; justify-content:center; font-weight:700; font-size:15px; flex:none; }
+.ctl label{ display:flex; gap:6px; align-items:center; } .ctl input[type=range]{ width:150px; accent-color:var(--pink); }
+.vbox{ background:var(--yelL); border:2px dashed var(--ink); border-radius:12px; padding:6px 12px; font-size:17px; font-weight:600; text-align:center; line-height:1.5; flex:none; }
+.chip.okchip{ background:var(--good-bg); border-color:var(--good); }
+.cmp{ border-collapse:collapse; width:100%; font-size:14.5px; line-height:1.3; margin:4px 0 8px; } .cmp td,.cmp th{ border:2px solid var(--ink); padding:5px 8px; text-align:left; vertical-align:top; } .cmp th{ background:var(--yellow); }
+.inp.sm{ width:72px; } .rsg{ font-size:28px; font-weight:800; margin:0 -2px; }
+.sheet{ width:100%; max-width:440px; font-size:17px; line-height:1.45; }
+.sheet h4{ margin:0 0 6px; font-size:18px; color:var(--pink-deep); text-align:center; }
+.sheet .rw{ background:var(--yelL); border:2px dashed var(--ink); border-radius:12px; padding:6px 10px; margin:5px 0; font-weight:600; }
+.sheet .rw b{ color:var(--pink-deep); }
+.xpr{ font-size:30px; font-weight:700; text-align:center; line-height:1.6; padding:10px; }
+.xpr .fr{ font-size:.85em; }
+.hl{ background:var(--yellow); border-radius:6px; padding:0 3px; } .hl2{ background:#C9F1EC; border-radius:6px; padding:0 3px; }
+.ftab{ border-collapse:collapse; font-size:19px; margin:4px auto; } .ftab td{ border:1.5px solid var(--ink); padding:4px 10px; text-align:center; background:#fff; }
+.flow{ display:flex; flex-direction:column; gap:6px; width:100%; max-width:440px; font-size:16px; }
+.flow .st{ border:2px solid var(--ink); border-radius:12px; padding:6px 10px; background:#fff; font-weight:600; }
+.flow .st.on{ background:var(--yellow); } .flow .ar{ text-align:center; font-weight:800; color:var(--pink-deep); }
+.okc{ color:var(--good); } .noc{ color:var(--bad); }
+.plist{ display:flex; gap:8px; flex-wrap:wrap; font-size:20px; font-weight:800; } .plist>span{ border:3px solid; border-radius:12px; padding:2px 12px; background:#fff; }
+.plist .say{ flex-basis:100%; }
+.prow{ display:flex; align-items:center; justify-content:center; gap:16px; font-size:40px; font-weight:800; background:var(--yelL); border:2px dashed var(--ink); border-radius:16px; padding:10px; }
+.prow .dfr{ gap:6px; } .prow .dfr>i{ height:4px; min-width:2.4em; } .prow .fx{ color:var(--pink-deep); }
+.prow .slot{ min-width:2.4em; min-height:1.15em; font-size:1em; }
+.tiles{ display:flex; gap:14px; justify-content:center; font-size:30px; font-weight:800; }
+.tile{ padding:0 .25em; }
+.tile.fly{ font-size:30px; font-weight:800; }
+.donel{ font-size:20px; color:var(--good); display:flex; gap:22px; flex-wrap:wrap; }
+.gfig .hd{ cursor:grab; }
+.starsChip{ font-weight:800; font-size:16px; background:var(--yellow); border:2.5px solid var(--ink); border-radius:999px; padding:5px 14px; align-self:center; }
+.ctlB{ display:flex; gap:6px; flex-wrap:wrap; justify-content:center; flex:none; } .ctlB .btn{ font-size:15px; padding:3px 11px; box-shadow:none; border-width:2px; } .ctlB .btn.on{ background:var(--yellow); }
+.fcol{ display:flex; flex-direction:column; align-items:center; gap:8px; font-size:26px; font-weight:800; }
+.fcol .row{ display:flex; gap:8px; align-items:center; flex-wrap:wrap; justify-content:center; } .fcol .fbar{ width:100%; min-width:260px; height:4px; background:var(--ink); border:none; border-radius:2px; flex:none; }
+.pf{ font:inherit; font-size:24px; font-weight:800; min-width:44px; border:2.5px solid var(--ink); border-radius:12px; background:#fff; cursor:pointer; padding:2px 8px; color:var(--ink); }
+.pf:hover{ background:var(--yelL); } .pf.x{ text-decoration:line-through; text-decoration-color:var(--pink-deep); text-decoration-thickness:4px; opacity:.45; cursor:default; } .pf.no{ background:var(--bad-bg); border-color:var(--bad); animation:shake .3s; }
+.dotx{ color:var(--ink-soft); font-size:20px; }
+.mrow{ display:flex; gap:5px; align-items:center; flex-wrap:wrap; font-size:17px; font-weight:700; width:100%; } .mrow>b{ min-width:92px; font-size:15px; }
+.mc{ font:inherit; font-size:16px; font-weight:800; border:2px solid var(--ink); border-radius:9px; background:#fff; padding:2px 7px; cursor:pointer; color:var(--ink); }
+.mc:hover{ background:var(--yelL); } .mc.cm2{ background:#C9F1EC; } .mc.win{ background:var(--yellow); outline:3px solid var(--pink); } .mc.no{ background:var(--bad-bg); border-color:var(--bad); animation:shake .3s; }
+footer{ display:flex; gap:8px; align-items:center; }
+footer .sp{ flex:1; }
+.menu{ position:fixed; inset:0; background:rgba(36,27,58,.45); display:none; align-items:center; justify-content:center; z-index:20; }
+.menu.show{ display:flex; }
+.menuBox{ background:#fff; border:3px solid var(--ink); border-radius:22px; width:min(820px,94vw); max-height:86vh; overflow:auto; padding:14px; box-shadow:6px 6px 0 rgba(36,27,58,.2); }
+.menuHead{ display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
+.mItem{ display:block; width:100%; text-align:left; font:inherit; font-size:14px; border:none; background:none; padding:4px 8px; border-radius:9px; cursor:pointer; color:var(--ink); }
+.mItem:hover{ background:var(--yelL); }
+.mSec{ font-weight:800; margin:8px 0 2px; color:var(--pink-deep); }
+.draft{ width:300px; flex:none; display:flex; flex-direction:column; background:#fff; border:3px solid var(--ink); border-radius:22px; overflow:hidden; box-shadow:6px 6px 0 rgba(36,27,58,.2); }
+.draftBar{ display:flex; gap:7px; align-items:center; flex-wrap:wrap; padding:7px 10px; border-bottom:2px solid var(--ink); background:var(--yellow); font-weight:800; font-size:14px; }
+.draftBar .btn{ font-size:13px; padding:4px 11px; border-radius:999px; box-shadow:none; border-width:2px; }
+.dot{ width:28px; height:28px; border-radius:50%; border:3px solid #fff; outline:2px solid var(--ink); cursor:pointer; }
+.dot.on{ outline:4px solid var(--ink); }
+#pad{ flex:1; min-height:0; width:100%; touch-action:none; cursor:crosshair; background-color:#fff;
+  background-image:linear-gradient(rgba(34,184,168,.3) 1px,transparent 1px),linear-gradient(90deg,rgba(34,184,168,.3) 1px,transparent 1px); background-size:24px 24px; }
+.end{ font-size:30px; font-weight:800; }
+.rep{ background:#fff; border:2px solid var(--ink); border-radius:14px; padding:10px 12px; width:100%; font-size:14px; }
+.rstats{ display:flex; gap:18px; font-weight:700; margin:6px 0; font-size:15px; flex-wrap:wrap; }
+.rtab{ width:100%; border-collapse:collapse; font-size:13px; }
+.rtab td{ border-bottom:1px dashed rgba(36,27,58,.25); padding:2px 5px; }
+.rtab td.bad{ color:var(--bad); font-weight:700; } .rtab td.ok{ color:var(--good); font-weight:700; } .rtab td.skip{ color:#8a6d00; font-weight:700; }
+.rIn{ font:inherit; border:2px solid var(--ink); border-radius:10px; padding:3px 8px; width:220px; }
+.rrow{ display:flex; gap:10px; align-items:center; margin:6px 0; flex-wrap:wrap; }
+.rrow label{ display:flex; gap:8px; align-items:center; font-weight:700; }
+.hint{ font-size:13.5px; color:var(--ink-soft); }
+@media (max-width:1200px){ .draft{ width:230px; } .nb{ font-size:21px; line-height:24px; background-size:100% 100%,24px 24px,24px 24px; } .nl{ min-height:24px; } .chip{ font-size:13.5px; } .cond{ font-size:14px; } }
+@media (max-width:1000px){ body{ overflow:auto; } .shell{ flex-direction:column; max-height:none; height:auto; } .wrap{ height:auto; min-height:92vh; } .card{ flex-direction:column; } .right{ min-height:360px; } .draft{ width:auto; height:40vh; } }
+</style>
+<style>
+.cond{ font-size:16px !important; }
+.mxn{ display:inline-flex; align-items:center; gap:1px; white-space:nowrap; }
+.plb{ color:var(--pink-deep); font-family:'Space Grotesk',sans-serif; font-size:17px; }
+.nl.pick{ cursor:pointer; } .nl.pick:hover{ background:var(--pinkL); }
+.nl.wrongl{ background:var(--bad-bg); text-decoration:line-through; text-decoration-color:var(--bad); }
+.nl.shk{ background:var(--bad-bg); animation:shake .3s; }
+.oddRow{ display:flex; gap:8px; align-items:center; flex-wrap:wrap; padding:5px 8px; border-radius:12px; }
+.oddRow.cur{ background:var(--yelL); border:2px dashed var(--ink); }
+.oddRow.wait{ opacity:.5; }
+.oddRow .mc{ font-size:19px; padding:3px 12px; }
+.oddRow .mc[disabled]{ cursor:default; }
+.why{ font-size:14px; color:var(--good); font-weight:700; }
+.qq .fr{ font-size:.85em; }
+.prow{ font-size:36px; padding:8px; }
+.tiles .tile{ cursor:pointer; }
+.slot{ cursor:pointer; }
+.flow .st .fr{ font-size:.9em; }
+.vbox .fr{ font-size:.9em; }
+.rule .fr{ font-size:.9em; }
+.txt{ font-size:16px; }
+.ctl select{ font-size:15px; }
+.tw{ width:100%; }
+@media (max-height:700px){ .q{ font-size:19px; } .txt{ font-size:15.5px; line-height:1.36; } .rule{ font-size:16px; padding:7px 10px; } }
+</style>
+
+<style>
+.nb sup{ font-size:.62em; } .nb .fr{ font-size:.72em; } .nb sup .fr{ font-size:.95em; }
+.cond sup, .parts sup, .qq sup, .chip sup, .say sup, .txt sup, .rule sup, .hint2 sup, .mc sup{ font-size:.66em; }
+.cond .fr, .parts .fr{ font-size:.85em; }
+.chip .rt>.ri, .nb .rt>.ri{ font-size:.55em; }
+.viewsB{ display:flex; gap:6px; flex-wrap:wrap; justify-content:center; flex:none; } .viewsB .btn{ font-size:14px; padding:3px 11px; box-shadow:none; border-width:2px; } .viewsB .btn.on{ background:var(--yellow); }
+.chip svg{ display:block; width:150px; height:96px; }
+.flow2{ display:grid; grid-template-columns:1fr 1fr; gap:6px; font-size:15px; } .flow2 .st{ border:2px solid var(--ink); border-radius:12px; padding:6px 9px; background:#fff; font-weight:600; } .flow2 .top{ grid-column:1/3; background:var(--yelL); text-align:center; } .flow2 .ar{ text-align:center; font-weight:800; color:var(--pink-deep); }
+.ttab{ border-collapse:collapse; font-size:16px; margin:4px auto; } .ttab td,.ttab th{ border:1.5px solid var(--ink); padding:3px 9px; text-align:center; background:#fff; } .ttab th{ background:var(--yellow); }
+.parts>div{ white-space:nowrap; }
+</style>
+
+<style>
+.vr{ color:#9a8fb0; font-style:italic; font-weight:700; }
+.nl .ttab{ display:inline-table; vertical-align:middle; font-size:15px; margin:2px 0; }
+.nl .ttab td,.nl .ttab th{ padding:2px 7px; }
+.cond .ttab{ font-size:15px; } .cond .ttab td,.cond .ttab th{ padding:2px 8px; }
+.tri{ font:800 22px 'Space Grotesk',sans-serif; }
+.leg{ display:flex; gap:10px; flex-wrap:wrap; justify-content:center; font-size:14px; font-weight:700; flex:none; }
+.leg span{ border:2px solid var(--ink); border-radius:10px; padding:2px 8px; cursor:pointer; background:#fff; }
+.leg span.on{ background:var(--yellow); }
+.vbox{ font-size:14.5px; font-weight:600; text-align:center; line-height:1.3; flex:none; }
+.mv{ display:flex; flex-direction:column; gap:6px; width:100%; font-size:15px; }
+.mv .rowm{ border:2px solid var(--ink); border-radius:12px; padding:6px 9px; background:#fff; }
+</style>
+<style>
+.ixL{ display:flex; flex-direction:column; gap:8px; }
+.ixBar{ display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+.ixMsg{ font-size:15px; font-weight:700; min-height:1.2em; }
+.ixMsg.ok{ color:var(--good); } .ixMsg.no{ color:#c0392b; }
+.ixChip{ display:inline-flex; align-items:center; justify-content:center; gap:4px; font-size:16px; font-weight:700; background:#fff; border:2.5px solid var(--ink); border-radius:12px; padding:5px 11px; cursor:grab; box-shadow:2px 2px 0 rgba(36,27,58,.18); touch-action:none; user-select:none; min-height:36px; }
+.ixChip:hover{ background:var(--yelL); } .ixChip.sel{ outline:3px solid var(--pink); background:var(--pinkL); }
+.ixChip svg{ display:block; }
+.ixGhost{ position:fixed; z-index:50; pointer-events:none; opacity:.9; transform:rotate(-3deg); box-shadow:6px 6px 0 rgba(36,27,58,.25); }
+.ixPool{ display:flex; flex-wrap:wrap; gap:7px; padding:8px; border:2.5px dashed rgba(36,27,58,.35); border-radius:14px; background:var(--cream); min-height:52px; align-items:center; }
+.ixPh{ color:var(--ink-soft); font-size:13px; font-weight:600; }
+.ixMatch{ display:grid; grid-template-columns:repeat(var(--mc,1),1fr); gap:6px 10px; }
+.ixRow{ display:flex; align-items:center; gap:8px; }
+.ixA{ flex:1; font-size:16px; font-weight:700; background:var(--yelL); border:2px solid var(--ink); border-radius:12px; padding:5px 10px; min-height:40px; display:flex; align-items:center; justify-content:center; text-align:center; }
+.ixA svg{ max-height:110px; width:auto; }
+.ixSlot{ min-width:110px; min-height:44px; border:2.5px dashed var(--pink); border-radius:12px; display:flex; align-items:center; justify-content:center; padding:2px; background:#fff; }
+.ixSlot.ok{ border-style:solid; border-color:var(--good); background:var(--good-bg); }
+.ixBuckets{ display:grid; grid-template-columns:repeat(var(--bc,2),1fr); gap:8px; }
+.ixBucket{ border:2.5px solid var(--ink); border-radius:14px; background:#fff; min-height:110px; display:flex; flex-direction:column; }
+.ixBh{ background:var(--yellow); border-bottom:2px solid var(--ink); border-radius:11px 11px 0 0; padding:4px 8px; font-weight:800; text-align:center; font-size:15px; }
+.ixBin{ display:flex; flex-wrap:wrap; gap:6px; padding:7px; align-content:flex-start; flex:1; }
+.ixOrder{ display:flex; flex-direction:column; gap:5px; } .ixOrder.h{ flex-direction:row; flex-wrap:wrap; }
+.ixOrd{ display:flex; align-items:center; gap:6px; padding:3px 6px; border-radius:12px; background:var(--cream); }
+.ixOrder.h .ixOrd{ flex-direction:column; }
+.ixN{ font-family:'JetBrains Mono',monospace; font-weight:700; color:var(--pink-deep); min-width:18px; }
+.ixArr{ display:flex; gap:3px; } .ixArr .btn{ padding:0 7px; }
+.ixEnds{ display:flex; justify-content:space-between; font-weight:800; color:var(--pink-deep); font-size:14px; }
+.ixStage{ display:flex; flex-direction:column; gap:6px; align-items:stretch; justify-content:flex-start !important; }
+.ixSvg{ width:100%; height:auto; touch-action:none; }
+.ixPt{ cursor:grab; } .ixPt.done{ cursor:default; }
+.ixCtl{ display:flex; flex-direction:column; gap:4px; font-size:15px; font-weight:700; }
+.ixCtl label{ display:flex; gap:8px; align-items:center; } .ixCtl input[type=range]{ flex:1; accent-color:var(--pink); }
+.ixNode{ cursor:pointer; } .ixNode:hover{ fill:rgba(255,62,165,.25); } .ixCell{ cursor:pointer; } .ixCell:hover{ fill:rgba(255,198,41,.3); }
+.ixHot{ width:100%; display:flex; justify-content:center; } .ixHot svg{ max-width:100%; height:auto; max-height:340px; }
+.ixHot [data-h]{ cursor:pointer; transition:all .15s; }
+.ixHot [data-h]:hover{ opacity:.8; }
+.ixHot .ixSel{ stroke:#E01E85 !important; stroke-width:5 !important; fill:rgba(255,62,165,.28) !important; }
+.ixHot text.ixSel, .ixHot .ixSel text{ fill:#E01E85 !important; stroke:none !important; }
+.ixHot .ixOk{ stroke:#2FAE64 !important; fill:rgba(47,174,100,.25) !important; }
+.ixHot table td[data-h]{ cursor:pointer; } .ixHot td.ixSel{ background:var(--pinkL) !important; outline:3px solid var(--pink); }
+.bankfig{ max-width:100%; max-height:300px; height:auto; display:block; margin:0 auto; }
+.fipi{ display:inline-block; background:var(--teal); color:#fff; font-weight:800; font-size:12px; border-radius:999px; padding:1px 9px; border:2px solid var(--ink); }
+</style>
+</head><body>
+<div class="shell"><div class="wrap"><header><img class="avatar" src="data:image/jpeg;base64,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" alt="Sonya"><div><h1>ОГЭ по математике · Задание 9 · Линейные, неполные квадратные и квадратные уравнения · теория, тренировка, задания ФИПИ</h1><a class="handle" href="https://t.me/SonyaMath" target="_blank">@SonyaMath</a></div><div class="hdrRight"><span class="starsChip" id="stars">⭐ 0</span><button class="btn" id="menuBtn">☰ Все задания</button></div></header>
+<div class="topbar"><span class="secTag" id="secTag"></span><span class="stepNo" id="stepNo"></span><div class="bar"><div id="bar"></div></div></div>
+<div class="card" id="card"><div class="left" id="left"></div><div class="right" id="right"></div></div>
+<footer><button class="btn" id="prevBtn">← Назад</button><span class="sp"></span><button class="btn" id="skipBtn">Пропустить задание ⏭</button><button class="btn primary" id="nextBtn">Дальше →</button></footer></div>
+<aside class="draft" id="draft"><div class="draftBar"><span>✏️ Черновик</span><span class="dot on" data-c="#241B3A" style="background:#241B3A"></span><span class="dot" data-c="#FF3EA5" style="background:#FF3EA5"></span><span class="dot" data-c="#22B8A8" style="background:#22B8A8"></span><button class="btn" id="eraser" title="Ластик">🧽</button><button class="btn" id="clearPad">Очистить</button></div><canvas id="pad"></canvas></aside></div>
+<div class="menu" id="menu"><div class="menuBox"><div class="menuHead"><b>Все задания</b><button class="btn" id="menuClose">✕ Закрыть</button></div><div id="menuList"></div></div></div>
+<script>
+const ITEMS=[{"k": "th", "sec": "Теория", "title": "Задание 9: что такое корень уравнения", "html": "<p>В задании 9 надо <b>решить уравнение</b>: найти число, которое вместо x даёт верное равенство. Это число — <b>корень</b>.</p><div class=\"rule\">Проверяем x = 4 в уравнении 3x − 2 = 10:<br>3 · 4 − 2 = 12 − 2 = 10 — верно! Значит, 4 — корень.</div><p>Три вида уравнений в ОГЭ: <b>линейные</b> (7x − 7 = 19 + 5x), <b>неполные квадратные</b> (x<sup>2</sup> − 9 = 0) и <b>квадратные</b> (x<sup>2</sup> − 6x + 5 = 0).</p>", "chk": {"q": "Является ли x = 2 корнем уравнения 5x − 1 = 9?", "b": {"o": ["да", "нет"]}, "h": "Подставь 2 вместо x: 5 · 2 − 1 = ?"}}, {"k": "ix", "sec": "Тренировка", "mode": "buckets", "title": "Корень или не корень?", "text": "Подставь x = 3 в каждое уравнение. Если получилось верное равенство — 3 корень. Разложи уравнения по корзинам.", "cats": ["x = 3 — корень", "x = 3 — не корень"], "items": [{"h": "2x + 1 = 7", "c": 0}, {"h": "5 − x = 2", "c": 0}, {"h": "x<sup>2</sup> = 9", "c": 0}, {"h": "3(x − 1) = 6", "c": 0}, {"h": "4x = 7", "c": 1}, {"h": "x + 3 = 0", "c": 1}, {"h": "x<sup>2</sup> − 2x = 0", "c": 1}], "h": "Подставляй по очереди: например, 2 · 3 + 1 = 7 — верно. А 4 · 3 = 12, а не 7.", "ok": "Корень — это то число, при котором левая часть равна правой.", "menu": "Корень или нет"}, {"k": "th", "sec": "Теория", "title": "Линейное уравнение: метод «сортировки»", "html": "<div class=\"rule\">1) <b>Иксы — налево, числа — направо.</b><br>2) Переносим через «=» — <b>знак меняется</b> на противоположный.<br>3) Считаем слева и справа.<br>4) Делим на число перед x.</div><p>7x − 7 = 19 + 5x<br>7x − 5x = 19 + 7<br>2x = 26<br>x = 26 : 2 = 13</p>", "chk": {"q": "В уравнении 4x + 3 = x + 9 переносим x налево. Что получится слева?", "b": {"o": ["4x − x", "4x + x", "4x", "x − 4x"]}, "h": "Слагаемое +x переходит через «=» и меняет знак."}, "side": "<svg class=\"gfig\" viewBox=\"0 0 400 256\" style=\"max-height:250px\"><defs><marker id=\"ar9\" markerWidth=\"10\" markerHeight=\"10\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L6,3 L0,6 z\" fill=\"#E01E85\"/></marker></defs><rect x=\"10\" y=\"62\" width=\"170\" height=\"126\" rx=\"16\" fill=\"#FFE3F2\" stroke=\"#241B3A\" stroke-width=\"2.5\"/><rect x=\"220\" y=\"62\" width=\"170\" height=\"126\" rx=\"16\" fill=\"#FFF6C2\" stroke=\"#241B3A\" stroke-width=\"2.5\"/><text x=\"95\" y=\"86\" font-size=\"14\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#E01E85\">ИКСЫ</text><text x=\"305\" y=\"86\" font-size=\"14\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#9A6B00\">ЧИСЛА</text><text x=\"200\" y=\"138\" font-size=\"40\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#241B3A\">=</text><text x=\"95\" y=\"128\" font-size=\"26\" font-weight=\"800\" text-anchor=\"middle\" font-style=\"italic\">7x</text><text x=\"95\" y=\"168\" font-size=\"26\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#E01E85\" font-style=\"italic\">−5x</text><text x=\"305\" y=\"128\" font-size=\"26\" font-weight=\"800\" text-anchor=\"middle\">19</text><text x=\"305\" y=\"168\" font-size=\"26\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#E01E85\">+7</text><path d=\"M110 58 C 160 14, 240 14, 292 56\" fill=\"none\" stroke=\"#E01E85\" stroke-width=\"2.5\" stroke-dasharray=\"6 5\" marker-end=\"url(#ar9)\"/><path d=\"M292 192 C 240 236, 160 236, 110 194\" fill=\"none\" stroke=\"#E01E85\" stroke-width=\"2.5\" stroke-dasharray=\"6 5\" marker-end=\"url(#ar9)\"/><text x=\"200\" y=\"16\" font-size=\"14\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#E01E85\">−7 переходит направо: +7</text><text x=\"200\" y=\"250\" font-size=\"14\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#E01E85\">+5x переходит налево: −5x</text></svg>"}, {"k": "ix", "sec": "Тренировка", "mode": "buckets", "title": "Отсортируй слагаемые", "text": "Уравнение 4x + 9 = 2x − 5. Разложи карточки: иксы — в левую часть, числа — в правую, <b>с правильным знаком</b>. Карточки с неверным знаком — в третью корзину.", "cats": ["Левая часть (иксы)", "Правая часть (числа)", "Знак неверный ✗"], "items": [{"h": "4x", "c": 0}, {"h": "−2x", "c": 0}, {"h": "−5", "c": 1}, {"h": "−9", "c": 1}, {"h": "+2x", "c": 2}, {"h": "+9", "c": 2}], "h": "Кто остаётся на своём месте — знак не меняет. Кто переходит через «=» — меняет знак: 2x справа станет −2x слева, +9 слева станет −9 справа.", "ok": "Получилось 4x − 2x = −5 − 9, то есть 2x = −14, x = −7.", "menu": "Сортировка слагаемых"}, {"k": "ix", "sec": "Тренировка", "mode": "stage", "title": "Весы: найди, сколько весит x", "text": "На левой чаше три коробки по x кг и две гирьки по 1 кг, на правой — гиря 14 кг. Это уравнение 3x + 2 = 14. Двигай ползунок, пока весы не уравновесятся.", "params": [{"id": "x", "lab": "x", "min": 0, "max": 8, "step": 1, "v": 1}], "view": {"x0": 0, "x1": 10, "y0": 0, "y1": 6.4, "W": 420, "H": 280, "grid": 0, "axes": false, "one": true, "pad": 14}, "draw": "(P,Q,V)=>{ const Lw=3*P.x+2, Rw=14, a=Math.max(-0.28,Math.min(0.28,(Lw-Rw)*0.025)), cx=5, cy=5.3, r=3.6;\n    const lx=cx-r*Math.cos(a), ly=cy-r*Math.sin(a), rx=cx+r*Math.cos(a), ry=cy+r*Math.sin(a);\n    const R=(x,y,w,h,f,lab,fs)=>`<rect x=\"${V.X(x)}\" y=\"${V.Y(y+h)}\" width=\"${w*V.sx}\" height=\"${h*V.sx}\" rx=\"4\" fill=\"${f}\" stroke=\"#241B3A\" stroke-width=\"2\"/><text x=\"${V.X(x+w/2)}\" y=\"${V.Y(y+h/2)+fs*0.36}\" font-size=\"${fs}\" font-weight=\"800\" text-anchor=\"middle\" font-style=\"${lab==='x'?'italic':'normal'}\" fill=\"#241B3A\">${lab}</text>`;\n    const pan=(x,y)=>V.line(x,y,x-1.25,y-1.9,'#7A6E8C',1.6)+V.line(x,y,x+1.25,y-1.9,'#7A6E8C',1.6)+V.line(x-1.5,y-1.9,x+1.5,y-1.9,'#241B3A',5);\n    let s=V.poly([[4.3,0.2],[5.7,0.2],[5,cy]],'#FFE3F2')+V.line(lx,ly,rx,ry,'#241B3A',6)+pan(lx,ly)+pan(rx,ry)+V.dot(cx,cy,'#E01E85',7);\n    const by=ly-1.9;\n    for(let k=0;k<3;k++) s+=R(lx-1.45+k*0.62,by,0.56,0.62,'#FFE3F2','x',17);\n    for(let k=0;k<2;k++) s+=`<circle cx=\"${V.X(lx+0.55+k*0.48)}\" cy=\"${V.Y(by+0.22)}\" r=\"${0.22*V.sx}\" fill=\"#FFF6C2\" stroke=\"#241B3A\" stroke-width=\"2\"/><text x=\"${V.X(lx+0.55+k*0.48)}\" y=\"${V.Y(by+0.22)+4}\" font-size=\"11\" font-weight=\"800\" text-anchor=\"middle\">1</text>`;\n    s+=R(rx-0.8,ry-1.9,1.6,0.9,'#D9F5F1','14 кг',17);\n    return s; }", "info": "(P)=>{ const Lw=3*P.x+2; return `Слева: 3 · ${P.x} + 2 = <b>${Lw}</b> кг, справа: <b>14</b> кг. `+(Lw===14?'Равновесие! Значит, x = 4.':Lw>14?'Левая чаша тяжелее — x слишком большой.':'Правая чаша тяжелее — x слишком маленький.'); }", "goal": "(P)=>P.x===4", "sol": {"P": {"x": 4}}, "h": "Убери с обеих чаш по 2 кг: 3x = 12. Сколько весит одна коробка?", "ok": "3x + 2 = 14, 3x = 12, x = 4. Уравнение — это весы: с обеими частями делаем одно и то же.", "menu": "Весы"}, {"k": "th", "sec": "Теория", "title": "Если есть скобки — сначала раскрыть", "html": "<div class=\"rule\">Число перед скобкой умножаем на <b>каждое</b> слагаемое в скобке:<br>2(x − 8) = 2x − 16<br>Минус перед скобкой меняет <b>все</b> знаки в скобке:<br>−2(x − 8) = −2x + 16</div><p>Потом — как обычно: иксы налево, числа направо.</p><p>3(x + 2) = x + 10<br>3x + 6 = x + 10<br>3x − x = 10 − 6<br>2x = 4, x = 2</p>", "chk": {"q": "Раскрой скобки: −3(x − 4)", "b": {"o": ["−3x + 12", "−3x − 12", "−3x − 4", "3x − 12"]}, "h": "−3 · x = −3x, −3 · (−4) = +12. Минус на минус — плюс."}}, {"k": "ix", "sec": "Тренировка", "mode": "match", "title": "Раскрой скобки", "text": "Перетащи к каждому выражению результат раскрытия скобок. Одна карточка лишняя.", "pairs": [{"a": "2(x + 5)", "b": "2x + 10"}, {"a": "−3(x − 4)", "b": "−3x + 12"}, {"a": "−(x + 7)", "b": "−x − 7"}, {"a": "5(2 − x)", "b": "10 − 5x"}], "extra": ["−3x − 12"], "cols": 2, "h": "Умножай число перед скобкой на каждое слагаемое внутри, следи за знаками.", "ok": "Минус перед скобкой меняет знак у каждого слагаемого.", "menu": "Раскрой скобки"}, {"k": "ix", "sec": "Тренировка", "mode": "order", "title": "Шаги решения по порядку", "text": "Расставь шаги решения уравнения 3(x + 2) − 5 = x + 9 в правильном порядке.", "items": ["Раскрываем скобки: 3x + 6 − 5 = x + 9", "Иксы налево, числа направо: 3x − x = 9 − 6 + 5", "Считаем слева и справа: 2x = 8", "Делим на 2: x = 4", "Проверка: 3 · 6 − 5 = 13 и 4 + 9 = 13 ✓"], "from": "первый шаг ↓", "h": "Сначала избавляемся от скобок, потом сортируем, потом считаем и делим. Проверка — в самом конце.", "ok": "Это и есть весь алгоритм задания 9 для линейных уравнений.", "menu": "Порядок шагов"}, {"k": "th", "sec": "Теория", "title": "Последний шаг: деление", "html": "<p>Получили ax = b. Делим правую часть на число перед x: x = <span class=\"fr\"><span>b</span><span>a</span></span>.</p><div class=\"rule\">−10x = 3 → x = <span class=\"fr\"><span>3</span><span>−10</span></span> = −0,3<br>4x = −10 → x = <span class=\"fr\"><span>−10</span><span>4</span></span> = −2,5<br>Минус на плюс — минус, минус на минус — плюс.</div><p>В бланк ОГЭ пишем <b>десятичную дробь</b>: −0,3, а не <span class=\"fr\"><span>−3</span><span>10</span></span>.</p>", "chk": {"q": "5x = −4. Найди x.", "b": {"n": -0.8, "disp": "−0,8", "h": "Раздели −4 на 5. Ответ отрицательный."}}}, {"k": "th", "sec": "Теория", "title": "Неполные квадратные уравнения", "html": "<p>Есть x<sup>2</sup>, но не хватает одного слагаемого. Два вида:</p><div style=\"display:grid;grid-template-columns:1fr 1fr;gap:4px 6px;font-size:14.5px;text-align:center;margin:4px 0\"><div style=\"grid-column:1/3;background:var(--yelL);border:2px solid var(--ink);border-radius:12px;padding:4px;font-weight:800\">Неполное квадратное уравнение</div><div style=\"font-weight:800;color:var(--pink-deep);line-height:1\">↓</div><div style=\"font-weight:800;color:var(--pink-deep);line-height:1\">↓</div><div style=\"border:2px solid var(--ink);border-radius:12px;padding:5px 4px;background:#fff;font-weight:600;line-height:1.35\">x<sup>2</sup> = c (нет слагаемого с x)<br>x<sup>2</sup> − 9 = 0<br>x<sup>2</sup> = 9<br>x = 3 или x = −3</div><div style=\"border:2px solid var(--ink);border-radius:12px;padding:5px 4px;background:#fff;font-weight:600;line-height:1.35\">ax<sup>2</sup> + bx = 0 (нет числа)<br>x<sup>2</sup> − 4x = 0<br>x(x − 4) = 0<br>x = 0 или x = 4</div></div><div class=\"rule\">Произведение равно 0, когда <b>хотя бы один множитель</b> равен 0.<br>Корень из положительного числа даёт <b>два</b> ответа: + и −.</div>", "chk": {"q": "Корни уравнения x<sup>2</sup> − 16 = 0", "b": {"o": ["4 и −4", "только 4", "16 и −16", "нет корней"]}, "h": "x<sup>2</sup> = 16. Какие числа в квадрате дают 16?"}}, {"k": "ix", "sec": "Тренировка", "mode": "stage", "title": "Ползунок: сколько корней у x² = c", "text": "Синяя прямая y = c, розовая парабола y = x<sup>2</sup>. Точки пересечения — корни уравнения x<sup>2</sup> = c. Двигай ползунок и сделай так, чтобы корнями были 3 и −3.", "params": [{"id": "c", "lab": "c", "min": -4, "max": 9, "step": 1, "v": -2}], "view": {"x0": -5, "x1": 5, "y0": -4, "y1": 10, "W": 420, "H": 280, "grid": 1, "axes": true, "lab": 2}, "draw": "(P,Q,V)=>{ let s=V.fn(x=>x*x,null,null,'#E01E85')+V.line(-5,P.c,5,P.c,'#22B8A8',3,true);\n    if(P.c>0){ const r=Math.sqrt(P.c); s+=V.dot(-r,P.c,'#FFC629',7)+V.dot(r,P.c,'#FFC629',7)+V.line(-r,P.c,-r,0,'#7A6E8C',1.5,true)+V.line(r,P.c,r,0,'#7A6E8C',1.5,true); }\n    if(P.c===0) s+=V.dot(0,0,'#FFC629',7);\n    return s; }", "info": "(P,Q,V)=>{ const c=P.c, r=Math.sqrt(Math.abs(c)), nice=Number.isInteger(r);\n    if(c>0) return `x² = ${c}: <b>два корня</b> x = ${nice?r:'√'+c} и x = −${nice?r:'√'+c}`;\n    if(c===0) return 'x² = 0: <b>один корень</b> x = 0';\n    return `x² = −${-c}: <b>нет корней</b> — квадрат не бывает отрицательным`; }", "goal": "(P)=>P.c===9", "sol": {"P": {"c": 9}}, "h": "Какое число надо возвести в квадрат, чтобы получить 3<sup>2</sup>? Поставь c = 3<sup>2</sup>.", "ok": "c &gt; 0 — два корня, c = 0 — один корень, c &lt; 0 — корней нет.", "menu": "Ползунок x² = c"}, {"k": "ix", "sec": "Тренировка", "mode": "buckets", "title": "Сколько корней?", "text": "Разложи уравнения по числу корней. Решать до конца не обязательно — подумай, что получится.", "cats": ["2 корня", "1 корень", "нет корней"], "items": [{"h": "x<sup>2</sup> = 25", "c": 0}, {"h": "x<sup>2</sup> − 7 = 0", "c": 0}, {"h": "x<sup>2</sup> = 5x", "c": 0}, {"h": "x<sup>2</sup> = 0", "c": 1}, {"h": "3x<sup>2</sup> = 0", "c": 1}, {"h": "x<sup>2</sup> = −4", "c": 2}, {"h": "x<sup>2</sup> + 9 = 0", "c": 2}], "h": "Перенеси число вправо: x<sup>2</sup> + 9 = 0 даёт x<sup>2</sup> = −9. А в x<sup>2</sup> = 5x можно вынести x за скобки.", "ok": "x<sup>2</sup> = 5x → x(x − 5) = 0 → корни 0 и 5. Не забывай корень 0!", "menu": "Сколько корней"}, {"k": "th", "sec": "Теория", "title": "Квадратное уравнение и дискриминант", "html": "<p>ax<sup>2</sup> + bx + c = 0. Сначала выписываем a, b, c <b>вместе со знаками</b>, потом считаем дискриминант:</p><div class=\"rule\">D = b<sup>2</sup> − 4ac &nbsp;&nbsp;&nbsp; x = <span class=\"fr\"><span>−b ± <span class=\"rt\"><span class=\"rs\">√</span><span class=\"ov\">D</span></span></span><span>2a</span></span></div><div style=\"display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px 6px;font-size:14.5px;text-align:center;margin:4px 0\"><div style=\"grid-column:1/4;background:var(--yelL);border:2px solid var(--ink);border-radius:12px;padding:4px;font-weight:800\">Смотрим на знак D</div><div style=\"font-weight:800;color:var(--pink-deep);line-height:1\">↓</div><div style=\"font-weight:800;color:var(--pink-deep);line-height:1\">↓</div><div style=\"font-weight:800;color:var(--pink-deep);line-height:1\">↓</div><div style=\"border:2px solid var(--ink);border-radius:12px;padding:5px 4px;background:#fff;font-weight:600;line-height:1.35\">D &gt; 0<br>два корня</div><div style=\"border:2px solid var(--ink);border-radius:12px;padding:5px 4px;background:#fff;font-weight:600;line-height:1.35\">D = 0<br>один корень<br>x = <span class=\"fr\"><span>−b</span><span>2a</span></span></div><div style=\"border:2px solid var(--ink);border-radius:12px;padding:5px 4px;background:#fff;font-weight:600;line-height:1.35\">D &lt; 0<br>корней нет</div></div>", "chk": {"q": "x<sup>2</sup> − 6x + 5 = 0. Чему равен D?", "b": {"n": 16, "h": "a = 1, b = −6, c = 5. D = (−6)<sup>2</sup> − 4 · 1 · 5."}}, "side": "<svg class=\"gfig\" viewBox=\"0 0 400 200\" style=\"max-height:210px\"><line x1=\"12\" y1=\"120\" x2=\"132\" y2=\"120\" stroke=\"#241B3A\" stroke-width=\"2\"/><polyline points=\"17.6,73.8 20.3,82.2 23.0,90.3 25.8,97.9 28.5,105.1 31.2,111.8 33.9,118.2 36.6,124.0 39.4,129.5 42.1,134.5 44.8,139.0 47.5,143.2 50.2,146.9 53.0,150.1 55.7,153.0 58.4,155.4 61.1,157.3 63.8,158.8 66.6,159.9 69.3,160.6 72.0,160.8 74.7,160.6 77.4,159.9 80.2,158.8 82.9,157.3 85.6,155.4 88.3,153.0 91.0,150.1 93.8,146.9 96.5,143.2 99.2,139.0 101.9,134.5 104.6,129.5 107.4,124.0 110.1,118.2 112.8,111.8 115.5,105.1 118.2,97.9 121.0,90.3 123.7,82.2 126.4,73.8\" fill=\"none\" stroke=\"#E01E85\" stroke-width=\"3.5\"/><circle cx=\"34.8\" cy=\"120\" r=\"5.5\" fill=\"#FFC629\" stroke=\"#241B3A\" stroke-width=\"2\"/><circle cx=\"109.2\" cy=\"120\" r=\"5.5\" fill=\"#FFC629\" stroke=\"#241B3A\" stroke-width=\"2\"/><text x=\"72\" y=\"188\" font-size=\"13.5\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#E01E85\">D > 0: 2 корня</text><line x1=\"142\" y1=\"120\" x2=\"262\" y2=\"120\" stroke=\"#241B3A\" stroke-width=\"2\"/><polyline points=\"147.6,33.0 150.3,41.4 153.0,49.5 155.8,57.1 158.5,64.3 161.2,71.0 163.9,77.4 166.6,83.2 169.4,88.7 172.1,93.7 174.8,98.2 177.5,102.4 180.2,106.1 183.0,109.3 185.7,112.2 188.4,114.6 191.1,116.5 193.8,118.0 196.6,119.1 199.3,119.8 202.0,120.0 204.7,119.8 207.4,119.1 210.2,118.0 212.9,116.5 215.6,114.6 218.3,112.2 221.0,109.3 223.8,106.1 226.5,102.4 229.2,98.2 231.9,93.7 234.6,88.7 237.4,83.2 240.1,77.4 242.8,71.0 245.5,64.3 248.2,57.1 251.0,49.5 253.7,41.4 256.4,33.0\" fill=\"none\" stroke=\"#22B8A8\" stroke-width=\"3.5\"/><circle cx=\"202\" cy=\"120\" r=\"5.5\" fill=\"#FFC629\" stroke=\"#241B3A\" stroke-width=\"2\"/><text x=\"202\" y=\"188\" font-size=\"13.5\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#22B8A8\">D = 0: 1 корень</text><line x1=\"272\" y1=\"120\" x2=\"392\" y2=\"120\" stroke=\"#241B3A\" stroke-width=\"2\"/><polyline points=\"277.6,-1.0 280.3,7.4 283.0,15.5 285.8,23.1 288.5,30.3 291.2,37.0 293.9,43.4 296.6,49.2 299.4,54.7 302.1,59.7 304.8,64.2 307.5,68.4 310.2,72.1 313.0,75.3 315.7,78.2 318.4,80.6 321.1,82.5 323.8,84.0 326.6,85.1 329.3,85.8 332.0,86.0 334.7,85.8 337.4,85.1 340.2,84.0 342.9,82.5 345.6,80.6 348.3,78.2 351.0,75.3 353.8,72.1 356.5,68.4 359.2,64.2 361.9,59.7 364.6,54.7 367.4,49.2 370.1,43.4 372.8,37.0 375.5,30.3 378.2,23.1 381.0,15.5 383.7,7.4 386.4,-1.0\" fill=\"none\" stroke=\"#8C6BFF\" stroke-width=\"3.5\"/><text x=\"332\" y=\"188\" font-size=\"13.5\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#8C6BFF\">D < 0: нет корней</text></svg>"}, {"k": "ix", "sec": "Тренировка", "mode": "hot", "title": "Найди коэффициент b", "text": "В уравнении 2x<sup>2</sup> − 3x + 1 = 0 нажми на коэффициент b — число перед x <b>вместе со знаком</b>.", "svg": "<svg viewBox=\"0 0 400 120\" style=\"max-height:140px\"><g data-h=\"a\"><rect x=\"14\" y=\"30\" width=\"54\" height=\"62\" rx=\"10\" fill=\"#FFF6C2\" stroke=\"#241B3A\" stroke-width=\"2.5\"/><text x=\"41\" y=\"73\" font-size=\"32\" font-weight=\"800\" text-anchor=\"middle\">2</text></g><text x=\"92\" y=\"73\" font-size=\"32\" font-weight=\"800\" text-anchor=\"middle\" font-style=\"italic\">x²</text><g data-h=\"b\"><rect x=\"120\" y=\"30\" width=\"72\" height=\"62\" rx=\"10\" fill=\"#FFF6C2\" stroke=\"#241B3A\" stroke-width=\"2.5\"/><text x=\"156\" y=\"73\" font-size=\"32\" font-weight=\"800\" text-anchor=\"middle\">−3</text></g><text x=\"212\" y=\"73\" font-size=\"32\" font-weight=\"800\" text-anchor=\"middle\" font-style=\"italic\">x</text><g data-h=\"c\"><rect x=\"234\" y=\"30\" width=\"72\" height=\"62\" rx=\"10\" fill=\"#FFF6C2\" stroke=\"#241B3A\" stroke-width=\"2.5\"/><text x=\"270\" y=\"73\" font-size=\"32\" font-weight=\"800\" text-anchor=\"middle\">+1</text></g><g data-h=\"z\"><rect x=\"318\" y=\"30\" width=\"72\" height=\"62\" rx=\"10\" fill=\"#FFF6C2\" stroke=\"#241B3A\" stroke-width=\"2.5\"/><text x=\"354\" y=\"73\" font-size=\"32\" font-weight=\"800\" text-anchor=\"middle\">= 0</text></g></svg>", "ans": ["b"], "h": "a стоит перед x<sup>2</sup>, b — перед x, c — число без x.", "ok": "a = 2, b = −3, c = 1. Тогда D = (−3)<sup>2</sup> − 4 · 2 · 1 = 9 − 8 = 1.", "menu": "Коэффициент b"}, {"k": "ix", "sec": "Тренировка", "mode": "stage", "title": "Парабола и дискриминант", "text": "Парабола y = x<sup>2</sup> + bx + c. Подбери b и c так, чтобы у уравнения x<sup>2</sup> + bx + c = 0 был <b>ровно один корень</b>: парабола должна коснуться оси x.", "params": [{"id": "b", "lab": "b", "min": -6, "max": 6, "step": 1, "v": -4}, {"id": "c", "lab": "c", "min": -4, "max": 9, "step": 1, "v": 1}], "view": {"x0": -6, "x1": 6, "y0": -5, "y1": 8, "W": 420, "H": 250, "grid": 1, "axes": true, "lab": 2}, "draw": "(P,Q,V)=>{ const b=P.b, c=P.c, D=b*b-4*c; let s=V.fn(x=>x*x+b*x+c,null,null,'#E01E85');\n    if(D>0){ const r=Math.sqrt(D); s+=V.dot((-b-r)/2,0,'#FFC629',7)+V.dot((-b+r)/2,0,'#FFC629',7); }\n    if(D===0) s+=V.dot(-b/2,0,'#FFC629',8);\n    return s; }", "info": "(P,Q,V)=>{ const b=P.b, c=P.c, D=b*b-4*c, col=D>0?'#E01E85':D===0?'#2FAE64':'#8C6BFF';\n    const tail=D>0?`два корня: ${V.f((-b-Math.sqrt(D))/2)} и ${V.f((-b+Math.sqrt(D))/2)}`:D===0?`один корень x = ${V.f(-b/2)}`:'корней нет';\n    return `D = b² − 4c = ${V.f(b*b)} − ${V.f(4*c)} = <b style=\"color:${col}\">${V.f(D)}</b> → ${tail}`; }", "goal": "(P)=>P.b*P.b-4*P.c===0", "sol": {"P": {"b": -4, "c": 4}}, "h": "Нужно D = b<sup>2</sup> − 4c = 0. При b = −4 получается 16 − 4c = 0. Каким должно быть c?", "ok": "D = 0 — вершина параболы лежит на оси x, корень один.", "menu": "Парабола и D"}, {"k": "ix", "sec": "Тренировка", "mode": "match", "title": "Уравнение и его корни", "text": "Перетащи корни к уравнению. Посчитай D или подставь числа. Одна карточка лишняя.", "pairs": [{"a": "x<sup>2</sup> − 5x + 6 = 0", "b": "2 и 3"}, {"a": "x<sup>2</sup> − 2x + 1 = 0", "b": "только 1"}, {"a": "x<sup>2</sup> + x − 6 = 0", "b": "−3 и 2"}, {"a": "x<sup>2</sup> + x + 5 = 0", "b": "нет корней"}], "extra": ["−2 и 3"], "cols": 1, "h": "Подставь числа в уравнение: например, 2<sup>2</sup> − 5 · 2 + 6 = 0 — верно. Для последнего посчитай D = 1 − 20.", "ok": "Подстановка — быстрый способ проверить корни.", "menu": "Уравнение ↔ корни"}, {"k": "th", "sec": "Теория", "title": "Больший или меньший корень?", "html": "<p>Если корней два, в условии сказано, какой записать: <b>больший</b> или <b>меньший</b>. Читай условие до конца!</p><div class=\"rule\">Корни −3 и 2: меньший −3, больший 2.<br>Корни −1 и −0,8: меньший −1, больший −0,8.<br>Корни 0 и 5: меньший 0.</div><p>Из двух отрицательных больше то, которое <b>ближе к нулю</b>.</p>", "chk": {"q": "Корни уравнения: −4 и −1,5. Запиши больший.", "b": {"n": -1.5, "disp": "−1,5", "h": "На числовой прямой −1,5 правее, чем −4."}}}, {"k": "tower", "sec": "Проверь себя", "title": "Башня: проверь себя", "qs": [{"q": "Корень уравнения 5x = −2", "b": {"n": -0.4, "disp": "−0,4"}}, {"q": "Корень уравнения 3x − 4 = x + 6", "b": {"n": 5}}, {"q": "−(x − 2) после раскрытия скобок", "b": {"o": ["−x + 2", "−x − 2", "x − 2", "x + 2"]}}, {"q": "x<sup>2</sup> = 49. Больший корень", "b": {"n": 7}}, {"q": "x<sup>2</sup> + 3x = 0. Меньший корень", "b": {"n": -3, "disp": "−3"}}, {"q": "Дискриминант уравнения x<sup>2</sup> − 4x − 5 = 0", "b": {"n": 36}}, {"q": "Сколько корней у уравнения x<sup>2</sup> + 2x + 5 = 0?", "b": {"o": ["нет корней", "1", "2"]}}], "intro": "За верный ответ — этаж вверх, за ошибку — вниз."}, {"k": "err", "sec": "Проверь себя", "menu": "Найди ошибку", "title": "Найди ошибку", "cond": "Решите уравнение 3(x − 5) = x + 3.", "lines": ["3x − 5 = x + 3", "3x − x = 3 + 5", "2x = 8", "x = 4"], "bad": 0, "why": "Тройку умножаем на оба слагаемых: 3(x − 5) = 3x − 15. Тогда 2x = 18, x = 9.", "h": "Посмотри, как раскрыли скобки: на что умножили 3?", "fix": {"b": {"o": ["9", "4", "8", "−4"]}}}, {"k": "err", "sec": "Проверь себя", "menu": "Найди ошибку 2", "title": "Найди ошибку", "cond": "Решите уравнение x<sup>2</sup> − 6x + 8 = 0. В ответ запишите больший корень.", "lines": ["a = 1, b = −6, c = 8", "D = 36 − 32 = 4", "x = <span class=\"fr\"><span>−6 ± 2</span><span>2</span></span>, корни −2 и −4", "Больший корень: −2"], "bad": 2, "why": "В формуле стоит −b, а b = −6, значит −b = 6. x = <span class=\"fr\"><span>6 ± 2</span><span>2</span></span>: корни 2 и 4, больший 4.", "h": "Проверь формулу корней: что стоит в числителе перед ±?", "fix": {"b": {"o": ["4", "−2", "2", "−4"]}}}, {"k": "th", "sec": "Задания ФИПИ", "title": "Настоящие задания ФИПИ", "html": "<p><span class=\"fipi\">Задание 9</span> Дальше — <b>все</b> прототипы задания 9 из открытого банка ФИПИ: сначала линейные, потом неполные квадратные, потом квадратные.</p><div class=\"rule\">Линейное: скобки → сортировка → посчитать → разделить.<br>Неполное: x<sup>2</sup> = c или вынести x.<br>Полное: a, b, c → D → корни.</div><p>Ответ — одно число. Если корней два, смотри: больший или меньший.</p>"}, {"k": "task", "sec": "Задания ФИПИ", "no": "Задание 9.1 (ФИПИ)", "cond": "Найдите корень уравнения x + 3 = −9x.", "parts": [{"e": "", "L": [{"t": "Иксы налево, числа направо: x □ = −3", "b": [{"o": ["+9x", "−9x", "+3"]}], "h": "−9x переходит через «=» и меняет знак."}, {"t": "Считаем слева: □x = −3", "b": [{"n": 10}]}, {"t": "x = <span class=\"fr\"><span>−3</span><span>10</span></span> = □", "b": [{"n": -0.3, "disp": "−0,3", "h": "Раздели −3 на 10."}]}]}], "short": "x + 3 = −9x"}, {"k": "task", "sec": "Задания ФИПИ", "no": "Задание 9.3 (ФИПИ)", "cond": "Решите уравнение 7x − 7 = 19 + 5x.", "parts": [{"e": "", "L": [{"t": "Иксы налево, числа направо: 7x □ = 19 + 7", "b": [{"o": ["−5x", "+5x"]}], "h": "+5x переходит через «=»."}, {"t": "Считаем: □x = □", "b": [{"n": 2}, {"n": 26}]}, {"t": "x = □", "b": [{"n": 13}]}]}], "short": "7x − 7 = 19 + 5x"}, {"k": "task", "sec": "Задания ФИПИ", "no": "Задание 9.2 (ФИПИ)", "cond": "Найдите корень уравнения −4 + 7x = 8x + 1.", "parts": [{"e": "", "L": [{"t": "Иксы налево, числа направо: 7x − 8x = 1 □", "b": [{"o": ["+4", "−4"]}], "h": "−4 переходит через «=» и меняет знак."}, {"t": "Считаем: □x = □", "b": [{"n": -1, "disp": "−1"}, {"n": 5}], "h": "7x − 8x = −x, а 1 + 4 = 5."}, {"t": "x = <span class=\"fr\"><span>5</span><span>−1</span></span> = □", "b": [{"n": -5, "disp": "−5"}]}]}], "short": "−4 + 7x = 8x + 1"}, {"k": "task", "sec": "Задания ФИПИ", "no": "Задание 9.4 (ФИПИ)", "cond": "Найдите корень уравнения 10(x + 2) = −7.", "parts": [{"e": "", "L": [{"t": "Раскрываем скобки: 10x + □ = −7", "b": [{"n": 20}]}, {"t": "Число направо: 10x = −7 □", "b": [{"o": ["−20", "+20"]}]}, {"t": "10x = □", "b": [{"n": -27, "disp": "−27"}]}, {"t": "x = □", "b": [{"n": -2.7, "disp": "−2,7", "h": "Раздели −27 на 10."}]}]}], "short": "10(x + 2) = −7"}, {"k": "task", "sec": "Задания ФИПИ", "no": "Задание 9.6 (ФИПИ)", "cond": "Решите уравнение 2(x − 8) = x + 8.", "parts": [{"e": "", "L": [{"t": "Раскрываем скобки: 2x − □ = x + 8", "b": [{"n": 16}], "h": "2 · 8 = 16."}, {"t": "Сортируем: 2x − x = 8 + 16, значит x = □", "b": [{"n": 24}]}]}], "short": "2(x − 8) = x + 8"}, {"k": "task", "sec": "Задания ФИПИ", "no": "Задание 9.5 (ФИПИ)", "cond": "Решите уравнение 2(x − 6) − x = 6.", "parts": [{"e": "", "L": [{"t": "Раскрываем скобки: 2x − □ − x = 6", "b": [{"n": 12}]}, {"t": "Считаем слева: x − 12 = 6, значит x = □", "b": [{"n": 18}], "h": "Перенеси −12 вправо, знак поменяется."}]}], "short": "2(x − 6) − x = 6"}, {"k": "task", "sec": "Задания ФИПИ", "no": "Задание 9.7 (ФИПИ, демоверсия)", "cond": "Решите уравнение 3(x + 8) − 2(x − 8) = 8.", "parts": [{"e": "", "L": [{"t": "Раскрываем первую скобку: 3x + □", "b": [{"n": 24}]}, {"t": "Раскрываем вторую: −2(x − 8) = −2x □", "b": [{"o": ["+16", "−16"]}], "h": "Минус на минус — плюс: −2 · (−8) = +16."}, {"t": "Слева: 3x + 24 − 2x + 16 = x + □", "b": [{"n": 40}]}, {"t": "x + 40 = 8, x = □", "b": [{"n": -32, "disp": "−32"}]}]}], "short": "3(x + 8) − 2(x − 8) = 8"}, {"k": "task", "sec": "Задания ФИПИ", "no": "Задание 9.8 (ФИПИ)", "cond": "Решите уравнение x<sup>2</sup> − 9 = 0. Если уравнение имеет более одного корня, в ответ запишите меньший из корней.", "parts": [{"e": "", "L": [{"t": "Переносим число: x<sup>2</sup> = □", "b": [{"n": 9}]}, {"t": "Корни: x = 3 и x = □", "b": [{"n": -3, "disp": "−3"}]}, {"t": "Меньший корень: □", "b": [{"n": -3, "disp": "−3"}]}]}], "short": "x² − 9 = 0"}, {"k": "task", "sec": "Задания ФИПИ", "no": "Задание 9.9 (ФИПИ)", "cond": "Решите уравнение x<sup>2</sup> − 4 = 0. Если уравнение имеет более одного корня, в ответ запишите больший из корней.", "parts": [{"e": "", "L": [{"t": "Переносим число: x<sup>2</sup> = □", "b": [{"n": 4}]}, {"t": "Корни: x = −2 и x = □", "b": [{"n": 2}]}, {"t": "Больший корень: □", "b": [{"n": 2}]}]}], "short": "x² − 4 = 0"}, {"k": "task", "sec": "Задания ФИПИ", "no": "Задание 9.10 (ФИПИ)", "cond": "Решите уравнение x<sup>2</sup> = 5x. Если уравнение имеет более одного корня, в ответ запишите меньший из корней.", "parts": [{"e": "", "L": [{"t": "Всё налево: x<sup>2</sup> − □x = 0", "b": [{"n": 5}]}, {"t": "Выносим x за скобки: x(x − □) = 0", "b": [{"n": 5}]}, {"t": "Корни: x = 0 и x = □", "b": [{"n": 5}], "h": "Второй множитель равен нулю: x − 5 = 0."}, {"t": "Меньший корень: □", "b": [{"n": 0}], "h": "Обе части нельзя делить на x — потеряется корень 0!"}]}], "short": "x² = 5x"}, {"k": "task", "sec": "Задания ФИПИ", "no": "Задание 9.11 (ФИПИ)", "cond": "Решите уравнение x<sup>2</sup> − 6x + 5 = 0. Если уравнение имеет более одного корня, в ответ запишите меньший из корней.", "parts": [{"e": "", "L": [{"t": "Коэффициенты: a = □, b = □, c = □", "b": [{"n": 1}, {"n": -6, "disp": "−6"}, {"n": 5}]}, {"t": "D = (−6)<sup>2</sup> − 4 · 1 · 5 = □", "b": [{"n": 16}]}, {"t": "x = <span class=\"fr\"><span>6 ± 4</span><span>2</span></span>: корни □ и □", "b": [{"n": 1}, {"n": 5}], "h": "<span class=\"fr\"><span>6 − 4</span><span>2</span></span> и <span class=\"fr\"><span>6 + 4</span><span>2</span></span>."}, {"t": "Меньший корень: □", "b": [{"n": 1}]}]}], "short": "x² − 6x + 5 = 0"}, {"k": "task", "sec": "Задания ФИПИ", "no": "Задание 9.12 (ФИПИ)", "cond": "Решите уравнение x<sup>2</sup> − 8x + 12 = 0. Если уравнение имеет более одного корня, в ответ запишите больший из корней.", "parts": [{"e": "", "L": [{"t": "D = b<sup>2</sup> − 4ac = 64 − 48 = □", "b": [{"n": 16}]}, {"t": "<span class=\"rt\"><span class=\"rs\">√</span><span class=\"ov\">D</span></span> = □", "b": [{"n": 4}]}, {"t": "x = <span class=\"fr\"><span>8 ± 4</span><span>2</span></span>: корни □ и □", "b": [{"n": 2}, {"n": 6}]}, {"t": "Больший корень: □", "b": [{"n": 6}]}]}], "short": "x² − 8x + 12 = 0"}, {"k": "task", "sec": "Задания ФИПИ", "no": "Задание 9.13 (ФИПИ)", "cond": "Решите уравнение 2x<sup>2</sup> − 3x + 1 = 0. Если уравнение имеет более одного корня, в ответ запишите меньший из корней.", "parts": [{"e": "", "L": [{"t": "Коэффициенты: a = □, b = □, c = □", "b": [{"n": 2}, {"n": -3, "disp": "−3"}, {"n": 1}]}, {"t": "D = 9 − 8 = □", "b": [{"n": 1}]}, {"t": "x = <span class=\"fr\"><span>3 ± 1</span><span>4</span></span>: корни □ и □", "b": [{"n": 0.5, "disp": "0,5"}, {"n": 1}], "h": "В знаменателе 2a = 4."}, {"t": "Меньший корень: □", "b": [{"n": 0.5, "disp": "0,5"}]}]}], "short": "2x² − 3x + 1 = 0"}, {"k": "task", "sec": "Задания ФИПИ", "no": "Задание 9.14 (ФИПИ)", "cond": "Решите уравнение 5x<sup>2</sup> + 9x + 4 = 0. Если уравнение имеет более одного корня, в ответ запишите больший из корней.", "parts": [{"e": "", "L": [{"t": "D = 9<sup>2</sup> − 4 · 5 · 4 = □", "b": [{"n": 1}]}, {"t": "x = <span class=\"fr\"><span>−9 ± 1</span><span>10</span></span>: корни □ и □", "b": [{"n": -1, "disp": "−1"}, {"n": -0.8, "disp": "−0,8"}], "h": "<span class=\"fr\"><span>−9 − 1</span><span>10</span></span> и <span class=\"fr\"><span>−9 + 1</span><span>10</span></span>."}, {"t": "Больший корень: □", "b": [{"n": -0.8, "disp": "−0,8"}], "h": "Из двух отрицательных больше то, что ближе к нулю."}]}], "short": "5x² + 9x + 4 = 0"}, {"k": "end", "sec": "Финиш", "title": "Задание 9 пройдено!"}];
+/* ===== движок урока ===== */
+const $=id=>document.getElementById(id);
+function hash(s){ let h=2166136261; for(const c of String(s)){ h^=c.charCodeAt(0); h=Math.imul(h,16777619); } return h>>>0; }
+function shuffle(arr,seed){ const a=arr.slice(); let x=hash(seed)||1; const rnd=()=>{ x^=x<<13; x>>>=0; x^=x>>>17; x^=x<<5; x>>>=0; return x/4294967296; };
+  for(let i=a.length-1;i>0;i--){ const j=Math.floor(rnd()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function gcd(a,b){ a=Math.abs(a); b=Math.abs(b); while(b){ [a,b]=[b,a%b]; } return a; }
+/* разметка: {p/q} — дробь горизонтальной чертой, {w p/q} — смешанное число */
+function M(s){ if(s==null) return ''; s=String(s);
+  s=s.replace(/\{(\d+) ([^{}\/]+)\/([^{}]+)\}/g,(m,w,p,q)=>`<span class="mxn">${w}<span class="fr"><span>${p}</span><span>${q}</span></span></span>`);
+  return s.replace(/\{([^{}\/]+)\/([^{}]+)\}/g,(m,p,q)=>`<span class="fr"><span>${p}</span><span>${q}</span></span>`); }
+function fT(p,q){ if(q===1) return String(p); const w=Math.floor(p/q), r=p%q; return w&&r?`{${w} ${r}/${q}}`:(r?`{${p}/${q}}`:String(w)); }
+function fI(p,q){ return q===1?String(p):`{${p}/${q}}`; }
+function num(v){ v=String(v||'').trim().replace(/\s+/g,'').replace(',','.').replace('−','-'); if(!/^-?\d+(\.\d+)?$/.test(v)) return NaN; return Number(v); }
+
+const TASKY=new Set(['ix','task','tower','err','digits','odd']);
+let idx=0; const ST={}; let stars=0;
+function stOf(i){ return ST[i]||(ST[i]={k:0,bi:0,vals:{},errs:0,he:0,done:false,skipped:false}); }
+
+/* ---------- общее: поле ответа ---------- */
+function fmtB(b){ if(b.disp) return b.disp; if(b.o) return b.o[0]; if(b.fr) return fI(b.fr[0],b.fr[1]); if(b.mx) return `{${b.mx[0]} ${b.mx[1]}/${b.mx[2]}}`; return String(b.n); }
+function inputHTML(b,seed){
+  if(b.o){ const order=b.ord?b.ord:shuffle(b.o.map((o,i)=>i),seed);
+    return `<div class="say">${M(b.q||'Выбери верный вариант:')}</div><div class="chips">${order.map(i=>`<button class="chip" type="button" data-i="${i}">${M(b.o[i])}</button>`).join('')}</div>`; }
+  if(b.mx) return `<div class="say">${M(b.q||'Впиши смешанное число: слева целая часть, справа дробная часть (сократи её).')}</div><div class="inRow"><input class="inp sm" id="an0" autocomplete="off"><span class="frIn"><input class="inp" id="an1" autocomplete="off"><span class="frBar"></span><input class="inp" id="an2" autocomplete="off"></span><button class="btn primary" id="chk" type="button">Проверить</button></div>`;
+  if(b.fr) return `<div class="say">${M(b.q||'Впиши дробь: сверху числитель, снизу знаменатель.')}</div><div class="inRow"><span class="frIn"><input class="inp" id="an1" autocomplete="off"><span class="frBar"></span><input class="inp" id="an2" autocomplete="off"></span><button class="btn primary" id="chk" type="button">Проверить</button></div>`;
+  return `<div class="say">${M(b.q||'Впиши число в пустую клетку:')}</div><div class="inRow"><input class="inp" id="an1" autocomplete="off"><button class="btn primary" id="chk" type="button">Проверить</button></div>`;
+}
+function readAns(b,chipI){
+  if(b.o) return {i:chipI};
+  if(b.mx) return {w:$('an0').value.trim()===''?0:num($('an0').value), p:num($('an1').value), q:num($('an2').value)};
+  if(b.fr) return {p:num($('an1').value), q:num($('an2').value)};
+  return {n:num($('an1').value)};
+}
+/* 'ok' | 'no' | строка-подсказка (верно по величине, но не в той форме) */
+function judge(b,a){
+  if(b.o) return a.i===0?'ok':'no';
+  if(b.mx){ const [W,P,Q]=b.mx; if([a.w,a.p,a.q].some(isNaN)||!a.q) return 'empty';
+    const v=a.w*a.q+a.p; if(v*Q!==(W*Q+P)*a.q) return 'no';
+    if(a.w===W&&a.p===P&&a.q===Q) return 'ok';
+    if(a.p>=a.q) return 'Значение верное, но выдели целую часть до конца.';
+    return 'Значение верное, но дробную часть надо сократить.'; }
+  if(b.fr){ const [P,Q]=b.fr; if(isNaN(a.p)||isNaN(a.q)||!a.q) return 'empty';
+    if(a.p*Q!==P*a.q) return 'no';
+    if(a.p===P&&a.q===Q) return 'ok';
+    if(b.eq) return 'ok';
+    if(gcd(a.p,a.q)>1&&gcd(P,Q)===1) return 'Значение верное, но дробь можно сократить. Сократи до конца.';
+    return `Значение верное, но здесь нужен знаменатель ${Q}.`; }
+  if(isNaN(a.n)) return 'empty';
+  return (a.n===b.n||(b.alt&&b.alt.includes(a.n)))?'ok':'no';
+}
+function genHint(b){ if(b.o) return 'Подумай ещё раз и сравни варианты.'; if(b.fr||b.mx) return 'Проверь числитель и знаменатель. Посчитай в черновике справа.'; return 'Пересчитай ещё раз, можно в черновике справа.'; }
+/* вешает обработчики на панель; onRes(res) */
+function wirePanel(P,b,onRes){
+  const go=i=>{ const a=readAns(b,i), r=judge(b,a); if(r==='empty'){ const e=P.querySelector('.inp'); if(e){ e.classList.remove('no'); void e.offsetWidth; e.classList.add('no'); } return; } onRes(r,i); };
+  P.querySelectorAll('.chip').forEach(c=>c.onclick=()=>go(+c.dataset.i));
+  const ch=P.querySelector('#chk'); if(ch) ch.onclick=()=>go();
+  P.querySelectorAll('.inp').forEach((e,k,all)=>e.onkeydown=ev=>{ if(ev.key==='Enter'){ ev.preventDefault(); go(); } });
+  const f=P.querySelector('.inp'); if(f) setTimeout(()=>f.focus({preventScroll:true}),30);
+}
+function badFx(P,i){ if(i!=null){ const c=P.querySelector(`.chip[data-i="${i}"]`); if(c){ c.classList.remove('no'); void c.offsetWidth; c.classList.add('no'); } }
+  else P.querySelectorAll('.inp').forEach(e=>{ e.classList.remove('no'); void e.offsetWidth; e.classList.add('no'); }); }
+
+/* ---------- отрисовка ---------- */
+function render(){ const it=ITEMS[idx], st=stOf(idx), L=$('left'), R=$('right');
+  $('secTag').textContent=it.sec||''; $('stepNo').textContent=`${idx+1} / ${ITEMS.length}`;
+  $('bar').style.width=(100*idx/(ITEMS.length-1))+'%';
+  L.innerHTML=''; R.innerHTML=''; L.scrollTop=0;
+  ({ix:renderIx,th:renderTh,task:renderTask,tower:renderTower,err:renderErr,digits:renderDigits,odd:renderOdd,end:renderEnd})[it.k](it,st,L,R);
+  footer(); }
+function footer(){ const it=ITEMS[idx], st=stOf(idx);
+  $('prevBtn').disabled=idx===0;
+  $('skipBtn').style.display=(it.k==='end'||it.k==='th'||st.done)?'none':'';
+  $('nextBtn').style.display=it.k==='end'?'none':'';
+  $('nextBtn').disabled=TASKY.has(it.k)&&!st.done;
+  $('stars').textContent='⭐ '+stars; }
+function go(i){ idx=Math.max(0,Math.min(ITEMS.length-1,i)); render(); }
+function finish(st){ if(!st.done){ st.done=true; st.skipped=false; stars++; } }
+
+/* теория */
+function renderTh(it,st,L,R){
+  L.innerHTML=`<span class="tag theory">📘 Теория</span><div class="q">${M(it.title)}</div><div class="txt">${M(it.html)}</div>${it.chk?'<div class="panel" id="panel"></div>':''}`;
+  if(it.w) WIDGETS[it.w.t](R,it.w); else if(it.side) R.innerHTML=`<div class="figbox2">${M(it.side)}</div>`;
+  if(it.chk) drawThChk(it,st); }
+function drawThChk(it,st){ const P=$('panel'), c=it.chk, b=c.b;
+  const line=M(c.q).replace('□',st.done?`<span class="bk f">${M(fmtB(b))}</span>`:'<span class="bk cur">?</span>');
+  if(st.done){ P.innerHTML=`<div class="say">Проверь себя: ${line}</div><div class="hint2 good">✓ Верно! ${M(c.ok||'')}</div>`; return; }
+  P.innerHTML=`<div class="say">Проверь себя: ${line}</div>${inputHTML(b,it.title).replace(/<div class="say">[\s\S]*?<\/div>/,'')}<div class="hint2" id="h2">${st.he?M(c.h||genHint(b)):''}</div>`;
+  wirePanel(P,b,(r,i)=>{ if(r==='ok'){ st.done=true; drawThChk(it,st); }
+    else if(r==='no'){ st.he++; badFx(P,i); $('h2').innerHTML=M(c.h||genHint(b)); } else $('h2').innerHTML=M(r); }); }
+
+/* задание по шагам */
+function flat(it){ if(it._f) return it._f; const F=[]; it.parts.forEach((p,pi)=>p.L.forEach((l,li)=>F.push(Object.assign({},l,{pi,li,id:pi+'_'+li,pre:(li===0&&it.parts.length>1)?`<b class="plb">${p.lb!=null?p.lb:'абвгдежзик'[pi]+')'}</b> `:'',ph:p.h})))); return it._f=F; }
+function renderTask(it,st,L,R){
+  L.innerHTML=`<div class="cond"><span class="tag task">★ ${it.no}</span> ${M(it.cond)}<div class="parts" id="parts" style="--pc:${it.pc||Math.min(4,it.parts.length)}"></div></div><div class="nb" id="nb"></div><div class="panel" id="panel"></div>`;
+  if(it.w) WIDGETS[it.w.t](R,it.w); else if(it.fig) R.innerHTML=`<div class="figbox2">${M(it.fig)}${it.fcap?`<div class="fcap">${M(it.fcap)}</div>`:''}</div>`;
+  refresh(); }
+function refresh(){ const it=ITEMS[idx], st=stOf(idx); drawFig(it,st); drawParts(it,st); drawNB(it,st); drawPanel(it,st); footer(); }
+function drawParts(it,st){ const E=$('parts'); if(it.parts.length<2||it.noParts){ E.style.display='none'; return; } const F=flat(it), cp=st.done?-1:F[st.k].pi;
+  E.innerHTML=it.parts.map((p,i)=>{ const ok=st.done||i<cp; return `<div class="${i===cp?'cur':ok?'ok':''}">${ok?'✓ ':''}${p.lb!=null?p.lb:'абвгдежзик'[i]+')'} ${M(p.e||'')}</div>`; }).join(''); }
+function lineHTML(l,st,cur){ const vals=st.vals[l.id]||[]; let j=0;
+  const h=M(l.t).replace(/□/g,()=>{ const v=vals[j], me=j++; return v!=null?`<span class="bk f">${M(v)}</span>`:(cur&&st.bi===me?'<span class="bk cur">?</span>':'<span class="bk">&nbsp;</span>'); });
+  return l.pre+h; }
+function drawNB(it,st){ const F=flat(it), nb=$('nb'); let h='';
+  for(let i=0;i<=st.k&&i<F.length;i++){ const l=F[i], cur=i===st.k&&!st.done;
+    if(l.pre&&i>0) h+='<div class="nl"></div>';
+    h+=`<div class="nl${cur?' cur':''}${!cur?' ok':''}"${cur?' id="curLine"':''}>${lineHTML(l,st,cur)}</div>`; }
+  nb.innerHTML=h; const c=$('curLine');
+  if(c){ const top=c.offsetTop, bot=top+c.offsetHeight; if(bot>nb.scrollTop+nb.clientHeight-8) nb.scrollTop=bot-nb.clientHeight+30; else if(top<nb.scrollTop) nb.scrollTop=top-8; }
+  else nb.scrollTop=nb.scrollHeight; }
+function drawPanel(it,st){ const P=$('panel'), F=flat(it);
+  if(st.done){ P.innerHTML=`<div class="say good">✓ Номер решён! ${st.errs?'Ошибок: '+st.errs+'.':'Без ошибок! 🔥'} Жми «Дальше →».</div>`; return; }
+  const l=F[st.k], b=l.b[st.bi];
+  P.innerHTML=inputHTML(b,it.no+l.id+st.bi)+`<div class="hint2" id="h2">${st.he?M(b.h||l.h||l.ph||genHint(b)):''}</div>`;
+  wirePanel(P,b,(r,i)=>{
+    if(r==='ok'){ (st.vals[l.id]=st.vals[l.id]||[])[st.bi]=fmtB(b); st.bi++; st.he=0;
+      if(st.bi>=l.b.length){ st.k++; st.bi=0; if(st.k>=F.length){ st.k=F.length-1; finish(st); } } refresh(); }
+    else if(r==='no'){ st.errs++; st.he++; badFx(P,i); $('h2').innerHTML=M(b.h||l.h||l.ph||genHint(b)); }
+    else $('h2').innerHTML=M(r); }); }
+
+/* Башня */
+function renderTower(it,st,L,R){
+  if(!st.q){ st.q=it.qs.map((x,i)=>i); st.fl=0; st.miss={}; }
+  L.innerHTML=`<span class="tag practice">🏰 Игра «Башня»</span><div class="q">${M(it.title)}</div><div class="txt small">${M(it.intro||'Верный ответ — поднимаешься на этаж. Ошибка — падаешь на этаж вниз, а задание вернётся позже.')}</div><div class="qz cur" id="twq"></div><div class="panel" id="panel"></div>`;
+  R.innerHTML=`<div class="figbox2" id="twr"></div>`; drawTower(it,st); }
+function drawTower(it,st){ const H=it.qs.length, R=$('twr'); const fh=Math.min(44,330/H), W=220, top=26;
+  let s=`<svg class="gfig" viewBox="0 0 ${W+80} ${top+fh*H+40}" style="max-height:100%">`;
+  s+=`<polygon points="${40},${top} ${40+W/2},4 ${40+W},${top}" fill="#FF3EA5" stroke="#241B3A" stroke-width="2.5"/>`;
+  for(let f=0;f<H;f++){ const y=top+fh*(H-1-f), on=f<st.fl; s+=`<rect x="40" y="${y}" width="${W}" height="${fh}" fill="${on?'#FFE24B':'#fff'}" stroke="#241B3A" stroke-width="2.5"/><text x="28" y="${y+fh/2+5}" class="md">${f+1}</text>`; }
+  const cy=top+fh*(H-st.fl)+(st.fl>=H?-6:fh*0.15);
+  s+=`<text x="${40+W/2}" y="${Math.min(cy+fh*0.6, top+fh*H+30)}" text-anchor="middle" style="font-size:${Math.max(18,fh*0.75)}px">${st.done?'🏆':'🧗'}</text>`;
+  s+=`<rect x="20" y="${top+fh*H}" width="${W+40}" height="8" fill="#22B8A8"/></svg><div class="fcap">Этаж ${st.fl} из ${H}${st.falls?` · падений: ${st.falls}`:''}</div>`;
+  R.innerHTML=s; drawTwQ(it,st); footer(); }
+function drawTwQ(it,st){ const Q=$('twq'), P=$('panel');
+  if(st.done){ Q.innerHTML=`<div class="qq">🏆 Ты на вершине башни!</div>`; P.innerHTML=`<div class="say good">✓ Башня покорена! ${st.errs?'Ошибок: '+st.errs+'.':'Без единой ошибки! 🔥'} Жми «Дальше →».</div>`; return; }
+  const qi=st.q[0], q=it.qs[qi];
+  Q.innerHTML=`<div class="qq">${M(q.q).replace('□','<span class="bk cur">?</span>')}</div>`;
+  P.innerHTML=inputHTML(q.b,it.title+qi+(st.miss[qi]||0)).replace(/<div class="say">[\s\S]*?<\/div>/,'')+`<div class="hint2" id="h2">${st.miss[qi]?M(q.h||genHint(q.b)):''}</div>`;
+  wirePanel(P,q.b,(r,i)=>{
+    if(r==='ok'){ st.q.shift(); st.fl++; if(st.fl>=it.qs.length){ finish(st); } else if(!st.q.length){ const back=Object.keys(st.miss).map(Number); st.q=back.length?back:it.qs.map((x,j)=>j); } drawTower(it,st); }
+    else if(r==='no'){ st.errs++; st.falls=(st.falls||0)+1; st.miss[qi]=(st.miss[qi]||0)+1; st.fl=Math.max(0,st.fl-1); st.q.push(st.q.shift());
+      badFx(P,i); setTimeout(()=>{ drawTower(it,st); $('h2').innerHTML='Упс, этаж вниз! Это задание вернётся позже.'; },350); }
+    else $('h2').innerHTML=M(r); }); }
+
+/* Найди ошибку */
+function renderErr(it,st,L,R){
+  L.innerHTML=`<span class="tag practice">🔎 Найди ошибку</span><div class="cond">${M(it.cond)}</div><div class="nb" id="nb" style="flex:none;min-height:0"></div><div class="panel" id="panel"></div>`;
+  if(it.side) R.innerHTML=`<div class="figbox2">${M(it.side)}</div>`;
+  drawErr(it,st); }
+function drawErr(it,st){ const nb=$('nb'), P=$('panel');
+  nb.innerHTML=it.lines.map((l,i)=>`<div class="nl${st.found&&i===it.bad?' wrongl':''}${!st.found?' pick':''}" data-i="${i}">${M(l)}</div>`).join('');
+  if(!st.found){ P.innerHTML=`<div class="say">${M(it.ask||'В решении ровно одна ошибка. Нажми на строку, где она.')}</div><div class="hint2" id="h2">${st.he?M(it.h):''}</div>`;
+    nb.querySelectorAll('.nl').forEach(e=>e.onclick=()=>{ const i=+e.dataset.i;
+      if(i===it.bad){ st.found=true; st.he=0; if(!it.fix) finish(st); drawErr(it,st); footer(); }
+      else { st.errs++; st.he++; e.classList.remove('shk'); void e.offsetWidth; e.classList.add('shk'); $('h2').innerHTML=M(it.h); } });
+    return; }
+  if(st.done){ P.innerHTML=`<div class="hint2 good">✓ ${M(it.why)}</div>${it.fix?`<div class="say good">Верный ответ: ${M(fmtB(it.fix.b))}</div>`:''}<div class="say good">Жми «Дальше →».</div>`; return; }
+  const b=it.fix.b;
+  P.innerHTML=`<div class="hint2 good">✓ Нашёл! ${M(it.why)}</div>${inputHTML(b,it.cond)}<div class="hint2" id="h2">${st.he?M(it.fix.h||genHint(b)):''}</div>`;
+  wirePanel(P,b,(r,i)=>{ if(r==='ok'){ finish(st); drawErr(it,st); footer(); } else if(r==='no'){ st.errs++; st.he++; badFx(P,i); $('h2').innerHTML=M(it.fix.h||genHint(b)); } else $('h2').innerHTML=M(r); }); }
+
+/* Цифры в клетки */
+function dgVal(it,d){ const [a,b,c,e]=d; if(it.op==='+') return [a*e+c*b,b*e]; return [a*c,b*e]; }
+function dgScore(it,v){ const [p,q]=v, [tp,tq]=it.target; const dn=p*tq-tp*q, dd=q*tq; // v-T
+  if(it.rule==='below'){ return dn<0?[-dn,dd]:null; }
+  if(dn===0&&it.noEq) return null; return [Math.abs(dn),dd]; }
+function lessF(a,b){ return a[0]*b[1]<b[0]*a[1]; } function eqF(a,b){ return a[0]*b[1]===b[0]*a[1]; }
+function dgBest(it){ if(it._best) return it._best; let best=null; const D=[1,2,3,4,5,6,7,8,9];
+  for(const a of D)for(const b of D)for(const c of D)for(const e of D){ if(new Set([a,b,c,e]).size<4) continue; if(it.proper&&(a>=b||c>=e)) continue; const s=dgScore(it,dgVal(it,[a,b,c,e])); if(s&&(!best||lessF(s,best))) best=s; }
+  return it._best=best; }
+function renderDigits(it,st,L,R){
+  if(!st.d) st.d=[null,null,null,null];
+  L.innerHTML=`<span class="tag practice">🔢 Цифры в клетки</span><div class="q">${M(it.title)}</div><div class="txt">${M(it.text)}</div>
+   <div class="prow" id="dgRow"></div><div class="tiles" id="dgTiles"></div><div class="inRow" style="justify-content:center"><button class="btn primary" id="dgChk">Проверить</button><button class="btn" id="dgClr">Очистить клетки</button></div><div class="panel" id="panel"><div class="hint2" id="h2"></div><div class="say" id="dgSay"></div></div>`;
+  if(it.side) R.innerHTML=`<div class="figbox2">${M(it.side)}</div>`;
+  drawDigits(it,st); }
+function drawDigits(it,st){ const d=st.d;
+  const slot=i=>`<span class="slot${d[i]!=null?' ok':''}" data-s="${i}">${d[i]!=null?d[i]:''}</span>`;
+  const fr=(i,j)=>`<span class="dfr">${slot(i)}<i></i>${slot(j)}</span>`;
+  $('dgRow').innerHTML=`${fr(0,1)}<span>${it.op==='+'?'+':'·'}</span>${fr(2,3)}${it.show?`<span class="fx">${M(it.show)}</span>`:''}`;
+  $('dgTiles').innerHTML=[1,2,3,4,5,6,7,8,9].map(n=>`<span class="tile${d.includes(n)?' used':''}${st.sel===n?' sel':''}" data-n="${n}">${n}</span>`).join('');
+  if(st.done){ $('dgChk').disabled=true; $('dgClr').disabled=true; $('dgSay').innerHTML=`<span class="okc">✓ Лучше не придумать! ${M(it.win||'')}</span> Жми «Дальше →».`; return; }
+  document.querySelectorAll('#dgTiles .tile').forEach(t=>t.onclick=()=>{ const n=+t.dataset.n; const e=d.indexOf(null); if(e>=0&&!d.includes(n)){ d[e]=n; } drawDigits(it,st); });
+  document.querySelectorAll('#dgRow .slot').forEach(s=>s.onclick=()=>{ const i=+s.dataset.s; if(d[i]!=null) d[i]=null; drawDigits(it,st); });
+  $('dgClr').onclick=()=>{ st.d=[null,null,null,null]; st.sel=null; drawDigits(it,st); };
+  $('dgChk').onclick=()=>{ if(d.includes(null)){ $('dgSay').textContent='Сначала заполни все четыре клетки.'; return; }
+    if(it.proper&&(d[0]>=d[1]||d[2]>=d[3])){ $('dgSay').textContent='Обе дроби должны быть правильными: числитель меньше знаменателя.'; return; }
+    const v=dgVal(it,d), g=gcd(v[0],v[1]), vs=fT(v[0]/g,v[1]/g), s=dgScore(it,v), best=dgBest(it);
+    if(s&&eqF(s,best)){ finish(st); $('dgSay').innerHTML=`${it.op==='+'?'Сумма':'Произведение'} = ${M(vs)}. `; drawDigits(it,st); footer(); return; }
+    st.errs++; st.he++;
+    let msg=`${it.op==='+'?'Сумма':'Произведение'} = ${M(vs)}. `;
+    if(!s) msg+=M(it.noMsg||'Так нельзя по условию. Попробуй другие цифры.'); else msg+='Неплохо, но можно ещё ближе! Попробуй переставить цифры.';
+    $('dgSay').innerHTML=msg; $('h2').innerHTML=M(it.h||''); };
+}
+
+/* Какой лишний */
+function renderOdd(it,st,L,R){ if(st.g==null) st.g=0;
+  L.innerHTML=`<span class="tag practice">🧩 Какой лишний?</span><div class="q">${M(it.title)}</div><div class="txt">${M(it.text||'В каждой строке одно число не такое, как остальные. Нажми на лишнее.')}</div><div id="odd" style="display:flex;flex-direction:column;gap:6px"></div><div class="hint2" id="h2"></div>`;
+  if(it.side) R.innerHTML=`<div class="figbox2">${M(it.side)}</div>`;
+  drawOdd(it,st); }
+function drawOdd(it,st){ const E=$('odd');
+  E.innerHTML=it.groups.map((g,gi)=>{ const order=shuffle(g.items.map((x,i)=>i),it.title+gi);
+    const cls=gi<st.g||st.done?'done':gi===st.g?'cur':'wait';
+    return `<div class="oddRow ${cls}"><b>${gi+1}.</b>${order.map(i=>`<button class="mc${(gi<st.g||st.done)&&i===g.odd?' win':''}" data-g="${gi}" data-i="${i}" ${gi!==st.g||st.done?'disabled':''}>${M(g.items[i])}</button>`).join('')}${gi<st.g||st.done?`<span class="why">✓ ${M(g.why)}</span>`:''}</div>`; }).join('');
+  if(st.done){ $('h2').className='hint2 good'; $('h2').innerHTML='✓ Все строки разобраны! Жми «Дальше →».'; return; }
+  E.querySelectorAll('.mc:not([disabled])').forEach(b=>b.onclick=()=>{ const g=it.groups[st.g], i=+b.dataset.i;
+    if(i===g.odd){ st.g++; st.he=0; $('h2').innerHTML=''; if(st.g>=it.groups.length){ finish(st); footer(); } drawOdd(it,st); }
+    else { st.errs++; st.he++; b.classList.remove('no'); void b.offsetWidth; b.classList.add('no'); $('h2').innerHTML=M(g.h||'Посчитай каждое число и сравни.'); } }); }
+
+/* финал */
+function renderEnd(it,st,L,R){
+  const rows=ITEMS.map((x,i)=>[x,i]).filter(([x])=>TASKY.has(x.k)).map(([x,i])=>{ const s=stOf(i); const st2=s.done?(s.errs?`<td class="ok">✓ ошибок: ${s.errs}</td>`:'<td class="ok">✓ без ошибок</td>'):s.skipped?'<td class="skip">↷ пропущено</td>':'<td class="bad">не решено</td>';
+    return `<tr><td><button class="mItem" data-go="${i}">${M(x.menu||x.no||x.title)}</button></td>${st2}</tr>`; }).join('');
+  const all=ITEMS.filter(x=>TASKY.has(x.k)).length, dn=ITEMS.filter((x,i)=>TASKY.has(x.k)&&stOf(i).done).length;
+  L.innerHTML=`<div class="end">🎉 ${M(it.title||'Урок пройден!')}</div><div class="rep"><div class="rstats"><span>⭐ ${stars}</span><span>Решено: ${dn} из ${all}</span></div><table class="rtab">${rows}</table></div><div class="small">Нажми на задание, чтобы вернуться к нему.</div>`;
+  if(it.side) R.innerHTML=`<div class="figbox2">${M(it.side)}</div>`;
+  L.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go)); }
+
+/* меню */
+function openMenu(){ let h='', sec=null;
+  ITEMS.forEach((x,i)=>{ if(x.sec!==sec){ sec=x.sec; h+=`<div class="mSec">${M(sec)}</div>`; } const s=stOf(i);
+    const mk=TASKY.has(x.k)?(s.done?'✓':s.skipped?'↷':'·'):(x.k==='th'?'📘':'🏁');
+    h+=`<button class="mItem" data-go="${i}">${mk} ${i+1}. ${M(x.menu||(x.no?x.no+' '+(x.short||''):x.title))}</button>`; });
+  $('menuList').innerHTML=h; $('menuList').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{ $('menu').classList.remove('show'); go(+b.dataset.go); });
+  $('menu').classList.add('show'); }
+$('menuBtn').onclick=openMenu; $('menuClose').onclick=()=>$('menu').classList.remove('show');
+$('menu').onclick=e=>{ if(e.target.id==='menu') $('menu').classList.remove('show'); };
+$('prevBtn').onclick=()=>go(idx-1);
+$('nextBtn').onclick=()=>go(idx+1);
+$('skipBtn').onclick=()=>{ const s=stOf(idx); if(!s.done) s.skipped=true; go(idx+1); };
+
+/* ---------- виджеты теории ---------- */
+const WIDGETS={};
+function cells(x,y,w,h,n,k,fill){ let s=''; for(let i=0;i<n;i++) s+=`<rect x="${x+w*i/n}" y="${y}" width="${w/n}" height="${h}" fill="${i<k?fill:'#fff'}" stroke="#241B3A" stroke-width="${n>30?1:1.6}"/>`; return s+`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="#241B3A" stroke-width="2.6"/>`; }
+function svgFr(x,y,p,q,col){ return `<text x="${x}" y="${y-4}" class="md" style="font-size:19px;fill:${col||'#241B3A'}">${p}</text><line x1="${x-14}" y1="${y}" x2="${x+14}" y2="${y}" stroke="${col||'#241B3A'}" stroke-width="2"/><text x="${x}" y="${y+18}" class="md" style="font-size:19px;fill:${col||'#241B3A'}">${q}</text>`; }
+/* полоски: две дроби, каждую часть режем на k кусков */
+WIDGETS.strips=(R,w)=>{ const st={k1:1,k2:1};
+  R.innerHTML=`<div class="figbox2"><svg class="gfig" id="wsv" viewBox="0 0 420 ${w.mode==='sum'?250:180}"></svg><div class="ctl"><label>Режем части 1-й дроби на <b id="k1v">1</b> <input type="range" id="k1" min="1" max="${w.max||8}" value="1"></label><label>2-й дроби на <b id="k2v">1</b> <input type="range" id="k2" min="1" max="${w.max||8}" value="1"></label></div><div class="vbox" id="wtx"></div></div>`;
+  const draw=()=>{ const [a,b]=w.a,[c,d]=w.b, B=b*st.k1, D=d*st.k2, same=B===D; let s='';
+    s+=svgFr(30,38,a*st.k1,B,'#E01E85')+cells(60,20,340,40,B,a*st.k1,'#FF3EA5');
+    s+=svgFr(30,118,c*st.k2,D,'#B8860B')+cells(60,100,340,40,D,c*st.k2,'#FFC629');
+    if(w.mode==='sum'&&same){ const S=a*st.k1+c*st.k2; s+=svgFr(30,198,S,B,'#22B8A8')+(S<=B?cells(60,180,340,40,B,S,'#22B8A8'):''); }
+    $('wsv').innerHTML=s; $('k1v').textContent=st.k1; $('k2v').textContent=st.k2;
+    let t;
+    if(!same) t=`Знаменатели разные: ${B} и ${D}. Двигай ползунки, пока кусочки не станут одинаковыми.`;
+    else if(w.mode==='compare'){ const x=a*st.k1, y=c*st.k2; t=`Знаменатели одинаковые! ${M(fI(x,B))} ${x>y?'&gt;':x<y?'&lt;':'='} ${M(fI(y,D))}, значит ${M(fI(a,b))} ${x>y?'&gt;':x<y?'&lt;':'='} ${M(fI(c,d))}.`; }
+    else if(w.mode==='sum'){ const S=a*st.k1+c*st.k2; t=`Кусочки одинаковые: ${M(fI(a*st.k1,B))} + ${M(fI(c*st.k2,D))} = ${M(fI(S,B))}.`; }
+    else t=`Знаменатели одинаковые: ${M(fI(a,b))} = ${M(fI(a*st.k1,B))} и ${M(fI(c,d))} = ${M(fI(c*st.k2,D))}. Общий знаменатель ${B}.`;
+    $('wtx').innerHTML=t; };
+  $('k1').oninput=e=>{ st.k1=+e.target.value; draw(); }; $('k2').oninput=e=>{ st.k2=+e.target.value; draw(); }; draw(); };
+/* площадь: a/b · c/d в квадрате 1×1 */
+WIDGETS.area=(R,w)=>{ const st={a:w.a,b:w.b,c:w.c,d:w.d};
+  const rng=(id,lab,min,max,v)=>`<label>${lab} <b id="${id}v">${v}</b><input type="range" id="${id}" min="${min}" max="${max}" value="${v}"></label>`;
+  R.innerHTML=`<div class="figbox2"><svg class="gfig" id="wsv" viewBox="0 0 330 300"></svg><div class="ctl" style="gap:4px 10px">${rng('wa','числ. 1',1,8,w.a)}${rng('wb','знам. 1',2,8,w.b)}${rng('wc','числ. 2',1,8,w.c)}${rng('wd','знам. 2',2,8,w.d)}</div><div class="vbox" id="wtx"></div></div>`;
+  const draw=()=>{ if(st.a>st.b) st.a=st.b; if(st.c>st.d) st.c=st.d; const {a,b,c,d}=st, X=70, Y=20, S=240; let s='';
+    for(let i=0;i<b;i++) for(let j=0;j<d;j++){ const inA=i<a, inC=j<c; const col=inA&&inC?'#E01E85':inA?'#FFC6E5':inC?'#FFF0A0':'#fff';
+      s+=`<rect x="${X+S*i/b}" y="${Y+S*j/d}" width="${S/b}" height="${S/d}" fill="${col}" stroke="#241B3A" stroke-width="1.3"/>`; }
+    s+=`<rect x="${X}" y="${Y}" width="${S}" height="${S}" fill="none" stroke="#241B3A" stroke-width="3"/>`;
+    s+=`<line x1="${X}" y1="${Y+S+12}" x2="${X+S*a/b}" y2="${Y+S+12}" stroke="#E01E85" stroke-width="4"/><text x="${X+S*a/b/2}" y="${Y+S+30}" class="av">${a} из ${b}</text>`;
+    s+=`<line x1="${X-12}" y1="${Y}" x2="${X-12}" y2="${Y+S*c/d}" stroke="#B8860B" stroke-width="4"/><text x="${X-38}" y="${Y+S*c/d/2+5}" class="md">${c} из ${d}</text>`;
+    $('wsv').innerHTML=s; ['a','b','c','d'].forEach(k=>{ $('w'+k+'v').textContent=st[k]; $('w'+k).value=st[k]; });
+    $('wtx').innerHTML=`${M(fI(a,b))} · ${M(fI(c,d))} = ${M(`{${a}·${c}/${b}·${d}}`)} = ${M(fI(a*c,b*d))}<div class="small">Тёмных клеток ${a*c}, всего клеток ${b*d}.</div>`; };
+  ['a','b','c','d'].forEach(k=>$('w'+k).oninput=e=>{ st[k]=+e.target.value; draw(); }); draw(); };
+/* точки: часть от числа N */
+WIDGETS.dots=(R,w)=>{ const N=w.n, divs=[]; for(let q=2;q<=N;q++) if(N%q===0) divs.push(q); const st={q:w.q,p:w.p};
+  R.innerHTML=`<div class="figbox2"><svg class="gfig" id="wsv" viewBox="0 0 360 230"></svg><div class="ctl"><label>Знаменатель <select id="wq" class="inp sm" style="width:70px">${divs.map(q=>`<option ${q===st.q?'selected':''}>${q}</option>`).join('')}</select></label><label>Числитель <b id="wpv"></b><input type="range" id="wp" min="1" value="${st.p}"></label></div><div class="vbox" id="wtx"></div></div>`;
+  const cols=['#FF3EA5','#FFC629','#22B8A8','#8C6BFF','#2FAE64','#FF8A3D','#4AA3FF'];
+  const draw=()=>{ const {q}=st; if(st.p>q) st.p=q; const p=st.p, g=N/q; $('wp').max=q; $('wp').value=p; $('wpv').textContent=p; let s='';
+    const per=Math.ceil(Math.sqrt(N*1.6)), rr=Math.min(12,150/per);
+    for(let i=0;i<N;i++){ const grp=Math.floor(i/g), x=20+(i%per)*(320/per)+rr, y=20+Math.floor(i/per)*(rr*2.6)+rr; const on=grp<p;
+      s+=`<circle cx="${x}" cy="${y}" r="${rr}" fill="${on?cols[grp%cols.length]:'#fff'}" stroke="${cols[grp%cols.length]}" stroke-width="3"/>`; }
+    $('wsv').innerHTML=s;
+    $('wtx').innerHTML=`${M(fI(p,q))} от ${N}: делим ${N} на ${q} групп по <b>${g}</b>, берём ${p} ${p===1?'группу':p<5?'группы':'групп'}: ${g} · ${p} = <b>${g*p}</b>.<div class="small">Короче: ${N} · ${M(fI(p,q))} = ${g*p}</div>`; };
+  $('wq').onchange=e=>{ st.q=+e.target.value; draw(); }; $('wp').oninput=e=>{ st.p=+e.target.value; draw(); }; draw(); };
+/* повторение: n раз по p/q */
+WIDGETS.repeat=(R,w)=>{ const st={n:w.n||3};
+  R.innerHTML=`<div class="figbox2"><svg class="gfig" id="wsv" viewBox="0 0 400 260"></svg><div class="ctl"><label>Сколько раз <b id="wnv"></b><input type="range" id="wn" min="1" max="${w.max||5}" value="${st.n}"></label></div><div class="vbox" id="wtx"></div></div>`;
+  const draw=()=>{ const {n}=st, p=w.p, q=w.q; let s='';
+    for(let i=0;i<n;i++) s+=svgFr(24,22+i*46+18,p,q,'#E01E85')+cells(52,22+i*46,330,32,q,p,'#FF3EA5');
+    $('wsv').setAttribute('viewBox',`0 0 400 ${Math.max(140,30+n*46)}`); $('wsv').innerHTML=s; $('wnv').textContent=n;
+    $('wtx').innerHTML=`${M(fI(p,q))} · ${n} = ${Array(n).fill(M(fI(p,q))).join(' + ')} = ${M(`{${p}·${n}/${q}}`)} = ${M(fI(p*n,q))}${p*n>q&&(p*n)%q?' = '+M(fT(p*n,q)):''}`; };
+  $('wn').oninput=e=>{ st.n=+e.target.value; draw(); }; draw(); };
+
+
+
+/* ---------- виджеты для 6 класса ---------- */
+const fmtN=x=>{ const r=Math.round(x*1000)/1000; return String(r).replace('.',','); };
+/* прямоугольник: a = b · c */
+WIDGETS.rect=(R,w)=>{ let b=w.b0, c=w.c0;
+  R.innerHTML=`<div class="figbox2"><svg class="gfig" id="wsv" viewBox="0 0 340 230"></svg><div class="ctl"><label>${w.bn} = <b id="wbv"></b> ${w.ub}<input type="range" id="wb" min="1" max="${w.bmax}" value="${b}"></label><label>${w.cn} = <b id="wcv"></b> ${w.uc}<input type="range" id="wc" min="1" max="${w.cmax}" value="${c}"></label></div><div class="vbox" id="wtx"></div></div>`;
+  const draw=()=>{ const sx=300/w.cmax, sy=180/w.bmax; let s='';
+    for(let i=0;i<c;i++) for(let j=0;j<b;j++) s+=`<rect x="${20+i*sx}" y="${200-(j+1)*sy}" width="${sx}" height="${sy}" fill="${(i+j)%2?'#FFE3F2':'#FFF6C2'}" stroke="#241B3A" stroke-width="1"/>`;
+    s+=`<rect x="20" y="${200-b*sy}" width="${c*sx}" height="${b*sy}" fill="none" stroke="#E01E85" stroke-width="3"/>`;
+    s+=`<text x="${20+c*sx/2}" y="220" class="md">${w.cn} = ${c}</text><text x="12" y="${200-b*sy/2}" class="md" style="text-anchor:end;writing-mode:initial">${b}</text>`;
+    $('wsv').innerHTML=s; $('wbv').textContent=b; $('wcv').textContent=c;
+    $('wtx').innerHTML=`<b>${w.an} = ${w.bn} · ${w.cn} = ${b} · ${c} = ${b*c}</b> ${w.ua}<br><span class="small">${w.note||''}</span>`; };
+  $('wb').oninput=e=>{ b=+e.target.value; draw(); }; $('wc').oninput=e=>{ c=+e.target.value; draw(); }; draw(); };
+/* прямая и обратная пропорциональность */
+WIDGETS.prop=(R,w)=>{ let k=w.k0, mode=w.mode;
+  R.innerHTML=`<div class="figbox2">${w.both?'<div class="leg"><span data-m="d">прямая y = kx</span><span data-m="i">обратная y = k : x</span></div>':''}<svg class="gfig" id="wsv" viewBox="0 0 340 240"></svg><div class="ctl"><label>k = <b id="wkv"></b><input type="range" id="wk" min="1" max="${w.kmax}" value="${k}"></label></div><table class="ttab" id="wtb"></table><div class="vbox" id="wtx"></div></div>`;
+  const X=x=>34+x*36, Y=y=>210-y*16;
+  const draw=()=>{ let s='';
+    for(let x=0;x<=8;x++) s+=`<line x1="${X(x)}" y1="14" x2="${X(x)}" y2="210" stroke="#e3ddef"/><text x="${X(x)}" y="226" class="md" style="font-size:11px">${x}</text>`;
+    for(let y=0;y<=12;y+=2) s+=`<line x1="34" y1="${Y(y)}" x2="330" y2="${Y(y)}" stroke="#e3ddef"/><text x="28" y="${Y(y)+4}" class="md" style="font-size:11px;text-anchor:end">${y}</text>`;
+    s+=`<line x1="34" y1="210" x2="334" y2="210" stroke="#241B3A" stroke-width="2"/><line x1="34" y1="210" x2="34" y2="8" stroke="#241B3A" stroke-width="2"/><text x="326" y="204" class="md">x</text><text x="44" y="16" class="md">y</text>`;
+    const f=mode==='d'?(x=>k*x):(x=>k/x); let d='';
+    for(let i=1;i<=400;i++){ const x=mode==='d'?8*i/400:0.05+8*i/400; const y=f(x); if(y>12.5) continue; d+=(d?'L':'M')+X(x).toFixed(1)+','+Y(y).toFixed(1); }
+    if(mode==='d') d='M'+X(0)+','+Y(0)+'L'+d.slice(1);
+    s+=`<path d="${d}" fill="none" stroke="${mode==='d'?'#E01E85':'#22B8A8'}" stroke-width="3.5"/>`;
+    const xs=[1,2,4]; xs.forEach(x=>{ const y=f(x); if(y<=12.5) s+=`<circle cx="${X(x)}" cy="${Y(y)}" r="5" fill="#FFC629" stroke="#241B3A" stroke-width="2"/>`; });
+    $('wsv').innerHTML=s; $('wkv').textContent=k;
+    $('wtb').innerHTML=`<tr><th>x</th>${xs.map(x=>`<td>${x}</td>`).join('')}</tr><tr><th>y</th>${xs.map(x=>`<td>${fmtN(f(x))}</td>`).join('')}</tr>`;
+    $('wtx').innerHTML=mode==='d'?`y = ${k} · x. x увеличили в 2 раза — <b>y тоже увеличился в 2 раза</b>.`:`y = ${k} : x. x увеличили в 2 раза — <b>y уменьшился в 2 раза</b>.`;
+    R.querySelectorAll('[data-m]').forEach(e=>e.classList.toggle('on',e.dataset.m===mode)); };
+  R.querySelectorAll('[data-m]').forEach(e=>e.onclick=()=>{ mode=e.dataset.m; draw(); });
+  $('wk').oninput=e=>{ k=+e.target.value; draw(); }; draw(); };
+/* семейство графиков y=kx или y=k/x */
+WIDGETS.fam=(R,w)=>{ const on=w.ks.map(()=>true); const cols=['#8C6BFF','#22B8A8','#E01E85','#F28C28'];
+  R.innerHTML=`<div class="figbox2"><svg class="gfig" id="wsv" viewBox="0 0 340 250"></svg><div class="leg">${w.ks.map((k,i)=>`<span data-i="${i}" style="color:${cols[i]}">${w.kind==='lin'?`y = ${fmtN(k)}x`:`y = ${k} : x`}</span>`).join('')}</div><div class="vbox">${w.note||''}</div></div>`;
+  const xm=w.xm, ym=w.ym, X=x=>34+x*(296/xm), Y=y=>220-y*(206/ym);
+  const draw=()=>{ let s='';
+    for(let x=0;x<=xm;x+=w.xs) s+=`<line x1="${X(x)}" y1="10" x2="${X(x)}" y2="220" stroke="#e3ddef"/><text x="${X(x)}" y="236" class="md" style="font-size:11px">${x}</text>`;
+    for(let y=0;y<=ym;y+=w.ys) s+=`<line x1="34" y1="${Y(y)}" x2="334" y2="${Y(y)}" stroke="#e3ddef"/><text x="28" y="${Y(y)+4}" class="md" style="font-size:11px;text-anchor:end">${y}</text>`;
+    s+=`<line x1="34" y1="220" x2="336" y2="220" stroke="#241B3A" stroke-width="2"/><line x1="34" y1="220" x2="34" y2="6" stroke="#241B3A" stroke-width="2"/><text x="328" y="214" class="md">x</text><text x="44" y="16" class="md">y</text>`;
+    w.ks.forEach((k,i)=>{ if(!on[i]) return; let d='';
+      for(let j=0;j<=400;j++){ const x=w.kind==='lin'?xm*j/400:0.02+xm*j/400; const y=w.kind==='lin'?k*x:k/x; if(y>ym*1.01) continue; d+=(d?'L':'M')+X(x).toFixed(1)+','+Y(y).toFixed(1); }
+      s+=`<path d="${d}" fill="none" stroke="${cols[i]}" stroke-width="3.2"/>`; });
+    $('wsv').innerHTML=s; R.querySelectorAll('[data-i]').forEach(e=>e.classList.toggle('on',on[+e.dataset.i])); };
+  R.querySelectorAll('[data-i]').forEach(e=>e.onclick=()=>{ on[+e.dataset.i]=!on[+e.dataset.i]; draw(); }); draw(); };
+
+/* ---------- виджеты для 8 класса ---------- */
+const f1=x=>(Math.round(x*10)/10).toString().replace('.',',');
+const f3=x=>(Math.round(x*1000)/1000).toString().replace('.',',');
+function triBase(R,note,sl){ R.innerHTML=`<div class="figbox2"><svg class="gfig" id="wsv" viewBox="0 0 340 250"></svg><div class="ctl">${sl}</div><div class="vbox" id="wtx">${note||''}</div></div>`; }
+const LN=(p,q,c,w,da)=>`<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="${c}" stroke-width="${w}" ${da?'stroke-dasharray="7 5"':''} stroke-linecap="round"/>`;
+const TX=(p,t,dx,dy,c)=>`<text x="${p[0]+(dx||0)}" y="${p[1]+(dy||0)}" class="vl" ${c?`style="fill:${c}"`:''}>${t}</text>`;
+const DT=p=>`<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="#E01E85" stroke="#fff" stroke-width="1.5"/>`;
+const mid=(p,q)=>[(p[0]+q[0])/2,(p[1]+q[1])/2], dist=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1]);
+/* средняя линия: двигаем вершину A */
+WIDGETS.mid=(R,w)=>{ let ax=130, ay=30;
+  triBase(R,'',`<label>Вершина A влево-вправо<input type="range" id="wx" min="20" max="320" value="${ax}"></label><label>вверх-вниз<input type="range" id="wy" min="15" max="170" value="${ay}"></label>`);
+  const B=[30,215], C=[310,215];
+  const draw=()=>{ const A=[ax,ay], M=mid(A,B), N=mid(A,C);
+    let s=`<polygon points="${A} ${B} ${C}" fill="#FFF6C2" stroke="#241B3A" stroke-width="3"/>`;
+    s+=LN(M,N,'#E01E85',5)+LN(B,C,'#22B8A8',5)+DT(M)+DT(N);
+    s+=TX(A,'A',-6,-10)+TX(B,'B',-18,8)+TX(C,'C',6,8)+TX(M,'M',-22,0)+TX(N,'N',8,0);
+    $('wsv').innerHTML=s; const bc=dist(B,C)/20, mn=dist(M,N)/20;
+    $('wtx').innerHTML=`<b style="color:#22B8A8">BC = ${f1(bc)}</b> клетки, <b style="color:#E01E85">MN = ${f1(mn)}</b> клетки.<br>Как ни двигай A: MN ∥ BC и MN в 2 раза короче.`; };
+  $('wx').oninput=e=>{ ax=+e.target.value; draw(); }; $('wy').oninput=e=>{ ay=+e.target.value; draw(); }; draw(); };
+/* медианы: точка пересечения делит каждую 2 : 1 */
+WIDGETS.med=(R,w)=>{ let ax=110, ay=25;
+  triBase(R,'',`<label>Вершина A влево-вправо<input type="range" id="wx" min="20" max="320" value="${ax}"></label><label>вверх-вниз<input type="range" id="wy" min="15" max="170" value="${ay}"></label>`);
+  const B=[30,215], C=[310,215];
+  const draw=()=>{ const A=[ax,ay], A1=mid(B,C), B1=mid(A,C), C1=mid(A,B), O=[(A[0]+B[0]+C[0])/3,(A[1]+B[1]+C[1])/3];
+    let s=`<polygon points="${A} ${B} ${C}" fill="#FFF6C2" stroke="#241B3A" stroke-width="3"/>`;
+    s+=LN(A,A1,'#E01E85',3.5)+LN(B,B1,'#22B8A8',3)+LN(C,C1,'#8C6BFF',3)+DT(A1)+DT(B1)+DT(C1);
+    s+=`<circle cx="${O[0]}" cy="${O[1]}" r="6" fill="#FFC629" stroke="#241B3A" stroke-width="2"/>`;
+    s+=TX(A,'A',-6,-10)+TX(B,'B',-18,8)+TX(C,'C',6,8)+TX(A1,'A₁',-8,24)+TX(O,'O',10,-6);
+    $('wsv').innerHTML=s; const ao=dist(A,O)/20, oa=dist(O,A1)/20;
+    $('wtx').innerHTML=`<b style="color:#E01E85">AO = ${f1(ao)}</b>, <b style="color:#E01E85">OA₁ = ${f1(oa)}</b> клетки.<br>AO всегда в 2 раза длиннее OA₁. Все три медианы проходят через O.`; };
+  $('wx').oninput=e=>{ ax=+e.target.value; draw(); }; $('wy').oninput=e=>{ ay=+e.target.value; draw(); }; draw(); };
+/* синус, косинус, тангенс: двигаем угол */
+WIDGETS.trig=(R,w)=>{ let al=w.a0||35;
+  triBase(R,'',`<label>Угол A = <b id="wav"></b>°<input type="range" id="wa" min="5" max="80" value="${al}"></label>`);
+  const draw=()=>{ const r=al*Math.PI/180, c=Math.min(270,195/Math.sin(r)), A=[45,218], Cc=[45+c*Math.cos(r),218], Bp=[45+c*Math.cos(r),218-c*Math.sin(r)];
+    let s=`<polygon points="${A} ${Cc} ${Bp}" fill="#FFF6C2" stroke="#241B3A" stroke-width="3"/>`;
+    s+=LN(Cc,Bp,'#E01E85',5)+LN(A,Cc,'#22B8A8',5)+LN(A,Bp,'#8C6BFF',4);
+    s+=`<rect x="${Cc[0]-12}" y="${Cc[1]-12}" width="12" height="12" fill="none" stroke="#241B3A" stroke-width="2"/>`;
+    s+=`<path d="M${A[0]+30},${A[1]} A30,30 0 0 0 ${A[0]+30*Math.cos(r)},${A[1]-30*Math.sin(r)}" fill="none" stroke="#241B3A" stroke-width="2"/>`;
+    s+=TX(A,'A',-20,6)+TX(Cc,'C',4,22)+TX(Bp,'B',6,-4);
+    $('wsv').innerHTML=s; $('wav').textContent=al;
+    $('wtx').innerHTML=`sin A = <b style="color:#E01E85">BC</b> : <b style="color:#8C6BFF">AB</b> ≈ ${f3(Math.sin(r))}<br>cos A = <b style="color:#22B8A8">AC</b> : <b style="color:#8C6BFF">AB</b> ≈ ${f3(Math.cos(r))}<br>tg A = <b style="color:#E01E85">BC</b> : <b style="color:#22B8A8">AC</b> ≈ ${f3(Math.tan(r))}`; };
+  $('wa').oninput=e=>{ al=+e.target.value; draw(); }; draw(); };
+/* стандартный вид: двигаем порядок */
+WIDGETS.sci=(R,w)=>{ let n=w.n0||3; const a=w.a||'3,7';
+  R.innerHTML=`<div class="figbox2"><div style="font-size:30px;font-weight:700;text-align:center">${a} · 10<sup id="wnv"></sup></div><div id="wdec" style="font-size:24px;text-align:center;margin:10px 0;word-break:break-all"></div><div class="ctl"><label>Порядок n<input type="range" id="wn" min="-7" max="9" value="${n}"></label></div><div class="vbox" id="wtx"></div></div>`;
+  const digs=a.replace(',',''), intLen=a.indexOf(',')<0?a.length:a.indexOf(',');
+  const draw=()=>{ const pos=intLen+n; let s;
+    if(pos<=0) s='0,'+'0'.repeat(-pos)+digs; else if(pos>=digs.length) s=digs+'0'.repeat(pos-digs.length); else s=digs.slice(0,pos)+','+digs.slice(pos);
+    if(pos>=digs.length) s=s.replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+    $('wnv').textContent=n<0?'−'+(-n):String(n); $('wdec').textContent='= '+s;
+    $('wtx').innerHTML=n>0?`Запятая уходит <b>вправо</b> на ${n}: число большое.`:n<0?`Запятая уходит <b>влево</b> на ${-n}: число маленькое.`:'10⁰ = 1, число не меняется.'; };
+  $('wn').oninput=e=>{ n=+e.target.value; draw(); }; draw(); };
+
+/* ---------- виджеты ---------- */
+const fc=x=>String(x).replace('.',',');
+/* между какими целыми лежит корень */
+WIDGETS.between=(R,w)=>{ const vals=w.vals; let k=w.start||0;
+  R.innerHTML=`<div class="figbox2"><svg class="gfig" id="wsv" viewBox="0 0 340 150"></svg><div class="ctl"><label>Число под корнем: <b id="wav"></b><input type="range" id="wa" min="0" max="${vals.length-1}" value="${k}"></label></div><div class="vbox" id="wtx"></div></div>`;
+  const draw=()=>{ const a=vals[k], r=Math.sqrt(a), n=Math.floor(r+1e-9), lo=Math.max(0,n-2), hi=lo+5, X=x=>25+(x-lo)*58;
+    let s=`<line x1="15" y1="80" x2="325" y2="80" stroke="#241B3A" stroke-width="2.5"/>`;
+    s+=`<rect x="${X(n)}" y="66" width="58" height="28" fill="#FFF6C2" stroke="#FFC629" stroke-width="2"/>`;
+    for(let i=lo;i<=hi;i++){ s+=`<line x1="${X(i)}" y1="72" x2="${X(i)}" y2="88" stroke="#241B3A" stroke-width="2"/><text x="${X(i)}" y="110" class="md" style="font-size:15px">${i}</text><text x="${X(i)}" y="132" class="md" style="font-size:12px;fill:#8a7fa3">${i*i}</text>`; }
+    s+=`<text x="8" y="132" class="md" style="font-size:12px;fill:#8a7fa3;text-anchor:start">n²</text>`;
+    s+=`<circle cx="${X(r)}" cy="80" r="7" fill="#E01E85" stroke="#fff" stroke-width="2"/><text x="${X(r)}" y="52" class="md" style="font-size:15px;fill:#E01E85">√${fc(a)}</text>`;
+    $('wsv').innerHTML=s; $('wav').textContent=fc(a);
+    $('wtx').innerHTML=Math.abs(r-n)<1e-9?`${fc(a)} = ${n}², поэтому √${fc(a)} = <b>${n}</b> — целое число.`:`${n*n} &lt; ${fc(a)} &lt; ${(n+1)*(n+1)}, поэтому <b>${n} &lt; √${fc(a)} &lt; ${n+1}</b>`; };
+  $('wa').oninput=e=>{ k=+e.target.value; draw(); }; draw(); };
+/* график y = √x: двигаем точку */
+WIDGETS.sqrtg=(R,w)=>{ let x=w.x0||4;
+  R.innerHTML=`<div class="figbox2"><svg class="gfig" id="wsv" viewBox="0 0 340 220"></svg><div class="ctl"><label>x = <b id="wav"></b><input type="range" id="wa" min="0" max="90" value="${x*10}"></label></div><div class="vbox" id="wtx"></div></div>`;
+  const X=v=>30+v*32, Y=v=>190-v*50;
+  const draw=()=>{ let s='';
+    for(let i=0;i<=9;i++) s+=`<line x1="${X(i)}" y1="25" x2="${X(i)}" y2="190" stroke="#e4def0"/><text x="${X(i)}" y="207" class="md" style="font-size:12px">${i}</text>`;
+    for(let j=0;j<=3;j++) s+=`<line x1="30" y1="${Y(j)}" x2="325" y2="${Y(j)}" stroke="#e4def0"/><text x="20" y="${Y(j)+4}" class="md" style="font-size:12px">${j}</text>`;
+    s+=`<line x1="30" y1="190" x2="330" y2="190" stroke="#241B3A" stroke-width="2"/><line x1="30" y1="190" x2="30" y2="15" stroke="#241B3A" stroke-width="2"/>`;
+    let d=''; for(let i=0;i<=300;i++){ const v=9*i/300; d+=(i?'L':'M')+X(v).toFixed(1)+','+Y(Math.sqrt(v)).toFixed(1); }
+    s+=`<path d="${d}" fill="none" stroke="#22B8A8" stroke-width="3.5"/>`;
+    const y=Math.sqrt(x);
+    s+=`<line x1="${X(x)}" y1="190" x2="${X(x)}" y2="${Y(y)}" stroke="#E01E85" stroke-width="2" stroke-dasharray="5 4"/><line x1="30" y1="${Y(y)}" x2="${X(x)}" y2="${Y(y)}" stroke="#E01E85" stroke-width="2" stroke-dasharray="5 4"/>`;
+    s+=`<circle cx="${X(x)}" cy="${Y(y)}" r="6" fill="#E01E85" stroke="#fff" stroke-width="2"/><text x="305" y="40" class="md" style="font-size:14px;fill:#22B8A8">y = √x</text>`;
+    $('wsv').innerHTML=s; $('wav').textContent=fc(x);
+    $('wtx').innerHTML=`x = ${fc(x)} &nbsp;→&nbsp; y = √${fc(x)} ≈ <b>${fc(Math.round(y*100)/100)}</b><br>Чем больше x, тем больше y. Но растёт y всё медленнее.`; };
+  $('wa').oninput=e=>{ x=+e.target.value/10; draw(); }; draw(); };
+/* модуль: √(x²) = |x| */
+WIDGETS.absq=(R,w)=>{ let x=w.x0||-3;
+  R.innerHTML=`<div class="figbox2"><div id="wbig" style="font-size:26px;font-weight:700;text-align:center;line-height:2"></div><div class="ctl"><label>x = <b id="wav"></b><input type="range" id="wa" min="-8" max="8" value="${x}"></label></div><div class="vbox" id="wtx"></div></div>`;
+  const draw=()=>{ const sx=x<0?`(−${-x})`:String(x);
+    $('wbig').innerHTML=`√(${sx}²) = √${x*x} = <span style="color:#E01E85">${Math.abs(x)}</span>`; $('wav').textContent=x<0?'−'+(-x):x;
+    $('wtx').innerHTML=x<0?`x отрицательный, а корень — нет. Ответ равен <b>−x = ${-x}</b>, то есть |x|.`:`x ≥ 0, ответ равен самому <b>x</b>.`; };
+  $('wa').oninput=e=>{ x=+e.target.value; draw(); }; draw(); };
+
+/* ---------- общие виджеты ---------- */
+function drawFig(it,st){ if(!it.figs) return; const F=flat(it); const fi=st.done?(F[F.length-1].f!=null?F[F.length-1].f:it.figs.length-1):(F[st.k].f!=null?F[st.k].f:0);
+  const R=$('right'); if(R.dataset.fi!==String(fi)||!R.innerHTML){ R.dataset.fi=String(fi); R.innerHTML=`<div class="figbox2">${it.figs[fi]}${it.fcaps&&it.fcaps[fi]?`<div class="fcap">${it.fcaps[fi]}</div>`:''}</div>`; } }
+/* переключатель картинок */
+WIDGETS.views=(R,w)=>{ let cur=0;
+  R.innerHTML=`<div class="figbox2"><div id="wvv" style="flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center"></div><div class="viewsB">${w.v.map((x,i)=>`<button class="btn" data-v="${i}">${x.b}</button>`).join('')}</div><div class="vbox" id="wtx"></div></div>`;
+  const draw=()=>{ $('wvv').innerHTML=w.v[cur].svg; $('wtx').innerHTML=w.v[cur].t; R.querySelectorAll('[data-v]').forEach(b=>b.classList.toggle('on',+b.dataset.v===cur)); };
+  R.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{ cur=+b.dataset.v; draw(); }); draw(); };
+/* приближения a^√2 */
+WIDGETS.approx=(R,w)=>{ const ds=w.ds; let n=1;
+  R.innerHTML=`<div class="figbox2"><table class="ttab" id="wtb"></table><div class="ctl"><label>Знаков после запятой <b id="wnv">1</b><input type="range" id="wn" min="1" max="${ds.length}" value="1"></label></div><div class="vbox" id="wtx"></div></div>`;
+  const fmt=x=>String(x).replace('.',',');
+  const draw=()=>{ let h=`<tr><th>показатель r</th><th>${w.a}<sup>r</sup></th></tr>`;
+    for(let i=0;i<n;i++){ const r=ds[i]; h+=`<tr><td>${fmt(r)}</td><td>${fmt(Math.pow(w.a,r).toFixed(6))}</td></tr>`; }
+    $('wtb').innerHTML=h; $('wnv').textContent=n;
+    $('wtx').innerHTML=`Чем точнее показатель, тем ближе ${w.a}<sup>r</sup> к числу ${w.a}<sup>${w.lbl}</sup> ≈ ${fmt(Math.pow(w.a,w.x).toFixed(6))}`; };
+  $('wn').oninput=e=>{ n=+e.target.value; draw(); }; draw(); };
+/* график y=a^x */
+WIDGETS.expo=(R,w)=>{ const vals=w.vals; let k=w.start||0;
+  R.innerHTML=`<div class="figbox2"><svg class="gfig" id="wsv" viewBox="0 0 340 260"></svg><div class="ctl"><label>Основание a = <b id="wav"></b><input type="range" id="wa" min="0" max="${vals.length-1}" value="${k}"></label></div><div class="vbox" id="wtx"></div></div>`;
+  const X=x=>170+x*45, Y=y=>230-y*36;
+  const draw=()=>{ const a=vals[k].v; let s='';
+    for(let x=-3;x<=3;x++) s+=`<line x1="${X(x)}" y1="10" x2="${X(x)}" y2="235" stroke="#ddd"/>`;
+    for(let y=0;y<=6;y++) s+=`<line x1="20" y1="${Y(y)}" x2="320" y2="${Y(y)}" stroke="#ddd"/>`;
+    s+=`<line x1="20" y1="${Y(0)}" x2="325" y2="${Y(0)}" stroke="#241B3A" stroke-width="2"/><line x1="${X(0)}" y1="235" x2="${X(0)}" y2="5" stroke="#241B3A" stroke-width="2"/>`;
+    s+=`<text x="318" y="${Y(0)-6}" class="md">x</text><text x="${X(0)+10}" y="16" class="md">y</text><text x="${X(0)-10}" y="${Y(1)+5}" class="md" style="font-size:12px">1</text>`;
+    let d=''; for(let i=0;i<=120;i++){ const x=-3.3+6.6*i/120, y=Math.pow(a,x); if(y>6.3) continue; d+=(d?'L':'M')+X(x).toFixed(1)+','+Y(y).toFixed(1); }
+    s+=`<path d="${d}" fill="none" stroke="${a>1?'#E01E85':a<1?'#22B8A8':'#8C6BFF'}" stroke-width="3.5"/>`;
+    s+=`<circle cx="${X(0)}" cy="${Y(1)}" r="5" fill="#FFC629" stroke="#241B3A" stroke-width="2"/>`;
+    $('wsv').innerHTML=s; $('wav').innerHTML=vals[k].l;
+    $('wtx').innerHTML=a>1?'a &gt; 1: график <b>поднимается</b>. Больше показатель — больше степень.':a<1?'0 &lt; a &lt; 1: график <b>опускается</b>. Больше показатель — <b>меньше</b> степень.':'a = 1: 1<sup>x</sup> = 1 при любом x.'; };
+  $('wa').oninput=e=>{ k=+e.target.value; draw(); }; draw(); };
+
+/* ===== интерактивные слайды «ix»: тянуть, перетаскивать, двигать, рисовать ===== */
+const IX={};
+let IXSEL=null;
+const ixFn=(it,k)=>{ it._fn=it._fn||{}; if(!(k in it._fn)) it._fn[k]=it[k]?eval('('+it[k]+')'):null; return it._fn[k]; };
+const ixClone=o=>JSON.parse(JSON.stringify(o));
+function renderIx(it,st,L,R){
+  const md=IX[it.mode];
+  if(!st.ix) st.ix=md.init?md.init(it,st):ixClone(it.init||{});
+  L.innerHTML=`<span class="tag practice">${it.tag||'🖐 Тренировка'}</span><div class="q">${M(it.title)}</div>${it.text?`<div class="txt">${M(it.text)}</div>`:''}<div id="ixL" class="ixL"></div><div class="ixBar"><button class="btn primary" id="ixChk" type="button">Проверить</button><button class="btn mini" id="ixReset" type="button">↺ Заново</button></div><div id="ixMsg" class="ixMsg"></div>`;
+  const S=it.wide||!md.right?$('ixL'):R;
+  if(S===R) R.innerHTML='<div class="figbox2 ixStage" id="ixR"></div>';
+  else if(it.fig) R.innerHTML=`<div class="figbox2">${M(it.fig)}${it.fcap?`<div class="fcap">${M(it.fcap)}</div>`:''}</div>`;
+  const host=S===R?$('ixR'):S;
+  const draw=()=>{ md.render(it,st,host,$('ixL')); };
+  st._redraw=draw; draw();
+  const msg=$('ixMsg');
+  const showDone=()=>{ msg.className='ixMsg ok'; msg.innerHTML='✓ '+M(it.ok||'Верно!'); $('ixChk').disabled=true; };
+  if(st.done) showDone();
+  $('ixChk').onclick=()=>{ if(st.done) return; const r=md.check(it,st);
+    if(r===true){ finish(st); showDone(); draw(); footer(); }
+    else { st.errs++; msg.className='ixMsg no'; msg.innerHTML=M((typeof r==='string'?r+' ':'')+(it.h||'Почти! Посмотри внимательно ещё раз.')); if(md.bad) md.bad(it,st,host); } };
+  $('ixReset').onclick=()=>{ if(st.done) return; st.ix=md.init?md.init(it,st,true):ixClone(it.init||{}); msg.innerHTML=''; msg.className='ixMsg'; draw(); };
+}
+function ixSolve(i){ const it=ITEMS[i], st=stOf(i); IX[it.mode].solve(it,st); if(st._redraw) st._redraw(); $('ixChk').click(); }
+
+/* ---- перетаскивание фишек (мышь и палец) + выбор кликом ---- */
+function ixWire(root,onDrop){
+  root.querySelectorAll('.ixChip').forEach(ch=>{
+    ch.onpointerdown=e=>{ if(e.button>0) return; e.preventDefault(); const id=ch.dataset.c, r=ch.getBoundingClientRect();
+      const gh=ch.cloneNode(true); gh.classList.add('ixGhost'); gh.style.width=r.width+'px'; document.body.appendChild(gh);
+      let moved=false; const sx=e.clientX, sy=e.clientY;
+      const mv=ev=>{ if(Math.abs(ev.clientX-sx)+Math.abs(ev.clientY-sy)>5) moved=true; gh.style.left=(ev.clientX-r.width/2)+'px'; gh.style.top=(ev.clientY-r.height/2)+'px'; gh.style.display=moved?'':'none'; };
+      const up=ev=>{ window.removeEventListener('pointermove',mv); window.removeEventListener('pointerup',up); gh.remove();
+        if(!moved){ IXSEL=IXSEL===id?null:id; root.querySelectorAll('.ixChip').forEach(c=>c.classList.toggle('sel',c.dataset.c===IXSEL)); return; }
+        const el=document.elementFromPoint(ev.clientX,ev.clientY), tg=el&&el.closest('[data-drop]'); IXSEL=null; if(tg) onDrop(id,tg.dataset.drop); };
+      mv(e); window.addEventListener('pointermove',mv); window.addEventListener('pointerup',up); };
+  });
+  root.querySelectorAll('[data-drop]').forEach(z=>z.addEventListener('click',e=>{ if(IXSEL==null) return; if(e.target.closest('.ixChip')&&!z.classList.contains('ixOrd')) return; const id=IXSEL; IXSEL=null; onDrop(id,z.dataset.drop); }));
+}
+const chipH=(it,i,html)=>`<div class="ixChip${IXSEL===String(i)?' sel':''}" data-c="${i}">${M(html)}</div>`;
+
+/* ---- сопоставление: перетащи карточку к своей паре ---- */
+IX.match={ right:false,
+  init:(it)=>({place:{}}),
+  render(it,st,S){ const n=it.pairs.length, all=it.pairs.map(p=>p.b).concat(it.extra||[]);
+    const used=new Set(Object.values(st.ix.place).map(String)), order=shuffle(all.map((x,i)=>i),'m'+it.title);
+    const rows=it.pairs.map((p,i)=>{ const c=st.ix.place[i]; const ok=st.done?' ok':'';
+      return `<div class="ixRow" style="${it.cols?'':''}"><div class="ixA">${M(p.a)}</div><div class="ixSlot${ok}" data-drop="s${i}">${c!=null?chipH(it,c,all[c]):'<span class="ixPh">перетащи сюда</span>'}</div></div>`; }).join('');
+    S.innerHTML=`<div class="ixMatch" style="--mc:${it.cols||1}">${rows}</div>${st.done?'':`<div class="ixPool" data-drop="pool">${order.filter(i=>!used.has(String(i))).map(i=>chipH(it,i,all[i])).join('')||'<span class="ixPh">все карточки разложены</span>'}</div>`}`;
+    if(!st.done) ixWire(S,(id,d)=>{ const P=st.ix.place; for(const k in P) if(String(P[k])===id) delete P[k]; if(d[0]==='s') P[d.slice(1)]=+id; st._redraw(); }); },
+  check(it,st){ const n=it.pairs.length; let all=true; for(let i=0;i<n;i++){ if(st.ix.place[i]==null) return 'Разложи все карточки.'; if(st.ix.place[i]!==i) all=false; } return all; },
+  bad(it,st,S){ const n=it.pairs.length; for(let i=0;i<n;i++) if(st.ix.place[i]!==i){ delete st.ix.place[i]; } st._redraw(); },
+  solve(it,st){ st.ix.place={}; it.pairs.forEach((p,i)=>st.ix.place[i]=i); } };
+
+/* ---- корзины: разложи по группам ---- */
+IX.buckets={ right:false,
+  init:()=>({in:{}}),
+  render(it,st,S){ const order=shuffle(it.items.map((x,i)=>i),'b'+it.title), IN=st.ix.in;
+    const bx=it.cats.map((c,k)=>`<div class="ixBucket" data-drop="b${k}"><div class="ixBh">${M(c)}</div><div class="ixBin">${order.filter(i=>IN[i]===k).map(i=>chipH(it,i,it.items[i].h)).join('')}</div></div>`).join('');
+    const pool=order.filter(i=>IN[i]==null);
+    S.innerHTML=`<div class="ixBuckets" style="--bc:${it.cats.length}">${bx}</div>${st.done?'':`<div class="ixPool" data-drop="pool">${pool.map(i=>chipH(it,i,it.items[i].h)).join('')||'<span class="ixPh">всё разложено — жми «Проверить»</span>'}</div>`}`;
+    if(!st.done) ixWire(S,(id,d)=>{ if(d[0]==='b') IN[id]=+d.slice(1); else delete IN[id]; st._redraw(); }); },
+  check(it,st){ const IN=st.ix.in; if(it.items.some((x,i)=>IN[i]==null)) return 'Разложи все карточки.'; return it.items.every((x,i)=>IN[i]===x.c); },
+  bad(it,st){ it.items.forEach((x,i)=>{ if(st.ix.in[i]!==x.c) delete st.ix.in[i]; }); st._redraw(); },
+  solve(it,st){ st.ix.in={}; it.items.forEach((x,i)=>st.ix.in[i]=x.c); } };
+
+/* ---- порядок: расставь по порядку ---- */
+IX.order={ right:false,
+  init(it){ let o=shuffle(it.items.map((x,i)=>i),'o'+it.title); if(o.every((v,i)=>v===i)) o=o.slice(1).concat(o[0]); return {ord:o}; },
+  render(it,st,S){ const o=st.ix.ord;
+    S.innerHTML=`${it.from?`<div class="ixEnds"><span>${M(it.from)}</span><span>${M(it.to||'')}</span></div>`:''}<div class="ixOrder${it.horiz?' h':''}">${o.map((v,p)=>`<div class="ixOrd" data-drop="o${p}"><span class="ixN">${p+1}</span>${chipH(it,v,it.items[v])}${st.done?'':`<span class="ixArr"><button type="button" class="btn mini" data-up="${p}">${it.horiz?'←':'↑'}</button><button type="button" class="btn mini" data-dn="${p}">${it.horiz?'→':'↓'}</button></span>`}</div>`).join('')}</div>`;
+    if(st.done) return;
+    const mvTo=(id,p)=>{ const from=o.indexOf(+id); o.splice(from,1); o.splice(p,0,+id); st._redraw(); };
+    ixWire(S,(id,d)=>{ if(d[0]==='o') mvTo(id,+d.slice(1)); });
+    S.querySelectorAll('[data-up]').forEach(b=>b.onclick=()=>{ const p=+b.dataset.up; if(p>0){ [o[p-1],o[p]]=[o[p],o[p-1]]; st._redraw(); } });
+    S.querySelectorAll('[data-dn]').forEach(b=>b.onclick=()=>{ const p=+b.dataset.dn; if(p<o.length-1){ [o[p+1],o[p]]=[o[p],o[p+1]]; st._redraw(); } }); },
+  check(it,st){ return st.ix.ord.every((v,i)=>v===i||(it.eq&&it.eq[v]===it.eq[i])); },
+  solve(it,st){ st.ix.ord=it.items.map((x,i)=>i); } };
+
+/* ---- сцена: ползунки и перетаскиваемые точки (координатная плоскость, прямая, рисунок) ---- */
+function ixView(it){ const v=Object.assign({x0:-6,x1:6,y0:-5,y1:5,W:420,H:300,grid:1,axes:true,lab:1,pad:18},it.view||{});
+  const sx=(v.W-2*v.pad)/(v.x1-v.x0), sy=v.one?sx:(v.H-2*v.pad)/(v.y1-v.y0);
+  v.X=x=>v.pad+(x-v.x0)*sx; v.Y=y=>v.H-v.pad-(y-v.y0)*sy; v.sx=sx; v.sy=sy;
+  v.ix=px=>v.x0+(px-v.pad)/sx; v.iy=py=>v.y0+(v.H-v.pad-py)/sy;
+  const f=n=>String(Math.round(n*1000)/1000).replace('.',',').replace('-','−');
+  v.f=f;
+  v.line=(a,b,c,d,col,w,dash)=>`<line x1="${v.X(a)}" y1="${v.Y(b)}" x2="${v.X(c)}" y2="${v.Y(d)}" stroke="${col||'#E01E85'}" stroke-width="${w||3}" ${dash?'stroke-dasharray="6 5"':''} stroke-linecap="round"/>`;
+  v.dot=(a,b,col,r)=>`<circle cx="${v.X(a)}" cy="${v.Y(b)}" r="${r||5}" fill="${col||'#241B3A'}"/>`;
+  v.text=(a,b,s,col,size,anchor)=>`<text x="${v.X(a)}" y="${v.Y(b)}" fill="${col||'#241B3A'}" font-size="${size||15}" font-weight="700" text-anchor="${anchor||'middle'}" font-family="Space Grotesk">${s}</text>`;
+  v.poly=(pts,fill,col,w)=>`<polygon points="${pts.map(p=>v.X(p[0])+','+v.Y(p[1])).join(' ')}" fill="${fill||'rgba(255,198,41,.35)'}" stroke="${col||'#241B3A'}" stroke-width="${w||2.5}" stroke-linejoin="round"/>`;
+  v.pline=(pts,col,w)=>`<polyline points="${pts.map(p=>v.X(p[0])+','+v.Y(p[1])).join(' ')}" fill="none" stroke="${col||'#241B3A'}" stroke-width="${w||2.5}" stroke-linejoin="round"/>`;
+  v.fn=(g,a,b,col,w)=>{ a=a==null?v.x0:a; b=b==null?v.x1:b; let d='', pen=false; for(let i=0;i<=240;i++){ const x=a+(b-a)*i/240, y=g(x); if(!isFinite(y)||y>v.y1+1||y<v.y0-1){ pen=false; continue; } d+=(pen?'L':'M')+v.X(x).toFixed(1)+','+v.Y(y).toFixed(1); pen=true; } return `<path d="${d}" fill="none" stroke="${col||'#E01E85'}" stroke-width="${w||3.5}" stroke-linejoin="round"/>`; };
+  v.arc=(cx,cy,r,a1,a2,col,w,fill)=>{ const P=a=>[v.X(cx+r*Math.cos(a*Math.PI/180)),v.Y(cy+r*Math.sin(a*Math.PI/180))]; const [x1,y1]=P(a1),[x2,y2]=P(a2); const big=((a2-a1)%360+360)%360>180?1:0; return `<path d="M${fill?v.X(cx)+','+v.Y(cy)+'L':''}${x1},${y1} A${r*v.sx},${r*v.sy} 0 ${big} 0 ${x2},${y2}${fill?'Z':''}" fill="${fill||'none'}" stroke="${col||'#E01E85'}" stroke-width="${w||2.5}"/>`; };
+  return v; }
+IX.stage={ right:true,
+  init(it){ const P={}; (it.params||[]).forEach(p=>P[p.id]=p.v); return {P, Q:(it.pts||[]).map(p=>[p.x,p.y])}; },
+  render(it,st,S,Lx){ const v=ixView(it), P=st.ix.P, Q=st.ix.Q;
+    const ctl=(it.params||[]).map(p=>`<label>${M(p.lab)} = <b id="ixv_${p.id}"></b><input type="range" data-p="${p.id}" min="${p.min}" max="${p.max}" step="${p.step||1}" value="${P[p.id]}" ${st.done?'disabled':''}></label>`).join('');
+    S.innerHTML=`<svg class="gfig ixSvg" viewBox="0 0 ${v.W} ${v.H}" id="ixSvg" style="max-height:${it.mh||330}px"></svg>${ctl?`<div class="ctl ixCtl">${ctl}</div>`:''}<div class="vbox" id="ixInfo"></div>`;
+    const svg=S.querySelector('#ixSvg');
+    const paint=()=>{ let s='';
+      if(v.grid){ for(let x=Math.ceil(v.x0/v.grid)*v.grid;x<=v.x1+1e-9;x+=v.grid) s+=`<line x1="${v.X(x)}" y1="${v.Y(v.y0)}" x2="${v.X(x)}" y2="${v.Y(v.y1)}" stroke="#e7e1f0"/>`;
+        if(!v.line1) for(let y=Math.ceil(v.y0/v.grid)*v.grid;y<=v.y1+1e-9;y+=v.grid) s+=`<line x1="${v.X(v.x0)}" y1="${v.Y(y)}" x2="${v.X(v.x1)}" y2="${v.Y(y)}" stroke="#e7e1f0"/>`; }
+      if(v.axes&&!v.line1){ s+=`<line x1="${v.X(v.x0)}" y1="${v.Y(0)}" x2="${v.X(v.x1)+6}" y2="${v.Y(0)}" stroke="#241B3A" stroke-width="2" marker-end="url(#ixAr)"/><line x1="${v.X(0)}" y1="${v.Y(v.y0)}" x2="${v.X(0)}" y2="${v.Y(v.y1)-6}" stroke="#241B3A" stroke-width="2" marker-end="url(#ixAr)"/>`;
+        s+=`<text x="${v.X(v.x1)+2}" y="${v.Y(0)-8}" font-size="14" font-style="italic" font-weight="700">x</text><text x="${v.X(0)+8}" y="${v.Y(v.y1)+4}" font-size="14" font-style="italic" font-weight="700">y</text><text x="${v.X(0)-8}" y="${v.Y(0)+15}" font-size="12" text-anchor="middle">0</text>`;
+        if(v.lab){ for(let x=Math.ceil(v.x0/v.lab)*v.lab;x<=v.x1;x+=v.lab) if(Math.abs(x)>1e-9) s+=`<text x="${v.X(x)}" y="${v.Y(0)+15}" font-size="11" text-anchor="middle" fill="#7A6E8C">${v.f(x)}</text>`;
+          for(let y=Math.ceil(v.y0/v.lab)*v.lab;y<=v.y1;y+=v.lab) if(Math.abs(y)>1e-9) s+=`<text x="${v.X(0)-6}" y="${v.Y(y)+4}" font-size="11" text-anchor="end" fill="#7A6E8C">${v.f(y)}</text>`; } }
+      if(v.line1){ const y=0; s+=`<line x1="${v.X(v.x0)-8}" y1="${v.Y(y)}" x2="${v.X(v.x1)+10}" y2="${v.Y(y)}" stroke="#241B3A" stroke-width="2.5" marker-end="url(#ixAr)"/>`;
+        const tk=v.tick||1; for(let x=Math.ceil(v.x0/tk-1e-9)*tk;x<=v.x1+1e-9;x+=tk){ const big=v.lab&&Math.abs(x/v.lab-Math.round(x/v.lab))<1e-6; s+=`<line x1="${v.X(x)}" y1="${v.Y(y)-(big?9:5)}" x2="${v.X(x)}" y2="${v.Y(y)+(big?9:5)}" stroke="#241B3A" stroke-width="${big?2:1.3}"/>`; if(big&&!v.nolab) s+=`<text x="${v.X(x)}" y="${v.Y(y)+28}" font-size="14" font-weight="700" text-anchor="middle">${v.f(x)}</text>`; } }
+      const d=ixFn(it,'draw'); if(d) s+=d(P,Q,v);
+      (it.pts||[]).forEach((p,k)=>{ const [x,y]=Q[k]; if(p.hide) return; s+=`<g class="ixPt${st.done?' done':''}" data-k="${k}"><circle cx="${v.X(x)}" cy="${v.Y(y)}" r="16" fill="transparent"/><circle cx="${v.X(x)}" cy="${v.Y(y)}" r="${p.r||8}" fill="${p.col||'#FF3EA5'}" stroke="#fff" stroke-width="2.5"/>${p.lab?`<text x="${v.X(x)+(p.lx||0)}" y="${v.Y(y)+(p.ly!=null?p.ly:-14)}" font-size="16" font-weight="800" text-anchor="middle" fill="${p.col||'#E01E85'}">${p.lab}</text>`:''}</g>`; });
+      svg.innerHTML=`<defs><marker id="ixAr" markerWidth="10" markerHeight="10" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#241B3A"/></marker></defs>`+s;
+      (it.params||[]).forEach(p=>{ const e=S.querySelector('#ixv_'+p.id); if(e) e.innerHTML=p.fmt?ixFn(p,'fmt')(P[p.id]):v.f(P[p.id]); });
+      const inf=ixFn(it,'info'); S.querySelector('#ixInfo').innerHTML=inf?M(inf(P,Q,v)):''; S.querySelector('#ixInfo').style.display=inf?'':'none';
+      if(!st.done) wirePts(); };
+    const wirePts=()=>{ svg.querySelectorAll('.ixPt').forEach(g=>{ g.onpointerdown=e=>{ e.preventDefault(); const k=+g.dataset.k, p=it.pts[k];
+        const mv=ev=>{ const m=svg.getScreenCTM(); if(!m) return; const pt=svg.createSVGPoint(); pt.x=ev.clientX; pt.y=ev.clientY; const q=pt.matrixTransform(m.inverse());
+          let x=v.ix(q.x), y=v.iy(q.y); const sn=p.snap||it.snap||1; x=Math.round(x/sn)*sn; y=Math.round(y/sn)*sn;
+          x=Math.max(p.minx!=null?p.minx:v.x0,Math.min(p.maxx!=null?p.maxx:v.x1,x)); y=Math.max(p.miny!=null?p.miny:v.y0,Math.min(p.maxy!=null?p.maxy:v.y1,y));
+          if(p.lock==='y'||v.line1) y=Q[k][1]; if(p.lock==='x') x=Q[k][0];
+          const c=ixFn(p,'con'); if(c){ const r=c(x,y,Q,st.ix.P); if(!r) return; [x,y]=r; }
+          Q[k]=[+x.toFixed(6),+y.toFixed(6)]; paint(); };
+        const up=()=>{ window.removeEventListener('pointermove',mv); window.removeEventListener('pointerup',up); };
+        window.addEventListener('pointermove',mv); window.addEventListener('pointerup',up); }; }); };
+    S.querySelectorAll('input[data-p]').forEach(inp=>inp.oninput=()=>{ P[inp.dataset.p]=+inp.value; paint(); });
+    paint(); },
+  check(it,st){ return !!ixFn(it,'goal')(st.ix.P,st.ix.Q); },
+  solve(it,st){ if(it.sol.P) Object.assign(st.ix.P,it.sol.P); if(it.sol.Q) st.ix.Q=ixClone(it.sol.Q); } };
+
+/* ---- клетчатая бумага: закрась клетки / проведи отрезки / построй многоугольник ---- */
+IX.grid={ right:true,
+  init:()=>({cells:[],pts:[],segs:[]}),
+  render(it,st,S){ const W=it.gw||12, H=it.gh||9, c=it.cell||30, pad=12, G=st.ix;
+    const X=x=>pad+x*c, Y=y=>pad+y*c;
+    S.innerHTML=`<svg class="gfig ixSvg" viewBox="0 0 ${W*c+2*pad} ${H*c+2*pad}" id="ixSvg" style="max-height:${it.mh||330}px"></svg>${it.gmode==='cells'?'':`<div class="ctlB"><button class="btn" type="button" id="ixUndo">↶ Убрать последнюю точку</button></div>`}<div class="vbox" id="ixInfo"></div>`;
+    const svg=S.querySelector('#ixSvg');
+    const paint=()=>{ let s='';
+      G.cells.forEach(([i,j])=>s+=`<rect x="${X(i)}" y="${Y(j)}" width="${c}" height="${c}" fill="rgba(255,62,165,.35)"/>`);
+      for(let i=0;i<=W;i++) s+=`<line x1="${X(i)}" y1="${Y(0)}" x2="${X(i)}" y2="${Y(H)}" stroke="#bfe6e1"/>`;
+      for(let j=0;j<=H;j++) s+=`<line x1="${X(0)}" y1="${Y(j)}" x2="${X(W)}" y2="${Y(j)}" stroke="#bfe6e1"/>`;
+      if(it.bg) s+=`<g transform="translate(${pad},${pad}) scale(${c})">${it.bg}</g>`;
+      if(it.gmode==='poly'||it.gmode==='seg'){
+        if(it.gmode==='poly'&&G.pts.length) s+=`<polyline points="${G.pts.map(p=>X(p[0])+','+Y(p[1])).join(' ')}${G.closed?' '+X(G.pts[0][0])+','+Y(G.pts[0][1]):''}" fill="${G.closed?'rgba(255,198,41,.35)':'none'}" stroke="#E01E85" stroke-width="3.5" stroke-linejoin="round"/>`;
+        if(it.gmode==='seg'){ for(let k=0;k+1<G.pts.length;k+=2) s+=`<line x1="${X(G.pts[k][0])}" y1="${Y(G.pts[k][1])}" x2="${X(G.pts[k+1][0])}" y2="${Y(G.pts[k+1][1])}" stroke="#E01E85" stroke-width="3.5" stroke-linecap="round"/>`; }
+        G.pts.forEach(p=>s+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="5.5" fill="#E01E85" stroke="#fff" stroke-width="2"/>`);
+        if(!st.done) for(let i=0;i<=W;i++) for(let j=0;j<=H;j++) s+=`<circle class="ixNode" data-n="${i},${j}" cx="${X(i)}" cy="${Y(j)}" r="${c*0.32}" fill="transparent"/>`;
+      }
+      if(it.gmode==='cells'&&!st.done) for(let i=0;i<W;i++) for(let j=0;j<H;j++) s+=`<rect class="ixCell" data-n="${i},${j}" x="${X(i)}" y="${Y(j)}" width="${c}" height="${c}" fill="transparent"/>`;
+      svg.innerHTML=s;
+      const inf=ixFn(it,'info'); S.querySelector('#ixInfo').innerHTML=inf?M(inf(G)):''; S.querySelector('#ixInfo').style.display=inf?'':'none';
+      svg.querySelectorAll('.ixNode').forEach(n=>n.onclick=()=>{ const [i,j]=n.dataset.n.split(',').map(Number);
+        if(it.gmode==='poly'){ if(G.closed) return; if(G.pts.length>2&&G.pts[0][0]===i&&G.pts[0][1]===j){ G.closed=true; } else if(!G.pts.some(p=>p[0]===i&&p[1]===j)) G.pts.push([i,j]); }
+        else G.pts.push([i,j]);
+        paint(); });
+      svg.querySelectorAll('.ixCell').forEach(n=>n.onclick=()=>{ const [i,j]=n.dataset.n.split(',').map(Number); const k=G.cells.findIndex(q=>q[0]===i&&q[1]===j); if(k>=0) G.cells.splice(k,1); else G.cells.push([i,j]); paint(); }); };
+    const u=S.querySelector('#ixUndo'); if(u) u.onclick=()=>{ if(st.done) return; if(G.closed) G.closed=false; else G.pts.pop(); paint(); };
+    paint(); },
+  check(it,st){ return !!ixFn(it,'goal')(st.ix); },
+  solve(it,st){ st.ix=Object.assign({cells:[],pts:[],segs:[]},ixClone(it.sol)); } };
+
+/* ---- клик по рисунку/таблице: выбери нужное ---- */
+IX.hot={ right:true,
+  init:()=>({sel:[]}),
+  render(it,st,S){ S.innerHTML=`<div class="ixHot${it.multi?' multi':''}">${it.svg}</div>`;
+    const sel=new Set(st.ix.sel);
+    S.querySelectorAll('[data-h]').forEach(e=>{ e.classList.toggle('ixSel',sel.has(e.dataset.h)); if(st.done&&it.ans.includes(e.dataset.h)) e.classList.add('ixOk');
+      if(!st.done) e.onclick=()=>{ const h=e.dataset.h; if(it.multi){ if(sel.has(h)) sel.delete(h); else sel.add(h); } else { sel.clear(); sel.add(h); } st.ix.sel=[...sel]; st._redraw(); }; }); },
+  check(it,st){ const s=st.ix.sel; if(!s.length) return 'Сначала нажми на рисунок.'; return s.length===it.ans.length&&it.ans.every(a=>s.includes(a)); },
+  bad(it,st){ st.ix.sel=[]; st._redraw(); },
+  solve(it,st){ st.ix.sel=it.ans.slice(); } };
+
+/* ---------- черновик ---------- */
+const pad=$('pad'), ctx=pad.getContext('2d'); let color='#241B3A', erasing=false, drawing=false, last=null;
+function sizePad(){ const r=pad.getBoundingClientRect(); const img=pad.width?ctx.getImageData(0,0,pad.width,pad.height):null; pad.width=r.width; pad.height=r.height; if(img) ctx.putImageData(img,0,0); }
+sizePad(); window.addEventListener('resize',sizePad);
+document.querySelectorAll('.dot').forEach(d=>d.onclick=()=>{ document.querySelectorAll('.dot').forEach(x=>x.classList.remove('on')); d.classList.add('on'); color=d.dataset.c; erasing=false; $('eraser').classList.remove('yel'); });
+$('eraser').onclick=()=>{ erasing=!erasing; $('eraser').classList.toggle('yel',erasing); };
+$('clearPad').onclick=()=>ctx.clearRect(0,0,pad.width,pad.height);
+const pos=e=>{ const r=pad.getBoundingClientRect(); return [e.clientX-r.left,e.clientY-r.top]; };
+pad.onpointerdown=e=>{ drawing=true; last=pos(e); pad.setPointerCapture(e.pointerId); };
+pad.onpointermove=e=>{ if(!drawing) return; const p=pos(e); ctx.lineCap='round'; ctx.lineJoin='round';
+  ctx.globalCompositeOperation=erasing?'destination-out':'source-over'; ctx.strokeStyle=color; ctx.lineWidth=erasing?22:3;
+  ctx.beginPath(); ctx.moveTo(last[0],last[1]); ctx.lineTo(p[0],p[1]); ctx.stroke(); last=p; };
+pad.onpointerup=()=>{ drawing=false; };
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') $('menu').classList.remove('show'); });
+
+render();
+
+</script>
+<script>
+/* ---- синхронизация с доской «Совместный урок» (postMessage wb:ready / wb:init / wb:state) ---- */
+(function(){
+  if(window.parent===window) return;               /* открыт просто в браузере — доски нет */
+  const LIM=7600; let applying=false, last='', tm=null;
+  const bytes=s=>{ try{ return new TextEncoder().encode(s).length; }catch(e){ return s.length*2; } };
+  function snap(){ const s={v:1,i:idx,S:JSON.parse(JSON.stringify(ST,(k,v)=>k==='_f'?undefined:v))};
+    let j=JSON.stringify(s); if(bytes(j)<=LIM) return j;
+    Object.keys(s.S).forEach(k=>{ if(+k!==idx&&s.S[k]) delete s.S[k].vals; }); j=JSON.stringify(s); if(bytes(j)<=LIM) return j;
+    s.S={}; if(ST[idx]) s.S[idx]=ST[idx]; return JSON.stringify(s); }
+  function sendNow(){ tm=null; if(applying) return; const j=snap(); if(j===last) return; last=j;
+    try{ window.parent.postMessage({type:'wb:state',state:JSON.parse(j)},'*'); }catch(e){} }
+  function sched(){ if(applying) return; clearTimeout(tm); tm=setTimeout(sendNow,90); }
+  ['click','pointerup','input','change','keyup'].forEach(ev=>document.addEventListener(ev,sched));
+  function apply(s){ if(!s||typeof s!=='object') return; applying=true; clearTimeout(tm); tm=null;
+    try{ Object.keys(ST).forEach(k=>delete ST[k]); const src=(s.S&&typeof s.S==='object')?s.S:{};
+      Object.keys(src).forEach(k=>{ if(src[k]&&typeof src[k]==='object') ST[k]=src[k]; });
+      if(typeof s.i==='number'&&s.i>=0&&s.i<ITEMS.length) idx=s.i;
+      render(); last=snap(); }catch(e){ console.error(e); } finally{ applying=false; } }
+  window.addEventListener('message',e=>{ if(e.source!==window.parent) return; const d=e.data; if(!d||typeof d!=='object') return;
+    if(d.type==='wb:init'){ if(d.state) apply(d.state); } else if(d.type==='wb:state'&&d.state) apply(d.state); });
+  last=snap(); try{ window.parent.postMessage({type:'wb:ready'},'*'); }catch(e){}
+})();
+</script>
+</body></html>
